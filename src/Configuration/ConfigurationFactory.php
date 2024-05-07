@@ -18,7 +18,6 @@ use Exception;
 use Humbug\PhpScoper\Configuration\Throwable\InvalidConfiguration;
 use Humbug\PhpScoper\Configuration\Throwable\InvalidConfigurationFile;
 use Humbug\PhpScoper\Configuration\Throwable\InvalidConfigurationValue;
-use Humbug\PhpScoper\Patcher\ComposerPatcher;
 use Humbug\PhpScoper\Patcher\Patcher;
 use Humbug\PhpScoper\Patcher\PatcherChain;
 use Humbug\PhpScoper\Patcher\SymfonyParentTraitPatcher;
@@ -90,7 +89,6 @@ final readonly class ConfigurationFactory
 
         array_unshift($patchers, new SymfonyPatcher());
         array_unshift($patchers, new SymfonyParentTraitPatcher());
-        array_unshift($patchers, new ComposerPatcher());
 
         $symbolsConfiguration = $this->symbolsConfigurationFactory->createSymbolsConfiguration($config);
 
