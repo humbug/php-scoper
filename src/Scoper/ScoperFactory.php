@@ -26,6 +26,8 @@ use PhpParser\Parser;
 
 /**
  * @final
+ *
+ * @deprecated Deprecated in favour of \Humbug\PhpScoper\Scoper\Factory\ScoperFactory
  */
 class ScoperFactory
 {
