@@ -209,10 +209,10 @@ final readonly class InspectSymbolCommand implements Command
     private static function printDocBlock(IO $io): void
     {
         $io->writeln([
-            'Internal symbols (PHP native symbols or symbols configured via the `exclude-classes`, `exclude-functions` and `exclude-constants` settings) are left untouched.',
+            'The usages of internal symbols (PHP native symbols or symbols configured via the `exclude-classes`, `exclude-functions` and `exclude-constants` settings) are left untouched.',
             'Exposed symbols (configured via the `expose-*` settings) are prefixed but aliased to their original symbol.',
             'Symbols that are neither internal nor exposed are prefixed and not aliased.',
-            'Excluded namespaces (configured via the `exclude-namespaces` setting) are not taken into account.',
+            'The internal status does not take excluded namespaces (configured via the `exclude-namespaces` setting) into account; a symbol in an excluded namespace is reported as not exposed.',
             '',
             'For more information, see:',
         ]);

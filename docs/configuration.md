@@ -265,7 +265,9 @@ passed with `--config`.
 
 "Internal" covers both the internal symbols and the symbols listed in
 `exclude-classes`, `exclude-functions` and `exclude-constants`. Excluded
-namespaces are not taken into account.
+namespaces are not taken into account for it. A symbol in an excluded
+namespace is, however, reported as not exposed, since the exclusion takes
+precedence.
 
 
 ### Internal symbols
