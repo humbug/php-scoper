@@ -1,0 +1,1453 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$comment": "This file is auto-generated and is for apps only. Bundles SHOULD NOT rely on its content.",
+    "$defs": {
+        "types": {
+            "array": {
+                "type": "array"
+            },
+            "array_null": {
+                "type": [
+                    "array",
+                    "null"
+                ]
+            },
+            "boolean": {
+                "anyOf": [
+                    {
+                        "type": "boolean"
+                    },
+                    {
+                        "$ref": "#/$defs/types/param"
+                    }
+                ]
+            },
+            "boolean_null": {
+                "anyOf": [
+                    {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    {
+                        "$ref": "#/$defs/types/param"
+                    }
+                ]
+            },
+            "integer": {
+                "anyOf": [
+                    {
+                        "type": "integer"
+                    },
+                    {
+                        "$ref": "#/$defs/types/param"
+                    }
+                ]
+            },
+            "integer_null": {
+                "anyOf": [
+                    {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    {
+                        "$ref": "#/$defs/types/param"
+                    }
+                ]
+            },
+            "number": {
+                "anyOf": [
+                    {
+                        "type": "number"
+                    },
+                    {
+                        "$ref": "#/$defs/types/param"
+                    }
+                ]
+            },
+            "number_null": {
+                "anyOf": [
+                    {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    {
+                        "$ref": "#/$defs/types/param"
+                    }
+                ]
+            },
+            "object": {
+                "type": [
+                    "object",
+                    "array"
+                ],
+                "maxItems": 0
+            },
+            "object_null": {
+                "type": [
+                    "object",
+                    "array",
+                    "null"
+                ],
+                "maxItems": 0
+            },
+            "param": {
+                "type": "string",
+                "pattern": "^%[^%]+%$"
+            },
+            "scalar": {
+                "type": [
+                    "boolean",
+                    "null",
+                    "number",
+                    "string"
+                ]
+            },
+            "string": {
+                "anyOf": [
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "$ref": "#/$defs/types/param"
+                    }
+                ]
+            },
+            "string_null": {
+                "anyOf": [
+                    {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    {
+                        "$ref": "#/$defs/types/param"
+                    }
+                ]
+            },
+            "variable": {
+                "type": [
+                    "array",
+                    "boolean",
+                    "null",
+                    "number",
+                    "object",
+                    "string"
+                ]
+            }
+        },
+        "nodes": {
+            "cache": {
+                "$ref": "#/$defs/types/object_null",
+                "properties": {
+                    "prefix_seed": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "_%kernel.project_dir%.%kernel.container_class%",
+                        "description": "Used to namespace cache keys when using several apps with the same shared backend.",
+                        "examples": [
+                            "my-application-name/%kernel.environment%"
+                        ]
+                    },
+                    "app": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "cache.adapter.filesystem",
+                        "description": "App related cache pools configuration. Cannot be combined with \"default_provider\"."
+                    },
+                    "system": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "cache.adapter.system",
+                        "description": "System related cache pools configuration."
+                    },
+                    "directory": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "%kernel.share_dir%/pools/app"
+                    },
+                    "default_provider": {
+                        "$ref": "#/$defs/types/scalar",
+                        "description": "DSN of the backend to use for \"cache.app\"; the adapter is deduced from it. Replaces \"app\", which cannot be set alongside it.",
+                        "examples": [
+                            "%env(APP_CACHE_DSN)%"
+                        ]
+                    },
+                    "default_psr6_provider": {
+                        "$ref": "#/$defs/types/scalar"
+                    },
+                    "default_redis_provider": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "redis://localhost"
+                    },
+                    "default_valkey_provider": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "valkey://localhost"
+                    },
+                    "default_memcached_provider": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "memcached://localhost"
+                    },
+                    "default_doctrine_dbal_provider": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "database_connection"
+                    },
+                    "default_pdo_provider": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null
+                    },
+                    "default_mongodb_provider": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "mongodb://localhost/app"
+                    },
+                    "pools": {
+                        "$ref": "#/$defs/types/object_null",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/object_null",
+                            "properties": {
+                                "adapters": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/$defs/types/array_null",
+                                            "items": {
+                                                "$ref": "#/$defs/types/scalar"
+                                            }
+                                        },
+                                        {
+                                            "type": [
+                                                "string"
+                                            ]
+                                        }
+                                    ],
+                                    "description": "One or more adapters to chain for creating the pool, defaults to \"cache.app\"."
+                                },
+                                "tags": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": null
+                                },
+                                "public": {
+                                    "$ref": "#/$defs/types/boolean",
+                                    "default": false
+                                },
+                                "default_lifetime": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "description": "Default lifetime of the pool.",
+                                    "examples": [
+                                        "\"300\" for 5 minutes expressed in seconds, \"PT5M\" for five minutes expressed as ISO 8601 time interval, or \"5 minutes\" as a date expression"
+                                    ]
+                                },
+                                "provider": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "description": "Overwrite the setting from the default provider for this adapter."
+                                },
+                                "early_expiration_message_bus": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "examples": [
+                                        "\"messenger.default_bus\" to send early expiration events to the default Messenger bus."
+                                    ]
+                                },
+                                "clearer": {
+                                    "$ref": "#/$defs/types/scalar"
+                                },
+                                "marshaller": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "description": "The marshaller service to use for this pool."
+                                }
+                            },
+                            "patternProperties": {
+                                "^adapter$": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/$defs/types/array_null",
+                                                    "items": {
+                                                        "$ref": "#/$defs/types/scalar"
+                                                    }
+                                                },
+                                                {
+                                                    "type": [
+                                                        "string"
+                                                    ]
+                                                }
+                                            ],
+                                            "description": "One or more adapters to chain for creating the pool, defaults to \"cache.app\"."
+                                        }
+                                    ]
+                                }
+                            },
+                            "additionalProperties": false
+                        }
+                    }
+                },
+                "patternProperties": {
+                    "^pool$": {
+                        "$ref": "#/$defs/types/variable"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "framework": {
+                "$ref": "#/$defs/types/object_null",
+                "properties": {
+                    "secret": {
+                        "$ref": "#/$defs/types/scalar",
+                        "description": "A secret that must not change. The options that sign data default to it and take a list of secrets to rotate theirs."
+                    },
+                    "http_method_override": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false,
+                        "description": "Set true to enable support for the '_method' request parameter to determine the intended HTTP method on POST requests."
+                    },
+                    "allowed_http_method_override": {
+                        "$ref": "#/$defs/types/array_null",
+                        "items": {
+                            "$ref": "#/$defs/types/string_null"
+                        },
+                        "default": null,
+                        "description": "Sets the list of HTTP methods that can be overridden. Set to null to allow all methods to be overridden (default). Set to an empty array to disallow overrides entirely. Otherwise, provide the list of uppercased method names that are allowed."
+                    },
+                    "trust_x_sendfile_type_header": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "%env(bool:default::SYMFONY_TRUST_X_SENDFILE_TYPE_HEADER)%",
+                        "description": "Set true to enable support for xsendfile in binary file responses."
+                    },
+                    "ide": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null,
+                        "deprecated": true,
+                        "description": "Deprecated since symfony/framework-bundle 8.2: Setting the \"framework.ide.ide\" configuration option is deprecated, use the \"SYMFONY_IDE\" env var instead."
+                    },
+                    "test": {
+                        "$ref": "#/$defs/types/boolean"
+                    },
+                    "default_locale": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "en"
+                    },
+                    "set_locale_from_accept_language": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false,
+                        "description": "Whether to use the Accept-Language HTTP header to set the Request locale (only when the \"_locale\" request attribute is not passed)."
+                    },
+                    "set_content_language_from_locale": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false,
+                        "description": "Whether to set the Content-Language HTTP header on the Response using the Request locale."
+                    },
+                    "enabled_locales": {
+                        "$ref": "#/$defs/types/array_null",
+                        "items": {
+                            "$ref": "#/$defs/types/scalar"
+                        },
+                        "description": "Defines the possible locales for the application. This list is used for generating translations files, but also to restrict which locales are allowed when it is set from Accept-Language header (using \"set_locale_from_accept_language\")."
+                    },
+                    "trusted_hosts": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "type": [
+                                    "string"
+                                ]
+                            }
+                        ],
+                        "default": [
+                            "%env(default::SYMFONY_TRUSTED_HOSTS)%"
+                        ]
+                    },
+                    "trusted_proxies": {
+                        "$ref": "#/$defs/types/variable",
+                        "default": [
+                            "%env(default::SYMFONY_TRUSTED_PROXIES)%"
+                        ]
+                    },
+                    "trusted_headers": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "type": [
+                                    "string"
+                                ]
+                            }
+                        ],
+                        "default": [
+                            "%env(default::SYMFONY_TRUSTED_HEADERS)%"
+                        ]
+                    },
+                    "error_controller": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "error_controller"
+                    },
+                    "handle_all_throwables": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": true,
+                        "description": "HttpKernel will handle all kinds of \\Throwable."
+                    },
+                    "csrf_protection": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null
+                                    },
+                                    "stateless_token_ids": {
+                                        "$ref": "#/$defs/types/array_null",
+                                        "items": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "description": "Enable headers/cookies-based CSRF validation for the listed token ids."
+                                    },
+                                    "check_header": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": false,
+                                        "description": "Whether to check the CSRF token in a header in addition to a cookie when using stateless protection."
+                                    },
+                                    "cookie_name": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "csrf-token",
+                                        "description": "The name of the cookie to use when using stateless protection."
+                                    }
+                                },
+                                "patternProperties": {
+                                    "^stateless_token_id$": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/scalar"
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/array_null",
+                                                "items": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "description": "Enable headers/cookies-based CSRF validation for the listed token ids."
+                                            }
+                                        ]
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": null,
+                            "stateless_token_ids": [],
+                            "check_header": false,
+                            "cookie_name": "csrf-token"
+                        }
+                    },
+                    "form": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "csrf_protection": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/object_null",
+                                                "properties": {
+                                                    "enabled": {
+                                                        "$ref": "#/$defs/types/scalar",
+                                                        "default": null
+                                                    },
+                                                    "token_id": {
+                                                        "$ref": "#/$defs/types/scalar",
+                                                        "default": null
+                                                    },
+                                                    "field_name": {
+                                                        "$ref": "#/$defs/types/scalar",
+                                                        "default": "_token"
+                                                    },
+                                                    "field_attr": {
+                                                        "$ref": "#/$defs/types/object_null",
+                                                        "additionalProperties": {
+                                                            "$ref": "#/$defs/types/scalar"
+                                                        },
+                                                        "default": {
+                                                            "data-controller": "csrf-protection"
+                                                        }
+                                                    }
+                                                },
+                                                "additionalProperties": false
+                                            },
+                                            {
+                                                "type": [
+                                                    "boolean"
+                                                ]
+                                            }
+                                        ],
+                                        "default": {
+                                            "enabled": null,
+                                            "token_id": null,
+                                            "field_name": "_token",
+                                            "field_attr": {
+                                                "data-controller": "csrf-protection"
+                                            }
+                                        }
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false,
+                            "csrf_protection": {
+                                "enabled": null,
+                                "token_id": null,
+                                "field_name": "_token",
+                                "field_attr": {
+                                    "data-controller": "csrf-protection"
+                                }
+                            }
+                        },
+                        "description": "Form configuration"
+                    },
+                    "http_cache": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "debug": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": "%kernel.debug%"
+                                    },
+                                    "trace_level": {
+                                        "anyOf": [
+                                            {
+                                                "enum": [
+                                                    "none",
+                                                    "short",
+                                                    "full"
+                                                ]
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/param"
+                                            }
+                                        ]
+                                    },
+                                    "trace_header": {
+                                        "$ref": "#/$defs/types/scalar"
+                                    },
+                                    "cache_status": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "description": "Enables the RFC 9211 \"Cache-Status\" response header and names this cache in it, e.g. \"Symfony\". No header is added when null."
+                                    },
+                                    "default_ttl": {
+                                        "$ref": "#/$defs/types/integer"
+                                    },
+                                    "private_headers": {
+                                        "$ref": "#/$defs/types/array_null",
+                                        "items": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        }
+                                    },
+                                    "skip_response_headers": {
+                                        "$ref": "#/$defs/types/array_null",
+                                        "items": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        }
+                                    },
+                                    "allow_reload": {
+                                        "$ref": "#/$defs/types/boolean"
+                                    },
+                                    "allow_revalidate": {
+                                        "$ref": "#/$defs/types/boolean"
+                                    },
+                                    "stale_while_revalidate": {
+                                        "$ref": "#/$defs/types/integer"
+                                    },
+                                    "stale_if_error": {
+                                        "$ref": "#/$defs/types/integer"
+                                    },
+                                    "terminate_on_cache_hit": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "deprecated": true,
+                                        "description": "Deprecated since symfony/framework-bundle 8.1: Setting the \"framework.http_cache.terminate_on_cache_hit.terminate_on_cache_hit\" configuration option is deprecated. It will be removed in version 9.0."
+                                    }
+                                },
+                                "patternProperties": {
+                                    "^private_header$": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/scalar"
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/array_null",
+                                                "items": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "^skip_response_header$": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/scalar"
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/array_null",
+                                                "items": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false,
+                            "debug": "%kernel.debug%",
+                            "private_headers": [],
+                            "skip_response_headers": []
+                        },
+                        "description": "HTTP cache configuration"
+                    },
+                    "esi": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false
+                        },
+                        "description": "ESI configuration"
+                    },
+                    "ssi": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false
+                        },
+                        "description": "SSI configuration"
+                    },
+                    "fragments": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "hinclude_default_template": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null,
+                                        "deprecated": true,
+                                        "description": "Deprecated since symfony/framework-bundle 8.2: Setting the \"framework.fragments.hinclude_default_template.hinclude_default_template\" configuration option is deprecated. It will be removed in version 9.0."
+                                    },
+                                    "path": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "/_fragment"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false,
+                            "hinclude_default_template": null,
+                            "path": "/_fragment"
+                        },
+                        "description": "Fragments configuration"
+                    },
+                    "uri_signer": {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "secret": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/array_null",
+                                        "items": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        }
+                                    },
+                                    {
+                                        "type": [
+                                            "string"
+                                        ]
+                                    }
+                                ],
+                                "description": "Secret used to sign URIs, defaults to the \"kernel.secret\" parameter. List several to rotate it: the first one signs, all of them verify."
+                            },
+                            "expiration": {
+                                "$ref": "#/$defs/types/integer_null",
+                                "default": null,
+                                "description": "Default expiration of signed URIs, in seconds."
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "secret": [],
+                            "expiration": null
+                        },
+                        "description": "URI signer configuration"
+                    },
+                    "profiler": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "collect": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true
+                                    },
+                                    "collect_parameter": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null,
+                                        "description": "The name of the parameter to use to enable or disable collection on a per request basis."
+                                    },
+                                    "only_exceptions": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "only_main_requests": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "excluded_paths": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/array_null",
+                                                "items": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                }
+                                            },
+                                            {
+                                                "type": [
+                                                    "string"
+                                                ]
+                                            }
+                                        ],
+                                        "description": "Regular expressions matched against the url-decoded path info of the requests that must not be profiled. Patterns are case-sensitive and must not contain delimiters.",
+                                        "examples": [
+                                            [
+                                                "^/\\.well-known/",
+                                                "^/favicon\\.ico$"
+                                            ]
+                                        ]
+                                    },
+                                    "excluded_http_codes": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/array_null",
+                                                "items": {
+                                                    "anyOf": [
+                                                        {
+                                                            "$ref": "#/$defs/types/array_null",
+                                                            "items": {
+                                                                "$ref": "#/$defs/types/scalar"
+                                                            }
+                                                        },
+                                                        {
+                                                            "type": [
+                                                                "string"
+                                                            ]
+                                                        }
+                                                    ],
+                                                    "description": "Regular expressions matched against the url-decoded path info that restrict the exclusion of this status code. When empty, every response having that status code is excluded."
+                                                }
+                                            },
+                                            {
+                                                "type": [
+                                                    "integer",
+                                                    "string"
+                                                ]
+                                            }
+                                        ],
+                                        "description": "Maps HTTP status codes whose responses must not be profiled to regular expressions restricting each exclusion to matching path infos.",
+                                        "examples": [
+                                            {
+                                                "404": null,
+                                                "400": [
+                                                    "^/foo",
+                                                    "^/bar"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "dsn": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "file:%kernel.cache_dir%/profiler"
+                                    },
+                                    "collect_serializer_data": {
+                                        "anyOf": [
+                                            {
+                                                "enum": [
+                                                    true
+                                                ]
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/param"
+                                            }
+                                        ],
+                                        "default": true,
+                                        "deprecated": true,
+                                        "description": "Deprecated since symfony/framework-bundle 8.1: Setting the \"framework.profiler.collect_serializer_data.collect_serializer_data\" configuration option is deprecated. It will be removed in version 9.0."
+                                    }
+                                },
+                                "patternProperties": {
+                                    "^excluded_path$": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/scalar"
+                                            },
+                                            {
+                                                "anyOf": [
+                                                    {
+                                                        "$ref": "#/$defs/types/array_null",
+                                                        "items": {
+                                                            "$ref": "#/$defs/types/scalar"
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": [
+                                                            "string"
+                                                        ]
+                                                    }
+                                                ],
+                                                "description": "Regular expressions matched against the url-decoded path info of the requests that must not be profiled. Patterns are case-sensitive and must not contain delimiters.",
+                                                "examples": [
+                                                    [
+                                                        "^/\\.well-known/",
+                                                        "^/favicon\\.ico$"
+                                                    ]
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "^excluded_http_code$": {
+                                        "anyOf": [
+                                            {
+                                                "anyOf": [
+                                                    {
+                                                        "$ref": "#/$defs/types/array_null",
+                                                        "items": {
+                                                            "$ref": "#/$defs/types/scalar"
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": [
+                                                            "string"
+                                                        ]
+                                                    }
+                                                ],
+                                                "description": "Regular expressions matched against the url-decoded path info that restrict the exclusion of this status code. When empty, every response having that status code is excluded."
+                                            },
+                                            {
+                                                "anyOf": [
+                                                    {
+                                                        "$ref": "#/$defs/types/array_null",
+                                                        "items": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "$ref": "#/$defs/types/array_null",
+                                                                    "items": {
+                                                                        "$ref": "#/$defs/types/scalar"
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "type": [
+                                                                        "string"
+                                                                    ]
+                                                                }
+                                                            ],
+                                                            "description": "Regular expressions matched against the url-decoded path info that restrict the exclusion of this status code. When empty, every response having that status code is excluded."
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": [
+                                                            "integer",
+                                                            "string"
+                                                        ]
+                                                    }
+                                                ],
+                                                "description": "Maps HTTP status codes whose responses must not be profiled to regular expressions restricting each exclusion to matching path infos.",
+                                                "examples": [
+                                                    {
+                                                        "404": null,
+                                                        "400": [
+                                                            "^/foo",
+                                                            "^/bar"
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false,
+                            "collect": true,
+                            "collect_parameter": null,
+                            "only_exceptions": false,
+                            "only_main_requests": false,
+                            "excluded_paths": [],
+                            "excluded_http_codes": [],
+                            "dsn": "file:%kernel.cache_dir%/profiler",
+                            "collect_serializer_data": true
+                        },
+                        "description": "Profiler configuration"
+                    },
+                    "workflows": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "router": {
+                        "$ref": "#/$defs/nodes/router"
+                    },
+                    "assets": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "asset_mapper": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "translator": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "validation": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "serializer": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "property_access": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "type_info": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "property_info": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "cache": {
+                        "$ref": "#/$defs/nodes/cache"
+                    },
+                    "web_link": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "lock": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "semaphore": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "messenger": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "scheduler": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "http_client": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "mailer": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "notifier": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "rate_limiter": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "uid": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "html_sanitizer": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "webhook": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "remote_event": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "json_streamer": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "session": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "storage_factory_id": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null,
+                                        "description": "Defaults to \"session.storage.factory.mock_file\" when \"framework.test\" is true, to \"session.storage.factory.native\" otherwise."
+                                    },
+                                    "handler_id": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "description": "Defaults to using the native session handler, or to the native *file* session handler if \"save_path\" is not null."
+                                    },
+                                    "name": {
+                                        "$ref": "#/$defs/types/scalar"
+                                    },
+                                    "cookie_lifetime": {
+                                        "$ref": "#/$defs/types/scalar"
+                                    },
+                                    "cookie_path": {
+                                        "$ref": "#/$defs/types/scalar"
+                                    },
+                                    "cookie_domain": {
+                                        "$ref": "#/$defs/types/scalar"
+                                    },
+                                    "cookie_secure": {
+                                        "anyOf": [
+                                            {
+                                                "enum": [
+                                                    true,
+                                                    false,
+                                                    "auto"
+                                                ]
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/param"
+                                            }
+                                        ],
+                                        "default": "auto"
+                                    },
+                                    "cookie_httponly": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true
+                                    },
+                                    "cookie_samesite": {
+                                        "anyOf": [
+                                            {
+                                                "enum": [
+                                                    null,
+                                                    "lax",
+                                                    "strict",
+                                                    "none"
+                                                ]
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/param"
+                                            }
+                                        ],
+                                        "default": "lax"
+                                    },
+                                    "use_cookies": {
+                                        "$ref": "#/$defs/types/boolean"
+                                    },
+                                    "gc_divisor": {
+                                        "$ref": "#/$defs/types/scalar"
+                                    },
+                                    "gc_probability": {
+                                        "$ref": "#/$defs/types/scalar"
+                                    },
+                                    "gc_maxlifetime": {
+                                        "$ref": "#/$defs/types/scalar"
+                                    },
+                                    "save_path": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "description": "Defaults to \"%kernel.share_dir%/sessions\" if the \"handler_id\" option is not null."
+                                    },
+                                    "metadata_update_threshold": {
+                                        "$ref": "#/$defs/types/integer",
+                                        "default": 0,
+                                        "description": "Seconds to wait between 2 session metadata updates."
+                                    },
+                                    "isolate_attributes": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false,
+                                        "description": "Whether to deep-clone the values read from and passed to session attributes, so that only values passed to set() are saved."
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false,
+                            "storage_factory_id": null,
+                            "cookie_secure": "auto",
+                            "cookie_httponly": true,
+                            "cookie_samesite": "lax",
+                            "metadata_update_threshold": 0,
+                            "isolate_attributes": false
+                        },
+                        "description": "Session configuration"
+                    },
+                    "request": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "formats": {
+                                        "$ref": "#/$defs/types/object_null",
+                                        "additionalProperties": {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/$defs/types/array_null",
+                                                    "items": {
+                                                        "$ref": "#/$defs/types/scalar"
+                                                    }
+                                                },
+                                                {
+                                                    "type": [
+                                                        "string"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "serializer": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null,
+                                        "description": "Service id of the serializer that maps request payloads and query strings to controller arguments with #[MapRequestPayload] and #[MapQueryString], e.g. \"serializer.api\" for the named serializer \"api\"."
+                                    }
+                                },
+                                "patternProperties": {
+                                    "^format$": {
+                                        "$ref": "#/$defs/types/variable"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false,
+                            "formats": [],
+                            "serializer": null
+                        },
+                        "description": "Request configuration"
+                    },
+                    "response": {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "serializer": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": null,
+                                "description": "Service id of the serializer that serializes the values returned by controllers with #[Serialize], e.g. \"serializer.api\" for the named serializer \"api\"."
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "serializer": null
+                        },
+                        "description": "Response configuration"
+                    },
+                    "php_errors": {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "log": {
+                                "$ref": "#/$defs/types/variable",
+                                "default": true,
+                                "description": "Use the application logger instead of the PHP logger for logging PHP errors.",
+                                "examples": [
+                                    "\"true\" to use the default configuration: log all errors. \"false\" to disable. An integer bit field of E_* constants, or an array mapping E_* constants to log levels."
+                                ]
+                            },
+                            "throw": {
+                                "$ref": "#/$defs/types/boolean_null",
+                                "default": null,
+                                "description": "Throw PHP errors as \\ErrorException instances. Enabled by default when debug is enabled."
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "log": true,
+                            "throw": null
+                        },
+                        "description": "PHP errors handling configuration"
+                    },
+                    "exceptions": {
+                        "$ref": "#/$defs/types/object_null",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/object_null",
+                            "properties": {
+                                "log_level": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": null,
+                                    "description": "The level of log message. Null to let Symfony decide."
+                                },
+                                "status_code": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": null,
+                                    "description": "The status code of the response. Null or 0 to let Symfony decide."
+                                },
+                                "log_channel": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": null,
+                                    "description": "The channel of log message. Null to let Symfony decide."
+                                }
+                            },
+                            "additionalProperties": false
+                        },
+                        "description": "Exception handling configuration"
+                    },
+                    "disallow_search_engine_index": {
+                        "$ref": "#/$defs/types/boolean_null",
+                        "default": null,
+                        "description": "Enabled by default when debug is enabled."
+                    },
+                    "secrets": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true
+                                    },
+                                    "vault_directory": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "%kernel.project_dir%/config/secrets/%kernel.runtime_environment%"
+                                    },
+                                    "local_dotenv_file": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "%kernel.project_dir%/.env.%kernel.environment%.local"
+                                    },
+                                    "decryption_env_var": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "base64:default::SYMFONY_DECRYPTION_SECRET"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": true,
+                            "vault_directory": "%kernel.project_dir%/config/secrets/%kernel.runtime_environment%",
+                            "local_dotenv_file": "%kernel.project_dir%/.env.%kernel.environment%.local",
+                            "decryption_env_var": "base64:default::SYMFONY_DECRYPTION_SECRET"
+                        }
+                    }
+                },
+                "patternProperties": {
+                    "^enabled_locale$": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            {
+                                "$ref": "#/$defs/types/array_null",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                },
+                                "description": "Defines the possible locales for the application. This list is used for generating translations files, but also to restrict which locales are allowed when it is set from Accept-Language header (using \"set_locale_from_accept_language\")."
+                            }
+                        ]
+                    },
+                    "^trusted_header$": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/array_null",
+                                        "items": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        }
+                                    },
+                                    {
+                                        "type": [
+                                            "string"
+                                        ]
+                                    }
+                                ],
+                                "default": [
+                                    "%env(default::SYMFONY_TRUSTED_HEADERS)%"
+                                ]
+                            }
+                        ]
+                    },
+                    "^exception$": {
+                        "$ref": "#/$defs/types/variable"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "router": {
+                "anyOf": [
+                    {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "enabled": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": false
+                            },
+                            "resource": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": null
+                            },
+                            "type": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "default_uri": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": null,
+                                "description": "The default URI used to generate URLs in a non-HTTP context."
+                            },
+                            "http_port": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": 80
+                            },
+                            "https_port": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": 443
+                            },
+                            "strict_requirements": {
+                                "$ref": "#/$defs/types/scalar",
+                                "description": "Set to true to throw an exception when a parameter does not match the requirements.\nSet to false to disable exceptions when a parameter does not match the requirements (and return null instead).\nSet to null to disable parameter checks against requirements.\nDefaults to true in debug mode and to null otherwise."
+                            },
+                            "utf8": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": [
+                            "boolean"
+                        ]
+                    }
+                ],
+                "default": {
+                    "enabled": false,
+                    "resource": null,
+                    "default_uri": null,
+                    "http_port": 80,
+                    "https_port": 443,
+                    "utf8": true
+                }
+            }
+        }
+    },
+    "type": "object",
+    "properties": {
+        "cache": {
+            "$ref": "#/$defs/nodes/cache"
+        },
+        "framework": {
+            "$ref": "#/$defs/nodes/framework"
+        },
+        "router": {
+            "$ref": "#/$defs/nodes/router"
+        }
+    },
+    "patternProperties": {
+        "^when@[a-zA-Z0-9]+$": {
+            "$ref": "#/$defs/types/object_null",
+            "properties": {
+                "cache": {
+                    "$ref": "#/$defs/nodes/cache"
+                },
+                "framework": {
+                    "$ref": "#/$defs/nodes/framework"
+                },
+                "router": {
+                    "$ref": "#/$defs/nodes/router"
+                }
+            }
+        }
+    }
+}
