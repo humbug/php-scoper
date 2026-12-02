@@ -20,6 +20,10 @@ updates:
             dependencies:
                 patterns:
                     - "*"
+            security:
+                applies-to: security-updates
+                patterns:
+                    - "*"
 
     -   package-ecosystem: "composer"
         directory: "vendor-bin/php-cs-fixer/"
@@ -29,6 +33,10 @@ updates:
             default-days: 7
         groups:
             dependencies:
+                patterns:
+                    - "*"
+            security:
+                applies-to: security-updates
                 patterns:
                     - "*"
 
@@ -42,6 +50,10 @@ updates:
             dependencies:
                 patterns:
                     - "*"
+            security:
+                applies-to: security-updates
+                patterns:
+                    - "*"
 
     -   package-ecosystem: "composer"
         directory: "vendor-bin/rector/"
@@ -51,6 +63,10 @@ updates:
             default-days: 7
         groups:
             dependencies:
+                patterns:
+                    - "*"
+            security:
+                applies-to: security-updates
                 patterns:
                     - "*"
 
@@ -64,6 +80,10 @@ updates:
             dependencies:
                 patterns:
                     - "*"
+            security:
+                applies-to: security-updates
+                patterns:
+                    - "*"
 
     -   package-ecosystem: "composer"
         directory: "/fixtures/set027-laravel"
@@ -73,6 +93,10 @@ updates:
             default-days: 7
         groups:
             dependencies:
+                patterns:
+                    - "*"
+            security:
+                applies-to: security-updates
                 patterns:
                     - "*"
 
@@ -86,6 +110,10 @@ updates:
             dependencies:
                 patterns:
                     - "*"
+            security:
+                applies-to: security-updates
+                patterns:
+                    - "*"
 
     -   package-ecosystem: "composer"
         directory: "/fixtures/set042-symfony7"
@@ -95,6 +123,10 @@ updates:
             default-days: 7
         groups:
             dependencies:
+                patterns:
+                    - "*"
+            security:
+                applies-to: security-updates
                 patterns:
                     - "*"
 
@@ -108,6 +140,10 @@ updates:
             dependencies:
                 patterns:
                     - "*"
+            security:
+                applies-to: security-updates
+                patterns:
+                    - "*"
 
     -   package-ecosystem: "github-actions"
         directory: ".github"
@@ -117,5 +153,9 @@ updates:
             default-days: 7
         groups:
             dependencies:
+                patterns:
+                    - "*"
+            security:
+                applies-to: security-updates
                 patterns:
                     - "*"
