@@ -49,89 +49,80 @@ The project has unit tests. However, PHP-Scoper is tightly coupled to
 this reason, the scoping of PHP files is covered by an extensive integration
 test suite: [PhpScoperSpecTest][PhpScoperSpecTest], in particular
 `test_can_scope_valid_files()`. This test collects the specification files
-from `_specs` or, if that directory is empty, from `specs`. These files have
-the following structure:
+from `_specs` or, if that directory is empty, from `specs`. A specification file
+returns an array with a `meta` entry and the list of specifications, for
+example:
 
 ```php
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
+
+use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
-    'meta' => [
-        'title' => 'Title of the specification: used to quickly identify what this file covers',
-        
-        // Default configuration values for this file
-        'prefix' => 'Humbug',
-        'expose-global-constants' => false,
-        'expose-global-classes' => false,
-        'expose-global-functions' => false,
-        'expose-namespaces' => [],
-        'expose-constants' => [],
-        'expose-classes' => [],
-        'expose-functions' => [],
-        'exclude-namespaces' => [],
-        'exclude-constants' => [],
-        'exclude-classes' => [],
-        'exclude-functions' => [],
-        'expected-recorded-classes' => [],
-        'expected-recorded-functions' => [],
-    ],
+    // Default configuration for every specification of this file. Only the
+    // title is required: it identifies what the file covers. Refer to Meta for
+    // the other settings and their default values, e.g. `prefix: 'Humbug'`.
+    'meta' => new Meta(
+        title: 'Class declaration',
+    ),
 
-    // List of specifications
-    [
-        'spec' => <<<'SPEC'
-            This is a multiline spec description.
-            It can also be a simple string when more readable.
-            SPEC
-        ,
-        
-        // Any configuration setting defined in "meta" can be overridden here
-        // for this specification
-        'expose-global-constants' => true,
-        
-        // Content of the specification: the content of a plain PHP file, hence
-        // the opening `<?php` tag. The `----` delimiter separates the original
-        // PHP code (first part) from the scoped code (second part)
-        'payload' => <<<'PHP'
-            <?php declare(strict_types=1);
-            
-            namespace Acme;
-            
-            class Foo {}
-            
-            ----
-            <?php declare (strict_types=1);
-            
-            namespace Humbug\Acme;
-            
-            class Foo
-            {
-            }
-            
-            PHP
-    ],
-    
-    // When a specification does not override any configuration setting, the
-    // format can be simplified to:
-    'Simple spec description' => <<<'PHP'
-        <?php declare(strict_types=1);
-        
+    // A specification that uses the configuration of "meta" is a string, keyed
+    // by its description. The `----` delimiter separates the original PHP code
+    // (first part) from the expected scoped code (second part).
+    'Declaration in a namespace' => <<<'PHP'
+        <?php
+
         namespace Acme;
-        
+
         class Foo {}
-        
         ----
-        <?php declare (strict_types=1);
-        
+        <?php
+
         namespace Humbug\Acme;
-        
+
         class Foo
         {
         }
-        
-    PHP,
-];
 
+        PHP,
+
+    // A specification can override any setting of "meta" except the title.
+    'Declaration in the global namespace with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            class Foo {}
+            ----
+            <?php
+
+            namespace Humbug;
+
+            class Foo
+            {
+            }
+            \class_alias('Humbug\Foo', 'Foo', \false);
+
+            PHP,
+    ),
+];
 ```
+
+A few more rules apply:
+
+- To check that scoping fails, leave the part after the `----` delimiter empty.
+- `minPhpVersion` and `maxPhpVersion` skip a specification when the PHP version
+  is outside that range. They take a version ID like `PHP_VERSION_ID`, e.g.
+  `80_100` for PHP 8.1.
+- `phpVersionUsed` parses and prints the code for that PHP version instead of
+  the one running the tests. The `minPhpVersion` and `maxPhpVersion` checks
+  then compare against it as well.
 
 As the number of specification files is large, debugging them can be tedious.
 Two measures help with this:
