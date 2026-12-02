@@ -508,7 +508,9 @@ details about the internals, which you will need if you have to dig into the
 scoped code, are given below.
 
 If a symbol is both excluded and exposed, the exclusion takes precedence (see
-[Symbols](#symbols)).
+[Symbols](#symbols)). For example, if you expose the class `Acme\Foo` but the
+`Acme` namespace is excluded, `Acme\Foo` is left untouched and is _not_
+exposed.
 
 ### Exposing namespaces
 
