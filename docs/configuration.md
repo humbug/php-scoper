@@ -374,9 +374,14 @@ if (!\function_exists('str_contains') && !\function_exists('Humbug\str_contains'
 }
 ```
 
-Since the usages of `str_contains` are left untouched, PHP-Scoper also declares
-`str_contains` in `vendor/scoper-autoload.php`, as it does for
-[exposed functions](#exposing-functions).
+The usages of `str_contains` are left untouched, so on a PHP version without
+`str_contains` they would call a function that does not exist. PHP-Scoper
+therefore also declares `str_contains` in `vendor/scoper-autoload.php`, as it
+does for [exposed functions](#exposing-functions):
+
+```php
+if (!function_exists('str_contains')) { function str_contains() { return \Humbug\str_contains(...func_get_args()); } }
+```
 
 
 ### Internal constants
