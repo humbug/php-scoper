@@ -16,10 +16,12 @@ runs:
     using: composite
     steps:
         -   name: Install PHP-CS-Fixer
-            uses: ramsey/composer-install@v2
+            uses: ramsey/composer-install@1919f6c305aea6ab10e6181a8ddf72317ad77e0e # 2.3.1
             with:
                 working-directory: 'vendor-bin/${{ inputs.vendor-bin-tool }}'
 
         -   name: Ensure PHP-CS-Fixer Makefile target is up to date
-            run: make ${{ inputs.makefile-command }}
+            run: make "${MAKEFILE_COMMAND}"
             shell: sh
+            env:
+                MAKEFILE_COMMAND: ${{ inputs.makefile-command }}

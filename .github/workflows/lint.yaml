@@ -13,16 +13,21 @@ concurrency:
     group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
     cancel-in-progress: true
 
+permissions:
+    contents: read
+
 jobs:
     cs:
         runs-on: ubuntu-latest
         name: CS
         steps:
             -   name: Checkout
-                uses: actions/checkout@v4
+                uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+                with:
+                    persist-credentials: false
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@v2
+                uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
                 with:
                     php-version: '8.2'
                     tools: composer
@@ -43,12 +48,14 @@ jobs:
         name: PHPStan
         steps:
             -   name: Checkout
-                uses: actions/checkout@v4
+                uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+                with:
+                    persist-credentials: false
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@v2
+                uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
                 with:
-                    php-version: '8.3'
+                    php-version: '8.5'
                     tools: composer
                     coverage: none
 
@@ -67,10 +74,12 @@ jobs:
         name: Rector
         steps:
             -   name: Checkout
-                uses: actions/checkout@v4
+                uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+                with:
+                    persist-credentials: false
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@v2
+                uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
                 with:
                     php-version: '8.2'
                     tools: composer
@@ -87,6 +96,22 @@ jobs:
 
             -   run: make rector_lint
 
+    zizmor:
+        runs-on: ubuntu-latest
+        name: zizmor
+        steps:
+            -   name: Checkout
+                uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+                with:
+                    persist-credentials: false
+
+            -   name: Run zizmor
+                uses: zizmorcore/zizmor-action@cc914d7f3750a2d13d75c7f184a1060aa0e9d482 # v0.6.4
+                with:
+                    # Report the findings as annotations and fail the job instead of
+                    # uploading them to the GitHub Security tab.
+                    advanced-security: false
+
     # This is a "trick", a meta task which does not change, and we can use in
     # the protected branch rules as opposed to the E2E tests one above which
     # may change regularly.
@@ -99,6 +124,7 @@ jobs:
             - cs
             - phpstan
             - rector
+            - zizmor
         if: always()
         steps:
             - name: Successful run

@@ -1,7 +1,18 @@
 ## Contributing
 
-The project provides a `Makefile` in which the most common commands have been
-registered such as fixing the coding style or running the test.
+1. [Commands](#commands)
+1. [Tests](#tests)
+    1. [Specs](#specs)
+    1. [End-to-end tests](#end-to-end-tests)
+
+For an overview of how PHP-Scoper works, refer to the
+[Architecture][architecture] documentation.
+
+
+### Commands
+
+The most common commands, such as fixing the coding style or running the tests,
+are registered in the project `Makefile`.
 
 ```bash
 # Print the list of available commands
@@ -10,113 +21,136 @@ make
 make help
 ```
 
-This project has a certain number of unit tests. However, because it is tightly
-coupled to [PHP-Parser][php-parser] and since [node visitors][node-visitors]
-behaviour and effects depends a lot on how they are combined, you can find an
-extensive integration test suite for the scoping of PHP files in
-[PhpScoperTest][PhpScoperTest] and in peculiar `test_can_scope_valid_files()`.
-This tests will collect "spec files" from `_specs` or if none are found in there
-`specs`. Those files have the following structure:
+Install the dependencies with `make vendor` rather than `composer install`, as
+it first sets `COMPOSER_ROOT_VERSION` from `.composer-root-version`. This file
+is kept up to date by the `composer-root-version-checker` sub-project
+(`make composer_root_version_update`). Alternatively, [direnv] loads the
+`.envrc` file, which includes `COMPOSER_ROOT_VERSION`.
+
+The development tools (PHPStan, Rector and PHP-CS-Fixer) are installed in
+isolation under `vendor-bin/` with
+[bamarni/composer-bin-plugin][composer-bin-plugin].
+
+To run a single PHPUnit test:
+
+```bash
+bin/phpunit tests/Path/To/SomeTest.php
+bin/phpunit --filter=test_name
+```
+
+
+### Tests
+
+#### Specs
+
+The project has unit tests. However, PHP-Scoper is tightly coupled to
+[PHP-Parser][php-parser], and the behaviour of the
+[node visitors][node-visitors] depends largely on how they are combined. For
+this reason, the scoping of PHP files is covered by an extensive integration
+test suite: [PhpScoperSpecTest][PhpScoperSpecTest], in particular
+`test_can_scope_valid_files()`. This test collects the specification files
+from `_specs` or, if that directory is empty, from `specs`. A specification file
+returns an array with a `meta` entry and the list of specifications, for
+example:
 
 ```php
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
+
+use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
-    'meta' => [
-        'title' => 'Title of the specification: this is used to quickly identify what is tested/covered by this file',
-        
-        // Default configuration values for this file
-        'prefix' => 'Humbug',
-        'expose-global-constants' => false,
-        'expose-global-classes' => false,
-        'expose-global-functions' => false,
-        'expose-namespaces' => [],
-        'expose-constants' => [],
-        'expose-classes' => [],
-        'expose-functions' => [],
-        'exclude-namespaces' => [],
-        'exclude-constants' => [],
-        'exclude-classes' => [],
-        'exclude-functions' => [],
-        'expected-recorded-classes' => [],
-        'expected-recorded-functions' => [],
-    ],
+    // Default configuration for every specification of this file. Only the
+    // title is required: it identifies what the file covers. Refer to Meta for
+    // the other settings and their default values, e.g. `prefix: 'Humbug'`.
+    'meta' => new Meta(
+        title: 'Class declaration',
+    ),
 
-    // List of specifications
-    [
-        'spec' => <<<'SPEC'
-            This is a multiline spec description.
-            It can also be a simple string when more readable.
-            SPEC
-        ,
-        
-        // Each configuration setting defined in "meta" can be overridden
-        // here for this specification
-        'expose-global-constants' => true,
-        
-        // Content of the specification: this should be the content of a plain
-        // PHP file as you can notice by the presence of the opening `<?php`
-        // tag. You can also see the `----` delimiter: this is what separate
-        // the first part which is the content of the original PHP code and
-        // the second part which is the scoped content
-        'payload' => <<<'PHP'
-            <?php declare(strict_types=1);
-            
-            namespace Acme;
-            
-            class Foo {}
-            
-            ----
-            <?php declare (strict_types=1);
-            
-            namespace Humbug\Acme;
-            
-            class Foo
-            {
-            }
-            
-            PHP
-    ],
-    
-    // When a specification has no configuration setting that requires to be
-    // overridden, the format can be simplified to: 
-    'Simple spec description' => <<<'PHP'
-        <?php declare(strict_types=1);
-        
+    // A specification that uses the configuration of "meta" is a string, keyed
+    // by its description. The `----` delimiter separates the original PHP code
+    // (first part) from the expected scoped code (second part).
+    'Declaration in a namespace' => <<<'PHP'
+        <?php
+
         namespace Acme;
-        
+
         class Foo {}
-        
         ----
-        <?php declare (strict_types=1);
-        
+        <?php
+
         namespace Humbug\Acme;
-        
+
         class Foo
         {
         }
-        
-    PHP,
-];
 
+        PHP,
+
+    // A specification can override any setting of "meta" except the title.
+    'Declaration in the global namespace with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            class Foo {}
+            ----
+            <?php
+
+            namespace Humbug;
+
+            class Foo
+            {
+            }
+            \class_alias('Humbug\Foo', 'Foo', \false);
+
+            PHP,
+    ),
+];
 ```
 
-There is however a lot of specification files which can be tedious to debug. In
-order to help, two things have been done:
+A few more rules apply:
 
-- On failure, a comprehensive error message is given: the specification title,
-  the configuration used, the input file content, the expected result and the
-  diff.
-- To ease the debugging of one peculiar or a small set of files, the
-  specification files can be moved from `specs` to `_specs`. `specs` is only
-  used when `_specs` is empty.
+- To check that scoping fails, leave the part after the `----` delimiter empty.
+- `minPhpVersion` and `maxPhpVersion` skip a specification when the PHP version
+  is outside that range. They take a version ID like `PHP_VERSION_ID`, e.g.
+  `80_100` for PHP 8.1.
+- `phpVersionUsed` parses and prints the code for that PHP version instead of
+  the one running the tests. The `minPhpVersion` and `maxPhpVersion` checks
+  then compare against it as well.
+
+As the number of specification files is large, debugging them can be tedious.
+Two measures help with this:
+
+- On failure, the error message is comprehensive: it includes the
+  specification title, the configuration used, the input file content, the
+  expected result and the diff.
+- To debug a single file or a small set of files, move the specification files
+  from `specs` to `_specs`, as `specs` is only used when `_specs` is empty.
+  Remember to move them back afterwards: the CI ensures `_specs` is empty.
 
 
-Last but not least, scoping is a tricky process and there is a lot of
-autoloading related concerns. For this reason end-to-end tests are required.
-Those are configured in the `Makefile`. The fixtures are usually declared under
-`fixtures/setX` and the result put under `build/setX`. See the `e2e` or `e2e_*`
-commands in the `Makefile` for more information.
+#### End-to-end tests
+
+Scoping is a delicate process with many autoloading concerns, which is why
+end-to-end tests are required. They are configured in the `Makefile`. The
+fixtures are usually declared under `fixtures/setX` and the results written to
+`build/setX`. Most of them build a scoped PHAR with [Box][box] and compare its
+output with the fixture `expected-output` file. Refer to the `e2e` and `e2e_*`
+commands in the `Makefile` for more details.
+
+A new end-to-end test must be registered in:
+
+- `.makefile/e2e.file`, which declares the `e2e_XXX` rule;
+- the `e2e` rule of the `Makefile`;
+- the GitHub Actions workflow `.github/workflows/e2e-tests.yaml`.
+
+The tests under `tests/AutoReview` check that these remain in sync.
 
 
 <br />
@@ -125,6 +159,10 @@ commands in the `Makefile` for more information.
 « [Back to Table of Contents](README.md#table-of-contents) »
 
 
-[node-visitors]: https://github.com/humbug/php-scoper/tree/master/src/PhpParser/NodeVisitor
+[architecture]: docs/architecture.md#architecture
+[box]: https://github.com/humbug/box
+[composer-bin-plugin]: https://github.com/bamarni/composer-bin-plugin
+[direnv]: https://direnv.net/
+[node-visitors]: https://github.com/humbug/php-scoper/tree/main/src/PhpParser/NodeVisitor
 [php-parser]: https://github.com/nikic/PHP-Parser
-[PhpScoperTest]: tests/Scoper/PhpScoperTest.php
+[PhpScoperSpecTest]: tests/Scoper/PhpScoperSpecTest.php

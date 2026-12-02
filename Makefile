@@ -28,7 +28,7 @@ RECTOR_BIN = vendor-bin/rector/vendor/bin/rector
 RECTOR = $(RECTOR_BIN)
 
 PHP_CS_FIXER_BIN = vendor-bin/php-cs-fixer/vendor/friendsofphp/php-cs-fixer/php-cs-fixer
-PHP_CS_FIXER = $(PHP_CS_FIXER_BIN) fix
+PHP_CS_FIXER = $(PHP_CS_FIXER_BIN) fix --verbose
 
 BLACKFIRE = blackfire
 
@@ -49,6 +49,10 @@ help:
 .PHONY: check
 check: ## Runs all checks
 check: composer_root_version_lint cs autoreview test composer_root_version_check
+
+.PHONY: sbx_create
+sbx_create:
+	sbx run claude --kit=./.sbx/otel --kit=./.sbx/php
 
 .PHONY: build
 build: ## Builds the PHAR
@@ -168,8 +172,6 @@ e2e: e2e_004 \
 		e2e_024 \
 		e2e_025 \
 		e2e_027 \
-		e2e_041 \
-		e2e_042 \
 		e2e_029 \
 		e2e_030 \
 		e2e_031 \
@@ -181,7 +183,10 @@ e2e: e2e_004 \
 		e2e_037 \
 		e2e_038 \
 		e2e_039 \
-		e2e_040
+		e2e_040 \
+		e2e_041 \
+		e2e_042 \
+		e2e_043
 
 .PHONY: blackfire
 blackfire: ## Runs Blackfire profiling

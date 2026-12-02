@@ -15,6 +15,9 @@ concurrency:
     group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
     cancel-in-progress: true
 
+permissions:
+    contents: read
+
 jobs:
     root-version:
         runs-on: ubuntu-latest
@@ -22,19 +25,21 @@ jobs:
         if: github.event_name != 'release' && github.event.action != 'created'
         steps:
             -   name: Checkout
-                uses: actions/checkout@v4
+                uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
                 with:
+                    persist-credentials: false
                     fetch-depth: 0
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@v2
+                uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
                 with:
-                    php-version: '8.3'
+                    php-version: '8.5'
                     tools: composer
                     coverage: none
 
+            # This workflow does not publish any artefact.
             -   name: Install Composer dependencies
-                uses: ramsey/composer-install@v3
+                uses: ramsey/composer-install@3cf229dc2919194e9e36783941438d17239e8520 # 3.1.1 # zizmor: ignore[cache-poisoning]
                 with:
                     working-directory: 'composer-root-version-checker'
 
@@ -46,14 +51,15 @@ jobs:
         name: Check the Composer package
         steps:
             -   name: Checkout
-                uses: actions/checkout@v4
+                uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
                 with:
+                    persist-credentials: false
                     fetch-depth: 0
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@v2
+                uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
                 with:
-                    php-version: '8.3'
+                    php-version: '8.5'
                     tools: composer
                     coverage: none
 
@@ -69,22 +75,27 @@ jobs:
                 php:
                     - '8.2'
                     - '8.3'
+                    - '8.4'
+                    - '8.5'
                 symfony:
                     - 'unchanged'
                     - '6.4.*'
                     - '7.*.*'
         steps:
             -   name: Checkout
-                uses: actions/checkout@v4
+                uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
                 with:
+                    persist-credentials: false
                     fetch-depth: 0
 
             -   name: Configure Symfony version
                 if: matrix.symfony != 'unchanged'
-                run: echo "SYMFONY_REQUIRE=${{ matrix.symfony }}" >> $GITHUB_ENV
+                env:
+                    SYMFONY_VERSION: ${{ matrix.symfony }}
+                run: echo "SYMFONY_REQUIRE=${SYMFONY_VERSION}" >> $GITHUB_ENV
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@v2
+                uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
                 with:
                     php-version: ${{ matrix.php }}
                     tools: composer, flex

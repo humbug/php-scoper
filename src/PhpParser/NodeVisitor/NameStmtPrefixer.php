@@ -40,6 +40,7 @@ use PhpParser\Node\Param;
 use PhpParser\Node\Stmt\Catch_;
 use PhpParser\Node\Stmt\Class_;
 use PhpParser\Node\Stmt\ClassMethod;
+use PhpParser\Node\Stmt\Enum_;
 use PhpParser\Node\Stmt\Function_;
 use PhpParser\Node\Stmt\Interface_;
 use PhpParser\Node\Stmt\Property;
@@ -79,6 +80,7 @@ final class NameStmtPrefixer extends NodeVisitorAbstract
         ClassConstFetch::class,
         ClassMethod::class,
         Closure::class,
+        Enum_::class,
         FuncCall::class,
         Function_::class,
         Instanceof_::class,
@@ -244,7 +246,7 @@ final class NameStmtPrefixer extends NodeVisitorAbstract
     private static function doesNameBelongToNamespace(
         Name $originalName,
         Name $resolvedName,
-        ?Name $namespaceName
+        ?Name $namespaceName,
     ): bool {
         if (
             $namespaceName === null
@@ -268,7 +270,7 @@ final class NameStmtPrefixer extends NodeVisitorAbstract
         Name $originalName,
         string $resolvedName,
         Node $parentNode,
-        ?Name $namespaceName
+        ?Name $namespaceName,
     ): bool {
         return null === $namespaceName
             && !$originalName->isFullyQualified()
@@ -297,7 +299,7 @@ final class NameStmtPrefixer extends NodeVisitorAbstract
         Name $originalName,
         Name $resolvedName,
         Node $parentNode,
-        ?Name $useStatementName
+        ?Name $useStatementName,
     ): bool {
         if (null === $useStatementName
             || !$resolvedName->isFullyQualified()
@@ -345,7 +347,7 @@ final class NameStmtPrefixer extends NodeVisitorAbstract
 
     private function isPrefixableClassName(
         Name $resolvedName,
-        Node $parentNode
+        Node $parentNode,
     ): bool {
         $isClassNode = $parentNode instanceof ConstFetch || $parentNode instanceof FuncCall;
 

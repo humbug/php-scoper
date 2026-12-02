@@ -37,6 +37,7 @@ use Symfony\Component\VarDumper\Cloner\VarCloner;
 use Symfony\Component\VarDumper\Dumper\CliDumper;
 use function array_key_exists;
 use function Safe\getcwd;
+use function Safe\realpath;
 use function sprintf;
 use const DIRECTORY_SEPARATOR;
 
@@ -122,7 +123,8 @@ final class InspectCommand implements Command, CommandAware
         }
 
         $symbolsRegistry = new SymbolsRegistry();
-        $fileContents = $config->getFilesWithContents()[$filePath][1];
+        $filesWithContents = $config->getFilesWithContents();
+        $fileContents = ($filesWithContents[$filePath] ?? $filesWithContents[realpath($filePath)])[1];
 
         $scopedContents = $this->scopeFile(
             $config,

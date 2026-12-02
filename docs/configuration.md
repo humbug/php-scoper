@@ -6,19 +6,25 @@
 - [Finders and paths](#finders-and-paths)
 - [Patchers](#patchers)
 - [Excluded files](#excluded-files)
-- [Excluded Symbols](#excluded-symbols)
+- [Symbols](#symbols)
+- [Internal symbols](#internal-symbols)
+    - [Internal classes](#internal-classes)
+    - [Internal functions](#internal-functions)
+    - [Internal constants](#internal-constants)
+- [Excluded symbols](#excluded-symbols)
 - [Excluding namespaces](#excluding-namespaces)
-- [Exposed Symbols](#exposed-symbols)
+- [Exposed symbols](#exposed-symbols)
     - [Exposing namespaces](#exposing-namespaces)
     - [Exposing classes](#exposing-classes)
     - [Exposing functions](#exposing-functions)
     - [Exposing constants](#exposing-constants)
+- [Symbols summary](#symbols-summary)
 
-If you need more granular configuration, you can create a `scoper.inc.php` by
-running the command `php-scoper init`. A different file/location can be passed
-with a `--config` option.
+For more granular configuration, you can create a `scoper.inc.php` file by
+running `php-scoper init`. A different file or location can be passed with the
+`--config` option.
 
-Complete configuration reference (details about each entry is available):
+Complete configuration reference (each entry is detailed below):
 
 ```php
 <?php declare(strict_types=1);
@@ -55,41 +61,40 @@ return [
 
 ### Prefix
 
-The prefix to be used to isolate the code. If `null` or `''` (empty string) is given,
-then a random prefix will be automatically generated.
+The prefix used to isolate the code. If `null` or `''` (empty string) is given,
+a random prefix is generated automatically.
 
 
 ### PHP Version
 
-The PHP version provided is used to configure the underlying [PHP-Parser] Parser and Printer.
+The PHP version provided is used to configure the underlying [PHP-Parser] parser and printer.
 
-The version used by the Parser will affect what code it can understand, e.g. if it is configured in PHP 8.2 it will not
-understand a PHP 8.3 construct (e.g. typed class constants). However, what symbols are interpreted as internal will
-remain unchanged. The function `json_validate()` will be considered as internal even if the parser is configured with
-PHP 8.2.
+The parser version determines which code it can understand: for example, a parser configured for PHP 8.2 will not
+understand a PHP 8.3 construct such as typed class constants. However, which symbols are considered internal remains
+unchanged: the function `json_validate()` is considered internal even if the parser is configured for PHP 8.2.
 
-The printer version affects the code style. For example nowdocs and heredocs will be indented if the printer's PHP
-version is higher than 7.4 but will be formated without indent otherwise.
+The printer version affects the code style. For example, nowdocs and heredocs are indented if the printer's PHP
+version is higher than 7.4, and are formatted without indentation otherwise.
 
-If `null` or `''` (empty string) is given, then the host version will be used for the parser and 7.2 will be used for
-the printer. This allows PHP-Scoper to a PHP 7.2 compatible codebase without breaking its compatibility although the
-host version is a newer version.
+If `null` or `''` (empty string) is given, the host version is used for the parser and 7.2 for the printer. This
+allows PHP-Scoper to scope a PHP 7.2-compatible codebase without breaking its compatibility, even when the host runs a
+newer version.
 
 
 ### Output directory
 
-The base output directory where the prefixed files will be generated. If `null`
+The base output directory in which the prefixed files are generated. If `null`
 is given, `build` is used.
 
-This setting will be overridden by the command line option of the same name if
+This setting is overridden by the command-line option of the same name, if
 present.
 
 
 ### Finders and paths
 
-By default, when running `php-scoper add-prefix`, it will prefix all relevant
-code found in the current working directory. You can however define which
-files should be scoped by using [Finders][symfony_finder] in the configuration:
+By default, `php-scoper add-prefix` prefixes all relevant code found in the
+current working directory. You can, however, define which files should be
+scoped by using [Finders][symfony_finder] in the configuration:
 
 ```php
 <?php declare(strict_types=1);
@@ -123,58 +128,57 @@ return [
 ];
 ```
 
-Besides the finder, you can also add any path via the command:
+In addition to the finders, you can pass any path directly to the command:
 
 ```
 php-scoper add-prefix file1.php bin/file2.php
 ```
 
-Paths added manually are appended to the paths found by the finders.
+Paths added manually are appended to those found by the finders.
 
-If you are using [Box][box], all the (non-binary) files included are used
+If you are using [Box][box], all the (non-binary) files it includes are used
 instead of the `finders` setting.
 
 
 ### Patchers
 
-When scoping PHP files, there will be scenarios where some of the code being
-scoped indirectly references the original namespace. These will include, for
-example, strings or string manipulations. PHP-Scoper has limited support for
-prefixing such strings, so you may need to define `patchers`, one or more
-callables in a `scoper.inc.php` configuration file which can be used to replace
-some of the code being scoped.
+When scoping PHP files, some of the code being scoped may reference the
+original namespace indirectly, for example through strings or string
+manipulation. PHP-Scoper has limited support for prefixing such strings, so you
+may need to define `patchers`: one or more callables in the `scoper.inc.php`
+configuration file that can be used to replace parts of the code being scoped.
 
-Here's a simple example:
+Here is a simple example:
 
 * Class names in strings.
 
-You can imagine instantiating a class from a variable which is based on a
-known namespace, but also on a variable classname which is selected at
-runtime. Perhaps code similar to:
+Consider instantiating a class whose name is built from a known namespace and
+a class name selected at runtime, for example:
 
 ```php
 $type = 'Foo'; // determined at runtime
 $class = 'Humbug\\Format\\Type\\' . $type;
 ```
 
-If we scoped the `Humbug` namespace to `PhpScoperABC\Humbug`, then the above
-snippet would fail as PHP-Scoper cannot interpret the above as being a namespaced
-class. To complete the scoping successfully, a) the problem must
-be located and b) the offending line replaced.
+If the `Humbug` namespace were scoped to `PhpScoperABC\Humbug`, the snippet
+above would fail, as PHP-Scoper cannot interpret it as a namespaced class. To
+complete the scoping successfully, a) the problem must be located and b) the
+offending line replaced.
 
-The patched code which would resolve this issue might be:
+The patched code that resolves this issue could be:
 
 ```php
 $type = 'Foo'; // determined at runtime
-$scopedPrefix = array_shift(explode('\\', __NAMESPACE__));
+$scopedPrefix = explode('\\', __NAMESPACE__)[0];
 $class = $scopedPrefix . '\\Humbug\\Format\\Type\\' . $type;
 ```
 
-This and similar issues *may* arise after scoping, and can be debugged by
-running the scoped code and checking for issues. For this purpose, having a
-couple of end-to-end tests to validate post-scoped code or PHARs is recommended.
+This and similar issues *may* arise after scoping and can be debugged by
+running the scoped code and checking for errors. For this purpose, it is
+recommended to have a few end-to-end tests that validate the scoped code or
+PHARs.
 
-Applying such a change can be achieved by defining a suitable patcher in
+Such a change can be applied by defining a suitable patcher in
 `scoper.inc.php`:
 
 ```php
@@ -202,8 +206,8 @@ return [
 ];
 ```
 
-If you want to check if your patcher works as expected on a specific file, you can always check the scoping
-result for a single file with the `inspect` command:
+To check whether your patcher works as expected on a specific file, you can inspect the scoping result for that
+file with the `inspect` command:
 
 ```shell
 php-scoper inspect /path/to/offending/file
@@ -212,11 +216,193 @@ php-scoper inspect /path/to/offending/file
 
 ### Excluded files
 
-For the files listed in `exclude-files`, their content will be left
-untouched during the scoping process.
+The contents of the files listed in `exclude-files` are left untouched during
+scoping.
 
 
-### Excluded Symbols
+### Symbols
+
+By default, every symbol (class, function or constant) is prefixed, both where
+it is declared and where it is used. The exceptions are:
+
+- [Internal symbols](#internal-symbols), i.e. the symbols provided by PHP
+  itself or by a PHP extension, whose usages are left untouched.
+- The symbols listed in `exclude-classes`, `exclude-functions` and
+  `exclude-constants` (see [Excluded symbols](#excluded-symbols)), which are
+  treated like internal symbols.
+- The symbols belonging to an [excluded namespace](#excluding-namespaces),
+  which are left entirely untouched, declarations included.
+- [Exposed symbols](#exposed-symbols), which are prefixed but remain available
+  under their original name.
+
+By default, the symbols of the global namespace are exposed (see the
+`expose-global-constants`, `expose-global-classes` and `expose-global-functions`
+settings in [Exposed symbols](#exposed-symbols)).
+
+If a symbol is both excluded and exposed, the exclusion takes precedence. The
+[summary](#symbols-summary) gives an overview of the possible cases.
+
+To check how your configuration treats a given symbol, use the
+`inspect-symbol` command:
+
+```shell
+php-scoper inspect-symbol PHP_EOL constant
+```
+
+```
+…
+
+Inspecting the symbol PHP_EOL for type constant:
+
+ * Internal: true
+ * Exposed:  true
+```
+
+The type (`class`, `function` or `constant`) is optional. If it is omitted,
+the symbol is inspected as each type. As with the other commands, the
+configuration file defaults to `scoper.inc.php`, and a different one can be
+passed with `--config`.
+
+"Internal" covers both the internal symbols and the symbols listed in
+`exclude-classes`, `exclude-functions` and `exclude-constants`. Excluded
+namespaces are not taken into account for it. A symbol in an excluded
+namespace is, however, reported as not exposed, since the exclusion takes
+precedence.
+
+
+### Internal symbols
+
+Internal symbols are the classes, functions and constants provided by PHP
+itself or by a PHP extension, e.g. `strlen`, `Stringable` or `PHP_EOL`. Their
+usages are never prefixed, since prefixing `strlen()` or `\Exception` would
+break the code.
+
+The list of internal symbols is static. It consists of the symbols known to the
+[PhpStorm stubs][phpstorm-stubs], which cover all PHP versions and the most
+common extensions, supplemented by PHP-Scoper with the symbols missing from the
+stubs. It therefore depends neither on the PHP version or extensions loaded
+when running PHP-Scoper, nor on the configured [PHP version](#php-version). A
+symbol from an extension unknown to the stubs is prefixed even if the extension
+is loaded, e.g. `new \SomeExtensionClass()` becomes
+`new \Humbug\SomeExtensionClass()`. Use the [`inspect-symbol`](#symbols)
+command to check whether a symbol is recognised as internal. If it is not, add
+it to the [excluded symbols](#excluded-symbols) (and consider reporting it).
+
+PHP-Scoper may also encounter the declaration of an internal symbol, typically
+in a polyfill. As with any other file, the declaration is prefixed: the
+namespace _needs_ to be added so as not to break autoloading. Wrapping the
+declaration in a non-namespaced block could work, but is tricky and has not
+been implemented so far (proofs of concept are welcome). How PHP-Scoper handles
+the declaration depends on the kind of symbol, as described in the following
+sections.
+
+
+### Internal classes
+
+The usages of internal classes are left untouched.
+
+If PHP-Scoper encounters the declaration of an internal class, for example:
+
+```php
+<?php
+
+// No namespace: this is the global namespace
+
+if (\PHP_VERSION_ID < 80000) {
+    interface Stringable { public function __toString(): string; }
+}
+```
+
+the declaration is prefixed. Since the usages of `Stringable` are left
+untouched, PHP-Scoper also aliases `Humbug\Stringable` to `Stringable`, as it
+does for [exposed classes](#exposing-classes):
+
+```php
+<?php
+
+namespace Humbug;
+
+if (\PHP_VERSION_ID < 80000) {
+    interface Stringable
+    {
+        public function __toString(): string;
+    }
+    \class_alias('Humbug\Stringable', 'Stringable', \false);
+}
+```
+
+The Composer autoloader only knows about `Humbug\Stringable`, so the alias
+would never be declared when the code uses `Stringable`. PHP-Scoper therefore
+also registers `Stringable` in `vendor/scoper-autoload.php`, as it does for
+[exposed classes](#exposing-classes): if `Stringable` does not exist, it loads
+`Humbug\Stringable`, which declares the alias.
+
+This does not apply to traits and enums, as aliasing them is not supported yet
+(see [exposing/excluding traits](limitations.md#exposingexcluding-traits) and
+[exposing/excluding enums](limitations.md#exposingexcluding-enums)).
+
+
+### Internal functions
+
+The usages of internal functions are left untouched. Unqualified calls, e.g.
+`strlen()` in a namespace, are not made fully qualified, as PHP still falls
+back to the global function.
+
+If PHP-Scoper encounters the declaration of an internal function, for example:
+
+```php
+<?php
+
+// No namespace: this is the global namespace
+
+if (!function_exists('str_contains')) {
+    function str_contains(string $haystack, string $needle): bool { /* ... */ }
+}
+```
+
+the declaration is prefixed, and the `function_exists()` check is extended to
+the prefixed function:
+
+```php
+<?php
+
+namespace Humbug;
+
+if (!\function_exists('str_contains') && !\function_exists('Humbug\str_contains')) {
+    function str_contains(string $haystack, string $needle): bool
+    {
+        /* ... */
+    }
+}
+```
+
+The usages of `str_contains` are left untouched, so on a PHP version without
+`str_contains` they would call a function that does not exist. PHP-Scoper
+therefore also declares `str_contains` in `vendor/scoper-autoload.php`, as it
+does for [exposed functions](#exposing-functions):
+
+```php
+if (!function_exists('str_contains')) { function str_contains() { return \Humbug\str_contains(...func_get_args()); } }
+```
+
+
+### Internal constants
+
+PHP-Scoper treats internal constants as [exposed constants](#exposing-constants):
+
+- Their usages are not prefixed. Since an unqualified constant could refer to a
+  namespaced constant, PHP-Scoper makes them fully qualified, e.g. `PHP_EOL`
+  becomes `\PHP_EOL`.
+- Their declarations are converted into `define()` statements that use their
+  original name, so no alias is needed. For example, `const E_USER_DEPRECATED = 16384;`
+  becomes `\define('E_USER_DEPRECATED', 16384);`, while
+  `define('E_USER_DEPRECATED', 16384);` keeps its name.
+
+Unlike class and function names, constant names are case-sensitive: `PHP_EOL`
+is internal but `php_eol` is not.
+
+
+### Excluded symbols
 
 Symbols can be marked as excluded as follows:
 
@@ -226,54 +412,65 @@ Symbols can be marked as excluded as follows:
 // scoper.inc.php
 
 return [
-    'exclude-namespaces' => [ 'WP', '/regex/' ],
-    'exclude-classes' => ['Stringeable', '/regex/'],
-    'exclude-functions' => ['str_contains', '/regex/'],
-    'exclude-constants' => ['PHP_EOL', '/regex/'],
+    'exclude-namespaces' => ['WP', '/regex/'],
+    'exclude-classes' => ['WP_Error', '/regex/'],
+    'exclude-functions' => ['trigger_deprecation', '/regex/'],
+    'exclude-constants' => ['ABSPATH', '/regex/'],
 ];
 ```
 
-This enriches the list of Symbols PHP-Scoper's Reflector considers as "internal",
-i.e. PHP engine or extension symbols. Such symbols will be left completely
-untouched.*
+`exclude-classes`, `exclude-functions` and `exclude-constants` extend the list
+of [internal symbols](#internal-symbols). Their usages are left untouched, and
+their declarations in the global namespace, such as `trigger_deprecation` in
+`symfony/deprecation-contracts`, are aliased (classes and functions) or
+declared with `define()` (constants).
 
-*: There is _one_ exception, which is declarations of functions. If you have the function
-`trigger_deprecation` excluded, then any usage of it in the code will be left alone:
+For example, with `'exclude-functions' => ['trigger_deprecation']`, the usages
+of `trigger_deprecation` are not prefixed:
 
 ```php
-use function trigger_deprecation; // Will not be turned into Prefix\trigger_deprecation
+<?php
+
+namespace Acme;
+
+use function trigger_deprecation;   // Not turned into Humbug\trigger_deprecation
+
+trigger_deprecation('acme/foo', '1.2', 'Foo is deprecated.');
 ```
 
-However, PHP-Scoper may come across its declaration:
+Its declaration in `symfony/deprecation-contracts` is prefixed like the one of
+an [internal function](#internal-functions):
 
 ```php
-// global namespace!
+<?php
 
-if (!function_exists('trigger_deprecation')) {
-    function trigger_deprecation() {}
+namespace Humbug;
+
+if (!\function_exists('trigger_deprecation') && !\function_exists('Humbug\trigger_deprecation')) {
+    function trigger_deprecation(string $package, string $version, string $message, mixed ...$args): void
+    {
+        // ...
+    }
 }
 ```
 
-Then it will be scoped into:
+and `vendor/scoper-autoload.php` declares `trigger_deprecation` so that the
+usages keep working:
 
 ```php
-namespace Prefix;
-
-if (!function_exists('Prefix\trigger_deprecation')) {
-    function trigger_deprecation() {}
-}
+if (!function_exists('trigger_deprecation')) { function trigger_deprecation() { return \Humbug\trigger_deprecation(...func_get_args()); } }
 ```
 
-Indeed, the namespace _needs_ to be added in order to not break autoloading, in which
-case wrapping the function declaration into a non-namespace could work, but is tricky
-(so not implemented so far, PoC for supporting it are welcomed) hence was not attempted.
+`exclude-namespaces` leaves both the usages and the declarations of the symbols
+in the namespace untouched (see [Excluding namespaces](#excluding-namespaces)).
 
-So if left alone, this will break any piece of code that relied on `\trigger_deprecation`,
-which is why PHP-Scoper will still add an alias for it, as if it was an exposed function.
-Another benefit of this, is that it allows to scope any polyfill without any issues.
+No alias is added for excluded classes or functions declared outside the global
+namespace. If `Acme\Foo` is excluded but the `Acme` namespace is not, its
+declaration becomes `Humbug\Acme\Foo` while its usages remain `Acme\Foo`, which
+breaks the code. In that case, exclude the namespace instead.
 
-**WARNING**: This exclusion feature should be use very carefully as it can easily break the Composer
-auto-loading. Indeed, if you have the following package:
+**WARNING**: This exclusion feature should be used with great care, as it can easily break
+Composer autoloading. For example, given the following package:
 
 ```json
 {
@@ -285,34 +482,38 @@ auto-loading. Indeed, if you have the following package:
 }
 ```
 
-And exclude the namespace `PHPUnit\Framework`, then the auto-loading for this
-package will be faulty and will not work*. For this to work, the whole package
-`PHPUnit` would need to be excluded.
+If you exclude the namespace `PHPUnit\Framework`, autoloading for this package
+will be broken*. For it to work, the whole `PHPUnit` package would need to be
+excluded.
 
 *: With the regular Composer autoloader.
 
-It is recommended to use excluded symbols only to complement the
-[PhpStorm's stubs][phpstorm-stubs] shipped with PHP-Scoper.
+It is recommended to use excluded symbols only for:
+
+- symbols missing from the [PhpStorm stubs][phpstorm-stubs] shipped with
+  PHP-Scoper, e.g. those of a PHP extension the stubs do not cover;
+- symbols loaded by external code, outside the control of the scoped code,
+  e.g. the WordPress functions and classes available to a WordPress plugin.
 
 
 ### Excluding namespaces
 
 When excluding a namespace by name, for example `'PHPUnit\Framework'`, any
-symbol belonging to that namespace **or sub-namespace** will be excluded. For
-example the class `'PHPUnit\Framework\TestCase\CommandTestCase'` would be
-excluded as well.
+symbol belonging to that namespace **or its sub-namespaces** is excluded. For
+example, the class `'PHPUnit\Framework\TestCase\CommandTestCase'` would also be
+excluded.
 
-As a result, registering the namespace name `''` will end up excluding any symbol.
+As a result, registering the namespace name `''` excludes every symbol.
 
-To exclude symbols from the global namespace only, you should use a regex `/^$/`.
-Indeed, regexes only exclude the matching namespaces.
+To exclude symbols from the global namespace only, use the regex `/^$/`: regexes
+exclude only the namespaces they match.
 
 
-### Exposed Symbols
+### Exposed symbols
 
-PHP-Scoper's goal is to make sure that all code for a project lies in a
+PHP-Scoper's goal is to ensure that all of a project's code lies in a
 distinct PHP namespace. However, you may want to share a common API between
-the bundled code of your PHAR and the consumer code. For example if you have
+the bundled code of your PHAR and the consumer code. For example, if you have
 a PHPUnit PHAR with isolated code, you still want the PHAR to be able to
 understand the `PHPUnit\Framework\TestCase` class.
 
@@ -336,40 +537,39 @@ return [
 ```
 
 Notes:
-- An excluded symbol will not be exposed. If for example you expose the class
-  `Acme\Foo` but the `Acme` namespace is excluded, then `Acme\Foo` will NOT
-  be exposed.
-- Exposing a namespace also exposes its sub-namespaces (with the aforementioned
-  note applying)
+- Exposing a namespace also exposes its sub-namespaces.
 - Exposing symbols will most likely require PHP-Scoper to adjust the Composer
   autoloader. To do so with minimal conflicts, PHP-Scoper dumps everything
-  necessary in a `vendor/scoper-autoload.php` (which calls `vendor/autoload.php`).
-  So do not forget to adjust your require statements for the scoped code to
-  use this file instead. Note that this is automatically done by [Box][box] if
-  you are using it with the [`PhpScoper` compactor][php-scoper-integration].
+  necessary into `vendor/scoper-autoload.php` (which calls `vendor/autoload.php`).
+  Remember to update the require statements of your scoped code to use this
+  file instead. This is done automatically by [Box][box] if you use it with the
+  [`PhpScoper` compactor][php-scoper-integration].
 
-With this in mind, know that excluding a symbol may not be done the way you
-expect it to. More details about the internal work, which will be necessary
-if you need to delve into the scoped code, can be found bellow.
+Bear in mind that a symbol may not be exposed in the way you expect. More
+details about the internals, which you will need if you have to dig into the
+scoped code, are given below.
 
-**Note: If a symbol is excluded _and_ exposed, the exclusion will take precedence.**
+If a symbol is both excluded and exposed, the exclusion takes precedence (see
+[Symbols](#symbols)). For example, if you expose the class `Acme\Foo` but the
+`Acme` namespace is excluded, `Acme\Foo` is left untouched and is _not_
+exposed.
 
-### Exposing Namespaces
+### Exposing namespaces
 
-The namespace configuration is identical to [excluding namespaces](#excluding-namespaces).
+Namespaces are configured in the same way as when [excluding namespaces](#excluding-namespaces).
 
-How the symbols are exposed is done as described in the next sections. Note
-however that some symbols cannot be exposed (see [exposing/excluding traits](limitations.md#exposingexcluding-traits)
- and [exposing/excluding enums](limitations.md#exposingexcluding-enums))
+Symbols are exposed as described in the following sections. Note, however, that
+exposing traits and enums is not supported yet (see [exposing/excluding traits](limitations.md#exposingexcluding-traits)
+and [exposing/excluding enums](limitations.md#exposingexcluding-enums)).
 
 
 ### Exposing classes
 
-In order to avoid any auto-loading issues, exposed classes are prefixed as usual
-in the code-base but an alias pointing from the old symbol to the newly prefixed
-one is registered.
+To avoid autoloading issues, exposed classes are prefixed as usual in the
+codebase, but an alias from the original symbol to the newly prefixed one is
+registered.
 
-So if you have the following file scoped with the class `Acme\Foo` exposed:
+For example, if the following file is scoped with the class `Acme\Foo` exposed:
 
 ```php
 <?php
@@ -379,7 +579,7 @@ namespace Acme;
 class Foo {}
 ```
 
-The prefixed code will look like something like this:
+The prefixed code will look something like this:
 
 ```php
 <?php
@@ -391,8 +591,8 @@ class Foo {}
 \class_alias('Humbug\\Acme\\Foo', 'Acme\\Foo', \false);
 ```
 
-And in `vendor/scoper-autoload.php` a `class_exist` statement is registered
-to trigger the `class_alias` statement added:
+In `vendor/scoper-autoload.php`, a `class_exists` statement is registered to
+trigger the added `class_alias` statement:
 
 ```php
 <?php
@@ -411,11 +611,11 @@ return $loader;
 
 ### Exposing functions
 
-The mechanism is very similar to the one used for classes. However since a
-function similar to `class_alias` does not exists for functions, we declare
-again the function with the right name.
+The mechanism is very similar to the one used for classes. However, since
+there is no equivalent of `class_alias` for functions, the function is declared
+again under the correct name.
 
-So if you have the following file scoped with the function `dd` exposed:
+For example, if the following file is scoped with the function `dd` exposed:
 
 ```php
 <?php
@@ -427,7 +627,7 @@ if (!function_exists('dd')) {
 }
 ```
 
-The file will be scoped as usual:
+The file is scoped as usual:
 
 ```php
 <?php
@@ -439,9 +639,8 @@ if (!function_exists('PhpScoperPrefix\dd')) {
 }
 ```
 
-And the following function which will serve as an alias will be
-declared in the `scoper-autoload.php` file:
-
+The following function, which serves as an alias, is then declared in the
+`scoper-autoload.php` file:
 
 ```php
 <?php
@@ -462,13 +661,13 @@ return $loader;
 
 ### Exposing constants
 
-The constant aliasing mechanism is done by transforming the constant
-declaration into a `define()` statement when this is not already the case.
-Note that there is a difference here since `define()` defines a constant at
-runtime whereas `const` defines it at compile time. You have a more details
-post regarding the differences [here](https://stackoverflow.com/a/3193704/3902761)
+Constants are aliased by transforming the constant declaration into a
+`define()` statement, if it is not one already. Note that this introduces a
+difference, since `define()` defines a constant at runtime whereas `const`
+defines it at compile time. A more detailed explanation of the differences is
+available [here](https://stackoverflow.com/a/3193704/3902761).
 
-Give the following file with the exposed constant `Acme\FOO`:
+Given the following file with the exposed constant `Acme\FOO`:
 
 ```php
 <?php
@@ -485,8 +684,37 @@ The scoped file will look like this:
 
 namespace Humbug\Acme;
 
-\define('FOO', 'X');
+\define('Acme\FOO', 'X');
 ```
+
+Internal constants, including those listed in `exclude-constants`, are treated
+as exposed constants (see [Internal constants](#internal-constants)).
+
+
+### Symbols summary
+
+The following table shows how a symbol is scoped depending on the
+configuration, using the prefix `Humbug`. Functions behave in the same way as
+classes.
+
+| Symbol                                     | Declaration                              | Usages            |
+|--------------------------------------------|------------------------------------------|-------------------|
+| `Acme\Foo`                                 | `Humbug\Acme\Foo`                        | `Humbug\Acme\Foo` |
+| `Acme\Foo`, exposed                        | `Humbug\Acme\Foo`, aliased to `Acme\Foo` | `Humbug\Acme\Foo` |
+| `Acme\Foo`, namespace `Acme` excluded      | `Acme\Foo`                               | `Acme\Foo`        |
+| `Foo` (global namespace)**                 | `Humbug\Foo`, aliased to `Foo`           | `Humbug\Foo`      |
+| `Foo` (global namespace), excluded         | `Humbug\Foo`, aliased to `Foo`           | `Foo`             |
+| `Acme\Foo`, excluded*                      | `Humbug\Acme\Foo`                        | `Acme\Foo`        |
+| `Acme\Foo`, excluded and exposed*          | `Humbug\Acme\Foo`                        | `Acme\Foo`        |
+| `Acme\FOO` (constant), exposed or excluded | `\define('Acme\FOO', …)`                 | `Acme\FOO`        |
+| Internal symbol, e.g. `strlen`             | (none), or as an excluded global symbol  | `strlen`          |
+
+*: Broken, since the usages do not point to the declared symbol. See
+[Excluded symbols](#excluded-symbols).
+
+**: Assumes `expose-global-classes` (or `expose-global-functions` for
+functions) is enabled, which is the default. Otherwise, the symbol is not
+aliased.
 
 
 <br />
