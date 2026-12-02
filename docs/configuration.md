@@ -425,6 +425,42 @@ their declarations in the global namespace, such as `trigger_deprecation` in
 `symfony/deprecation-contracts`, are aliased (classes and functions) or
 declared with `define()` (constants).
 
+For example, with `'exclude-functions' => ['trigger_deprecation']`, the usages
+of `trigger_deprecation` are not prefixed:
+
+```php
+<?php
+
+namespace Acme;
+
+use function trigger_deprecation;   // Not turned into Humbug\trigger_deprecation
+
+trigger_deprecation('acme/foo', '1.2', 'Foo is deprecated.');
+```
+
+Its declaration in `symfony/deprecation-contracts` is prefixed like the one of
+an [internal function](#internal-functions):
+
+```php
+<?php
+
+namespace Humbug;
+
+if (!\function_exists('trigger_deprecation') && !\function_exists('Humbug\trigger_deprecation')) {
+    function trigger_deprecation(string $package, string $version, string $message, mixed ...$args): void
+    {
+        // ...
+    }
+}
+```
+
+and `vendor/scoper-autoload.php` declares `trigger_deprecation` so that the
+usages keep working:
+
+```php
+if (!function_exists('trigger_deprecation')) { function trigger_deprecation() { return \Humbug\trigger_deprecation(...func_get_args()); } }
+```
+
 `exclude-namespaces` leaves both the usages and the declarations of the symbols
 in the namespace untouched (see [Excluding namespaces](#excluding-namespaces)).
 
