@@ -335,8 +335,8 @@ also registers `Stringable` in `vendor/scoper-autoload.php`, as it does for
 [exposed classes](#exposing-classes): if `Stringable` does not exist, it loads
 `Humbug\Stringable`, which declares the alias.
 
-This does not apply to traits and enums, which cannot be aliased (see
-[exposing/excluding traits](limitations.md#exposingexcluding-traits) and
+This does not apply to traits and enums, as aliasing them is not supported yet
+(see [exposing/excluding traits](limitations.md#exposingexcluding-traits) and
 [exposing/excluding enums](limitations.md#exposingexcluding-enums)).
 
 
@@ -510,7 +510,7 @@ If a symbol is both excluded and exposed, the exclusion takes precedence (see
 Namespaces are configured in the same way as when [excluding namespaces](#excluding-namespaces).
 
 Symbols are exposed as described in the following sections. Note, however, that
-some symbols cannot be exposed (see [exposing/excluding traits](limitations.md#exposingexcluding-traits)
+exposing traits and enums is not supported yet (see [exposing/excluding traits](limitations.md#exposingexcluding-traits)
 and [exposing/excluding enums](limitations.md#exposingexcluding-enums)).
 
 

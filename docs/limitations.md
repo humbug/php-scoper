@@ -241,15 +241,16 @@ This works for the classes under `src/JsonMapper/`, but not for
 
 ### Exposing/Excluding traits
 
-It is currently not possible to expose or exclude a trait. Traits have no
-aliasing mechanism, but this could still be achieved by declaring a trait that
-extends the scoped trait. This is not currently implemented.
+Exposing or excluding a trait is not supported yet. Unlike for classes and
+interfaces, PHP-Scoper does not alias the trait, so its declaration is only
+available under its prefixed name.
 
 
 ### Exposing/Excluding enums
 
-It is currently not possible to expose or exclude an enum, as there is no way
-to alias one.
+Exposing or excluding an enum is not supported yet. Unlike for classes and
+interfaces, PHP-Scoper does not alias the enum, so its declaration is only
+available under its prefixed name.
 
 
 ### Declaring a custom namespaced function `function_exists()`
