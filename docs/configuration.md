@@ -452,8 +452,12 @@ excluded.
 
 *: With the regular Composer autoloader.
 
-It is recommended to use excluded symbols only to complement the
-[PhpStorm stubs][phpstorm-stubs] shipped with PHP-Scoper.
+It is recommended to use excluded symbols only for:
+
+- symbols missing from the [PhpStorm stubs][phpstorm-stubs] shipped with
+  PHP-Scoper, e.g. those of a PHP extension the stubs do not cover;
+- symbols loaded by external code, outside the control of the scoped code,
+  e.g. the WordPress functions and classes available to a WordPress plugin.
 
 
 ### Excluding namespaces
