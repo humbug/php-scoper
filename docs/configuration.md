@@ -329,6 +329,12 @@ if (\PHP_VERSION_ID < 80000) {
 }
 ```
 
+The Composer autoloader only knows about `Humbug\Stringable`, so the alias
+would never be declared when the code uses `Stringable`. PHP-Scoper therefore
+also registers `Stringable` in `vendor/scoper-autoload.php`, as it does for
+[exposed classes](#exposing-classes): if `Stringable` does not exist, it loads
+`Humbug\Stringable`, which declares the alias.
+
 This does not apply to traits and enums, which cannot be aliased (see
 [exposing/excluding traits](limitations.md#exposingexcluding-traits) and
 [exposing/excluding enums](limitations.md#exposingexcluding-enums)).
