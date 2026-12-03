@@ -75,8 +75,8 @@ return [
 
         namespace Acme;
 
-        if (true !== false && defined('HHVM_VERSION')) {
-            trigger_error(HHVM_VERSION, E_USER_WARNING);
+        if (true !== false && defined('PHP_VERSION')) {
+            trigger_error(PHP_VERSION, E_USER_WARNING);
         }
 
         ----
@@ -84,8 +84,8 @@ return [
 
         namespace Humbug\Acme;
 
-        if (true !== false && defined('HHVM_VERSION')) {
-            trigger_error(HHVM_VERSION, E_USER_WARNING);
+        if (true !== false && defined('PHP_VERSION')) {
+            trigger_error(PHP_VERSION, E_USER_WARNING);
         }
 
         PHP,
@@ -93,8 +93,8 @@ return [
     'Internal constants in the global namespace' => <<<'PHP'
         <?php
 
-        if (true !== false && defined('HHVM_VERSION')) {
-            trigger_error(HHVM_VERSION, E_USER_WARNING);
+        if (true !== false && defined('PHP_VERSION')) {
+            trigger_error(PHP_VERSION, E_USER_WARNING);
         }
 
         ----
@@ -102,8 +102,8 @@ return [
 
         namespace Humbug;
 
-        if (\true !== \false && \defined('HHVM_VERSION')) {
-            \trigger_error(\HHVM_VERSION, \E_USER_WARNING);
+        if (\true !== \false && \defined('PHP_VERSION')) {
+            \trigger_error(\PHP_VERSION, \E_USER_WARNING);
         }
 
         PHP,
