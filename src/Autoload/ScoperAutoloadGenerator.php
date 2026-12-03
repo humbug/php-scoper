@@ -51,6 +51,36 @@ final class ScoperAutoloadGenerator
         }
         PHP;
 
+    // While the classes are exposed, an autoloader serves the exposed classes
+    // as an exposed class may be needed before it is exposed, e.g. when it is
+    // the parent or an interface of an exposed class exposed before it.
+    // Loading the prefixed class is enough, as its declaration is followed by
+    // its class alias. Once all the classes are exposed, it is no longer
+    // needed and is unregistered to not interfere with other autoloaders.
+    private const EXPOSE_CLASSES_STATEMENT = <<<'PHP'
+        (static function () {
+            $exposedClasses = [
+        %s
+            ];
+
+            $autoload = static function ($class) use ($exposedClasses) {
+                if (isset($exposedClasses[$class])) {
+                    spl_autoload_call($exposedClasses[$class]);
+                }
+            };
+
+            spl_autoload_register($autoload);
+
+            try {
+                foreach ($exposedClasses as $exposed => $prefixed) {
+                    humbug_phpscoper_expose_class($exposed, $prefixed);
+                }
+            } finally {
+                spl_autoload_unregister($autoload);
+            }
+        })();
+        PHP;
+
     /** @var non-empty-string */
     private static string $eol;
 
@@ -188,13 +218,14 @@ final class ScoperAutoloadGenerator
         array $exposedClasses,
         bool $wrapInNamespace,
     ): array {
-        $statements = self::createClassAliasStatements($exposedClasses);
-
-        if (count($statements) === 0) {
+        if (count($exposedClasses) === 0) {
             return [];
         }
 
-        array_unshift($statements, self::EXPOSE_CLASS_DECLARATION);
+        $statements = [
+            self::EXPOSE_CLASS_DECLARATION,
+            self::createClassAliasStatements($exposedClasses),
+        ];
 
         if ($wrapInNamespace) {
             $statements = self::wrapStatementsInNamespaceBlock('', $statements);
@@ -206,26 +237,24 @@ final class ScoperAutoloadGenerator
     }
 
     /**
-     * @param list<array{string, string}> $exposedClasses
-     *
-     * @return list<string>
+     * @param non-empty-list<array{string, string}> $exposedClasses
      */
-    private static function createClassAliasStatements(array $exposedClasses): array
+    private static function createClassAliasStatements(array $exposedClasses): string
     {
-        return array_map(
-            static fn (array $class) => self::createClassAliasStatement(...$class),
-            $exposedClasses,
+        $exposedClassesMap = implode(
+            self::$eol,
+            array_map(
+                static fn (array $class) => sprintf(
+                    '        \'%s\' => \'%s\',',
+                    ...$class,
+                ),
+                $exposedClasses,
+            ),
         );
-    }
 
-    private static function createClassAliasStatement(
-        string $exposed,
-        string $prefixed,
-    ): string {
         return sprintf(
-            'humbug_phpscoper_expose_class(\'%s\', \'%s\');',
-            $exposed,
-            $prefixed,
+            self::EXPOSE_CLASSES_STATEMENT,
+            $exposedClassesMap,
         );
     }
 
@@ -241,7 +270,9 @@ final class ScoperAutoloadGenerator
         }
 
         $indent = str_repeat(' ', 4);
-        $indentLine = static fn (string $line) => $indent.$line;
+        $indentLine = static fn (string $line) => '' === $line
+            ? $line
+            : $indent.$line;
 
         $statements = array_map(
             static function (string $statement) use ($indentLine): string {

@@ -463,6 +463,42 @@ e2e_040: $(PHP_SCOPER_PHAR_BIN)
 
 	diff fixtures/set040-polyfills/expected-output build/set040/output
 
+.PHONY: e2e_044
+e2e_044: # Runs end-to-end tests for the fixture set e2e_044 — Exposed class depending on another exposed class
+e2e_044: $(PHP_SCOPER_PHAR_BIN)
+	rm -rf fixtures/set044-exposed-symbols-hierarchy/vendor || true
+	composer --working-dir=fixtures/set044-exposed-symbols-hierarchy dump-autoload
+
+	$(PHP_SCOPER_PHAR) add-prefix . \
+		--working-dir=fixtures/set044-exposed-symbols-hierarchy \
+		--output-dir=../../build/set044 \
+		--force \
+		--no-interaction \
+		--stop-on-failure
+	composer --working-dir=build/set044 dump-autoload
+
+	php build/set044/index.php > build/set044/output || true
+
+	diff fixtures/set044-exposed-symbols-hierarchy/expected-output build/set044/output
+
+.PHONY: e2e_045
+e2e_045: # Runs end-to-end tests for the fixture set e2e_045 — Exposed classes and class hierarchies
+e2e_045: $(PHP_SCOPER_PHAR_BIN)
+	rm -rf fixtures/set045-exposed-symbols-hierarchy/vendor || true
+	composer --working-dir=fixtures/set045-exposed-symbols-hierarchy dump-autoload
+
+	$(PHP_SCOPER_PHAR) add-prefix . \
+		--working-dir=fixtures/set045-exposed-symbols-hierarchy \
+		--output-dir=../../build/set045 \
+		--force \
+		--no-interaction \
+		--stop-on-failure
+	composer --working-dir=build/set045 dump-autoload
+
+	php build/set045/index.php > build/set045/output || true
+
+	diff fixtures/set045-exposed-symbols-hierarchy/expected-output build/set045/output
+
 
 #
 # Rules from files
