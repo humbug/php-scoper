@@ -98,6 +98,7 @@ jobs:
                     - 'e2e_043'
                     - 'e2e_044'
                     - 'e2e_045'
+                    - 'e2e_046'
                 php:
                     - '8.2'
                     - '8.3'
@@ -115,6 +116,8 @@ jobs:
                       php: '8.2'
                     - e2e: 'e2e_043'
                       php: '8.3'
+                    - e2e: 'e2e_046'
+                      php: '8.2'
 
         steps:
             -   name: Checkout
