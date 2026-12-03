@@ -242,4 +242,35 @@ return [
 
             PHP,
     ),
+
+    'String argument referencing a namespaced internal symbol' => <<<'PHP'
+        <?php
+
+        foo('PDO\\Mysql');
+        foo('Dom\\import_simplexml');
+        foo('Dom\\HTML_NO_DEFAULT_NS');
+        foo('Random\\IntervalBoundary::ClosedOpen');
+        constant('Dom\\HTML_NO_DEFAULT_NS');
+        constant('Random\\IntervalBoundary::ClosedOpen');
+        defined('Random\\IntervalBoundary::ClosedOpen');
+
+        constant('Acme\\FOO');
+        defined('Acme\\Foo::BAR');
+
+        ----
+        <?php
+
+        namespace Humbug;
+
+        foo('PDO\Mysql');
+        foo('Dom\import_simplexml');
+        foo('Dom\HTML_NO_DEFAULT_NS');
+        foo('Random\IntervalBoundary::ClosedOpen');
+        \constant('Dom\HTML_NO_DEFAULT_NS');
+        \constant('Random\IntervalBoundary::ClosedOpen');
+        \defined('Random\IntervalBoundary::ClosedOpen');
+        \constant('Humbug\Acme\FOO');
+        \defined('Humbug\Acme\Foo::BAR');
+
+        PHP,
 ];

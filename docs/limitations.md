@@ -134,6 +134,41 @@ be prefixed. Some cases, however, are inevitably ambiguous. For example:
 
 To handle such cases, you will need to use [patchers].
 
+PHP-Scoper does not prefix a string that names a known internal or excluded
+symbol, the same way it would not prefix that symbol in code:
+
+```php
+$x = 'PDO\Mysql';                            // internal class
+$x = 'Dom\import_simplexml';                 // internal function
+$x = 'Dom\HTML_NO_DEFAULT_NS';               // internal constant
+$x = 'Random\IntervalBoundary::ClosedOpen';  // member of an internal class
+
+// All left unchanged.
+```
+
+"Known" means the symbol is listed in the PhpStorm stubs or in the
+`exclude-classes`, `exclude-functions` or `exclude-constants` settings. The
+names are compared the way PHP compares them: class and function names ignore
+case, and constant names ignore case in the namespace part only. For a
+`Class::member` string, only the class part is checked.
+
+We decided against some related cases because they are too ambiguous:
+
+- **Unknown symbols in a namespace of internal symbols.** PHP-Scoper still
+  prefixes `'Random\NotAnInternalClass'`, even though `Random` holds only
+  internal classes. PHP does not reserve these namespaces, so a project may
+  declare its own symbols there. For example, the `php-http` libraries use the
+  `Http\` namespace, which the `pecl_http` extension also uses.
+- **Name clashes between a project and an extension.** A project class whose
+  name matches an internal symbol, ignoring case, is treated as internal. For
+  example, `'Http\Client'` matches the `http\Client` class of `pecl_http` and
+  is not prefixed. This also happens for the same name in code, such as
+  `use Http\Client;`, so strings and code stay consistent. To change this, the
+  list of internal symbols would have to depend on the extensions you use,
+  which PHP-Scoper does not know.
+- **Exposed symbols.** PHP-Scoper still prefixes a string that names an exposed
+  symbol. Exposed classes get an alias, so both names work.
+
 
 ### Native functions and constants shadowing
 
