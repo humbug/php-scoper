@@ -83,4 +83,27 @@ return [
 
             PHP,
     ),
+
+    'Excluded constant used in a namespace' => SpecWithConfig::create(
+        excludeConstants: ['WP_DEBUG'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            if (defined('WP_DEBUG')) {
+                echo WP_DEBUG;
+            }
+
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            if (defined('WP_DEBUG')) {
+                echo WP_DEBUG;
+            }
+
+            PHP,
+    ),
 ];
