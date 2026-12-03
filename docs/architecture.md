@@ -34,46 +34,46 @@ file, then write the files and the scoper autoload.
 
 ```mermaid
 flowchart TB
-    user(["User"]) -->|"php-scoper add-prefix"| cli
+    user(["User"]) -->|"php-scoper add-prefix"| cliApplication
 
-    subgraph console ["Console layer"]
-        cli["bin/php-scoper<br/>Console\Application"]
-        cmd["AddPrefixCommand"]
-        loader["ConfigLoader"]
+    subgraph consoleLayer ["Console layer"]
+        cliApplication["bin/php-scoper<br/>Console\Application"]
+        addPrefixCommand["AddPrefixCommand"]
+        configLoader["ConfigLoader"]
         consoleScoper["ConsoleScoper"]
-        cli --> cmd
-        cmd --> loader
-        cmd --> consoleScoper
+        cliApplication --> addPrefixCommand
+        addPrefixCommand --> configLoader
+        addPrefixCommand --> consoleScoper
     end
 
-    subgraph config ["Configuration"]
-        file[/"scoper.inc.php"/]
-        factory["ConfigurationFactory"]
+    subgraph configurationLayer ["Configuration"]
+        configFile[/"scoper.inc.php"/]
+        configurationFactory["ConfigurationFactory"]
         configuration["Configuration<br/>prefix, files, patchers,<br/>SymbolsConfiguration"]
-        file --> factory --> configuration
+        configFile --> configurationFactory --> configuration
     end
 
-    subgraph scoping ["Scoping"]
+    subgraph scopingLayer ["Scoping"]
         scoperFactory["StandardScoperFactory"]
-        chain["Scoper chain<br/>PHP, Composer, Symfony, patchers"]
-        reflector["EnrichedReflector<br/>should this symbol be prefixed?"]
-        registry["SymbolsRegistry<br/>exposed symbols seen so far"]
-        scoperFactory --> chain
-        chain -->|asks| reflector
-        chain -->|records| registry
+        scoperChain["Scoper chain<br/>PHP, Composer, Symfony, patchers"]
+        enrichedReflector["EnrichedReflector<br/>should this symbol be prefixed?"]
+        symbolsRegistry["SymbolsRegistry<br/>exposed symbols seen so far"]
+        scoperFactory --> scoperChain
+        scoperChain -->|asks| enrichedReflector
+        scoperChain -->|records| symbolsRegistry
     end
 
-    subgraph output ["Output directory"]
+    subgraph outputDirectory ["Output directory"]
         scopedFiles[/"Scoped files"/]
-        autoload[/"vendor/scoper-autoload.php"/]
+        scoperAutoload[/"vendor/scoper-autoload.php"/]
     end
 
-    loader --> factory
+    configLoader --> configurationFactory
     configuration --> consoleScoper
     consoleScoper --> scoperFactory
-    consoleScoper -->|"one file at a time"| chain
-    chain --> scopedFiles
-    registry --> autoloadGen["ScoperAutoloadGenerator"] --> autoload
+    consoleScoper -->|"one file at a time"| scoperChain
+    scoperChain --> scopedFiles
+    symbolsRegistry --> autoloadGenerator["ScoperAutoloadGenerator"] --> scoperAutoload
 ```
 
 #### Main components
@@ -95,32 +95,32 @@ flowchart TB
 sequenceDiagram
     autonumber
     actor User
-    participant Cmd as AddPrefixCommand
-    participant Loader as ConfigLoader
-    participant CS as ConsoleScoper
-    participant Scoper as Scoper chain
-    participant FS as Output directory
+    participant AddPrefixCommand
+    participant ConfigLoader
+    participant ConsoleScoper
+    participant ScoperChain as Scoper chain
+    participant OutputDirectory as Output directory
 
-    User->>Cmd: php-scoper add-prefix [paths] [options]
-    Cmd->>Loader: load the configuration
-    Loader-->>Cmd: Configuration
-    Cmd->>FS: delete the existing output directory (asks first, unless --force)
-    Cmd->>CS: scope(configuration, output directory)
-    CS->>CS: create the scoper chain and an empty SymbolsRegistry
+    User->>AddPrefixCommand: php-scoper add-prefix [paths] [options]
+    AddPrefixCommand->>ConfigLoader: load the configuration
+    ConfigLoader-->>AddPrefixCommand: Configuration
+    AddPrefixCommand->>OutputDirectory: delete the existing output directory (asks first, unless --force)
+    AddPrefixCommand->>ConsoleScoper: scope(configuration, output directory)
+    ConsoleScoper->>ConsoleScoper: create the scoper chain and an empty SymbolsRegistry
     loop for each file to scope
-        CS->>Scoper: scope(file path, contents)
+        ConsoleScoper->>ScoperChain: scope(file path, contents)
         alt scoped successfully
-            Scoper-->>CS: scoped contents
+            ScoperChain-->>ConsoleScoper: scoped contents
         else PHP-Parser cannot parse the file
-            Scoper-->>CS: error, logged as a warning
-            Note over CS: keeps the original contents
+            ScoperChain-->>ConsoleScoper: error, logged as a warning
+            Note over ConsoleScoper: keeps the original contents
         else any other error
-            Note over CS: stops the run, unless --continue-on-failure
+            Note over ConsoleScoper: stops the run, unless --continue-on-failure
         end
-        CS->>FS: write the file, keeping its permissions
+        ConsoleScoper->>OutputDirectory: write the file, keeping its permissions
     end
-    CS->>FS: copy the excluded files unchanged
-    CS->>FS: write vendor/scoper-autoload.php
+    ConsoleScoper->>OutputDirectory: copy the excluded files unchanged
+    ConsoleScoper->>OutputDirectory: write vendor/scoper-autoload.php
 ```
 
 If the run fails, `ConsoleScoper` deletes the output directory, so you never
@@ -141,23 +141,23 @@ the next scoper in the chain (they are decorators).
 
 ```mermaid
 flowchart TD
-    input(["File path + contents"]) --> isPhp{"Is it a PHP file?<br/>.php extension, an opening PHP tag<br/>or a PHP shebang"}
-    isPhp -->|yes| php["PhpScoper<br/>parse, rewrite, print"]
-    isPhp -->|no| isJson{"Is it a composer.json?"}
-    isJson -->|yes| json["JsonFileScoper<br/>prefixes the autoload configuration"]
-    isJson -->|no| isInstalled{"Is it vendor/composer/<br/>installed.json?"}
-    isInstalled -->|yes| installed["InstalledPackagesScoper<br/>prefixes each package's autoload"]
-    isInstalled -->|no| isSymfony{"Is it a Symfony YAML or<br/>XML service configuration?"}
-    isSymfony -->|yes| symfony["SymfonyScoper<br/>prefixes the class names"]
-    isSymfony -->|no| null["NullScoper<br/>unchanged"]
+    fileToScope(["File path + contents"]) --> isPhpFile{"Is it a PHP file?<br/>.php extension, an opening PHP tag<br/>or a PHP shebang"}
+    isPhpFile -->|yes| phpScoper["PhpScoper<br/>parse, rewrite, print"]
+    isPhpFile -->|no| isComposerJson{"Is it a composer.json?"}
+    isComposerJson -->|yes| jsonFileScoper["JsonFileScoper<br/>prefixes the autoload configuration"]
+    isComposerJson -->|no| isInstalledJson{"Is it vendor/composer/<br/>installed.json?"}
+    isInstalledJson -->|yes| installedPackagesScoper["InstalledPackagesScoper<br/>prefixes each package's autoload"]
+    isInstalledJson -->|no| isSymfonyConfig{"Is it a Symfony YAML or<br/>XML service configuration?"}
+    isSymfonyConfig -->|yes| symfonyScoper["SymfonyScoper<br/>prefixes the class names"]
+    isSymfonyConfig -->|no| nullScoper["NullScoper<br/>unchanged"]
 
-    php --> patch
-    json --> patch
-    installed --> patch
-    symfony --> patch
-    null --> patch
+    phpScoper --> patchScoper
+    jsonFileScoper --> patchScoper
+    installedPackagesScoper --> patchScoper
+    symfonyScoper --> patchScoper
+    nullScoper --> patchScoper
 
-    patch["PatchScoper<br/>runs every patcher on the result"] --> result(["Scoped contents"])
+    patchScoper["PatchScoper<br/>runs every patcher on the result"] --> scopedContents(["Scoped contents"])
 ```
 
 `PatchScoper` wraps the whole chain, so the patchers run on every file, after
@@ -235,37 +235,37 @@ default value. A command-line option always wins over the configuration file.
 
 ```mermaid
 flowchart TD
-    start(["php-scoper add-prefix"]) --> noConfig{"--no-config?"}
-    noConfig -->|yes| none["No configuration file"]
-    noConfig -->|no| configOpt{"--config given?"}
-    configOpt -->|yes| custom["Use that file"]
-    configOpt -->|no| exists{"scoper.inc.php exists<br/>in the working directory?"}
-    exists -->|yes| default["Use scoper.inc.php"]
-    exists -->|no| init["Run the init command,<br/>which offers to create one"] --> none
+    addPrefixCommand(["php-scoper add-prefix"]) --> hasNoConfigOption{"--no-config?"}
+    hasNoConfigOption -->|yes| noConfigFile["No configuration file"]
+    hasNoConfigOption -->|no| hasConfigOption{"--config given?"}
+    hasConfigOption -->|yes| useGivenConfigFile["Use that file"]
+    hasConfigOption -->|no| defaultConfigFileExists{"scoper.inc.php exists<br/>in the working directory?"}
+    defaultConfigFileExists -->|yes| useDefaultConfigFile["Use scoper.inc.php"]
+    defaultConfigFileExists -->|no| runInitCommand["Run the init command,<br/>which offers to create one"] --> noConfigFile
 
-    none --> factory
-    custom --> factory
-    default --> factory
-    factory["ConfigurationFactory<br/>validates the keys, adds the built-in patchers,<br/>reads the files from the finders and the path arguments"]
+    noConfigFile --> configurationFactory
+    useGivenConfigFile --> configurationFactory
+    useDefaultConfigFile --> configurationFactory
+    configurationFactory["ConfigurationFactory<br/>validates the keys, adds the built-in patchers,<br/>reads the files from the finders and the path arguments"]
 
-    factory --> prefixOpt{"--prefix given?"}
-    prefixOpt -->|yes| p1["Use --prefix"]
-    prefixOpt -->|no| prefixCfg{"prefix in the file?"}
-    prefixCfg -->|yes| p2["Use the configured prefix"]
-    prefixCfg -->|no| p3["Generate a random prefix<br/>_PhpScoper + 12 hex characters"]
+    configurationFactory --> hasPrefixOption{"--prefix given?"}
+    hasPrefixOption -->|yes| usePrefixOption["Use --prefix"]
+    hasPrefixOption -->|no| hasConfiguredPrefix{"prefix in the file?"}
+    hasConfiguredPrefix -->|yes| useConfiguredPrefix["Use the configured prefix"]
+    hasConfiguredPrefix -->|no| generateRandomPrefix["Generate a random prefix<br/>_PhpScoper + 12 hex characters"]
 
-    p1 --> outOpt
-    p2 --> outOpt
-    p3 --> outOpt
-    outOpt{"--output-dir given?"}
-    outOpt -->|yes| o1["Use --output-dir"]
-    outOpt -->|no| outCfg{"output-dir in the file?"}
-    outCfg -->|yes| o2["Use the configured output-dir"]
-    outCfg -->|no| o3["Use build/"]
+    usePrefixOption --> hasOutputDirOption
+    useConfiguredPrefix --> hasOutputDirOption
+    generateRandomPrefix --> hasOutputDirOption
+    hasOutputDirOption{"--output-dir given?"}
+    hasOutputDirOption -->|yes| useOutputDirOption["Use --output-dir"]
+    hasOutputDirOption -->|no| hasConfiguredOutputDir{"output-dir in the file?"}
+    hasConfiguredOutputDir -->|yes| useConfiguredOutputDir["Use the configured output-dir"]
+    hasConfiguredOutputDir -->|no| useDefaultOutputDir["Use build/"]
 
-    o1 --> done(["Configuration ready"])
-    o2 --> done
-    o3 --> done
+    useOutputDirOption --> configurationReady(["Configuration ready"])
+    useConfiguredOutputDir --> configurationReady
+    useDefaultOutputDir --> configurationReady
 ```
 
 The files to scope are the union of the configured `finders` and the paths
@@ -293,17 +293,17 @@ For classes and functions, the decision follows these rules, in this order:
 
 ```mermaid
 flowchart TD
-    sym(["Class or function<br/>e.g. Acme\Foo"]) --> exNs{"In an excluded namespace?<br/>exclude-namespaces"}
-    exNs -->|yes| untouched["Leave untouched"]
-    exNs -->|no| internal{"Internal or excluded symbol?<br/>PHP and extensions, or<br/>exclude-classes / exclude-functions"}
-    internal -->|yes| untouched
-    internal -->|no| global{"In the global namespace and<br/>expose-global-classes /<br/>expose-global-functions on?"}
-    global -->|yes| exposed["Prefix and expose"]
-    global -->|no| listed{"Listed in<br/>expose-classes / expose-functions?"}
-    listed -->|yes| exposed
-    listed -->|no| exposedNs{"In an exposed namespace?<br/>expose-namespaces"}
-    exposedNs -->|yes| exposed
-    exposedNs -->|no| prefix["Prefix"]
+    symbol(["Class or function<br/>e.g. Acme\Foo"]) --> isInExcludedNamespace{"In an excluded namespace?<br/>exclude-namespaces"}
+    isInExcludedNamespace -->|yes| leaveUntouched["Leave untouched"]
+    isInExcludedNamespace -->|no| isInternalOrExcluded{"Internal or excluded symbol?<br/>PHP and extensions, or<br/>exclude-classes / exclude-functions"}
+    isInternalOrExcluded -->|yes| leaveUntouched
+    isInternalOrExcluded -->|no| isExposedGlobalSymbol{"In the global namespace and<br/>expose-global-classes /<br/>expose-global-functions on?"}
+    isExposedGlobalSymbol -->|yes| prefixAndExpose["Prefix and expose"]
+    isExposedGlobalSymbol -->|no| isListedAsExposed{"Listed in<br/>expose-classes / expose-functions?"}
+    isListedAsExposed -->|yes| prefixAndExpose
+    isListedAsExposed -->|no| isInExposedNamespace{"In an exposed namespace?<br/>expose-namespaces"}
+    isInExposedNamespace -->|yes| prefixAndExpose
+    isInExposedNamespace -->|no| prefixSymbol["Prefix"]
 ```
 
 Exclusion always wins over exposure: a class that is both excluded and
@@ -373,10 +373,10 @@ must remain accessible under its original name.
 
 ```mermaid
 flowchart LR
-    files(["Files being scoped"]) --> recorders["Symbol recorders<br/>ClassIdentifierRecorder,<br/>FunctionIdentifierRecorder"]
-    recorders -->|"register exposed<br/>classes and functions"| registry["SymbolsRegistry"]
-    registry -->|"once all files<br/>are scoped"| generator["ScoperAutoloadGenerator"]
-    generator --> autoload[/"vendor/scoper-autoload.php<br/>class and function aliases"/]
+    filesBeingScoped(["Files being scoped"]) --> symbolRecorders["Symbol recorders<br/>ClassIdentifierRecorder,<br/>FunctionIdentifierRecorder"]
+    symbolRecorders -->|"register exposed<br/>classes and functions"| symbolsRegistry["SymbolsRegistry"]
+    symbolsRegistry -->|"once all files<br/>are scoped"| autoloadGenerator["ScoperAutoloadGenerator"]
+    autoloadGenerator --> scoperAutoload[/"vendor/scoper-autoload.php<br/>class and function aliases"/]
 ```
 
 During scoping, the symbol recorders register the exposed classes and functions
