@@ -7,8 +7,7 @@
     1. [Scopers](#scopers)
     1. [Scoping PHP files](#scoping-php-files)
 1. [Configuration decision flow](#configuration-decision-flow)
-    1. [Resolving the configuration](#resolving-the-configuration)
-    1. [Deciding whether to prefix a symbol](#deciding-whether-to-prefix-a-symbol)
+1. [Symbol prefixing decision flow](#symbol-prefixing-decision-flow)
 1. [Reflector](#reflector)
     1. [Internal symbols](#internal-symbols)
     1. [Enriched Reflector](#enriched-reflector)
@@ -219,19 +218,16 @@ example, names must be resolved before they can be prefixed.
 
 Most of the work is not in rewriting the tree but in deciding _whether_ a
 name should be prefixed. The visitors delegate that decision to the
-[Reflector](#reflector), as described in the next section.
+[Reflector](#reflector).
 
 
 ### Configuration decision flow
 
-The configuration drives two kinds of decisions. Some are made once at the
-start of a run (which configuration file, which prefix, which files). The
-others are made for every symbol the scoper meets (prefix it or not).
-
-#### Resolving the configuration
-
-Each setting can come from a command-line option, the configuration file or a
-default value. A command-line option always wins over the configuration file.
+Before scoping any file, `add-prefix` decides how the run is set up: which
+configuration file to read, which prefix to use and where to write the
+result. Each setting can come from a command-line option, the configuration
+file or a default value. A command-line option always wins over the
+configuration file.
 
 ```mermaid
 flowchart TD
@@ -273,13 +269,15 @@ passed as arguments. The files listed in `exclude-files` are copied to the
 output directory unchanged.
 
 The symbol settings (`exclude-*`, `expose-*` and `expose-global-*`) end up in
-the `SymbolsConfiguration`, which the next step uses. The
+the `SymbolsConfiguration`, which drives the
+[symbol prefixing decision flow](#symbol-prefixing-decision-flow). The
 [configuration reference][configuration] describes each key.
 
-#### Deciding whether to prefix a symbol
+
+### Symbol prefixing decision flow
 
 Every time a node visitor meets a class, function or constant, it asks the
-`EnrichedReflector` what to do with it. The answer is one of three outcomes:
+[`EnrichedReflector`](#enriched-reflector) what to do with it. The answer is one of three outcomes:
 
 - **Prefix**: the symbol is renamed, for example `Acme\Foo` becomes
   `Scoped\Acme\Foo`.
@@ -362,8 +360,8 @@ takes into account:
 - the exposed symbols;
 - whether the symbols of the global namespace should be exposed.
 
-[Deciding whether to prefix a symbol](#deciding-whether-to-prefix-a-symbol)
-shows how these combine.
+The [symbol prefixing decision flow](#symbol-prefixing-decision-flow) shows
+how they combine.
 
 
 ### Exposed symbols and the scoper autoload

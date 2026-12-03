@@ -85,6 +85,7 @@ resulting issues can be very difficult to debug.
         - [Scopers](docs/architecture.md#scopers)
         - [Scoping PHP files](docs/architecture.md#scoping-php-files)
     - [Configuration decision flow](docs/architecture.md#configuration-decision-flow)
+    - [Symbol prefixing decision flow](docs/architecture.md#symbol-prefixing-decision-flow)
     - [Reflector](docs/architecture.md#reflector)
     - [Exposed symbols and the scoper autoload](docs/architecture.md#exposed-symbols-and-the-scoper-autoload)
 - [Contributing](CONTRIBUTING.md#contributing)
