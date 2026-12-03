@@ -127,6 +127,24 @@ class PhpStormStubsReflectorTest extends TestCase
             'Uri\Rfc3986\UriBuilder',
             'Uri\WhatWg\UrlBuilder',
         );
+
+        yield from self::createDataSetForInternalSymbols(
+            'PHP 8.4 class alias',
+            'Dom\DOMException',
+        );
+
+        yield from self::createDataSetForInternalSymbols(
+            'ext-krb5 class-like',
+            'GSSAPIContext',
+            'KADM5',
+            'KRB5CCache',
+            'KRB5NegotiateAuth',
+        );
+
+        yield from self::createDataSetForInternalSymbols(
+            'ext-turbocov class-like',
+            'turbocov\CannotCollectException',
+        );
     }
 
     #[DataProvider('provideFunctions')]
@@ -617,6 +635,20 @@ class PhpStormStubsReflectorTest extends TestCase
             'stream_socket_get_crypto_status',
             'Uri\WhatWg\url_percent_encode',
         );
+
+        yield from self::createDataSetForInternalSymbols(
+            'ext-php_debugger functions',
+            'php_debugger_break',
+            'php_debugger_info',
+            'php_debugger_notify',
+        );
+
+        yield from self::createDataSetForInternalSymbols(
+            'ext-turbocov functions',
+            'turbocov\start',
+            'turbocov\stop',
+            'turbocov\get_executable_lines',
+        );
     }
 
     #[DataProvider('provideConstants')]
@@ -828,6 +860,19 @@ class PhpStormStubsReflectorTest extends TestCase
             'SODIUM_CRYPTO_XOF_SHAKE128_BLOCKBYTES',
             'STREAM_CRYPTO_STATUS_NONE',
             'TCP_USER_TIMEOUT',
+        );
+
+        yield from self::createDataSetForInternalSymbols(
+            'ext-sockets constants',
+            'AI_CANONIDN',
+            'AI_IDN',
+        );
+
+        yield from self::createDataSetForInternalSymbols(
+            'ext-krb5 constants',
+            'GSS_C_ACCEPT',
+            'GSS_C_DELEG_FLAG',
+            'KRB5_TL_DB_ARGS',
         );
     }
 
