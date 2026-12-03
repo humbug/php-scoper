@@ -34,7 +34,7 @@ return [
         namespace Humbug\Composer\Package\Loader;
 
         if ($class !== 'Humbug\Composer\Package\CompletePackage' && $class !== 'Humbug\Composer\Package\RootPackage') {
-            trigger_error('The $class arg is deprecated, please reach out to Composer maintainers ASAP if you still need this.', \E_USER_DEPRECATED);
+            trigger_error('The $class arg is deprecated, please reach out to Composer maintainers ASAP if you still need this.', E_USER_DEPRECATED);
         }
 
         PHP,
@@ -546,7 +546,7 @@ return [
             protected $versionParser;
             /** @var bool */
             protected $loadOptions;
-            public function __construct(?VersionParser $parser = null, bool $loadOptions = \false)
+            public function __construct(?VersionParser $parser = null, bool $loadOptions = false)
             {
                 if (!$parser) {
                     $parser = new VersionParser();
@@ -560,7 +560,7 @@ return [
             public function load(array $config, string $class = 'Humbug\Composer\Package\CompletePackage'): BasePackage
             {
                 if ($class !== 'Humbug\Composer\Package\CompletePackage' && $class !== 'Humbug\Composer\Package\RootPackage') {
-                    trigger_error('The $class arg is deprecated, please reach out to Composer maintainers ASAP if you still need this.', \E_USER_DEPRECATED);
+                    trigger_error('The $class arg is deprecated, please reach out to Composer maintainers ASAP if you still need this.', E_USER_DEPRECATED);
                 }
                 $package = $this->createObject($config, $class);
                 foreach (BasePackage::$supportedLinkTypes as $type => $opts) {
@@ -653,8 +653,8 @@ return [
                 if (isset($config['installation-source'])) {
                     $package->setInstallationSource($config['installation-source']);
                 }
-                if (isset($config['default-branch']) && $config['default-branch'] === \true) {
-                    $package->setIsDefaultBranch(\true);
+                if (isset($config['default-branch']) && $config['default-branch'] === true) {
+                    $package->setIsDefaultBranch(true);
                 }
                 if (isset($config['source'])) {
                     if (!isset($config['source']['type'], $config['source']['url'], $config['source']['reference'])) {
@@ -723,7 +723,7 @@ return [
                         }
                         foreach (['composer', 'php', 'putenv'] as $reserved) {
                             if (isset($config['scripts'][$reserved])) {
-                                trigger_error('The `' . $reserved . '` script name is reserved for internal use, please avoid defining it', \E_USER_DEPRECATED);
+                                trigger_error('The `' . $reserved . '` script name is reserved for internal use, please avoid defining it', E_USER_DEPRECATED);
                             }
                         }
                         $package->setScripts($config['scripts']);
@@ -829,7 +829,7 @@ return [
             private function createLink(string $source, string $sourceVersion, string $description, string $target, string $prettyConstraint): Link
             {
                 if (!\is_string($prettyConstraint)) {
-                    throw new \UnexpectedValueException('Link constraint in ' . $source . ' ' . $description . ' > ' . $target . ' should be a string, got ' . \gettype($prettyConstraint) . ' (' . var_export($prettyConstraint, \true) . ')');
+                    throw new \UnexpectedValueException('Link constraint in ' . $source . ' ' . $description . ' > ' . $target . ' should be a string, got ' . \gettype($prettyConstraint) . ' (' . var_export($prettyConstraint, true) . ')');
                 }
                 if ('self.version' === $prettyConstraint) {
                     $parsedConstraint = $this->versionParser->parseConstraints($sourceVersion);
@@ -883,7 +883,7 @@ return [
                         return $validatedTargetBranch;
                     }
                 }
-                if (isset($config['default-branch']) && $config['default-branch'] === \true && \false === $this->versionParser->parseNumericAliasPrefix(Preg::replace('{^v}', '', $config['version']))) {
+                if (isset($config['default-branch']) && $config['default-branch'] === true && false === $this->versionParser->parseNumericAliasPrefix(Preg::replace('{^v}', '', $config['version']))) {
                     return VersionParser::DEFAULT_BRANCH_ALIAS;
                 }
                 return null;

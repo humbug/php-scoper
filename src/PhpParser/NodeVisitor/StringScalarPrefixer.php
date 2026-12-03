@@ -24,6 +24,7 @@ use PhpParser\Node\Const_;
 use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\Array_;
 use PhpParser\Node\Expr\Assign;
+use PhpParser\Node\Expr\BinaryOp\Concat;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Expr\New_;
 use PhpParser\Node\Expr\StaticCall;
@@ -176,7 +177,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
             $parentNode instanceof Assign
                 || $parentNode instanceof Param
                 || $parentNode instanceof Const_
-                || $parentNode instanceof Expr
+                || ($parentNode instanceof Expr && !($parentNode instanceof Concat))
                 || $parentNode instanceof PropertyProperty
                 || $parentNode instanceof Return_
         )) {
