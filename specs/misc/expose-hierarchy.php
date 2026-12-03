@@ -25,26 +25,26 @@ return [
         spec: <<<'PHP'
             <?php
 
-            interface Stringeable {}
-            class PhpTokens implements Stringeable {}
+            interface StringableLike {}
+            class PhpTokens implements StringableLike {}
 
             ----
             <?php
 
             namespace Humbug;
 
-            interface Stringeable
+            interface StringableLike
             {
             }
-            \class_alias('Humbug\Stringeable', 'Stringeable', \false);
-            class PhpTokens implements \Humbug\Stringeable
+            \class_alias('Humbug\StringableLike', 'StringableLike', \false);
+            class PhpTokens implements \Humbug\StringableLike
             {
             }
             \class_alias('Humbug\PhpTokens', 'PhpTokens', \false);
 
             PHP,
         expectedRecordedClasses: [
-            ['Stringeable', 'Humbug\Stringeable'],
+            ['StringableLike', 'Humbug\StringableLike'],
             ['PhpTokens', 'Humbug\PhpTokens'],
         ],
     ),
@@ -53,26 +53,26 @@ return [
         spec: <<<'PHP'
             <?php
 
-            class PhpTokens implements Stringeable {}
-            interface Stringeable {}
+            class PhpTokens implements StringableLike {}
+            interface StringableLike {}
 
             ----
             <?php
 
             namespace Humbug;
             
-            class PhpTokens implements \Humbug\Stringeable
+            class PhpTokens implements \Humbug\StringableLike
             {
             }
             \class_alias('Humbug\PhpTokens', 'PhpTokens', \false);
-            interface Stringeable
+            interface StringableLike
             {
             }
-            \class_alias('Humbug\Stringeable', 'Stringeable', \false);
+            \class_alias('Humbug\StringableLike', 'StringableLike', \false);
 
             PHP,
         expectedRecordedClasses: [
-            ['Stringeable', 'Humbug\Stringeable'],
+            ['StringableLike', 'Humbug\StringableLike'],
             ['PhpTokens', 'Humbug\PhpTokens'],
         ],
     ),
@@ -92,18 +92,18 @@ return [
 
             namespace Humbug;
             
-            class PhpTokens implements \Humbug\Stringeable
+            class PhpTokens implements \Humbug\StringableLike
             {
             }
             \class_alias('Humbug\PhpTokens', 'PhpTokens', \false);
-            interface Stringeable
+            interface StringableLike
             {
             }
-            \class_alias('Humbug\Stringeable', 'Stringeable', \false);
+            \class_alias('Humbug\StringableLike', 'StringableLike', \false);
 
             PHP,
         expectedRecordedClasses: [
-            ['Stringeable', 'Humbug\Stringeable'],
+            ['StringableLike', 'Humbug\StringableLike'],
             ['PhpTokens', 'Humbug\PhpTokens'],
         ],
     ),

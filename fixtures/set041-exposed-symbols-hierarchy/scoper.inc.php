@@ -8,6 +8,6 @@ return [
         'Set041\Polyfill\PhpTokenLike',
     ],
     'exclude-classes' => [
-        'StringeableLike',
+        'StringableLike',
     ],
 ];

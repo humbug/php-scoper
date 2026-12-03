@@ -2,6 +2,6 @@
 
 namespace Set041\Polyfill;
 
-final class PhpTokenLike implements \StringeableLike
+final class PhpTokenLike implements \StringableLike
 {
 }

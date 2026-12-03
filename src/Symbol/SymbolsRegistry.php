@@ -56,7 +56,9 @@ final class SymbolsRegistry implements Countable
                 $original instanceof FullyQualified ? $original : new FullyQualified($original),
                 $alias instanceof FullyQualified ? $alias : new FullyQualified($alias),
                 array_map(
-                    static fn (string|FullyQualified $name) => $name instanceof FullyQualified ? $name : new FullyQualified($name),
+                    static fn (string|FullyQualified $name) => $name instanceof FullyQualified
+                        ? $name
+                        : new FullyQualified($name),
                     $dependencies ?? [],
                 ),
             );

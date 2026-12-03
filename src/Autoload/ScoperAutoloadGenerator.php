@@ -270,7 +270,9 @@ final class ScoperAutoloadGenerator
         }
 
         $indent = str_repeat(' ', 4);
-        $indentLine = static fn (string $line) => '' === $line ? $line : $indent.$line;
+        $indentLine = static fn (string $line) => '' === $line
+            ? $line
+            : $indent.$line;
 
         $statements = array_map(
             static function (string $statement) use ($indentLine): string {
