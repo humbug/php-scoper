@@ -388,15 +388,55 @@ if (!function_exists('str_contains')) { function str_contains() { return \Humbug
 
 ### Internal constants
 
-PHP-Scoper treats internal constants as [exposed constants](#exposing-constants):
+PHP-Scoper treats internal constants as [exposed constants](#exposing-constants),
+except for how their usages are written:
 
-- Their usages are not prefixed. Since an unqualified constant could refer to a
-  namespaced constant, PHP-Scoper makes them fully qualified, e.g. `PHP_EOL`
-  becomes `\PHP_EOL`.
+- Their usages are not prefixed. In a namespace, an unqualified usage, e.g.
+  `PHP_EOL`, is left as is, as for [internal functions](#internal-functions).
+  PHP first looks for the constant in the current namespace and falls back to
+  the global one, so leaving the usage untouched keeps the meaning it had
+  before scoping.
 - Their declarations are converted into `define()` statements that use their
   original name, so no alias is needed. For example, `const E_USER_DEPRECATED = 16384;`
   becomes `\define('E_USER_DEPRECATED', 16384);`, while
   `define('E_USER_DEPRECATED', 16384);` keeps its name.
+
+For example:
+
+```php
+<?php
+
+namespace Acme;
+
+const E_ALL = 1;
+
+echo PHP_EOL;   // The internal constant \PHP_EOL
+echo E_ALL;     // Acme\E_ALL, which takes precedence over the internal \E_ALL
+```
+
+becomes:
+
+```php
+<?php
+
+namespace Humbug\Acme;
+
+const E_ALL = 1;
+echo PHP_EOL;   // Still the internal constant \PHP_EOL
+echo E_ALL;     // Humbug\Acme\E_ALL
+```
+
+Code from the global namespace is different: PHP-Scoper moves it into the
+prefix namespace, so an unqualified `PHP_EOL` there becomes `\PHP_EOL`.
+Otherwise PHP would look for `Humbug\PHP_EOL` first.
+
+The constants listed in `exclude-constants` are handled in the same way.
+
+PHP evaluates a fully qualified internal constant such as `\PHP_EOL` when it
+compiles the file, but an unqualified one in a namespace only when the code
+runs. The difference is negligible for most code. If you want the usages fully
+qualified, run the `native_constant_invocation` rule of
+[PHP-CS-Fixer](https://github.com/PHP-CS-Fixer/PHP-CS-Fixer) on the scoped code.
 
 Unlike class and function names, constant names are case-sensitive: `PHP_EOL`
 is internal but `php_eol` is not.
@@ -687,8 +727,33 @@ namespace Humbug\Acme;
 \define('Acme\FOO', 'X');
 ```
 
+An unqualified usage of a constant listed in `expose-constants` is made fully
+qualified. With `'expose-constants' => ['FOO']`, `echo FOO;` in a namespace
+becomes `echo \FOO;`. Global constants exposed by `expose-global-constants`
+are the exception: their unqualified usages are left as is.
+
 Internal constants, including those listed in `exclude-constants`, are treated
-as exposed constants (see [Internal constants](#internal-constants)).
+as exposed constants (see [Internal constants](#internal-constants)), but their
+unqualified usages are always left as is, even when they are also listed in
+`expose-constants`. With `'expose-constants' => ['FOO', 'PHP_EOL']`:
+
+```php
+<?php
+
+namespace Acme;
+
+echo FOO, PHP_EOL;
+```
+
+becomes:
+
+```php
+<?php
+
+namespace Humbug\Acme;
+
+echo \FOO, PHP_EOL;
+```
 
 
 ### Symbols summary

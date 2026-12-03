@@ -379,21 +379,17 @@ final class NameStmtPrefixer extends NodeVisitorAbstract
         // See https://wiki.php.net/rfc/fallback-to-root-scope-deprecation
         //
         // HOWEVER. However. There is _very_ high chances that if a user
-        // explicitly register a constant to be exposed or that the constant
-        // is internal that it is the constant in question and not the one
-        // relative to the namespace.
+        // explicitly register a constant to be exposed that it is the
+        // constant in question and not the one relative to the namespace.
         // Indeed, it would otherwise mean that the user has for example Acme\FOO
         // and \FOO in the codebase AND decide to expose \FOO.
         // It is not only unlikely but sketchy, hence should not be an issue
         // in practice.
 
-        // We distinguish exposed from internal here as internal are a much safer
-        // bet.
+        // Internal constants are left as is, like internal functions. Check
+        // them first: they are also considered exposed.
         if ($this->enrichedReflector->isConstantInternal($resolvedNameString)) {
-            return new FullyQualified(
-                $resolvedNameString,
-                $resolvedName->getAttributes(),
-            );
+            return $resolvedName;
         }
 
         if ($this->enrichedReflector->isExposedConstant($resolvedNameString)) {

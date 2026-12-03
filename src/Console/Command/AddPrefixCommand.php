@@ -162,6 +162,7 @@ final class AddPrefixCommand implements Command, CommandAware
             $config,
             $phpVersion,
             $paths,
+            $cwd,
             $outputDir,
             self::getStopOnFailure($io),
         );

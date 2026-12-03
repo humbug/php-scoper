@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -36,7 +37,7 @@ return [
 
         namespace Humbug\Acme;
 
-        $x = \DIRECTORY_SEPARATOR;
+        $x = DIRECTORY_SEPARATOR;
         if (!defined('PATH_SEPARATOR')) {
             define('PATH_SEPARATOR', "\n");
         }
@@ -68,4 +69,109 @@ return [
         }
 
         PHP,
+
+    'Internal constants in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        if (true !== false && defined('PHP_VERSION')) {
+            trigger_error(PHP_VERSION, E_USER_WARNING);
+        }
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        if (true !== false && defined('PHP_VERSION')) {
+            trigger_error(PHP_VERSION, E_USER_WARNING);
+        }
+
+        PHP,
+
+    'Internal constants in the global namespace' => <<<'PHP'
+        <?php
+
+        if (true !== false && defined('PHP_VERSION')) {
+            trigger_error(PHP_VERSION, E_USER_WARNING);
+        }
+
+        ----
+        <?php
+
+        namespace Humbug;
+
+        if (\true !== \false && \defined('PHP_VERSION')) {
+            \trigger_error(\PHP_VERSION, \E_USER_WARNING);
+        }
+
+        PHP,
+
+    // An unqualified constant in a namespace refers to the namespaced constant
+    // when it exists, and otherwise falls back to the global one. Leaving it
+    // unqualified preserves this: making it fully qualified would make it
+    // refer to the internal constant instead.
+    'Namespaced constant with the same name as an internal constant' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        const E_ALL = 1;
+
+        echo E_ALL;
+        echo \E_ALL;
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        const E_ALL = 1;
+        echo E_ALL;
+        echo \E_ALL;
+
+        PHP,
+
+    'Internal constants in an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            echo PHP_EOL;
+            echo \PHP_EOL;
+
+            ----
+            <?php
+
+            namespace Acme;
+
+            echo PHP_EOL;
+            echo \PHP_EOL;
+
+            PHP,
+    ),
+
+    // Exposed constants are made fully qualified, but internal constants are
+    // left unqualified, even when they are also listed as exposed.
+    'Internal and exposed constants in a namespace' => SpecWithConfig::create(
+        exposeConstants: ['FOO', 'PHP_EOL'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            echo FOO, PHP_EOL;
+
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            echo \FOO, PHP_EOL;
+
+            PHP,
+    ),
 ];
