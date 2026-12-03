@@ -62,10 +62,10 @@ declared somewhere in your codebase.
 
 When [exposing a class], an alias is registered.
 
-The exposed classes are also registered to an autoloader in
-`vendor/scoper-autoload.php`. This way, an exposed class can be used before it
-is aliased, for example when it is the parent class or an interface of another
-exposed class.
+While `vendor/scoper-autoload.php` exposes the classes, it also registers them
+to an autoloader. This way, an exposed class can be used before it is aliased,
+for example when it is the parent class or an interface of another exposed
+class. The autoloader is unregistered once all the classes are exposed.
 
 #### Function aliases
 

@@ -6,4 +6,10 @@ require file_exists(__DIR__.'/vendor/scoper-autoload.php')
 
 $token = new PhpTokenLike();
 
-echo ($token instanceof StringableLike ? 'OK.' : 'KO.').PHP_EOL;
+// The autoloader registered to expose the classes must be unregistered.
+$hasClosureAutoloader = [] !== array_filter(
+    spl_autoload_functions(),
+    static fn ($autoloader) => $autoloader instanceof Closure,
+);
+
+echo ($token instanceof StringableLike && !$hasClosureAutoloader ? 'OK.' : 'KO.').PHP_EOL;

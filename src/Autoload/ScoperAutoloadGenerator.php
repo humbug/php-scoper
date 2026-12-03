@@ -51,24 +51,32 @@ final class ScoperAutoloadGenerator
         }
         PHP;
 
-    // The exposed classes are registered to an autoloader as an exposed class
-    // may be needed before it is exposed, e.g. when it is the parent or an
-    // interface of an exposed class exposed before it. Loading the prefixed
-    // class is enough, as its declaration is followed by its class alias.
+    // While the classes are exposed, an autoloader serves the exposed classes
+    // as an exposed class may be needed before it is exposed, e.g. when it is
+    // the parent or an interface of an exposed class exposed before it.
+    // Loading the prefixed class is enough, as its declaration is followed by
+    // its class alias. Once all the classes are exposed, it is no longer
+    // needed and is unregistered to not interfere with other autoloaders.
     private const EXPOSE_CLASSES_STATEMENT = <<<'PHP'
         (static function () {
             $exposedClasses = [
         %s
             ];
 
-            spl_autoload_register(static function ($class) use ($exposedClasses) {
+            $autoload = static function ($class) use ($exposedClasses) {
                 if (isset($exposedClasses[$class])) {
                     spl_autoload_call($exposedClasses[$class]);
                 }
-            });
+            };
 
-            foreach ($exposedClasses as $exposed => $prefixed) {
-                humbug_phpscoper_expose_class($exposed, $prefixed);
+            spl_autoload_register($autoload);
+
+            try {
+                foreach ($exposedClasses as $exposed => $prefixed) {
+                    humbug_phpscoper_expose_class($exposed, $prefixed);
+                }
+            } finally {
+                spl_autoload_unregister($autoload);
             }
         })();
         PHP;
