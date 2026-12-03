@@ -60,7 +60,7 @@ return [
             <?php
 
             namespace Humbug;
-            
+
             class PhpTokens implements \Humbug\StringableLike
             {
             }
@@ -91,20 +91,35 @@ return [
             <?php
 
             namespace Humbug;
-            
-            class PhpTokens implements \Humbug\StringableLike
+
+            class Frame extends \Humbug\Window
             {
             }
-            \class_alias('Humbug\PhpTokens', 'PhpTokens', \false);
-            interface StringableLike
+            \class_alias('Humbug\Frame', 'Frame', \false);
+            abstract class Window implements \Humbug\ObjectInterface
             {
             }
-            \class_alias('Humbug\StringableLike', 'StringableLike', \false);
+            \class_alias('Humbug\Window', 'Window', \false);
+            interface Component extends \Humbug\FrameInterface, \Humbug\ObjectInterface
+            {
+            }
+            \class_alias('Humbug\Component', 'Component', \false);
+            interface FrameInterface
+            {
+            }
+            \class_alias('Humbug\FrameInterface', 'FrameInterface', \false);
+            interface ObjectInterface
+            {
+            }
+            \class_alias('Humbug\ObjectInterface', 'ObjectInterface', \false);
 
             PHP,
         expectedRecordedClasses: [
-            ['StringableLike', 'Humbug\StringableLike'],
-            ['PhpTokens', 'Humbug\PhpTokens'],
+            ['Frame', 'Humbug\Frame'],
+            ['Window', 'Humbug\Window'],
+            ['Component', 'Humbug\Component'],
+            ['FrameInterface', 'Humbug\FrameInterface'],
+            ['ObjectInterface', 'Humbug\ObjectInterface'],
         ],
     ),
 ];

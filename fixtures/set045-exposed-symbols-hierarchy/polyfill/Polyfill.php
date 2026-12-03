@@ -1,6 +1,6 @@
 <?php
 
-namespace Set041\Polyfill;
+namespace Set045\Polyfill;
 
 final class PhpTokenLike implements \StringableLike
 {

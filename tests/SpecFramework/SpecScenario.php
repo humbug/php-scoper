@@ -112,8 +112,8 @@ final readonly class SpecScenario
 
         $actualRecordedExposedClasses = $symbolsRegistry->getRecordedClasses();
 
-        // The order matters for classes
-        $assert->assertSame(
+        self::assertSameRecordedSymbols(
+            $assert,
             $this->expectedRegisteredClasses,
             $actualRecordedExposedClasses,
             $specMessage,

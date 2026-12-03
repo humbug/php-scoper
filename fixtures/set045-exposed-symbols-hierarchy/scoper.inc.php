@@ -5,7 +5,7 @@ return [
         __DIR__.'/index.php',
     ],
     'expose-classes' => [
-        'Set041\Polyfill\PhpTokenLike',
+        'Set045\Polyfill\PhpTokenLike',
     ],
     'exclude-classes' => [
         'StringableLike',
