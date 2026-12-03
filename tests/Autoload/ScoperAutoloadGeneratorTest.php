@@ -382,7 +382,21 @@ class ScoperAutoloadGeneratorTest extends TestCase
                         }
                     }
                 }
-                humbug_phpscoper_expose_class('A\Foo', 'Humbug\A\Foo');
+                (static function () {
+                    $exposedClasses = [
+                        'A\Foo' => 'Humbug\A\Foo',
+                    ];
+
+                    spl_autoload_register(static function ($class) use ($exposedClasses) {
+                        if (isset($exposedClasses[$class])) {
+                            spl_autoload_call($exposedClasses[$class]);
+                        }
+                    });
+
+                    foreach ($exposedClasses as $exposed => $prefixed) {
+                        humbug_phpscoper_expose_class($exposed, $prefixed);
+                    }
+                })();
 
                 return $loader;
 
@@ -429,8 +443,22 @@ class ScoperAutoloadGeneratorTest extends TestCase
                         }
                     }
                 }
-                humbug_phpscoper_expose_class('Foo', 'Humbug\Foo');
-                humbug_phpscoper_expose_class('Bar', 'Humbug\Bar');
+                (static function () {
+                    $exposedClasses = [
+                        'Foo' => 'Humbug\Foo',
+                        'Bar' => 'Humbug\Bar',
+                    ];
+
+                    spl_autoload_register(static function ($class) use ($exposedClasses) {
+                        if (isset($exposedClasses[$class])) {
+                            spl_autoload_call($exposedClasses[$class]);
+                        }
+                    });
+
+                    foreach ($exposedClasses as $exposed => $prefixed) {
+                        humbug_phpscoper_expose_class($exposed, $prefixed);
+                    }
+                })();
 
                 return $loader;
 
@@ -486,7 +514,21 @@ class ScoperAutoloadGeneratorTest extends TestCase
                             }
                         }
                     }
-                    humbug_phpscoper_expose_class('A\Foo', 'Humbug\A\Foo');
+                    (static function () {
+                        $exposedClasses = [
+                            'A\Foo' => 'Humbug\A\Foo',
+                        ];
+
+                        spl_autoload_register(static function ($class) use ($exposedClasses) {
+                            if (isset($exposedClasses[$class])) {
+                                spl_autoload_call($exposedClasses[$class]);
+                            }
+                        });
+
+                        foreach ($exposedClasses as $exposed => $prefixed) {
+                            humbug_phpscoper_expose_class($exposed, $prefixed);
+                        }
+                    })();
                 }
 
                 // Function aliases. For more information see:

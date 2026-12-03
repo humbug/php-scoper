@@ -1,0 +1,9 @@
+{
+    "bin": "index.php",
+    "autoload": {
+        "psr-4": {
+            "Set044\\": "src/"
+        },
+        "classmap": ["stubs"]
+    }
+}
