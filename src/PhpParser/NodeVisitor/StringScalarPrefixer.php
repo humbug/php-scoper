@@ -248,8 +248,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
         $isConstantNode = self::isConstantNode($string);
 
         if ($isConstantNode) {
-            return $this->enrichedReflector->isExposedConstant($normalizedValue)
-                || $this->isExcludedSymbol($normalizedValue)
+            return $this->enrichedReflector->isExposedConstant($normalizedValue) || $this->isExcludedSymbol($normalizedValue)
                 ? $string
                 : $this->createPrefixedString($string);
         }
