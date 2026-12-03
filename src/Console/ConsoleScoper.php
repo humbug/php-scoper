@@ -27,10 +27,8 @@ use PhpParser\PhpVersion;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Filesystem\Path;
 use Throwable;
-use Webmozart\Assert\Assert;
 use function array_keys;
 use function array_map;
-use function array_unique;
 use function array_values;
 use function count;
 use function dirname;
@@ -57,6 +55,7 @@ final readonly class ConsoleScoper
 
     /**
      * @param list<non-empty-string> $paths
+     * @param non-empty-string       $workingDirectory
      * @param non-empty-string       $outputDir
      */
     public function scope(
@@ -64,6 +63,7 @@ final readonly class ConsoleScoper
         Configuration $config,
         ?PhpVersion $phpVersion,
         array $paths,
+        string $workingDirectory,
         string $outputDir,
         bool $stopOnFailure,
     ): void {
@@ -81,6 +81,7 @@ final readonly class ConsoleScoper
             $this->doScope(
                 $config,
                 $phpVersion,
+                $workingDirectory,
                 $outputDir,
                 $stopOnFailure,
                 $logger,
@@ -96,9 +97,13 @@ final readonly class ConsoleScoper
         $logger->outputScopingEnd();
     }
 
+    /**
+     * @param non-empty-string $workingDirectory
+     */
     private function doScope(
         Configuration $config,
         ?PhpVersion $phpVersion,
+        string $workingDirectory,
         string $outputDir,
         bool $stopOnFailure,
         ScoperLogger $logger,
@@ -106,7 +111,7 @@ final readonly class ConsoleScoper
         // Creates output directory if does not already exist
         $this->fileSystem->mkdir($outputDir);
 
-        [$files, $excludedFilesWithContents] = self::getFiles($config, $outputDir);
+        [$files, $excludedFilesWithContents] = self::getFiles($config, $workingDirectory, $outputDir);
 
         $symbolsRegistry = new SymbolsRegistry();
 
@@ -246,19 +251,31 @@ final readonly class ConsoleScoper
     }
 
     /**
+     * @param non-empty-string $workingDirectory
+     *
      * @return array{list<File>, list<File>}
      */
-    private static function getFiles(Configuration $config, string $outputDir): array
-    {
+    private static function getFiles(
+        Configuration $config,
+        string $workingDirectory,
+        string $outputDir,
+    ): array {
         $filesWithContent = $config->getFilesWithContents();
         $excludedFilesWithContents = $config->getExcludedFilesWithContents();
 
-        $commonDirectoryPath = self::getCommonDirectoryPath($config);
+        $baseDirectory = InputBaseDirectory::find(
+            $config->getPath(),
+            $workingDirectory,
+            [
+                ...array_keys($filesWithContent),
+                ...array_keys($excludedFilesWithContents),
+            ],
+        );
 
         $mapFiles = static fn (array $inputFileTuple) => new File(
             Path::normalize($inputFileTuple[0]),
             $inputFileTuple[1],
-            $outputDir.str_replace($commonDirectoryPath, '', Path::normalize($inputFileTuple[0])),
+            $outputDir.str_replace($baseDirectory, '', Path::normalize($inputFileTuple[0])),
         );
 
         return [
@@ -275,33 +292,6 @@ final readonly class ConsoleScoper
                 ),
             ),
         ];
-    }
-
-    private static function getCommonDirectoryPath(Configuration $config): string
-    {
-        $configPath = $config->getPath();
-        $filesWithContent = $config->getFilesWithContents();
-        $excludedFilesWithContents = $config->getExcludedFilesWithContents();
-
-        $directoryPaths = [
-            ...array_map(
-                Path::getDirectory(...),
-                array_keys($filesWithContent),
-            ),
-            ...array_map(
-                Path::getDirectory(...),
-                array_keys($excludedFilesWithContents),
-            ),
-        ];
-
-        if (null !== $configPath) {
-            $directoryPaths[] = $configPath;
-        }
-
-        $commonPath = Path::getLongestCommonBasePath(...array_unique($directoryPaths));
-        Assert::notNull($commonPath, 'Expected to find a common path.');
-
-        return $commonPath;
     }
 
     /**
