@@ -35,7 +35,7 @@ final class SymbolsRegistry implements Countable
     private array $recordedClasses = [];
 
     /**
-     * @param array<array{string|FullyQualified, string|FullyQualified}> $functions
+     * @param array<array{string|FullyQualified, string|FullyQualified}>                               $functions
      * @param array<array{string|FullyQualified, string|FullyQualified, array<string|FullyQualified>}> $classes
      */
     public static function create(
@@ -125,8 +125,7 @@ final class SymbolsRegistry implements Countable
         FullyQualified $original,
         FullyQualified $alias,
         array $dependencies = [],
-    ): void
-    {
+    ): void {
         $this->recordedClasses[(string) $original] = [(string) $original, (string) $alias, $dependencies];
     }
 

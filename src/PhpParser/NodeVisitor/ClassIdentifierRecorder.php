@@ -26,8 +26,6 @@ use PhpParser\Node\Name\FullyQualified;
 use PhpParser\Node\Stmt\Class_;
 use PhpParser\Node\Stmt\Interface_;
 use PhpParser\NodeVisitorAbstract;
-use function array_filter;
-use function array_merge;
 
 /**
  * Records the classes that need to be aliased.
@@ -84,7 +82,7 @@ final class ClassIdentifierRecorder extends NodeVisitorAbstract
      */
     private static function getDependencies(Class_|Interface_ $node): array
     {
-        return match(true) {
+        return match (true) {
             $node instanceof Class_ => self::getClassDependencies($node),
             $node instanceof Interface_ => $node->extends,
         };

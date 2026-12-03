@@ -27,10 +27,10 @@ use PHPUnit\Framework\TestCase;
 final class SymbolsRegistryTest extends TestCase
 {
     /**
-     * @param array<array{FullyQualified, FullyQualified}> $functions
+     * @param array<array{FullyQualified, FullyQualified}>                   $functions
      * @param array<array{FullyQualified, FullyQualified, FullyQualified[]}> $classes
-     * @param list<array{FullyQualified, FullyQualified}>  $expectedRecordedFunctions
-     * @param list<array{FullyQualified, FullyQualified}>  $expectedRecordedClasses
+     * @param list<array{FullyQualified, FullyQualified}>                    $expectedRecordedFunctions
+     * @param list<array{FullyQualified, FullyQualified}>                    $expectedRecordedClasses
      */
     #[DataProvider('provideRecords')]
     public function test_it_records_functions_and_classes(
@@ -51,7 +51,7 @@ final class SymbolsRegistryTest extends TestCase
     }
 
     /**
-     * @param array<array{FullyQualified, FullyQualified}> $functions
+     * @param array<array{FullyQualified, FullyQualified}>                   $functions
      * @param array<array{FullyQualified, FullyQualified, FullyQualified[]}> $classes
      */
     #[DataProvider('provideRecords')]
