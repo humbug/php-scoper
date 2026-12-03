@@ -219,6 +219,76 @@ return [
             PHP,
     ),
 
+    'excluded namespace name with several segments sharing a prefix with other namespaces' => SpecWithConfig::create(
+        excludeNamespaces: ['Symfony\Component'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Symfony\Component {
+                class Ya_1 {}
+            }
+
+            namespace Symfony\Component\Yaml {
+                class Ya_1 {}
+            }
+
+            namespace Symfony\ComponentSomething {
+                class Ya_1 {}
+            }
+
+            namespace Symfony\ComponentSomething\Yaml {
+                class Ya_1 {}
+            }
+
+            namespace {
+                new \Symfony\Component\Ya_1();
+                new \Symfony\Component\Yaml\Ya_1();
+                new \Symfony\ComponentSomething\Ya_1();
+                new \Symfony\ComponentSomething\Yaml\Ya_1();
+
+                $x = 'Symfony\Component\Ya_1';
+                $x = 'Symfony\Component\Yaml\Ya_1';
+                $x = 'Symfony\ComponentSomething\Ya_1';
+                $x = 'Symfony\ComponentSomething\Yaml\Ya_1';
+            }
+
+            ----
+            <?php
+
+            namespace Symfony\Component;
+
+            class Ya_1
+            {
+            }
+            namespace Symfony\Component\Yaml;
+
+            class Ya_1
+            {
+            }
+            namespace Humbug\Symfony\ComponentSomething;
+
+            class Ya_1
+            {
+            }
+            namespace Humbug\Symfony\ComponentSomething\Yaml;
+
+            class Ya_1
+            {
+            }
+            namespace Humbug;
+
+            new \Symfony\Component\Ya_1();
+            new \Symfony\Component\Yaml\Ya_1();
+            new \Humbug\Symfony\ComponentSomething\Ya_1();
+            new \Humbug\Symfony\ComponentSomething\Yaml\Ya_1();
+            $x = 'Symfony\Component\Ya_1';
+            $x = 'Symfony\Component\Yaml\Ya_1';
+            $x = 'Humbug\Symfony\ComponentSomething\Ya_1';
+            $x = 'Humbug\Symfony\ComponentSomething\Yaml\Ya_1';
+
+            PHP,
+    ),
+
     'excluded namespace name sharing a prefix with other namespaces' => SpecWithConfig::create(
         excludeNamespaces: ['WP'],
         spec: <<<'PHP'
