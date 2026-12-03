@@ -131,6 +131,48 @@ class NamespaceRegistryTest extends TestCase
             true,
         ];
 
+        yield 'namespace matches name' => [
+            ['Acme'],
+            [],
+            'Acme',
+            true,
+        ];
+
+        yield 'sub-namespace matches name' => [
+            ['Acme'],
+            [],
+            'Acme\Foo',
+            true,
+        ];
+
+        yield 'namespace starting with the name does not match name' => [
+            ['Acme'],
+            [],
+            'AcmeCorp',
+            false,
+        ];
+
+        yield 'namespace containing the name does not match name' => [
+            ['Acme'],
+            [],
+            'Foo\Acme',
+            false,
+        ];
+
+        yield 'PSR-4 prefix matches name' => [
+            ['Acme'],
+            [],
+            'Acme\\',
+            true,
+        ];
+
+        yield 'PSR-4 prefix starting with the name does not match name' => [
+            ['Acme'],
+            [],
+            'AcmeCorp\\',
+            false,
+        ];
+
         // We are not interested in much more tests here as the targeted code is
         // mostly ::covered by test_it_can_tell_if_a_symbol_belongs_to_a_registered_namespace()
     }
@@ -303,6 +345,24 @@ class NamespaceRegistryTest extends TestCase
             ['PHPUnit\Framework\TestCase'],
             'PHPUNIT\FRAMEWORK\TESTCASE\TEST\TestCase',
             true,
+        ];
+
+        yield 'two level namespace name; symbol belonging to a namespace starting with the name' => [
+            ['PHPUnit\Framework'],
+            'PHPUnit\FrameworkBundle\TestCase',
+            false,
+        ];
+
+        yield 'two level namespace name; symbol belonging to a sub-namespace of a namespace starting with the name' => [
+            ['PHPUnit\Framework'],
+            'PHPUnit\FrameworkBundle\Test\TestCase',
+            false,
+        ];
+
+        yield 'two level namespace name; symbol belonging to a namespace containing the name' => [
+            ['PHPUnit\Framework'],
+            'Humbug\PHPUnit\Framework\TestCase',
+            false,
         ];
 
         // Misc
