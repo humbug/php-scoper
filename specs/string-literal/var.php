@@ -50,6 +50,129 @@ return [
 
         PHP,
 
+    'FQCN string argument referencing a namespaced internal class' => <<<'PHP'
+        <?php
+
+        $x = 'Random\\Randomizer';
+        $x = '\\Random\\Randomizer';
+        $x = 'PDO\\Mysql';
+        $x = '\\PDO\\Mysql';
+        $x = 'Filter\\FilterFailedException';
+
+        ----
+        <?php
+
+        namespace Humbug;
+
+        $x = 'Random\Randomizer';
+        $x = '\Random\Randomizer';
+        $x = 'PDO\Mysql';
+        $x = '\PDO\Mysql';
+        $x = 'Filter\FilterFailedException';
+
+        PHP,
+
+    'String referencing a namespaced internal function or constant' => <<<'PHP'
+        <?php
+
+        $x = 'Dom\\import_simplexml';
+        $x = '\\Dom\\import_simplexml';
+        $x = 'DOM\\IMPORT_SIMPLEXML';
+        $x = 'Dom\\HTML_NO_DEFAULT_NS';
+        $x = '\\Dom\\HTML_NO_DEFAULT_NS';
+        $x = 'DOM\\HTML_NO_DEFAULT_NS';
+        $x = 'Dom\\html_no_default_ns';
+
+        ----
+        <?php
+
+        namespace Humbug;
+
+        $x = 'Dom\import_simplexml';
+        $x = '\Dom\import_simplexml';
+        $x = 'DOM\IMPORT_SIMPLEXML';
+        $x = 'Dom\HTML_NO_DEFAULT_NS';
+        $x = '\Dom\HTML_NO_DEFAULT_NS';
+        $x = 'DOM\HTML_NO_DEFAULT_NS';
+        $x = 'Humbug\Dom\html_no_default_ns';
+
+        PHP,
+
+    'String referencing a member of a namespaced internal class' => <<<'PHP'
+        <?php
+
+        $x = 'Random\\IntervalBoundary::ClosedOpen';
+        $x = '\\Random\\IntervalBoundary::ClosedOpen';
+        $x = 'PDO\\Mysql::ATTR_COMPRESS';
+        $x = 'Random\\Randomizer::getInt';
+        $x = 'random\\randomizer::getInt';
+
+        $x = 'Acme\\Foo::BAR';
+
+        ----
+        <?php
+
+        namespace Humbug;
+
+        $x = 'Random\IntervalBoundary::ClosedOpen';
+        $x = '\Random\IntervalBoundary::ClosedOpen';
+        $x = 'PDO\Mysql::ATTR_COMPRESS';
+        $x = 'Random\Randomizer::getInt';
+        $x = 'random\randomizer::getInt';
+        $x = 'Humbug\Acme\Foo::BAR';
+
+        PHP,
+
+    'String referencing an unknown symbol in a namespace of internal symbols' => <<<'PHP'
+        <?php
+
+        $x = 'Random\\NotAnInternalClass';
+        $x = 'PDO\\NotAnInternalClass';
+        $x = 'Dom\\not_an_internal_function';
+        $x = 'Random\\NotAnInternalClass::FOO';
+
+        ----
+        <?php
+
+        namespace Humbug;
+
+        $x = 'Humbug\Random\NotAnInternalClass';
+        $x = 'Humbug\PDO\NotAnInternalClass';
+        $x = 'Humbug\Dom\not_an_internal_function';
+        $x = 'Humbug\Random\NotAnInternalClass::FOO';
+
+        PHP,
+
+    'String referencing an excluded class, function or constant' => SpecWithConfig::create(
+        excludeClasses: ['Acme\ExcludedClass', '/^Acme\\\Regex\\\.*$/'],
+        excludeFunctions: ['Acme\excluded_function'],
+        excludeConstants: ['Acme\EXCLUDED_CONSTANT'],
+        spec: <<<'PHP'
+            <?php
+
+            $x = 'Acme\\ExcludedClass';
+            $x = 'Acme\\Regex\\Bar';
+            $x = 'Acme\\excluded_function';
+            $x = 'Acme\\EXCLUDED_CONSTANT';
+            $x = 'Acme\\ExcludedClass::BAR';
+
+            $x = 'Acme\\Bar';
+
+            ----
+            <?php
+
+            namespace Humbug;
+
+            $x = 'Acme\ExcludedClass';
+            $x = 'Acme\Regex\Bar';
+            $x = 'Acme\excluded_function';
+            $x = 'Acme\EXCLUDED_CONSTANT';
+            $x = 'Acme\ExcludedClass::BAR';
+            $x = 'Humbug\Acme\Bar';
+
+            PHP,
+    ),
+
     'Invalid FQCN strings' => <<<'PHP'
         <?php
 
@@ -111,7 +234,7 @@ return [
             $x = 'Symfony\Component\Yaml\Ya_1';
             $x = '\Symfony\Component\Yaml\Ya_1';
             $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
-            $x = '\Humbug\Symfony\Component\Yaml\Ya_1';
+            $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
 
             PHP,
     ),

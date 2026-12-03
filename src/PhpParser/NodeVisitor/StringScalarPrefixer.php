@@ -43,6 +43,7 @@ use function implode;
 use function in_array;
 use function ltrim;
 use function preg_match as native_preg_match;
+use function str_contains;
 use function strtolower;
 
 /**
@@ -182,9 +183,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
 
         // If belongs to the global namespace then we cannot differentiate the
         // value from a symbol and a regular string hence we leave it alone
-        return $this->belongsToTheGlobalNamespace($string)
-            ? $string
-            : $this->createPrefixedString($string);
+        return $this->createPrefixedStringIfDoesNotBelongToGlobalNamespace($string);
     }
 
     private function prefixStringArg(String_ $string, Arg $parentNode, string $normalizedValue): String_
@@ -249,7 +248,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
         $isConstantNode = self::isConstantNode($string);
 
         if ($isConstantNode) {
-            return $this->enrichedReflector->isExposedConstant($normalizedValue)
+            return $this->enrichedReflector->isExposedConstant($normalizedValue) || $this->isExcludedSymbol($normalizedValue)
                 ? $string
                 : $this->createPrefixedString($string);
         }
@@ -274,8 +273,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
             return $string;
         }
 
-        return $this->enrichedReflector->isClassExcluded($normalizedValue)
-            || $this->enrichedReflector->isFunctionExcluded($normalizedValue)
+        return $this->isExcludedSymbol($normalizedValue)
             ? $string
             : $this->createPrefixedString($string);
     }
@@ -379,9 +377,32 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
     private function createPrefixedStringIfDoesNotBelongToGlobalNamespace(String_ $string): String_
     {
         // If belongs to the global namespace then we cannot differentiate the value from a symbol and a regular string
-        return $this->belongsToTheGlobalNamespace($string)
+        if ($this->belongsToTheGlobalNamespace($string)) {
+            return $string;
+        }
+
+        return $this->isExcludedSymbol(ltrim($string->value, '\\'))
             ? $string
             : $this->createPrefixedString($string);
+    }
+
+    /**
+     * For a "Class::member" string, only the class part is checked.
+     *
+     * Do not treat unknown symbols of a namespace of internal symbols as
+     * excluded: see docs/limitations.md#string-values.
+     */
+    private function isExcludedSymbol(string $normalizedValue): bool
+    {
+        if (str_contains($normalizedValue, '::')) {
+            [$className] = explode('::', $normalizedValue, 2);
+
+            return $this->enrichedReflector->isClassExcluded($className);
+        }
+
+        return $this->enrichedReflector->isClassExcluded($normalizedValue)
+            || $this->enrichedReflector->isFunctionExcluded($normalizedValue)
+            || $this->enrichedReflector->isConstantInternal($normalizedValue);
     }
 
     private function belongsToTheGlobalNamespace(String_ $string): bool

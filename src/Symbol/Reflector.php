@@ -32,6 +32,10 @@ final readonly class Reflector
         'MongoInsertBatch',
         'MongoDeleteBatch',
 
+        // PHP 8.4
+        // TODO: to report
+        'Dom\DOMException',
+
         // PHP 8.6
         // TODO: to report
         'Io\IoException',
@@ -73,6 +77,21 @@ final readonly class Reflector
         'Uri\WhatWg\UrlBuilder',
         'Uri\WhatWg\UrlHostType',
         'Uri\WhatWg\UrlPercentEncodingMode',
+
+        // ext-krb5
+        // TODO: to report
+        'GSSAPIChannelBinding',
+        'GSSAPIContext',
+        'KADM5',
+        'KADM5Policy',
+        'KADM5Principal',
+        'KADM5TLData',
+        'KRB5CCache',
+        'KRB5NegotiateAuth',
+
+        // ext-turbocov
+        // TODO: to report
+        'turbocov\CannotCollectException',
     ];
 
     private const MISSING_FUNCTIONS = [
@@ -305,6 +324,23 @@ final readonly class Reflector
         'stream_last_errors',
         'stream_socket_get_crypto_status',
         'Uri\WhatWg\url_percent_encode',
+
+        // ext-php_debugger
+        // TODO: to report
+        'php_debugger_break',
+        'php_debugger_connect_to_client',
+        'php_debugger_info',
+        'php_debugger_is_debugger_active',
+        'php_debugger_notify',
+
+        // ext-turbocov
+        // TODO: to report
+        'turbocov\ensure_can_collect',
+        'turbocov\get_debug_info',
+        'turbocov\get_executable_lines',
+        'turbocov\get_status',
+        'turbocov\start',
+        'turbocov\stop',
     ];
 
     /**
@@ -332,6 +368,12 @@ final readonly class Reflector
         'ps_LINEJOIN_MITER',
         'ps_LINEJOIN_ROUND',
         'ps_LINEJOIN_BEVEL',
+
+        // ext-sockets, since PHP 7.2 but only defined if the libc declares them,
+        // which glibc does since PHP 8.4: https://github.com/php/php-src/pull/14651
+        // TODO: to report
+        'AI_CANONIDN',
+        'AI_IDN',
 
         // PHP 8.4
         // TODO: to report
@@ -430,6 +472,23 @@ final readonly class Reflector
         'STREAM_CRYPTO_STATUS_WANT_READ',
         'STREAM_CRYPTO_STATUS_WANT_WRITE',
         'TCP_USER_TIMEOUT',
+
+        // ext-krb5
+        // TODO: to report
+        'GSS_C_ACCEPT',
+        'GSS_C_ANON_FLAG',
+        'GSS_C_BOTH',
+        'GSS_C_CONF_FLAG',
+        'GSS_C_DELEG_FLAG',
+        'GSS_C_INITIATE',
+        'GSS_C_INTEG_FLAG',
+        'GSS_C_MUTUAL_FLAG',
+        'GSS_C_NO_NAME',
+        'GSS_C_PROT_READY_FLAG',
+        'GSS_C_REPLAY_FLAG',
+        'GSS_C_SEQUENCE_FLAG',
+        'GSS_C_TRANS_FLAG',
+        'KRB5_TL_DB_ARGS',
     ];
 
     public static function createWithPhpStormStubs(): self
