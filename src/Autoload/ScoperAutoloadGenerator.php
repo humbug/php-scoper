@@ -376,14 +376,20 @@ final class ScoperAutoloadGenerator
         string $functionName,
         string $prefixed,
     ): string {
+        // TODO: remove __autoload once we remove support for PHP7.
+        [$parameters, $arguments] = '__autoload' === $functionName
+            ? ['$className', '$className']
+            : ['...$args', '...$args'];
+
         return sprintf(
             <<<'PHP'
-                if (!function_exists('%s')) { function %s(%s) { return \%s(...func_get_args()); } }
+                if (!function_exists('%s')) { function %s(%s) { return \%s(%s); } }
                 PHP,
             $exposed,
             $functionName,
-            '__autoload' === $functionName ? '$className' : '',
+            $parameters,
             $prefixed,
+            $arguments,
         );
     }
 
