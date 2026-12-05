@@ -382,7 +382,12 @@ therefore also declares `str_contains` in `vendor/scoper-autoload.php`, as it
 does for [exposed functions](#exposing-functions):
 
 ```php
-if (!function_exists('str_contains')) { function str_contains() { return \Humbug\str_contains(...func_get_args()); } }
+// reformatted for better readability
+if (!function_exists('str_contains')) {
+    function str_contains(...$args) {
+        return \Humbug\str_contains(...$args);
+    }
+}
 ```
 
 
@@ -498,7 +503,12 @@ and `vendor/scoper-autoload.php` declares `trigger_deprecation` so that the
 usages keep working:
 
 ```php
-if (!function_exists('trigger_deprecation')) { function trigger_deprecation() { return \Humbug\trigger_deprecation(...func_get_args()); } }
+// reformatted for better readability
+if (!function_exists('trigger_deprecation')) {
+    function trigger_deprecation(...$args) {
+        return \Humbug\trigger_deprecation(...$args);
+    }
+}
 ```
 
 `exclude-namespaces` leaves both the usages and the declarations of the symbols
@@ -690,8 +700,8 @@ The following function, which serves as an alias, is then declared in the
 $loader = require_once __DIR__.'/autoload.php';
 
 if (!function_exists('dd')) {
-    function dd() {
-        return \PhpScoperPrefix\dd(...func_get_args());
+    function dd(...$args) {
+        return \PhpScoperPrefix\dd(...$args);
     }
 }
 

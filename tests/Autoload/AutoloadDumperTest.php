@@ -196,8 +196,8 @@ final class AutoloadDumperTest extends TestCase
 
                 // Function aliases. For more information see:
                 // https://github.com/humbug/php-scoper/blob/main/docs/further-reading.md#function-aliases
-                if (!function_exists('bar')) { function bar() { return \Humbug\bar(...func_get_args()); } }
-                if (!function_exists('foo')) { function foo() { return \Humbug\foo(...func_get_args()); } }
+                if (!function_exists('bar')) { function bar(...$args) { return \Humbug\bar(...$args); } }
+                if (!function_exists('foo')) { function foo(...$args) { return \Humbug\foo(...$args); } }
 
                 return $loader;
 
@@ -295,8 +295,8 @@ final class AutoloadDumperTest extends TestCase
 
                 // Function aliases. For more information see:
                 // https://github.com/humbug/php-scoper/blob/main/docs/further-reading.md#function-aliases
-                if (!function_exists('bar')) { function bar() { return \Humbug\bar(...func_get_args()); } }
-                if (!function_exists('foo')) { function foo() { return \Humbug\foo(...func_get_args()); } }
+                if (!function_exists('bar')) { function bar(...$args) { return \Humbug\bar(...$args); } }
+                if (!function_exists('foo')) { function foo(...$args) { return \Humbug\foo(...$args); } }
 
                 return $loader;
 
@@ -395,12 +395,12 @@ final class AutoloadDumperTest extends TestCase
                 // Function aliases. For more information see:
                 // https://github.com/humbug/php-scoper/blob/main/docs/further-reading.md#function-aliases
                 namespace Acme {
-                    if (!function_exists('Acme\bar')) { function bar() { return \Humbug\Acme\bar(...func_get_args()); } }
-                    if (!function_exists('Acme\foo')) { function foo() { return \Humbug\Acme\foo(...func_get_args()); } }
+                    if (!function_exists('Acme\bar')) { function bar(...$args) { return \Humbug\Acme\bar(...$args); } }
+                    if (!function_exists('Acme\foo')) { function foo(...$args) { return \Humbug\Acme\foo(...$args); } }
                 }
 
                 namespace Emca {
-                    if (!function_exists('Emca\baz')) { function baz() { return \Humbug\Emca\baz(...func_get_args()); } }
+                    if (!function_exists('Emca\baz')) { function baz(...$args) { return \Humbug\Emca\baz(...$args); } }
                 }
 
                 namespace {
