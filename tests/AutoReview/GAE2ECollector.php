@@ -16,6 +16,7 @@ namespace Humbug\PhpScoper\AutoReview;
 
 use Humbug\PhpScoper\NotInstantiable;
 use Symfony\Component\Yaml\Yaml;
+use function array_merge;
 use function sort;
 use const SORT_STRING;
 
@@ -24,6 +25,11 @@ final class GAE2ECollector
     use NotInstantiable;
 
     private const GA_FILE = __DIR__.'/../../.github/workflows/e2e-tests.yaml';
+
+    private const E2E_JOBS = [
+        'e2e-tests-fast',
+        'e2e-tests-slow',
+    ];
 
     /**
      * @return list<string>
@@ -44,8 +50,14 @@ final class GAE2ECollector
     {
         $parsedYaml = Yaml::parseFile(self::GA_FILE);
 
-        /** @var string[] $names */
-        $names = $parsedYaml['jobs']['e2e-tests']['strategy']['matrix']['e2e'];
+        $names = [];
+
+        foreach (self::E2E_JOBS as $job) {
+            /** @var string[] $jobNames */
+            $jobNames = $parsedYaml['jobs'][$job]['strategy']['matrix']['e2e'];
+
+            $names = array_merge($names, $jobNames);
+        }
 
         sort($names, SORT_STRING);
 
