@@ -219,6 +219,25 @@ return [
             PHP,
     ),
 
+    'Grouped constants declaration in the global namespace with the global constants exposed' => SpecWithConfig::create(
+        exposeGlobalConstants: true,
+        spec: <<<'PHP'
+            <?php
+
+            const X = 'x', Y = '';
+            ----
+            <?php
+
+            namespace Humbug;
+
+            if (\true) {
+                \define('X', 'x');
+                \define('Y', '');
+            }
+
+            PHP,
+    ),
+
     'Constants declaration in a namespace' => <<<'PHP'
         <?php
 
