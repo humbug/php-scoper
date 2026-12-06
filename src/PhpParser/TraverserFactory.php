@@ -42,7 +42,7 @@ class TraverserFactory
     ) {
     }
 
-    public function create(PhpScoper $scoper, ?string $filePath = null): NodeTraverserInterface
+    public function create(PhpScoper $scoper, string $filePath): NodeTraverserInterface
     {
         return self::createTraverser(
             self::createNodeVisitors(
@@ -81,7 +81,7 @@ class TraverserFactory
         PhpScoper $scoper,
         SymbolsRegistry $symbolsRegistry,
         LoggerInterface $logger,
-        ?string $filePath,
+        string $filePath,
     ): array {
         $namespaceStatements = new NamespaceStmtCollection();
         $useStatements = new UseStmtCollection();

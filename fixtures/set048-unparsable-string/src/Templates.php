@@ -21,6 +21,16 @@ final class Templates
             PHP;
     }
 
+    public static function nested(): string
+    {
+        // The broken eval() call is in the PHP code of a nowdoc.
+        return <<<'PHP'
+            <?php
+
+            eval('?><?php new \Acme\Greeter(');
+            PHP;
+    }
+
     public static function evaluate(): void
     {
         eval('?><?php new \Acme\Greeter();');

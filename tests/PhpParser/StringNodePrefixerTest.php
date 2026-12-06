@@ -143,35 +143,56 @@ final class StringNodePrefixerTest extends TestCase
                 PHP,
             'expectedRecords' => [],
         ];
-    }
 
-    public function test_it_gives_only_the_line_when_the_file_is_unknown(): void
-    {
-        $logger = new RecordingLogger();
-
-        self::createScoper($logger)->scopePhp(
-            <<<'PHP'
+        yield 'nowdoc nested in a nowdoc, with PHP code that cannot be parsed' => [
+            'code' => <<<'PHP'
                 <?php
 
+                namespace Acme;
+
                 $code = <<<'CODE'
+                <?php
+
+                $inner = <<<'INNER'
                 <?php new \Foo\Bar(
+                INNER;
                 CODE;
                 PHP,
-        );
-
-        self::assertSame(
-            [
+            'expectedRecords' => [
                 [
                     LogLevel::WARNING,
-                    'The PHP code of the nowdoc (line 3) could not be parsed and is left unscoped: Syntax error, unexpected EOF.',
+                    'The PHP code of the nowdoc (src/Foo.php(5) : nowdoc code:3) could not be parsed and is left unscoped: Syntax error, unexpected EOF.',
                     [
-                        'file' => null,
+                        'file' => 'src/Foo.php(5) : nowdoc code',
                         'line' => 3,
                     ],
                 ],
             ],
-            $logger->records,
-        );
+        ];
+
+        yield 'eval() call nested in a nowdoc, with PHP code that cannot be parsed' => [
+            'code' => <<<'PHP'
+                <?php
+
+                namespace Acme;
+
+                $code = <<<'CODE'
+                <?php
+
+                eval('?><?php new \Foo\Bar(');
+                CODE;
+                PHP,
+            'expectedRecords' => [
+                [
+                    LogLevel::WARNING,
+                    'The PHP code of the eval() call (src/Foo.php(5) : nowdoc code:3) could not be parsed and is left unscoped: Syntax error, unexpected EOF.',
+                    [
+                        'file' => 'src/Foo.php(5) : nowdoc code',
+                        'line' => 3,
+                    ],
+                ],
+            ],
+        ];
     }
 
     private static function createScoper(RecordingLogger $logger): PhpScoper

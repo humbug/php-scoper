@@ -55,7 +55,7 @@ final readonly class PhpScoper implements Scoper
         }
     }
 
-    public function scopePhp(string $php, ?string $filePath = null): string
+    public function scopePhp(string $php, string $filePath): string
     {
         $statements = $this->parser->parse($php);
         $oldTokens = $this->parser->getTokens();
