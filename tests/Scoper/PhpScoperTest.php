@@ -300,6 +300,7 @@ class PhpScoperTest extends TestCase
                         return 1 === $i;
                     },
                 ),
+                'file1.php',
             )
             ->willReturn($firstTraverserProphecy->reveal());
 
@@ -317,6 +318,7 @@ class PhpScoperTest extends TestCase
                         return 4 === $i;
                     },
                 ),
+                'file2.php',
             )
             ->willReturn($secondTraverserProphecy->reveal());
 

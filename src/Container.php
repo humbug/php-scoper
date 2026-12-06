@@ -17,6 +17,7 @@ namespace Humbug\PhpScoper;
 use Humbug\PhpScoper\Configuration\ConfigurationFactory;
 use Humbug\PhpScoper\Configuration\RegexChecker;
 use Humbug\PhpScoper\Configuration\SymbolsConfigurationFactory;
+use Humbug\PhpScoper\Console\SwitchableLogger;
 use Humbug\PhpScoper\PhpParser\Parser\ParserFactory;
 use Humbug\PhpScoper\PhpParser\Parser\StandardParserFactory;
 use Humbug\PhpScoper\PhpParser\Printer\Printer;
@@ -46,6 +47,7 @@ final class Container
     private EnrichedReflectorFactory $enrichedReflectorFactory;
     private PrinterFactory $printerFactory;
     private Printer $printer;
+    private SwitchableLogger $logger;
 
     public function getFileSystem(): Filesystem
     {
@@ -77,10 +79,20 @@ final class Container
                 $this->getEnrichedReflectorFactory(),
                 $this->getParserFactory(),
                 $this->getPrinterFactory(),
+                $this->getLogger(),
             );
         }
 
         return $this->scoperFactory;
+    }
+
+    public function getLogger(): SwitchableLogger
+    {
+        if (!isset($this->logger)) {
+            $this->logger = new SwitchableLogger();
+        }
+
+        return $this->logger;
     }
 
     /**
