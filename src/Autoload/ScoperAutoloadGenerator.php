@@ -376,10 +376,9 @@ final class ScoperAutoloadGenerator
         string $functionName,
         string $prefixed,
     ): string {
-        // A variadic parameter, unlike func_get_args(), also forwards named
-        // arguments. __autoload() must however declare exactly one parameter.
+        // TODO: remove __autoload once we remove support for PHP7.
         [$parameters, $arguments] = '__autoload' === $functionName
-            ? ['$className', '...func_get_args()']
+            ? ['$className', '$className']
             : ['...$args', '...$args'];
 
         return sprintf(

@@ -605,7 +605,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
 
                 // Function aliases. For more information see:
                 // https://github.com/humbug/php-scoper/blob/main/docs/further-reading.md#function-aliases
-                if (!function_exists('__autoload')) { function __autoload($className) { return \Humbug\__autoload(...func_get_args()); } }
+                if (!function_exists('__autoload')) { function __autoload($className) { return \Humbug\__autoload($className); } }
 
                 return $loader;
 
@@ -653,7 +653,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
                 }
 
                 namespace {
-                    if (!function_exists('__autoload')) { function __autoload($className) { return \Humbug\__autoload(...func_get_args()); } }
+                    if (!function_exists('__autoload')) { function __autoload($className) { return \Humbug\__autoload($className); } }
                 }
 
                 namespace {

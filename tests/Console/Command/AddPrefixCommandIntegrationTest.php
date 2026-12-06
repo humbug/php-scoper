@@ -339,26 +339,9 @@ class AddPrefixCommandIntegrationTest extends FileSystemTestCase implements AppT
 
     private static function replaceIntermediateProgressBarSteps(string $output): string
     {
-        return str_replace(
-            [
-                <<<'EOF'
-
-                     1/5 [▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░]  20%
-                    EOF,
-                <<<'EOF'
-
-                     2/5 [▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░]  40%
-                    EOF,
-                <<<'EOF'
-
-                     3/5 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░]  60%
-                    EOF,
-                <<<'EOF'
-
-                     4/5 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░]  80%
-                    EOF,
-            ],
-            ['', '', ''],
+        return preg_replace(
+            '/\n +[1-4]\/5 \[[▓░]+\] +\d+%/u',
+            '',
             $output,
         );
     }
