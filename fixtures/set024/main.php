@@ -12,3 +12,10 @@ require file_exists(__DIR__.'/vendor/scoper-autoload.php')
 
 dump('foo', 'bar');
 dump(label: 'baz');
+
+require __DIR__.'/functions.php';
+
+$counter = 1;
+increment($counter);
+increment($counter, step: 5);
+dump($counter);

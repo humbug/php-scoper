@@ -378,7 +378,9 @@ flowchart LR
 ```
 
 During scoping, the symbol recorders register the exposed classes and functions
-they encounter in a `Symbol\SymbolsRegistry`. Once all files are scoped,
+they encounter in a `Symbol\SymbolsRegistry`. For a function declaration,
+`FunctionIdentifierRecorder` also records the parameters its alias must
+declare to pass references on. Once all files are scoped,
 `Autoload\ScoperAutoloadGenerator` uses this registry to generate
 `vendor/scoper-autoload.php`, which declares the
 [class and function aliases][autoload-aliases] that make the exposed symbols

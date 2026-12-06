@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Autoload;
 
+use Humbug\PhpScoper\Symbol\FunctionAliasSignature;
 use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PhpParser\Node\Name\FullyQualified;
 use function array_keys;
@@ -23,6 +24,7 @@ use function chr;
 use function count;
 use function explode;
 use function implode;
+use function in_array;
 use function is_string;
 use function sprintf;
 use function str_repeat;
@@ -111,6 +113,7 @@ final class ScoperAutoloadGenerator
             self::$eol,
             ...self::createFunctionAliasStatements(
                 $exposedFunctions,
+                $this->registry->getRecordedFunctionSignatures(),
                 $wrapInNamespace,
             ),
         ];
@@ -299,15 +302,17 @@ final class ScoperAutoloadGenerator
     }
 
     /**
-     * @param list<array{string, string}> $exposedFunctions
+     * @param list<array{string, string}>           $exposedFunctions
+     * @param array<string, FunctionAliasSignature> $signatures
      *
      * @return list<string>
      */
     private static function createFunctionAliasStatements(
         array $exposedFunctions,
+        array $signatures,
         bool $wrapInNamespace,
     ): array {
-        $functionsGroupedByNamespace = self::groupFunctionsByNamespace($exposedFunctions);
+        $functionsGroupedByNamespace = self::groupFunctionsByNamespace($exposedFunctions, $signatures);
 
         $statements = array_map(
             static fn (string $namespace) => self::createNamespacedFunctionAliasStatement(
@@ -328,11 +333,12 @@ final class ScoperAutoloadGenerator
     }
 
     /**
-     * @param list<array{string, string}> $exposedFunctions
+     * @param list<array{string, string}>           $exposedFunctions
+     * @param array<string, FunctionAliasSignature> $signatures
      *
-     * @return array<string, list<array{string, string, string}>>
+     * @return array<string, list<array{string, string, string, FunctionAliasSignature|null}>>
      */
-    private static function groupFunctionsByNamespace(array $exposedFunctions): array
+    private static function groupFunctionsByNamespace(array $exposedFunctions, array $signatures): array
     {
         $groupedFunctions = [];
 
@@ -342,14 +348,14 @@ final class ScoperAutoloadGenerator
             $namespace = $originalFQ->slice(0, -1);
             $functionName = null === $namespace ? $exposed : (string) $originalFQ->slice(-1, 1);
 
-            $groupedFunctions[(string) $namespace][] = [$exposed, $functionName, $prefix];
+            $groupedFunctions[(string) $namespace][] = [$exposed, $functionName, $prefix, $signatures[$exposed] ?? null];
         }
 
         return $groupedFunctions;
     }
 
     /**
-     * @param list<array{string, string, string}> $functions
+     * @param list<array{string, string, string, FunctionAliasSignature|null}> $functions
      */
     private static function createNamespacedFunctionAliasStatement(
         bool $wrapInNamespace,
@@ -375,22 +381,68 @@ final class ScoperAutoloadGenerator
         string $exposed,
         string $functionName,
         string $prefixed,
+        ?FunctionAliasSignature $signature,
     ): string {
+        $signature ??= new FunctionAliasSignature();
+
         // TODO: remove __autoload once we remove support for PHP7.
         [$parameters, $arguments] = '__autoload' === $functionName
             ? ['$className', '$className']
-            : ['...$args', '...$args'];
+            : self::createFunctionAliasParametersAndArguments($signature);
 
         return sprintf(
             <<<'PHP'
-                if (!function_exists('%s')) { function %s(%s) { return \%s(%s); } }
+                if (!function_exists('%s')) { function %s%s(%s) { return \%s(%s); } }
                 PHP,
             $exposed,
+            $signature->returnsByReference ? '&' : '',
             $functionName,
             $parameters,
             $prefixed,
             $arguments,
         );
+    }
+
+    /**
+     * @return array{string, string}
+     */
+    private static function createFunctionAliasParametersAndArguments(FunctionAliasSignature $signature): array
+    {
+        $parameters = [];
+        $arguments = [];
+        $names = [];
+
+        foreach ($signature->parameters as $parameter) {
+            $parameters[] = sprintf(
+                '%s%s$%s%s',
+                $parameter->byReference ? '&' : '',
+                $parameter->variadic ? '...' : '',
+                $parameter->name,
+                null === $parameter->defaultValue ? '' : ' = '.$parameter->defaultValue,
+            );
+            $arguments[] = ($parameter->variadic ? '...$' : '$').$parameter->name;
+            $names[] = $parameter->name;
+        }
+
+        $parameterCount = count($signature->parameters);
+        $endsWithVariadicParameter = $parameterCount > 0
+            && $signature->parameters[$parameterCount - 1]->variadic;
+
+        if (!$endsWithVariadicParameter) {
+            $variadicName = 'args';
+
+            while (in_array($variadicName, $names, true)) {
+                $variadicName .= '_';
+            }
+
+            $parameters[] = '...$'.$variadicName;
+            $arguments[] = '...$'.$variadicName;
+        }
+
+        return [
+            implode(', ', $parameters),
+            implode(', ', $arguments),
+        ];
     }
 
     /**

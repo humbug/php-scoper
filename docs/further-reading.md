@@ -72,6 +72,37 @@ class. The autoloader is unregistered once all the classes are exposed.
 When [exposing a function], or when a globally declared [excluded-function] is
 found (see [#706]), an alias is registered.
 
+The alias is a function declared under the original name that calls the
+prefixed function. It collects the arguments in a variadic parameter, so that
+named arguments are passed on too:
+
+```php
+if (!function_exists('dump')) { function dump(...$args) { return \Humbug\dump(...$args); } }
+```
+
+A variadic parameter receives its arguments by value. So for a function with
+by-reference parameters, the alias also declares the parameters up to the last
+by-reference one, with their default values. For
+`function increment(int &$counter, int $step = 1)`, the alias is:
+
+```php
+if (!function_exists('increment')) { function increment(&$counter, ...$args) { return \Humbug\increment($counter, ...$args); } }
+```
+
+A function that returns by reference gets an alias that returns by reference
+too.
+
+The alias does not pass references on, and only has the variadic parameter,
+when:
+
+- the function is declared more than once with different parameters, for
+  example a polyfill declared once for each PHP version;
+- a parameter it would declare has a default value whose meaning depends on
+  where it is written, such as a constant `FOO` that is not one of PHP's own,
+  a class constant `Foo::BAR` or `__DIR__`. Literals such as `1` or `'foo'`,
+  `null`, `true`, `false`, arrays of those and PHP's own constants such as
+  `PHP_EOL` are copied.
+
 
 ### Laravel support
 
