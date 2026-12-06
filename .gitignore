@@ -1,4 +1,3 @@
-!/bin/infection.sh
 !/bin/php-scoper
 /.box_dump/
 /.direnv/
@@ -19,7 +18,6 @@
 /fixtures/set030/expected-output
 /fixtures/set031-extension-symbol/expected-output
 /fixtures/set037-double-scoping/bin/scoped-greet.phar
-/infection-log.txt
 /phpcs.xml
 /vendor-bin/*/bin/
 /vendor-bin/*/vendor/

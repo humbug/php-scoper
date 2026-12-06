@@ -4,6 +4,7 @@
 1. [Tests](#tests)
     1. [Specs](#specs)
     1. [End-to-end tests](#end-to-end-tests)
+    1. [Mutation testing](#mutation-testing)
 
 For an overview of how PHP-Scoper works, refer to the
 [Architecture][architecture] documentation.
@@ -153,6 +154,55 @@ A new end-to-end test must be registered in:
 The tests under `tests/AutoReview` check that these remain in sync.
 
 
+#### Mutation testing
+
+[Infection][infection] checks that the tests catch changes in the code. It
+needs a coverage driver. The CI uses [Xdebug][xdebug], and the `make` commands
+below enable its coverage mode.
+
+On pull requests, the CI runs Infection only on the lines the pull request adds
+or changes. It fails if a test covers one of these lines but no test fails
+when Infection changes it. Run the same check locally with:
+
+```bash
+make infection
+```
+
+Locally, Infection compares your changes with the default branch of the
+`origin` remote.
+
+The project has no Infection baseline: every escaped mutant on a changed line
+fails the check. Infection lists them in its output, in
+`build/infection/infection.html`, and, on pull requests, as annotations on the
+changed lines. For each escaped mutant, either:
+
+- add or improve a test so that it fails with the mutation; or
+- if the mutation is a false positive or not worth testing, ignore it with an
+  `@infection-ignore` comment that names the mutator and explains why.
+
+A false positive is a mutation that does not change the behaviour, for example
+removing an early return that only skips work. A mutation is not worth testing
+when the change it makes does not matter to users, for example a different
+error message wording. Write the explanation on the line above the annotation:
+
+```php
+// False positive: the early return only skips parsing files that cannot
+// contain the symbol, the result is the same without it.
+// @infection-ignore ReturnRemoval
+if (!str_contains($contents, 'Symfony')) {
+    return $contents;
+}
+```
+
+The annotation applies to the statement or expression right below it and to
+everything inside it. To ignore several mutators, separate their names with
+commas. Name the mutators rather than using `@infection-ignore-all`, so that
+the other mutations are still checked.
+
+To run Infection on the whole source code, use `make infection_all`. This takes
+much longer.
+
+
 <br />
 <hr />
 
@@ -163,6 +213,8 @@ The tests under `tests/AutoReview` check that these remain in sync.
 [box]: https://github.com/humbug/box
 [composer-bin-plugin]: https://github.com/bamarni/composer-bin-plugin
 [direnv]: https://direnv.net/
+[infection]: https://infection.github.io/
+[xdebug]: https://xdebug.org/
 [node-visitors]: https://github.com/humbug/php-scoper/tree/main/src/PhpParser/NodeVisitor
 [php-parser]: https://github.com/nikic/PHP-Parser
 [PhpScoperSpecTest]: tests/Scoper/PhpScoperSpecTest.php

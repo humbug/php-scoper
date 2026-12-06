@@ -71,6 +71,21 @@ updates:
                     - "*"
 
     -   package-ecosystem: "composer"
+        directory: "vendor-bin/infection/"
+        schedule:
+            interval: "weekly"
+        cooldown:
+            default-days: 7
+        groups:
+            dependencies:
+                patterns:
+                    - "*"
+            security:
+                applies-to: security-updates
+                patterns:
+                    - "*"
+
+    -   package-ecosystem: "composer"
         directory: "composer-root-version-checker"
         schedule:
             interval: "weekly"

@@ -114,6 +114,36 @@ jobs:
             -   name: Run tests
                 run: make phpunit
 
+    infection:
+        runs-on: ubuntu-latest
+        name: Infection (changed lines)
+        if: github.event_name == 'pull_request'
+        steps:
+            -   name: Checkout
+                uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+                with:
+                    persist-credentials: false
+                    fetch-depth: 0
+
+            -   name: Setup PHP
+                uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+                with:
+                    php-version: '8.5'
+                    tools: composer
+                    coverage: xdebug
+
+            -   name: Install Composer dependencies
+                uses: ./.github/actions/install-vendor
+
+            -   name: Install Infection
+                uses: ./.github/actions/install-tool
+                with:
+                    vendor-bin-tool: infection
+                    makefile-command: infection_install
+
+            -   name: Run Infection
+                run: make infection
+
     # This is a "trick", a meta task which does not change, and we can use in
     # the protected branch rules as opposed to the tests one above which
     # may change regularly.
@@ -124,6 +154,7 @@ jobs:
             - root-version
             - composer-json
             - unit-tests
+            - infection
         if: always()
         steps:
             - name: Check that all the required jobs succeeded
@@ -135,5 +166,6 @@ jobs:
                       to_entries | all(
                           .value.result == "success"
                           or (.key == "root-version" and .value.result == "skipped" and $event == "release")
+                          or (.key == "infection" and .value.result == "skipped" and $event != "pull_request")
                       )
                   ' <<< "$NEEDS"
