@@ -77,7 +77,11 @@ prefixed function. It collects the arguments in a variadic parameter, so that
 named arguments are passed on too:
 
 ```php
-if (!function_exists('dump')) { function dump(...$args) { return \Humbug\dump(...$args); } }
+if (!function_exists('dump')) {
+    function dump(...$args) {
+        return \Humbug\dump(...$args);
+    }
+}
 ```
 
 A variadic parameter receives its arguments by value. So for a function with
@@ -86,7 +90,11 @@ by-reference one, with their default values. For
 `function increment(int &$counter, int $step = 1)`, the alias is:
 
 ```php
-if (!function_exists('increment')) { function increment(&$counter, ...$args) { return \Humbug\increment($counter, ...$args); } }
+if (!function_exists('increment')) {
+    function increment(&$counter, ...$args) {
+        return \Humbug\increment($counter, ...$args);
+    }
+}
 ```
 
 A function that returns by reference gets an alias that returns by reference

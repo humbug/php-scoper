@@ -124,6 +124,12 @@ A few more rules apply:
 - `phpVersionUsed` parses and prints the code for that PHP version instead of
   the one running the tests. The `minPhpVersion` and `maxPhpVersion` checks
   then compare against it as well.
+- `expectedRecordedFunctionSignatures` lists the signatures recorded for the
+  [function aliases][function-aliases] of functions with by-reference
+  parameters. Each one is written like the declaration its alias copies, e.g.
+  `'function foo(&$counter)'` or `'function &Acme\bar($a = 10, &$b = null)'`.
+  Like `expectedRecordedClasses` and `expectedRecordedFunctions`, it defaults
+  to none.
 
 As the number of specification files is large, debugging them can be tedious.
 Two measures help with this:
@@ -218,3 +224,4 @@ much longer.
 [node-visitors]: https://github.com/humbug/php-scoper/tree/main/src/PhpParser/NodeVisitor
 [php-parser]: https://github.com/nikic/PHP-Parser
 [PhpScoperSpecTest]: tests/Scoper/PhpScoperSpecTest.php
+[function-aliases]: docs/further-reading.md#function-aliases

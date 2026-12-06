@@ -30,7 +30,6 @@ use PhpParser\Node\Name\FullyQualified;
 use PhpParser\Node\Scalar\String_;
 use PhpParser\Node\Stmt\Function_;
 use PhpParser\NodeVisitorAbstract;
-use Psr\Log\LoggerInterface;
 
 /**
  * Records the functions that need to be aliased.
@@ -39,21 +38,13 @@ use Psr\Log\LoggerInterface;
  */
 final class FunctionIdentifierRecorder extends NodeVisitorAbstract
 {
-    private readonly FunctionAliasSignatureFactory $signatureFactory;
-
     public function __construct(
         private readonly string $prefix,
         private readonly IdentifierResolver $identifierResolver,
         private readonly SymbolsRegistry $symbolsRegistry,
         private readonly EnrichedReflector $enrichedReflector,
-        LoggerInterface $logger,
-        string $filePath,
+        private readonly FunctionAliasSignatureFactory $signatureFactory,
     ) {
-        $this->signatureFactory = new FunctionAliasSignatureFactory(
-            $enrichedReflector,
-            $logger,
-            $filePath,
-        );
     }
 
     public function enterNode(Node $node): Node

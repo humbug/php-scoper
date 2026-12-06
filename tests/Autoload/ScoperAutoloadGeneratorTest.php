@@ -671,6 +671,8 @@ class ScoperAutoloadGeneratorTest extends TestCase
         ?FunctionAliasSignature $signature,
         string $expectedFunctionAlias,
     ): void {
+        $expected = self::createAutoloadWithFunctionAlias($expectedFunctionAlias);
+
         $registry = SymbolsRegistry::create(
             functions: [['foo', 'Humbug\foo']],
             functionSignatures: null === $signature ? [] : ['foo' => $signature],
@@ -679,10 +681,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
 
         $actual = $generator->dump();
 
-        self::assertSame(
-            self::createAutoloadWithFunctionAlias($expectedFunctionAlias),
-            $actual,
-        );
+        self::assertSame($expected, $actual);
     }
 
     public static function provideFunctionSignature(): iterable

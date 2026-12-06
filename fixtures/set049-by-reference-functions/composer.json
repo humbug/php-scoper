@@ -1,0 +1,6 @@
+{
+    "bin": "index.php",
+    "autoload": {
+        "files": ["functions.php"]
+    }
+}
