@@ -172,7 +172,10 @@ class ScoperLogger extends AbstractLogger
             $this->io->warning(
                 1 === count($this->messages)
                     ? 'Scoping produced 1 warning:'
-                    : sprintf('Scoping produced %d warnings:', count($this->messages)),
+                    : sprintf(
+                        'Scoping produced %d warnings:',
+                        count($this->messages),
+                    ),
             );
             $this->io->listing($this->messages);
         }
