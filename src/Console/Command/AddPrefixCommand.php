@@ -141,11 +141,9 @@ final class AddPrefixCommand implements Command, CommandAware
 
     public function execute(IO $io): int
     {
-        // The scoped code is written to the output directory, so everything
-        // this command prints is a diagnostic and goes to stderr.
-        $io = $io->getErrorIO();
+        $errorIo = $io->getErrorIO();
 
-        $io->newLine();
+        $errorIo->newLine();
 
         ChangeableDirectory::changeWorkingDirectory($io);
 
@@ -161,16 +159,16 @@ final class AddPrefixCommand implements Command, CommandAware
             $this->getOutputDir($io, $config),
             $cwd,
         );
-        $this->checkOutputDir($io, $outputDir);
+        $this->checkOutputDir($errorIo, $outputDir);
 
         $this->getScoper()->scope(
-            $io,
+            $errorIo,
             $config,
             $phpVersion,
             $paths,
             $cwd,
             $outputDir,
-            self::getStopOnFailure($io),
+            self::getStopOnFailure($errorIo),
         );
 
         return ExitCode::SUCCESS;

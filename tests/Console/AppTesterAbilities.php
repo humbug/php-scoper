@@ -49,9 +49,6 @@ trait AppTesterAbilities
     }
 
     /**
-     * Requires the application to have been run with the
-     * "capture_stderr_separately" option.
-     *
      * @param callable(string):string $extraNormalizers
      */
     private function assertExpectedSeparateOutputs(

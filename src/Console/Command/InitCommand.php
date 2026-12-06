@@ -66,31 +66,29 @@ final readonly class InitCommand implements Command
 
     public function execute(IO $io): int
     {
-        // The configuration is written to a file, so everything this command
-        // prints, its questions included, goes to stderr.
-        $io = $io->getErrorIO();
+        $errorIo = $io->getErrorIO();
 
         ChangeableDirectory::changeWorkingDirectory($io);
 
-        $io->newLine();
-        $io->writeln(
+        $errorIo->newLine();
+        $errorIo->writeln(
             $this->formatterHelper->formatSection(
                 'PHP-Scoper configuration generate',
                 'Welcome!',
             ),
         );
 
-        $configFile = $this->retrieveConfig($io);
+        $configFile = $this->retrieveConfig($errorIo);
 
         if (null === $configFile) {
-            $io->writeln('Skipping configuration file generator.');
+            $errorIo->writeln('Skipping configuration file generator.');
 
             return 0;
         }
 
         $this->fileSystem->copy(self::CONFIG_FILE_TEMPLATE, $configFile);
 
-        $io->writeln([
+        $errorIo->writeln([
             '',
             sprintf(
                 'Generated the configuration file "<comment>%s</comment>".',

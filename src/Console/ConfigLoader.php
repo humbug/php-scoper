@@ -62,16 +62,14 @@ final readonly class ConfigLoader
         array $paths,
         string $cwd,
     ): Configuration {
-        // Leave stdout to the command's result, e.g. the code printed by
-        // the inspect command.
-        $io = $io->getErrorIO();
+        $errorIo = $io->getErrorIO();
 
         $prefix = trim($prefix);
         $defaultConfigFilePath = $this->canonicalizePath($defaultConfigFilePath, $cwd);
 
         if ($noConfig) {
             return $this->loadConfigWithoutConfigFile(
-                $io,
+                $errorIo,
                 $prefix,
                 $paths,
                 $cwd,
@@ -80,7 +78,7 @@ final readonly class ConfigLoader
 
         if (null === $configFilePath && !$isInitCommandExecuted) {
             $configFilePath = $this->loadDefaultConfig(
-                $io,
+                $errorIo,
                 $defaultConfigFilePath,
             );
 
@@ -98,7 +96,7 @@ final readonly class ConfigLoader
             }
         }
 
-        self::logConfigFilePathFound($io, $configFilePath);
+        self::logConfigFilePathFound($errorIo, $configFilePath);
 
         return $this->loadConfiguration($configFilePath, $prefix, $paths, $cwd);
     }
@@ -136,8 +134,6 @@ final readonly class ConfigLoader
             return $configFilePath;
         }
 
-        // Without a user to answer, the init command would take the default
-        // answer and write a configuration file nobody asked for.
         if ($io->isInteractive()) {
             $this->commandRegistry
                 ->getCommand('init')
