@@ -50,7 +50,11 @@ final readonly class StringNodePrefixer
 
             $node->value = $newValue;
         } catch (PhpParserError $error) {
-            $this->warnOfUnparsableCode($source, $node->getStartLine(), $error);
+            $this->warnOfUnparsableCode(
+                $source,
+                $node->getStartLine(),
+                $error,
+            );
         }
     }
 

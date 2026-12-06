@@ -93,8 +93,49 @@ Correctly scoping the relevant classes here would be very difficult.
 Nowdocs have no interpolation, so PHP-Scoper does prefix the content of a
 nowdoc that starts with `<?php`, and of a string passed to `eval()` that
 contains PHP code. If that code cannot be parsed, PHP-Scoper leaves it
-unchanged, and the `add-prefix` command prints a warning with the file and line
-of the string.
+unchanged. Consider the following file `src/Foo.php`:
+
+```php
+<?php
+
+namespace Acme;
+
+$valid = <<<'PHP'
+<?php new \Acme\Foo();
+PHP;
+
+$broken = <<<'PHP'
+<?php new \Acme\Foo(
+PHP;
+```
+
+It is scoped into:
+
+```php
+<?php
+
+namespace Humbug\Acme;
+
+$valid = <<<'PHP'
+<?php
+
+namespace Humbug;
+
+new \Humbug\Acme\Foo();
+PHP;
+$broken = <<<'PHP'
+<?php new \Acme\Foo(
+PHP
+;
+```
+
+The content of `$broken` is missing a closing parenthesis, so it is left
+unscoped, and the `add-prefix` command prints a warning with the file and line
+of the string:
+
+```
+ * The PHP code of the nowdoc (src/Foo.php:9) could not be parsed and is left unscoped: Syntax error, unexpected EOF.
+```
 
 To handle such cases, you will need to use [patchers].
 
