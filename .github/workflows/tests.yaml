@@ -126,10 +126,14 @@ jobs:
             - unit-tests
         if: always()
         steps:
-            - name: Successful run
-              if: ${{ !(contains(needs.*.result, 'failure')) }}
-              run: exit 0
-
-            - name: Failing run
-              if: ${{ contains(needs.*.result, 'failure') }}
-              run: exit 1
+            - name: Check that all the required jobs succeeded
+              env:
+                  NEEDS: ${{ toJSON(needs) }}
+                  EVENT_NAME: ${{ github.event_name }}
+              run: |
+                  jq --exit-status --arg event "$EVENT_NAME" '
+                      to_entries | all(
+                          .value.result == "success"
+                          or (.key == "root-version" and .value.result == "skipped" and $event == "release")
+                      )
+                  ' <<< "$NEEDS"
