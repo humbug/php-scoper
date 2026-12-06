@@ -17,6 +17,8 @@ namespace Humbug\PhpScoper\PhpParser;
 use Humbug\PhpScoper\Scoper\PhpScoper;
 use PhpParser\Error as PhpParserError;
 use PhpParser\Node\Scalar\String_;
+use Psr\Log\LoggerInterface;
+use function sprintf;
 use function substr;
 
 /**
@@ -24,11 +26,18 @@ use function substr;
  */
 final readonly class StringNodePrefixer
 {
-    public function __construct(private PhpScoper $scoper)
-    {
+    public function __construct(
+        private PhpScoper $scoper,
+        private LoggerInterface $logger,
+        private ?string $filePath,
+    ) {
     }
 
-    public function prefixStringValue(String_ $node): void
+    /**
+     * @param string $source What the string is, e.g. "nowdoc", to tell the user
+     *                       which code was left unscoped.
+     */
+    public function prefixStringValue(String_ $node, string $source): void
     {
         try {
             $lastChar = substr($node->value, -1);
@@ -40,8 +49,34 @@ final readonly class StringNodePrefixer
             }
 
             $node->value = $newValue;
-        } catch (PhpParserError) {
-            // Continue without scoping the heredoc which for some reasons contains invalid PHP code
+        } catch (PhpParserError $error) {
+            $this->warnOfUnparsableCode(
+                $source,
+                $node->getStartLine(),
+                $error,
+            );
         }
+    }
+
+    private function warnOfUnparsableCode(string $source, int $line, PhpParserError $error): void
+    {
+        $location = null === $this->filePath
+            ? sprintf('line %d', $line)
+            : sprintf('%s:%d', $this->filePath, $line);
+
+        // The raw message omits the line, which counts from the start of the
+        // string rather than of the file.
+        $this->logger->warning(
+            sprintf(
+                'The PHP code of the %s (%s) could not be parsed and is left unscoped: %s.',
+                $source,
+                $location,
+                $error->getRawMessage(),
+            ),
+            [
+                'file' => $this->filePath,
+                'line' => $line,
+            ],
+        );
     }
 }
