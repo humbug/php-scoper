@@ -64,6 +64,8 @@ jobs:
     # The E2E tests are split into a fast and a slow job because a matrix
     # cannot exceed 256 jobs. Add a new test to the fast job unless it is
     # notably slower than the others.
+    # The oldest supported Composer version is only tested with the lowest PHP
+    # version.
     e2e-tests-fast:
         name: 'Test (fast) ${{ matrix.e2e }} (PHP: ${{ matrix.php }}) with ${{ matrix.composer }}'
         runs-on: ubuntu-latest
@@ -110,6 +112,13 @@ jobs:
                 include:
                     - e2e: 'e2e_039'
                       php: '8.2'
+                      composer: 'composer:2.2'
+                exclude:
+                    - php: '8.3'
+                      composer: 'composer:2.2'
+                    - php: '8.4'
+                      composer: 'composer:2.2'
+                    - php: '8.5'
                       composer: 'composer:2.2'
 
         steps: &e2e-steps
@@ -187,6 +196,12 @@ jobs:
                       php: '8.3'
                     - e2e: 'e2e_046'
                       php: '8.2'
+                    - php: '8.3'
+                      composer: 'composer:2.2'
+                    - php: '8.4'
+                      composer: 'composer:2.2'
+                    - php: '8.5'
+                      composer: 'composer:2.2'
 
         steps: *e2e-steps
 
