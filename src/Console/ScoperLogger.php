@@ -18,6 +18,7 @@ use Fidry\Console\Application\Application as FidryApplication;
 use Fidry\Console\IO;
 use Humbug\PhpScoper\Throwable\Exception\ParsingException;
 use Psr\Log\AbstractLogger;
+use Psr\Log\LogLevel;
 use Stringable;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\NullOutput;
@@ -39,6 +40,11 @@ class ScoperLogger extends AbstractLogger
 {
     private readonly float $startTime;
     private ProgressBar $progressBar;
+
+    /**
+     * @var list<string>
+     */
+    private array $messages = [];
 
     public function __construct(
         private readonly FidryApplication $application,
@@ -117,19 +123,10 @@ class ScoperLogger extends AbstractLogger
     {
         Assert::string($level);
 
-        // Clear the progress bar first, otherwise its next redraw overwrites
-        // the message.
-        $this->progressBar->clear();
-
-        $this->io->writeln(
-            sprintf(
-                '<comment>[%s]</comment> %s',
-                $level,
-                $message,
-            ),
-        );
-
-        $this->progressBar->display();
+        // Printed once the progress bar is complete, so it cannot overwrite them.
+        $this->messages[] = LogLevel::WARNING === $level
+            ? (string) $message
+            : sprintf('[%s] %s', $level, $message);
     }
 
     public function outputWarnOfFailure(string $path, ParsingException $exception): void
@@ -170,6 +167,15 @@ class ScoperLogger extends AbstractLogger
     {
         $this->progressBar->finish();
         $this->io->newLine(2);
+
+        if ([] !== $this->messages) {
+            $this->io->warning(
+                1 === count($this->messages)
+                    ? 'Scoping produced 1 warning:'
+                    : sprintf('Scoping produced %d warnings:', count($this->messages)),
+            );
+            $this->io->listing($this->messages);
+        }
 
         if (!$failed) {
             $this->io->success(
