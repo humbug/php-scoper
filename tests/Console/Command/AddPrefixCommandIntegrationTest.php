@@ -138,7 +138,15 @@ class AddPrefixCommandIntegrationTest extends FileSystemTestCase implements AppT
              0/5 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0%
              5/5 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
 
-             [OK] Successfully prefixed 5 files.
+             [WARNING] Scoping produced 1 warning:
+
+             * Could not scope the file "/path/to/invalid-file.php", it was copied unchanged: Syntax error, unexpected EOF on line 3
+
+             [WARNING] Prefixed 4 of 5 files. 1 file could not be scoped and was copied
+                       unchanged.
+
+             // Increase the verbosity with -vv to see more details about the files that
+             // could not be scoped.
 
              // Memory usage: 5.00MB (peak: 10.00MB), time: 0.00s
 
@@ -189,7 +197,15 @@ class AddPrefixCommandIntegrationTest extends FileSystemTestCase implements AppT
              * [OK] /path/to/scoper.inc.php
 
 
-             [OK] Successfully prefixed 5 files.
+             [WARNING] Scoping produced 1 warning:
+
+             * Could not scope the file "/path/to/invalid-file.php", it was copied unchanged: Syntax error, unexpected EOF on line 3
+
+             [WARNING] Prefixed 4 of 5 files. 1 file could not be scoped and was copied
+                       unchanged.
+
+             // Increase the verbosity with -vv to see more details about the files that
+             // could not be scoped.
 
              // Memory usage: 5.00MB (peak: 10.00MB), time: 0.00s
 
@@ -251,7 +267,12 @@ class AddPrefixCommandIntegrationTest extends FileSystemTestCase implements AppT
              * [OK] /path/to/scoper.inc.php
 
 
-             [OK] Successfully prefixed 5 files.
+             [WARNING] Scoping produced 1 warning:
+
+             * Could not scope the file "/path/to/invalid-file.php", it was copied unchanged: Syntax error, unexpected EOF on line 3
+
+             [WARNING] Prefixed 4 of 5 files. 1 file could not be scoped and was copied
+                       unchanged.
 
              // Memory usage: 5.00MB (peak: 10.00MB), time: 0.00s
 

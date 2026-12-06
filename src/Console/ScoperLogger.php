@@ -46,6 +46,8 @@ class ScoperLogger extends AbstractLogger
      */
     private array $messages = [];
 
+    private int $failureCount = 0;
+
     public function __construct(
         private readonly FidryApplication $application,
         private readonly IO $io,
@@ -150,6 +152,16 @@ class ScoperLogger extends AbstractLogger
             );
         }
 
+        ++$this->failureCount;
+
+        $this->warning(
+            sprintf(
+                'Could not scope the file "%s", it was copied unchanged: %s',
+                $path,
+                ($exception->getPrevious() ?? $exception)->getMessage(),
+            ),
+        );
+
         $this->progressBar->advance();
     }
 
@@ -181,12 +193,13 @@ class ScoperLogger extends AbstractLogger
         }
 
         if (!$failed) {
-            $this->io->success(
-                sprintf(
-                    'Successfully prefixed %d files.',
-                    $this->progressBar->getMaxSteps(),
-                ),
-            );
+            $this->outputSummary($this->progressBar->getMaxSteps());
+        }
+
+        if ($this->failureCount > 0
+            && $this->io->getVerbosity() < OutputInterface::VERBOSITY_VERY_VERBOSE
+        ) {
+            $this->io->comment('Increase the verbosity with -vv to see more details about the files that could not be scoped.');
         }
 
         if ($this->io->getVerbosity() >= OutputInterface::VERBOSITY_NORMAL) {
@@ -199,5 +212,30 @@ class ScoperLogger extends AbstractLogger
                 ),
             );
         }
+    }
+
+    private function outputSummary(int $fileCount): void
+    {
+        if (0 === $this->failureCount) {
+            $this->io->success(
+                sprintf(
+                    'Successfully prefixed %d files.',
+                    $fileCount,
+                ),
+            );
+
+            return;
+        }
+
+        $this->io->warning(
+            sprintf(
+                'Prefixed %d of %d files. %s',
+                $fileCount - $this->failureCount,
+                $fileCount,
+                1 === $this->failureCount
+                    ? '1 file could not be scoped and was copied unchanged.'
+                    : sprintf('%d files could not be scoped and were copied unchanged.', $this->failureCount),
+            ),
+        );
     }
 }

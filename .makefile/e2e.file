@@ -513,6 +513,24 @@ e2e_046: $(PHP_SCOPER_PHAR_BIN) fixtures/set046-laravel13/vendor
 	diff fixtures/set046-laravel13/expected-output build/set046-laravel13/output
 
 
+.PHONY: e2e_047
+e2e_047: # Runs end-to-end tests for the fixture set 047 — Reporting of a file that cannot be scoped
+e2e_047: $(PHP_SCOPER_PHAR_BIN)
+	COLUMNS=200 $(PHP_SCOPER_PHAR) add-prefix src \
+		--working-dir=fixtures/set047-unscopable-file \
+		--output-dir=../../build/set047 \
+		--force \
+		--no-config \
+		--no-interaction \
+		--no-ansi \
+		> build/set047-output
+	grep --extended-regexp "Could not scope|Increase the verbosity|Prefixed [0-9]+ of" build/set047-output \
+		| sed "s|$(CURDIR)/||; s| *$$||" \
+		> build/set047/output
+	diff fixtures/set047-unscopable-file/expected-output build/set047/output
+	diff fixtures/set047-unscopable-file/src/Broken.php build/set047/src/Broken.php
+
+
 #
 # Rules from files
 #---------------------------------------------------------------------------
