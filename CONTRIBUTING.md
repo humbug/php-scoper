@@ -182,8 +182,8 @@ fails the check. Infection lists them in its output, in
 `build/infection/infection.html`, and, on pull requests, as annotations on the
 changed lines. For each escaped mutant, either:
 
-- add or improve a test so that it fails with the mutation; or
-- if the mutation is a false positive or not worth testing, ignore it with an
+- Add or improve a test so that it fails with the mutation.
+- If the mutation is a false positive or not worth testing, ignore it with an
   `@infection-ignore` comment that names the mutator and explains why.
 
 A false positive is a mutation that does not change the behaviour, for example
