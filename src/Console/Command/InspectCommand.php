@@ -117,7 +117,7 @@ final class InspectCommand implements Command, CommandAware
         $config = $this->retrieveConfig($io, [$filePath], $cwd);
 
         if (array_key_exists($filePath, $config->getExcludedFilesWithContents())) {
-            $io->writeln('The file was ignored as part of the excluded files.');
+            $io->getErrorIO()->writeln('The file was ignored as part of the excluded files.');
 
             return ExitCode::SUCCESS;
         }

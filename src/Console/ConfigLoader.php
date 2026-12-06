@@ -62,12 +62,14 @@ final readonly class ConfigLoader
         array $paths,
         string $cwd,
     ): Configuration {
+        $errorIo = $io->getErrorIO();
+
         $prefix = trim($prefix);
         $defaultConfigFilePath = $this->canonicalizePath($defaultConfigFilePath, $cwd);
 
         if ($noConfig) {
             return $this->loadConfigWithoutConfigFile(
-                $io,
+                $errorIo,
                 $prefix,
                 $paths,
                 $cwd,
@@ -76,7 +78,7 @@ final readonly class ConfigLoader
 
         if (null === $configFilePath && !$isInitCommandExecuted) {
             $configFilePath = $this->loadDefaultConfig(
-                $io,
+                $errorIo,
                 $defaultConfigFilePath,
             );
 
@@ -94,7 +96,7 @@ final readonly class ConfigLoader
             }
         }
 
-        self::logConfigFilePathFound($io, $configFilePath);
+        self::logConfigFilePathFound($errorIo, $configFilePath);
 
         return $this->loadConfiguration($configFilePath, $prefix, $paths, $cwd);
     }

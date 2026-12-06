@@ -22,7 +22,11 @@ use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\FileSystemTestCase;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\Group;
+use function Safe\file_put_contents;
 use function Safe\preg_replace;
+use function Safe\realpath;
+use function sprintf;
+use function var_export;
 
 /**
  * @internal
@@ -122,18 +126,20 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
         );
     }
 
-    public function test_it_does_not_generate_a_configuration_file_when_not_interactive(): void
+    public function test_it_prints_the_configuration_loading_details_on_stderr(): void
     {
         $input = [
             'inspect',
             '--prefix' => 'MyPrefix',
             'file-path' => self::FIXTURE_PATH.'/file.php',
             '--no-interaction' => null,
+            '--no-config' => null,
+            '-vvv' => null,
         ];
 
-        $this->appTester->run($input);
+        $this->appTester->run($input, ['capture_stderr_separately' => true]);
 
-        OutputAssertions::assertSameOutput(
+        OutputAssertions::assertSameSeparateOutputs(
             <<<'PHP'
 
                 Scoped contents:
@@ -159,11 +165,85 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
                 """
 
                 PHP,
+            "Loading without configuration file.\n",
+            ExitCode::SUCCESS,
+            $this->appTester,
+            self::normalizeSymbolsRegistryReference(...),
+        );
+    }
+
+    public function test_it_does_not_generate_a_configuration_file_when_not_interactive(): void
+    {
+        $input = [
+            'inspect',
+            '--prefix' => 'MyPrefix',
+            'file-path' => self::FIXTURE_PATH.'/file.php',
+            '--no-interaction' => null,
+        ];
+
+        $this->appTester->run($input, ['capture_stderr_separately' => true]);
+
+        OutputAssertions::assertSameSeparateOutputs(
+            <<<'PHP'
+
+                Scoped contents:
+
+                """
+                <?php
+
+                declare (strict_types=1);
+                namespace MyPrefix\MyNamespace;
+
+
+                """
+
+                Symbols Registry:
+
+                """
+                Humbug\PhpScoper\Symbol\SymbolsRegistry {#140
+                  -recordedFunctions: []
+                  -recordedClasses: []
+                  -recordedFunctionSignatures: []
+                }
+
+                """
+
+                PHP,
+            '',
             ExitCode::SUCCESS,
             $this->appTester,
             self::normalizeSymbolsRegistryReference(...),
         );
         self::assertFileDoesNotExist('scoper.inc.php');
+    }
+
+    public function test_it_reports_an_excluded_file_on_stderr(): void
+    {
+        $filePath = realpath(self::FIXTURE_PATH.'/file.php');
+
+        file_put_contents(
+            'scoper.inc.php',
+            sprintf(
+                '<?php return [\'exclude-files\' => [%s]];',
+                var_export($filePath, true),
+            ),
+        );
+
+        $input = [
+            'inspect',
+            '--prefix' => 'MyPrefix',
+            'file-path' => $filePath,
+            '--no-interaction' => null,
+        ];
+
+        $this->appTester->run($input, ['capture_stderr_separately' => true]);
+
+        OutputAssertions::assertSameSeparateOutputs(
+            "\n",
+            "The file was ignored as part of the excluded files.\n",
+            ExitCode::SUCCESS,
+            $this->appTester,
+        );
     }
 
     private static function normalizeSymbolsRegistryReference(string $output): string
