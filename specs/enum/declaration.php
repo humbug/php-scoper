@@ -197,8 +197,11 @@ return [
 
         PHP,
 
-    'excluded enum (doesn\'t work)' => SpecWithConfig::create(
+    'excluded enum' => SpecWithConfig::create(
         excludeClasses: ['Status'],
+        expectedRecordedClasses: [
+            ['Status', 'Humbug\Status'],
+        ],
         spec: <<<'PHP'
             <?php
 
@@ -219,12 +222,16 @@ return [
                 case PUBLISHED;
                 case ARCHIVED;
             }
+            \class_alias('Humbug\Status', 'Status', \false);
 
             PHP,
     ),
 
-    'exposed enum (doesn\'t work)' => SpecWithConfig::create(
+    'exposed enum' => SpecWithConfig::create(
         exposeClasses: ['Status'],
+        expectedRecordedClasses: [
+            ['Status', 'Humbug\Status'],
+        ],
         spec: <<<'PHP'
             <?php
 
@@ -245,6 +252,7 @@ return [
                 case PUBLISHED;
                 case ARCHIVED;
             }
+            \class_alias('Humbug\Status', 'Status', \false);
 
             PHP,
     ),

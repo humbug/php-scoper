@@ -73,6 +73,7 @@ return [
     'Declaration in the global namespace with global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         expectedRecordedClasses: [
+            ['A', 'Humbug\A'],
             ['B', 'Humbug\B'],
         ],
         spec: <<<'PHP'
@@ -107,6 +108,7 @@ return [
                 {
                 }
             }
+            \class_alias('Humbug\A', 'A', \false);
             class B
             {
                 use C;
@@ -181,6 +183,9 @@ return [
 
     'Declaration of an exposed trait' => SpecWithConfig::create(
         exposeClasses: ['Foo\A'],
+        expectedRecordedClasses: [
+            ['Foo\A', 'Humbug\Foo\A'],
+        ],
         spec: <<<'PHP'
             <?php
 
@@ -215,6 +220,7 @@ return [
                 {
                 }
             }
+            \class_alias('Humbug\Foo\A', 'Foo\A', \false);
             class B
             {
                 use C;

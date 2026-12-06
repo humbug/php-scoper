@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -86,4 +87,51 @@ return [
         $statusC instanceof \Humbug\Post\Status;
 
         PHP,
+    'use an exposed enum' => SpecWithConfig::create(
+        exposeClasses: ['Post\Status'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            use Post\Status;
+
+            $status = Status::from('draft');
+            $status instanceof \Post\Status;
+
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            use Humbug\Post\Status;
+            $status = Status::from('draft');
+            $status instanceof \Humbug\Post\Status;
+
+            PHP,
+    ),
+
+    'use an excluded enum' => SpecWithConfig::create(
+        excludeClasses: ['Post\Status'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            use Post\Status;
+
+            $status = Status::from('draft');
+            $status instanceof \Post\Status;
+
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            use Post\Status;
+            $status = Status::from('draft');
+            $status instanceof \Post\Status;
+
+            PHP,
+    ),
 ];
