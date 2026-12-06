@@ -499,6 +499,19 @@ e2e_045: $(PHP_SCOPER_PHAR_BIN)
 
 	diff fixtures/set045-exposed-symbols-hierarchy/expected-output build/set045/output
 
+.PHONY: e2e_046
+e2e_046: # Runs end-to-end tests for the fixture set 046 — Scoping of a Laravel 13 project
+e2e_046: $(PHP_SCOPER_PHAR_BIN) fixtures/set046-laravel13/vendor
+	$(PHP_SCOPER_PHAR) add-prefix \
+		--working-dir=fixtures/set046-laravel13 \
+		--output-dir=../../build/set046-laravel13 \
+		--force \
+		--no-interaction
+	composer --working-dir=build/set046-laravel13 dump-autoload --no-dev
+
+	NO_COLOR=1 php build/set046-laravel13/artisan -V > build/set046-laravel13/output
+	diff fixtures/set046-laravel13/expected-output build/set046-laravel13/output
+
 
 #
 # Rules from files
@@ -591,6 +604,13 @@ fixtures/set027-laravel/vendor: fixtures/set027-laravel/composer.lock
 fixtures/set027-laravel/composer.lock: fixtures/set027-laravel/composer.json
 	@echo "$(@) is not up to date. You may want to run the following command:"
 	@echo "$$ composer --working-dir=fixtures/set027-laravel update --lock && touch -c $(@)"
+
+fixtures/set046-laravel13/vendor: fixtures/set046-laravel13/composer.lock
+	composer --working-dir=fixtures/set046-laravel13 install --no-dev
+	touch -c $@
+fixtures/set046-laravel13/composer.lock: fixtures/set046-laravel13/composer.json
+	@echo "$(@) is not up to date. You may want to run the following command:"
+	@echo "$$ composer --working-dir=fixtures/set046-laravel13 update --lock && touch -c $(@)"
 
 fixtures/set041-symfony64/vendor: fixtures/set041-symfony64/composer.lock
 	composer --working-dir=fixtures/set041-symfony64 install --no-dev --no-scripts
