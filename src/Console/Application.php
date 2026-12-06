@@ -103,6 +103,7 @@ final readonly class Application implements FidryApplication
                 $this->container->getScoperFactory(),
                 $this,
                 $this->container->getConfigurationFactory(),
+                $this->container->getLogger(),
             ),
             new InspectCommand(
                 $this->container->getFileSystem(),

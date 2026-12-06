@@ -28,6 +28,7 @@ use Humbug\PhpScoper\Configuration\Throwable\UnknownConfigurationKey;
 use Humbug\PhpScoper\Console\ConfigLoader;
 use Humbug\PhpScoper\Console\ConsoleScoper;
 use Humbug\PhpScoper\Console\InputOption\PhpVersionInputOption;
+use Humbug\PhpScoper\Console\SwitchableLogger;
 use Humbug\PhpScoper\Scoper\Factory\ScoperFactory;
 use InvalidArgumentException;
 use Symfony\Component\Console\Exception\RuntimeException;
@@ -67,6 +68,7 @@ final class AddPrefixCommand implements Command, CommandAware
         private readonly ScoperFactory $scoperFactory,
         private readonly Application $application,
         private readonly ConfigurationFactory $configFactory,
+        private readonly SwitchableLogger $logger,
     ) {
     }
 
@@ -328,6 +330,7 @@ final class AddPrefixCommand implements Command, CommandAware
             $this->fileSystem,
             $this->application,
             $this->scoperFactory,
+            $this->logger,
         );
     }
 }

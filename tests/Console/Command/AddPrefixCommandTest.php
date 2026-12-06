@@ -26,6 +26,7 @@ use Humbug\PhpScoper\Console\AppTesterAbilities;
 use Humbug\PhpScoper\Console\AppTesterTestCase;
 use Humbug\PhpScoper\Console\ConfigLoader;
 use Humbug\PhpScoper\Console\ConsoleScoper;
+use Humbug\PhpScoper\Console\SwitchableLogger;
 use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\FileSystemTestCase;
 use Humbug\PhpScoper\Scoper\Factory\DummyScoperFactory;
@@ -684,6 +685,7 @@ class AddPrefixCommandTest extends FileSystemTestCase implements AppTesterTestCa
                             new RegexChecker(),
                         ),
                     ),
+                    new SwitchableLogger(),
                 ),
             ),
         );
