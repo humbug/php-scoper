@@ -176,7 +176,9 @@ updates:
                     - "*"
 
     -   package-ecosystem: "github-actions"
-        directory: ["/", ".github/actions"]
+        directories:
+            - "/"
+            - "/.github/actions/*"
         schedule:
             interval: "weekly"
         cooldown:
