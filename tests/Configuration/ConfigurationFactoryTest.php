@@ -25,9 +25,13 @@ use Humbug\PhpScoper\Symbol\NamespaceRegistry;
 use Humbug\PhpScoper\Symbol\SymbolRegistry;
 use PhpParser\PhpVersion;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+use Symfony\Component\Filesystem\Path;
 use function array_keys;
 use function Safe\touch;
+use function sprintf;
+use function var_export;
 use const DIRECTORY_SEPARATOR;
 
 /**
@@ -129,7 +133,7 @@ class ConfigurationFactoryTest extends FileSystemTestCase
         ConfigurationTest::assertStateIs(
             configuration: $configuration,
             expectedPath: $this->tmp.DIRECTORY_SEPARATOR.'scoper.inc.php',
-            expectedOutputDir: 'dist',
+            expectedOutputDir: $this->tmp.DIRECTORY_SEPARATOR.'dist',
             expectedPrefix: 'MyPrefix',
             expectedPhpVersion: PhpVersion::fromComponents(7, 2),
             expectedFilesWithContents: [],
@@ -157,6 +161,72 @@ class ConfigurationFactoryTest extends FileSystemTestCase
                 SymbolRegistry::create(),
                 SymbolRegistry::createForConstants(),
             ),
+        );
+    }
+
+    /**
+     * @param string|null $expectedOutputDir Path relative to the test directory, which is the working directory.
+     */
+    #[DataProvider('outputDirProvider')]
+    public function test_the_output_dir_is_relative_to_the_config_file_directory(
+        ?string $outputDir,
+        ?string $expectedOutputDir,
+    ): void {
+        self::dumpConfigFileInSubdirectory($outputDir);
+
+        $configuration = $this->createConfigFromSubdirectoryFile();
+
+        self::assertSame(
+            null === $expectedOutputDir
+                ? null
+                : Path::join($this->tmp, $expectedOutputDir),
+            $configuration->getOutputDir(),
+        );
+    }
+
+    public static function outputDirProvider(): iterable
+    {
+        yield 'no output dir' => [null, null];
+
+        yield 'blank output dir' => [' ', null];
+
+        yield 'relative output dir' => ['dist', 'config/dist'];
+
+        yield 'relative output dir in a parent directory' => ['../dist', 'dist'];
+
+        yield 'relative output dir with a dot segment and a trailing slash' => ['./dist/', 'config/dist'];
+    }
+
+    public function test_an_absolute_output_dir_is_kept_as_is(): void
+    {
+        $outputDir = $this->tmp.DIRECTORY_SEPARATOR.'dist';
+
+        self::dumpConfigFileInSubdirectory($outputDir);
+
+        $configuration = $this->createConfigFromSubdirectoryFile();
+
+        self::assertSame(Path::canonicalize($outputDir), $configuration->getOutputDir());
+    }
+
+    private static function dumpConfigFileInSubdirectory(?string $outputDir): void
+    {
+        FS::dumpFile(
+            'config/scoper.inc.php',
+            sprintf(
+                <<<'PHP'
+                    <?php
+
+                    return ['output-dir' => %s];
+                    PHP,
+                var_export($outputDir, true),
+            ),
+        );
+    }
+
+    private function createConfigFromSubdirectoryFile(): Configuration
+    {
+        return $this->configFactory->create(
+            $this->tmp.DIRECTORY_SEPARATOR.'config'.DIRECTORY_SEPARATOR.'scoper.inc.php',
         );
     }
 

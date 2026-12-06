@@ -22,9 +22,11 @@ use Humbug\PhpScoper\Patcher\Patcher;
 use Humbug\PhpScoper\Patcher\PatcherChain;
 use Humbug\PhpScoper\Patcher\SymfonyParentTraitPatcher;
 use Humbug\PhpScoper\Patcher\SymfonyPatcher;
+use InvalidArgumentException;
 use PhpParser\PhpVersion;
 use SplFileInfo;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Filesystem\Path;
 use Symfony\Component\Finder\Finder;
 use function array_filter;
 use function array_key_exists;
@@ -76,7 +78,9 @@ final readonly class ConfigurationFactory
         self::validateConfigKeys($config);
 
         $prefix = self::retrievePrefix($config);
-        $outputDir = self::retrieveOutputDir($config);
+        $outputDir = null === $path
+            ? null
+            : self::retrieveOutputDir(dirname($path), $config);
 
         $excludedFiles = null === $path
             ? []
@@ -207,13 +211,25 @@ final readonly class ConfigurationFactory
     }
 
     /**
-     * @return non-empty-string|null
+     * @param non-empty-string $dirPath Absolute path of the directory containing the configuration file.
+     *
+     * @return non-empty-string|null Absolute canonical path, a relative path being relative to the configuration file directory.
      */
-    private static function retrieveOutputDir(array $config): ?string
+    private static function retrieveOutputDir(string $dirPath, array $config): ?string
     {
         $outputDir = trim((string) ($config[ConfigurationKeys::OUTPUT_DIR_KEYWORD] ?? ''));
 
-        return '' === $outputDir ? null : $outputDir;
+        if ('' === $outputDir) {
+            return null;
+        }
+
+        $absoluteOutputDir = Path::makeAbsolute($outputDir, $dirPath);
+
+        if ('' === $absoluteOutputDir) {
+            throw new InvalidArgumentException('Cannot make the output directory absolute with an empty base path.');
+        }
+
+        return $absoluteOutputDir;
     }
 
     /**
