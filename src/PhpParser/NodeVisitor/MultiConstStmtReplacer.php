@@ -70,8 +70,7 @@ final class MultiConstStmtReplacer extends NodeVisitorAbstract
             return [$statement];
         }
 
-        // Tested by the specs in specs/const/const-declaration.php, which
-        // Infection does not run as collecting their coverage is too expensive.
+        // Tested by the specs, see CONTRIBUTING.md#mutation-testing.
         // @infection-ignore UnwrapArrayMap,CloneRemoval,ArrayItemRemoval
         return array_map(
             static function (Node\Const_ $const) use ($statement): Const_ {

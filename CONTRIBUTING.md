@@ -205,6 +205,12 @@ everything inside it. To ignore several mutators, separate their names with
 commas. Name the mutators rather than using `@infection-ignore-all`, so that
 the other mutations are still checked.
 
+Infection skips the mutants that only the [specs](#specs) cover:
+[PhpScoperSpecTest] takes longer to run than the `timeout` set in
+`infection.json5`. A skipped mutant does not fail the check, but no test
+checked it either. Check that a specification fails with the mutation, then
+ignore it with an `@infection-ignore` comment that refers to this section.
+
 To run Infection on the whole source code, use `make infection_all`. This takes
 much longer.
 
