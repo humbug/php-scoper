@@ -16,6 +16,8 @@ namespace Humbug\PhpScoper\PhpParser;
 
 use Humbug\PhpScoper\NotInstantiable;
 use PhpParser\Node\Name;
+use function array_slice;
+use function count;
 use function explode;
 use function trim;
 
@@ -24,7 +26,9 @@ final class NamePrefix
     use NotInstantiable;
 
     /**
-     * Tells whether the first namespace segment of the name is the prefix.
+     * Tells whether the name starts with all the namespace segments of the
+     * prefix. For example, with the prefix "Humbug\Scoped", "Humbug\Scoped\Foo"
+     * is prefixed, but "Humbug\Foo" and "Humbug\ScopedFoo" are not.
      */
     public static function isPrefixed(Name|string|null $name, string $prefix): bool
     {
@@ -33,7 +37,14 @@ final class NamePrefix
         }
 
         $nameParts = explode('\\', trim((string) $name, '\\'));
+        $prefixParts = explode('\\', trim($prefix, '\\'));
 
-        return $prefix === $nameParts[0];
+        $leadingNameParts = array_slice(
+            array: $nameParts,
+            offset: 0,
+            length: count($prefixParts),
+        );
+
+        return $leadingNameParts === $prefixParts;
     }
 }

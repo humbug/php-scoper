@@ -33,7 +33,6 @@ return [
 
         PHP,
 
-    // TODO: should not be prefixed again: https://github.com/humbug/php-scoper/issues/1098
     'Already prefixed namespace' => <<<'PHP'
         <?php
 
@@ -42,7 +41,7 @@ return [
         ----
         <?php
 
-        namespace Humbug\Scoped\Humbug\Scoped\Foo;
+        namespace Humbug\Scoped\Foo;
 
 
         PHP,
@@ -73,7 +72,6 @@ return [
 
         PHP,
 
-    // TODO: should not be prefixed again: https://github.com/humbug/php-scoper/issues/1098
     'Already prefixed use statement' => <<<'PHP'
         <?php
 
@@ -86,14 +84,13 @@ return [
         ----
         <?php
 
-        namespace Humbug\Scoped\Humbug\Scoped\Foo;
+        namespace Humbug\Scoped\Foo;
 
-        use Humbug\Scoped\Humbug\Scoped\Bar\Baz;
+        use Humbug\Scoped\Bar\Baz;
         new Baz();
 
         PHP,
 
-    // TODO: should not be prefixed again: https://github.com/humbug/php-scoper/issues/1098
     'Already prefixed fully qualified name' => <<<'PHP'
         <?php
 
@@ -104,13 +101,12 @@ return [
         ----
         <?php
 
-        namespace Humbug\Scoped\Humbug\Scoped\Foo;
+        namespace Humbug\Scoped\Foo;
 
-        new \Humbug\Scoped\Humbug\Scoped\Bar\Baz();
+        new \Humbug\Scoped\Bar\Baz();
 
         PHP,
 
-    // TODO: should not be prefixed again: https://github.com/humbug/php-scoper/issues/1098
     'Already prefixed class name string' => <<<'PHP'
         <?php
 
@@ -122,14 +118,13 @@ return [
         ----
         <?php
 
-        namespace Humbug\Scoped\Humbug\Scoped\Foo;
+        namespace Humbug\Scoped\Foo;
 
-        $x = 'Humbug\Scoped\Humbug\Scoped\Bar\Baz';
-        $y = 'Humbug\Scoped\Humbug\Scoped\Bar\Baz';
+        $x = 'Humbug\Scoped\Bar\Baz';
+        $y = 'Humbug\Scoped\Bar\Baz';
 
         PHP,
 
-    // TODO: should not be prefixed again: https://github.com/humbug/php-scoper/issues/1098
     'Already prefixed code scoped again' => <<<'PHP'
         <?php
 
@@ -145,12 +140,12 @@ return [
         ----
         <?php
 
-        namespace Humbug\Scoped\Humbug\Scoped\Psr\Log;
+        namespace Humbug\Scoped\Psr\Log;
 
-        use Humbug\Scoped\Humbug\Scoped\Psr\Log\LoggerInterface as BaseLogger;
+        use Humbug\Scoped\Psr\Log\LoggerInterface as BaseLogger;
         interface LoggerInterface extends BaseLogger
         {
-            public function log(\Humbug\Scoped\Humbug\Scoped\Psr\Log\Level $level): void;
+            public function log(\Humbug\Scoped\Psr\Log\Level $level): void;
         }
 
         PHP,

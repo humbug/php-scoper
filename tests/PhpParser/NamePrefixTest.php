@@ -57,11 +57,10 @@ final class NamePrefixTest extends TestCase
             true,
         ];
 
-        // TODO: should be considered prefixed: https://github.com/humbug/php-scoper/issues/1098
         yield 'multi-segment prefix; prefixed name' => [
             'Humbug\Scoped\Foo',
             'Humbug\Scoped',
-            false,
+            true,
         ];
 
         yield 'multi-segment prefix; name that starts with the first prefix segment only' => [
@@ -76,11 +75,10 @@ final class NamePrefixTest extends TestCase
             false,
         ];
 
-        // TODO: should be considered prefixed: https://github.com/humbug/php-scoper/issues/1098
         yield 'multi-segment prefix; name equal to the prefix' => [
             'Humbug\Scoped',
             'Humbug\Scoped',
-            false,
+            true,
         ];
 
         yield 'multi-segment prefix; name shorter than the prefix' => [
@@ -95,25 +93,22 @@ final class NamePrefixTest extends TestCase
             false,
         ];
 
-        // TODO: should be considered prefixed: https://github.com/humbug/php-scoper/issues/1098
         yield 'multi-segment prefix; prefixed name with a leading backslash' => [
             '\Humbug\Scoped\Foo',
             'Humbug\Scoped',
-            false,
+            true,
         ];
 
-        // TODO: should be considered prefixed: https://github.com/humbug/php-scoper/issues/1098
         yield 'multi-segment prefix; prefixed name node' => [
             new Name('Humbug\Scoped\Foo'),
             'Humbug\Scoped',
-            false,
+            true,
         ];
 
-        // TODO: should be considered prefixed: https://github.com/humbug/php-scoper/issues/1098
         yield 'multi-segment prefix; prefixed fully qualified name node' => [
             new FullyQualified('Humbug\Scoped\Foo'),
             'Humbug\Scoped',
-            false,
+            true,
         ];
 
         yield 'multi-segment prefix; name node that is not prefixed' => [
