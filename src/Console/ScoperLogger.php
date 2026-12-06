@@ -206,7 +206,7 @@ class ScoperLogger extends AbstractLogger
         if ($this->io->getVerbosity() >= OutputInterface::VERBOSITY_NORMAL) {
             $this->io->comment(
                 sprintf(
-                    '<info>Memory usage: %.2fMB (peak: %.2fMB), time: %.2fs<info>',
+                    '<info>Memory usage: %.2fMB (peak: %.2fMB), time: %.2fs</info>',
                     round(memory_get_usage() / 1024 / 1024, 2),
                     round(memory_get_peak_usage() / 1024 / 1024, 2),
                     round(microtime(true) - $this->startTime, 2),
