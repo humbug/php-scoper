@@ -61,8 +61,11 @@ jobs:
                     name: php-scoper-phar-${{ matrix.php }}
                     path: bin/php-scoper.phar
 
-    e2e-tests:
-        name: 'Test ${{ matrix.e2e }} (PHP: ${{ matrix.php }}) with ${{ matrix.composer }}'
+    # The E2E tests are split into a fast and a slow job because a matrix
+    # cannot exceed 256 jobs. Add a new test to the fast job unless it is
+    # notably slower than the others.
+    e2e-tests-fast:
+        name: 'Test (fast) ${{ matrix.e2e }} (PHP: ${{ matrix.php }}) with ${{ matrix.composer }}'
         runs-on: ubuntu-latest
         needs: build-test-phar
         strategy:
@@ -82,7 +85,6 @@ jobs:
                     - 'e2e_020'
                     - 'e2e_024'
                     - 'e2e_025'
-                    - 'e2e_027'
                     - 'e2e_029'
                     - 'e2e_030'
                     - 'e2e_031'
@@ -93,12 +95,8 @@ jobs:
                     - 'e2e_036'
                     - 'e2e_037'
                     - 'e2e_040'
-                    - 'e2e_041'
-                    - 'e2e_042'
-                    - 'e2e_043'
                     - 'e2e_044'
                     - 'e2e_045'
-                    - 'e2e_046'
                     - 'e2e_047'
                     - 'e2e_048'
                 php:
@@ -113,15 +111,8 @@ jobs:
                     - e2e: 'e2e_039'
                       php: '8.2'
                       composer: 'composer:2.2'
-                exclude:
-                    - e2e: 'e2e_043'
-                      php: '8.2'
-                    - e2e: 'e2e_043'
-                      php: '8.3'
-                    - e2e: 'e2e_046'
-                      php: '8.2'
 
-        steps:
+        steps: &e2e-steps
             -   name: Checkout
                 uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
                 with:
@@ -167,6 +158,37 @@ jobs:
                 env:
                     E2E: ${{ matrix.e2e }}
                 run: make "${E2E}"
+
+    e2e-tests-slow:
+        name: 'Test (slow) ${{ matrix.e2e }} (PHP: ${{ matrix.php }}) with ${{ matrix.composer }}'
+        runs-on: ubuntu-latest
+        needs: build-test-phar
+        strategy:
+            fail-fast: false
+            matrix:
+                e2e:
+                    - 'e2e_027'
+                    - 'e2e_041'
+                    - 'e2e_042'
+                    - 'e2e_043'
+                    - 'e2e_046'
+                php:
+                    - '8.2'
+                    - '8.3'
+                    - '8.4'
+                    - '8.5'
+                composer:
+                    - 'composer:2.2'
+                    - 'composer'
+                exclude:
+                    - e2e: 'e2e_043'
+                      php: '8.2'
+                    - e2e: 'e2e_043'
+                      php: '8.3'
+                    - e2e: 'e2e_046'
+                      php: '8.2'
+
+        steps: *e2e-steps
 
 
     # Most of the job definitions come from https://github.com/sebastianbergmann/phpunit/blob/main/.github/workflows/ci.yml#L228
@@ -245,7 +267,8 @@ jobs:
         runs-on: ubuntu-latest
         needs:
             - build-test-phar
-            - e2e-tests
+            - e2e-tests-fast
+            - e2e-tests-slow
             - test-phpunit-scoping
         if: always()
         steps:
