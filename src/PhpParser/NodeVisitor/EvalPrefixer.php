@@ -32,7 +32,7 @@ final class EvalPrefixer extends NodeVisitorAbstract
         if ($node instanceof String_
             && ParentNodeAppender::findParent($node) instanceof Eval_
         ) {
-            $this->stringPrefixer->prefixStringValue($node);
+            $this->stringPrefixer->prefixStringValue($node, 'eval() call');
         }
 
         return $node;

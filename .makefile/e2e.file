@@ -531,6 +531,23 @@ e2e_047: $(PHP_SCOPER_PHAR_BIN)
 	diff fixtures/set047-unscopable-file/src/Broken.php build/set047/src/Broken.php
 
 
+.PHONY: e2e_048
+e2e_048: # Runs end-to-end tests for the fixture set 048 — Reporting of PHP code in a string that cannot be parsed
+e2e_048: $(PHP_SCOPER_PHAR_BIN)
+	COLUMNS=200 $(PHP_SCOPER_PHAR) add-prefix src \
+		--working-dir=fixtures/set048-unparsable-string \
+		--output-dir=../../build/set048 \
+		--force \
+		--no-config \
+		--no-interaction \
+		--no-ansi \
+		> build/set048-output
+	grep --extended-regexp "could not be parsed" build/set048-output \
+		| sed "s|$(CURDIR)/||; s| *$$||" \
+		> build/set048/output
+	diff fixtures/set048-unparsable-string/expected-output build/set048/output
+
+
 #
 # Rules from files
 #---------------------------------------------------------------------------

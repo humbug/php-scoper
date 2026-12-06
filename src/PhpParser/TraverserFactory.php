@@ -91,7 +91,11 @@ class TraverserFactory
             ['preserveOriginalNames' => true],
         );
         $identifierResolver = new IdentifierResolver($nameResolver);
-        $stringNodePrefixer = new StringNodePrefixer($scoper);
+        $stringNodePrefixer = new StringNodePrefixer(
+            $scoper,
+            $logger,
+            $filePath,
+        );
 
         $excludedFunctionExistsStringNodeStack = new ExcludedFunctionExistsStringNodeStack();
 
