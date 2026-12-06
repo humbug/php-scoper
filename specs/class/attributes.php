@@ -103,4 +103,119 @@ return [
         }
 
         PHP,
+
+    // https://wiki.php.net/rfc/marking_return_value_as_important
+    // https://wiki.php.net/rfc/override_properties
+    // https://wiki.php.net/rfc/delayedtargetvalidation_attribute
+    'native attributes added in PHP 8.5' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        use NoDiscard;
+
+        #[\NoDiscard]
+        function compute(): int { return 1; }
+
+        #[NoDiscard('use the result')]
+        function other(): int { return 1; }
+
+        final class Child extends ParentClass
+        {
+            #[\Override]
+            public string $name = 'child';
+
+            #[\DelayedTargetValidation]
+            #[\Override]
+            public function run(): void {}
+        }
+
+        #[\Deprecated]
+        trait Legacy {}
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        use NoDiscard;
+        #[\NoDiscard]
+        function compute(): int
+        {
+            return 1;
+        }
+        #[NoDiscard('use the result')]
+        function other(): int
+        {
+            return 1;
+        }
+        final class Child extends ParentClass
+        {
+            #[\Override]
+            public string $name = 'child';
+            #[\DelayedTargetValidation]
+            #[\Override]
+            public function run(): void
+            {
+            }
+        }
+        #[\Deprecated]
+        trait Legacy
+        {
+        }
+
+        PHP,
+
+    // https://wiki.php.net/rfc/override_constants
+    'native Override attribute on class constants and enum cases (PHP 8.6)' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        use Override;
+
+        interface HasVersion
+        {
+            const VERSION = '1.0';
+        }
+
+        final class Foo implements HasVersion
+        {
+            #[\Override]
+            public const VERSION = '2.0';
+
+            #[Override]
+            final public const string NAME = 'foo';
+        }
+
+        enum Suit: string implements HasCases
+        {
+            #[\Override]
+            case Hearts = 'H';
+        }
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        use Override;
+        interface HasVersion
+        {
+            const VERSION = '1.0';
+        }
+        final class Foo implements HasVersion
+        {
+            #[\Override]
+            public const VERSION = '2.0';
+            #[Override]
+            final public const string NAME = 'foo';
+        }
+        enum Suit : string implements HasCases
+        {
+            #[\Override]
+            case Hearts = 'H';
+        }
+
+        PHP,
 ];

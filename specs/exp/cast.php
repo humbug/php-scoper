@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -42,4 +43,33 @@ return [
         (object) $x;
 
         PHP,
+
+    // https://wiki.php.net/rfc/marking_return_value_as_important
+    'Void cast (PHP 8.5)' => SpecWithConfig::create(
+        phpVersionUsed: 80_500,
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            use function X\compute;
+
+            (void) compute();
+            (void) \X\other();
+            (void) local();
+            (void) \strlen('x');
+
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            use function Humbug\X\compute;
+            (void) compute();
+            (void) \Humbug\X\other();
+            (void) local();
+            (void) \strlen('x');
+
+            PHP,
+    ),
 ];

@@ -372,6 +372,87 @@ return [
 
         PHP,
 
+    'PHP 8.4 and 8.5 native symbols' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        use Dom\HTMLDocument;
+        use Uri\Rfc3986\Uri;
+        use function array_find;
+
+        $a = array_first($items);
+        $b = \array_last($items);
+        $c = new Uri('https://example.com');
+        $d = new \Uri\WhatWg\Url('https://example.com');
+        $e = array_find($items, fn ($v) => $v);
+        $f = HTMLDocument::createEmpty();
+        $g = \mb_trim(' x ');
+        $h = new \Pdo\Sqlite('sqlite::memory:');
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        use Dom\HTMLDocument;
+        use Uri\Rfc3986\Uri;
+        use function array_find;
+        $a = array_first($items);
+        $b = \array_last($items);
+        $c = new Uri('https://example.com');
+        $d = new \Uri\WhatWg\Url('https://example.com');
+        $e = array_find($items, fn($v) => $v);
+        $f = HTMLDocument::createEmpty();
+        $g = \mb_trim(' x ');
+        $h = new \Pdo\Sqlite('sqlite::memory:');
+
+        PHP,
+
+    'PHP 8.6 native symbols' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        use Time\Duration;
+        use Io\Poll\Context;
+        use function clamp;
+
+        $a = clamp($v, 0, 10);
+        $b = \clamp($v, 0, 10);
+        $c = new Duration(seconds: 5);
+        $d = new \Time\Duration(seconds: 5);
+        $e = \SortDirection::Ascending;
+        $f = new Context();
+        $g = \Io\Poll\Event::Read;
+        $h = grapheme_strrev('abc');
+
+        try {
+        } catch (\Time\TimeException|\Io\IoException|\StreamException $exception) {
+        }
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        use Time\Duration;
+        use Io\Poll\Context;
+        use function clamp;
+        $a = clamp($v, 0, 10);
+        $b = \clamp($v, 0, 10);
+        $c = new Duration(seconds: 5);
+        $d = new \Time\Duration(seconds: 5);
+        $e = \SortDirection::Ascending;
+        $f = new Context();
+        $g = \Io\Poll\Event::Read;
+        $h = grapheme_strrev('abc');
+        try {
+        } catch (\Time\TimeException|\Io\IoException|\StreamException $exception) {
+        }
+
+        PHP,
+
     // https://github.com/humbug/php-scoper/issues/618
     'NULL anti-regression test' => <<<'PHP'
         <?php
