@@ -58,6 +58,8 @@ class MakefileE2ETest extends BaseMakefileTestCase
             [33mcomposer_root_version_lint:[0m  Checks that the COMPOSER_ROOT_VERSION is up to date
             [33mcomposer_root_version_update:[0m  Updates the COMPOSER_ROOT_VERSION
             [33mphpunit_coverage_html:[0m  Runs PHPUnit with code coverage with HTML report
+            [33minfection:[0m  Runs Infection on the changed lines
+            [33minfection_all:[0m  Runs Infection on the whole source code
             [33me2e:[0m  Runs end-to-end tests
             [33mblackfire:[0m  Runs Blackfire profiling
             [33mclean:[0m  Cleans all created artifacts
