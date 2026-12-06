@@ -142,7 +142,6 @@ class TraverserFactory
                 $prefix,
                 $excludedFunctionExistsStringNodeStack,
             ),
-            new NodeVisitor\MultiConstStmtReplacer(),
             new NodeVisitor\ConstStmtReplacer(
                 $identifierResolver,
                 $reflector,

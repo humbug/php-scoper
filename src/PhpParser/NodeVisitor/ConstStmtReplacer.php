@@ -25,11 +25,10 @@ use PhpParser\Node\Scalar\String_;
 use PhpParser\Node\Stmt\Const_;
 use PhpParser\Node\Stmt\Expression;
 use PhpParser\NodeVisitorAbstract;
-use UnexpectedValueException;
 use function count;
 
 /**
- * Replaces constants `const` declarations by `define` for exposed constants.
+ * Splits grouped constant declarations and replaces exposed constants by `define`.
  *
  * ```
  * const DUMMY_CONST = 'foo';
@@ -41,6 +40,9 @@ use function count;
  * define('DUMMY_CONST', 'foo');
  * ```
  *
+ * A grouped declaration is returned as separate statements from `leaveNode()`
+ * so the remaining `const` statements stay at their original nesting level.
+ *
  * @private
  */
 final class ConstStmtReplacer extends NodeVisitorAbstract
@@ -51,24 +53,27 @@ final class ConstStmtReplacer extends NodeVisitorAbstract
     ) {
     }
 
-    public function enterNode(Node $node): Node
+    public function leaveNode(Node $node)
     {
         if (!$node instanceof Const_) {
-            return $node;
+            return null;
         }
+
+        $isGrouped = count($node->consts) > 1;
+        $statements = [];
 
         foreach ($node->consts as $constant) {
-            $replacement = $this->replaceConst($node, $constant);
+            $statement = $node;
 
-            if (null !== $replacement) {
-                // If there is more than one constant declare in the node we
-                // will not have a replacement (this case is not supported)
-                // hence the return statement is safe here.
-                return $replacement;
+            if ($isGrouped) {
+                $statement = clone $node;
+                $statement->consts = [$constant];
             }
+
+            $statements[] = $this->replaceConst($statement, $constant) ?? $statement;
         }
 
-        return $node;
+        return $isGrouped ? $statements : $statements[0];
     }
 
     private function replaceConst(Const_ $const, Node\Const_ $constant): ?Node
@@ -80,13 +85,6 @@ final class ConstStmtReplacer extends NodeVisitorAbstract
         if (!$this->enrichedReflector->isExposedConstant((string) $resolvedConstantName)) {
             // No replacement
             return null;
-        }
-
-        if (count($const->consts) > 1) {
-            // TODO: add support for this case instead of bailing out.
-            throw new UnexpectedValueException(
-                'Exposing a constant declared in a grouped constant statement (e.g. `const FOO = \'foo\', BAR = \'bar\'; is not supported. Consider breaking it down in multiple constant declaration statements',
-            );
         }
 
         return self::createConstDefineNode(
