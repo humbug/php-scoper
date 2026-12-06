@@ -121,7 +121,7 @@ class AddPrefixCommandIntegrationTest extends FileSystemTestCase implements AppT
             '--no-interaction' => null,
         ];
 
-        $this->appTester->run($input);
+        $this->appTester->run($input, ['capture_stderr_separately' => true]);
 
         $expected = <<<'EOF'
 
@@ -153,7 +153,8 @@ class AddPrefixCommandIntegrationTest extends FileSystemTestCase implements AppT
 
             EOF;
 
-        $this->assertExpectedOutput(
+        $this->assertExpectedSeparateOutputs(
+            '',
             $expected,
             0,
             $this->createDisplayNormalizer(),

@@ -141,6 +141,10 @@ final class AddPrefixCommand implements Command, CommandAware
 
     public function execute(IO $io): int
     {
+        // The scoped code is written to the output directory, so everything
+        // this command prints is a diagnostic and goes to stderr.
+        $io = $io->getErrorIO();
+
         $io->newLine();
 
         ChangeableDirectory::changeWorkingDirectory($io);
@@ -178,7 +182,7 @@ final class AddPrefixCommand implements Command, CommandAware
         $continueOnFailure = $io->getTypedOption(self::CONTINUE_ON_FAILURE_OPT)->asBoolean();
 
         if ($stopOnFailure) {
-            $io->info(
+            $io->warning(
                 sprintf(
                     'Using the option "%s" is now deprecated. Any non PHP-Parser parsing error will now halt the process. To continue upon non-PHP-Parser parsing errors, use the option "%s".',
                     self::STOP_ON_FAILURE_OPT,
@@ -188,7 +192,7 @@ final class AddPrefixCommand implements Command, CommandAware
         }
 
         if (true === $stopOnFailure && true === $continueOnFailure) {
-            $io->info(
+            $io->warning(
                 sprintf(
                     'Only one of the two options "%s" and "%s" can be used at the same time.',
                     self::STOP_ON_FAILURE_OPT,

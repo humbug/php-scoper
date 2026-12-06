@@ -66,6 +66,10 @@ final readonly class InitCommand implements Command
 
     public function execute(IO $io): int
     {
+        // The configuration is written to a file, so everything this command
+        // prints, its questions included, goes to stderr.
+        $io = $io->getErrorIO();
+
         ChangeableDirectory::changeWorkingDirectory($io);
 
         $io->newLine();
