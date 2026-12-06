@@ -384,7 +384,10 @@ declare to pass references on. Once all files are scoped,
 `Autoload\ScoperAutoloadGenerator` uses this registry to generate
 `vendor/scoper-autoload.php`, which declares the
 [class and function aliases][autoload-aliases] that make the exposed symbols
-available under their original names.
+available under their original names. It also records the files Composer
+autoloads for the scoped code separately, per prefix, so that they are loaded
+even when their non-scoped counterparts, which share their Composer hash, were
+loaded already.
 
 
 <br />

@@ -265,12 +265,20 @@ after prefixing an application.
 
 Note: if you use [Box][box], it can take care of this step for you.
 
-PHP-Scoper also cannot handle Composer's static file autoloaders, because
-Composer loads files based on a hash generated from the package name and the
-relative file path. For a workaround, see
-[#298](https://github.com/humbug/php-scoper/issues/298#issuecomment-525700081).
+Composer identifies the [files it autoloads][autoload-files] by a hash of the
+package name and the file path. A scoped file therefore has the same hash as its
+non-scoped counterpart, and Composer only loads the first one of them. To load
+the scoped files regardless, load the `vendor/scoper-autoload.php` file instead
+of `vendor/autoload.php`:
 
-To handle such cases, you will need to use [patchers].
+```php
+require file_exists(__DIR__.'/vendor/scoper-autoload.php')
+    ? __DIR__.'/vendor/scoper-autoload.php'
+    : __DIR__.'/vendor/autoload.php';
+```
+
+PHP-Scoper generates `scoper-autoload.php` in the `vendor` directory of the
+output directory, provided the scoped files include a `vendor` directory.
 
 
 ### Composer runtime classes

@@ -31,7 +31,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
         array $fileHashes,
         string $expected,
     ): void {
-        $generator = new ScoperAutoloadGenerator($registry, $fileHashes);
+        $generator = new ScoperAutoloadGenerator($registry, $fileHashes, 'Humbug');
 
         $actual = $generator->dump();
 
@@ -51,17 +51,24 @@ class ScoperAutoloadGeneratorTest extends TestCase
                 $loader = (static function () {
                     // Backup the autoloaded Composer files
                     $existingComposerAutoloadFiles = isset($GLOBALS['__composer_autoload_files']) ? $GLOBALS['__composer_autoload_files'] : [];
+                    $excludedComposerAutoloadFiles = \array_fill_keys([], true);
+
+                    // Composer identifies an autoloaded file by its package name and path, hence a scoped
+                    // file has the same identifier as its non-scoped counterpart. The scoped files are
+                    // therefore tracked separately, per prefix, to be loaded even if their non-scoped
+                    // counterpart was. The excluded files are not scoped so their record is kept.
+                    $GLOBALS['__composer_autoload_files'] = (isset($GLOBALS['__php_scoper_autoload_files']['Humbug']) ? $GLOBALS['__php_scoper_autoload_files']['Humbug'] : [])
+                        + \array_intersect_key($existingComposerAutoloadFiles, $excludedComposerAutoloadFiles);
 
                     $loader = require_once __DIR__.'/autoload.php';
                     // Ensure InstalledVersions is available
                     $installedVersionsPath = __DIR__.'/composer/InstalledVersions.php';
                     if (file_exists($installedVersionsPath)) require_once $installedVersionsPath;
 
-                    // Restore the backup and ensure the excluded files are properly marked as loaded
-                    $GLOBALS['__composer_autoload_files'] = \array_merge(
-                        $existingComposerAutoloadFiles,
-                        \array_fill_keys([], true)
-                    );
+                    // Record the loaded scoped files, restore the backup and ensure the excluded files
+                    // are properly marked as loaded
+                    $GLOBALS['__php_scoper_autoload_files']['Humbug'] = $GLOBALS['__composer_autoload_files'];
+                    $GLOBALS['__composer_autoload_files'] = $existingComposerAutoloadFiles + $excludedComposerAutoloadFiles;
 
                     return $loader;
                 })();
@@ -82,17 +89,24 @@ class ScoperAutoloadGeneratorTest extends TestCase
                 $loader = (static function () {
                     // Backup the autoloaded Composer files
                     $existingComposerAutoloadFiles = isset($GLOBALS['__composer_autoload_files']) ? $GLOBALS['__composer_autoload_files'] : [];
+                    $excludedComposerAutoloadFiles = \array_fill_keys(['a610a8e036135f992c6edfb10ca9f4e9', 'e252736c6babb7c097ab6692dbcb2a5a'], true);
+
+                    // Composer identifies an autoloaded file by its package name and path, hence a scoped
+                    // file has the same identifier as its non-scoped counterpart. The scoped files are
+                    // therefore tracked separately, per prefix, to be loaded even if their non-scoped
+                    // counterpart was. The excluded files are not scoped so their record is kept.
+                    $GLOBALS['__composer_autoload_files'] = (isset($GLOBALS['__php_scoper_autoload_files']['Humbug']) ? $GLOBALS['__php_scoper_autoload_files']['Humbug'] : [])
+                        + \array_intersect_key($existingComposerAutoloadFiles, $excludedComposerAutoloadFiles);
 
                     $loader = require_once __DIR__.'/autoload.php';
                     // Ensure InstalledVersions is available
                     $installedVersionsPath = __DIR__.'/composer/InstalledVersions.php';
                     if (file_exists($installedVersionsPath)) require_once $installedVersionsPath;
 
-                    // Restore the backup and ensure the excluded files are properly marked as loaded
-                    $GLOBALS['__composer_autoload_files'] = \array_merge(
-                        $existingComposerAutoloadFiles,
-                        \array_fill_keys(['a610a8e036135f992c6edfb10ca9f4e9', 'e252736c6babb7c097ab6692dbcb2a5a'], true)
-                    );
+                    // Record the loaded scoped files, restore the backup and ensure the excluded files
+                    // are properly marked as loaded
+                    $GLOBALS['__php_scoper_autoload_files']['Humbug'] = $GLOBALS['__composer_autoload_files'];
+                    $GLOBALS['__composer_autoload_files'] = $existingComposerAutoloadFiles + $excludedComposerAutoloadFiles;
 
                     return $loader;
                 })();
@@ -118,17 +132,24 @@ class ScoperAutoloadGeneratorTest extends TestCase
                 $loader = (static function () {
                     // Backup the autoloaded Composer files
                     $existingComposerAutoloadFiles = isset($GLOBALS['__composer_autoload_files']) ? $GLOBALS['__composer_autoload_files'] : [];
+                    $excludedComposerAutoloadFiles = \array_fill_keys([], true);
+
+                    // Composer identifies an autoloaded file by its package name and path, hence a scoped
+                    // file has the same identifier as its non-scoped counterpart. The scoped files are
+                    // therefore tracked separately, per prefix, to be loaded even if their non-scoped
+                    // counterpart was. The excluded files are not scoped so their record is kept.
+                    $GLOBALS['__composer_autoload_files'] = (isset($GLOBALS['__php_scoper_autoload_files']['Humbug']) ? $GLOBALS['__php_scoper_autoload_files']['Humbug'] : [])
+                        + \array_intersect_key($existingComposerAutoloadFiles, $excludedComposerAutoloadFiles);
 
                     $loader = require_once __DIR__.'/autoload.php';
                     // Ensure InstalledVersions is available
                     $installedVersionsPath = __DIR__.'/composer/InstalledVersions.php';
                     if (file_exists($installedVersionsPath)) require_once $installedVersionsPath;
 
-                    // Restore the backup and ensure the excluded files are properly marked as loaded
-                    $GLOBALS['__composer_autoload_files'] = \array_merge(
-                        $existingComposerAutoloadFiles,
-                        \array_fill_keys([], true)
-                    );
+                    // Record the loaded scoped files, restore the backup and ensure the excluded files
+                    // are properly marked as loaded
+                    $GLOBALS['__php_scoper_autoload_files']['Humbug'] = $GLOBALS['__composer_autoload_files'];
+                    $GLOBALS['__composer_autoload_files'] = $existingComposerAutoloadFiles + $excludedComposerAutoloadFiles;
 
                     return $loader;
                 })();
@@ -159,17 +180,24 @@ class ScoperAutoloadGeneratorTest extends TestCase
                 $loader = (static function () {
                     // Backup the autoloaded Composer files
                     $existingComposerAutoloadFiles = isset($GLOBALS['__composer_autoload_files']) ? $GLOBALS['__composer_autoload_files'] : [];
+                    $excludedComposerAutoloadFiles = \array_fill_keys([], true);
+
+                    // Composer identifies an autoloaded file by its package name and path, hence a scoped
+                    // file has the same identifier as its non-scoped counterpart. The scoped files are
+                    // therefore tracked separately, per prefix, to be loaded even if their non-scoped
+                    // counterpart was. The excluded files are not scoped so their record is kept.
+                    $GLOBALS['__composer_autoload_files'] = (isset($GLOBALS['__php_scoper_autoload_files']['Humbug']) ? $GLOBALS['__php_scoper_autoload_files']['Humbug'] : [])
+                        + \array_intersect_key($existingComposerAutoloadFiles, $excludedComposerAutoloadFiles);
 
                     $loader = require_once __DIR__.'/autoload.php';
                     // Ensure InstalledVersions is available
                     $installedVersionsPath = __DIR__.'/composer/InstalledVersions.php';
                     if (file_exists($installedVersionsPath)) require_once $installedVersionsPath;
 
-                    // Restore the backup and ensure the excluded files are properly marked as loaded
-                    $GLOBALS['__composer_autoload_files'] = \array_merge(
-                        $existingComposerAutoloadFiles,
-                        \array_fill_keys([], true)
-                    );
+                    // Record the loaded scoped files, restore the backup and ensure the excluded files
+                    // are properly marked as loaded
+                    $GLOBALS['__php_scoper_autoload_files']['Humbug'] = $GLOBALS['__composer_autoload_files'];
+                    $GLOBALS['__composer_autoload_files'] = $existingComposerAutoloadFiles + $excludedComposerAutoloadFiles;
 
                     return $loader;
                 })();
@@ -203,17 +231,24 @@ class ScoperAutoloadGeneratorTest extends TestCase
                     $loader = (static function () {
                         // Backup the autoloaded Composer files
                         $existingComposerAutoloadFiles = isset($GLOBALS['__composer_autoload_files']) ? $GLOBALS['__composer_autoload_files'] : [];
+                        $excludedComposerAutoloadFiles = \array_fill_keys([], true);
+
+                        // Composer identifies an autoloaded file by its package name and path, hence a scoped
+                        // file has the same identifier as its non-scoped counterpart. The scoped files are
+                        // therefore tracked separately, per prefix, to be loaded even if their non-scoped
+                        // counterpart was. The excluded files are not scoped so their record is kept.
+                        $GLOBALS['__composer_autoload_files'] = (isset($GLOBALS['__php_scoper_autoload_files']['Humbug']) ? $GLOBALS['__php_scoper_autoload_files']['Humbug'] : [])
+                            + \array_intersect_key($existingComposerAutoloadFiles, $excludedComposerAutoloadFiles);
 
                         $loader = require_once __DIR__.'/autoload.php';
                         // Ensure InstalledVersions is available
                         $installedVersionsPath = __DIR__.'/composer/InstalledVersions.php';
                         if (file_exists($installedVersionsPath)) require_once $installedVersionsPath;
 
-                        // Restore the backup and ensure the excluded files are properly marked as loaded
-                        $GLOBALS['__composer_autoload_files'] = \array_merge(
-                            $existingComposerAutoloadFiles,
-                            \array_fill_keys([], true)
-                        );
+                        // Record the loaded scoped files, restore the backup and ensure the excluded files
+                        // are properly marked as loaded
+                        $GLOBALS['__php_scoper_autoload_files']['Humbug'] = $GLOBALS['__composer_autoload_files'];
+                        $GLOBALS['__composer_autoload_files'] = $existingComposerAutoloadFiles + $excludedComposerAutoloadFiles;
 
                         return $loader;
                     })();
@@ -259,17 +294,24 @@ class ScoperAutoloadGeneratorTest extends TestCase
                     $loader = (static function () {
                         // Backup the autoloaded Composer files
                         $existingComposerAutoloadFiles = isset($GLOBALS['__composer_autoload_files']) ? $GLOBALS['__composer_autoload_files'] : [];
+                        $excludedComposerAutoloadFiles = \array_fill_keys(['a610a8e036135f992c6edfb10ca9f4e9', 'e252736c6babb7c097ab6692dbcb2a5a'], true);
+
+                        // Composer identifies an autoloaded file by its package name and path, hence a scoped
+                        // file has the same identifier as its non-scoped counterpart. The scoped files are
+                        // therefore tracked separately, per prefix, to be loaded even if their non-scoped
+                        // counterpart was. The excluded files are not scoped so their record is kept.
+                        $GLOBALS['__composer_autoload_files'] = (isset($GLOBALS['__php_scoper_autoload_files']['Humbug']) ? $GLOBALS['__php_scoper_autoload_files']['Humbug'] : [])
+                            + \array_intersect_key($existingComposerAutoloadFiles, $excludedComposerAutoloadFiles);
 
                         $loader = require_once __DIR__.'/autoload.php';
                         // Ensure InstalledVersions is available
                         $installedVersionsPath = __DIR__.'/composer/InstalledVersions.php';
                         if (file_exists($installedVersionsPath)) require_once $installedVersionsPath;
 
-                        // Restore the backup and ensure the excluded files are properly marked as loaded
-                        $GLOBALS['__composer_autoload_files'] = \array_merge(
-                            $existingComposerAutoloadFiles,
-                            \array_fill_keys(['a610a8e036135f992c6edfb10ca9f4e9', 'e252736c6babb7c097ab6692dbcb2a5a'], true)
-                        );
+                        // Record the loaded scoped files, restore the backup and ensure the excluded files
+                        // are properly marked as loaded
+                        $GLOBALS['__php_scoper_autoload_files']['Humbug'] = $GLOBALS['__composer_autoload_files'];
+                        $GLOBALS['__composer_autoload_files'] = $existingComposerAutoloadFiles + $excludedComposerAutoloadFiles;
 
                         return $loader;
                     })();
@@ -311,17 +353,24 @@ class ScoperAutoloadGeneratorTest extends TestCase
                     $loader = (static function () {
                         // Backup the autoloaded Composer files
                         $existingComposerAutoloadFiles = isset($GLOBALS['__composer_autoload_files']) ? $GLOBALS['__composer_autoload_files'] : [];
+                        $excludedComposerAutoloadFiles = \array_fill_keys([], true);
+
+                        // Composer identifies an autoloaded file by its package name and path, hence a scoped
+                        // file has the same identifier as its non-scoped counterpart. The scoped files are
+                        // therefore tracked separately, per prefix, to be loaded even if their non-scoped
+                        // counterpart was. The excluded files are not scoped so their record is kept.
+                        $GLOBALS['__composer_autoload_files'] = (isset($GLOBALS['__php_scoper_autoload_files']['Humbug']) ? $GLOBALS['__php_scoper_autoload_files']['Humbug'] : [])
+                            + \array_intersect_key($existingComposerAutoloadFiles, $excludedComposerAutoloadFiles);
 
                         $loader = require_once __DIR__.'/autoload.php';
                         // Ensure InstalledVersions is available
                         $installedVersionsPath = __DIR__.'/composer/InstalledVersions.php';
                         if (file_exists($installedVersionsPath)) require_once $installedVersionsPath;
 
-                        // Restore the backup and ensure the excluded files are properly marked as loaded
-                        $GLOBALS['__composer_autoload_files'] = \array_merge(
-                            $existingComposerAutoloadFiles,
-                            \array_fill_keys([], true)
-                        );
+                        // Record the loaded scoped files, restore the backup and ensure the excluded files
+                        // are properly marked as loaded
+                        $GLOBALS['__php_scoper_autoload_files']['Humbug'] = $GLOBALS['__composer_autoload_files'];
+                        $GLOBALS['__composer_autoload_files'] = $existingComposerAutoloadFiles + $excludedComposerAutoloadFiles;
 
                         return $loader;
                     })();
@@ -360,17 +409,24 @@ class ScoperAutoloadGeneratorTest extends TestCase
                 $loader = (static function () {
                     // Backup the autoloaded Composer files
                     $existingComposerAutoloadFiles = isset($GLOBALS['__composer_autoload_files']) ? $GLOBALS['__composer_autoload_files'] : [];
+                    $excludedComposerAutoloadFiles = \array_fill_keys([], true);
+
+                    // Composer identifies an autoloaded file by its package name and path, hence a scoped
+                    // file has the same identifier as its non-scoped counterpart. The scoped files are
+                    // therefore tracked separately, per prefix, to be loaded even if their non-scoped
+                    // counterpart was. The excluded files are not scoped so their record is kept.
+                    $GLOBALS['__composer_autoload_files'] = (isset($GLOBALS['__php_scoper_autoload_files']['Humbug']) ? $GLOBALS['__php_scoper_autoload_files']['Humbug'] : [])
+                        + \array_intersect_key($existingComposerAutoloadFiles, $excludedComposerAutoloadFiles);
 
                     $loader = require_once __DIR__.'/autoload.php';
                     // Ensure InstalledVersions is available
                     $installedVersionsPath = __DIR__.'/composer/InstalledVersions.php';
                     if (file_exists($installedVersionsPath)) require_once $installedVersionsPath;
 
-                    // Restore the backup and ensure the excluded files are properly marked as loaded
-                    $GLOBALS['__composer_autoload_files'] = \array_merge(
-                        $existingComposerAutoloadFiles,
-                        \array_fill_keys([], true)
-                    );
+                    // Record the loaded scoped files, restore the backup and ensure the excluded files
+                    // are properly marked as loaded
+                    $GLOBALS['__php_scoper_autoload_files']['Humbug'] = $GLOBALS['__composer_autoload_files'];
+                    $GLOBALS['__composer_autoload_files'] = $existingComposerAutoloadFiles + $excludedComposerAutoloadFiles;
 
                     return $loader;
                 })();
@@ -427,17 +483,24 @@ class ScoperAutoloadGeneratorTest extends TestCase
                 $loader = (static function () {
                     // Backup the autoloaded Composer files
                     $existingComposerAutoloadFiles = isset($GLOBALS['__composer_autoload_files']) ? $GLOBALS['__composer_autoload_files'] : [];
+                    $excludedComposerAutoloadFiles = \array_fill_keys([], true);
+
+                    // Composer identifies an autoloaded file by its package name and path, hence a scoped
+                    // file has the same identifier as its non-scoped counterpart. The scoped files are
+                    // therefore tracked separately, per prefix, to be loaded even if their non-scoped
+                    // counterpart was. The excluded files are not scoped so their record is kept.
+                    $GLOBALS['__composer_autoload_files'] = (isset($GLOBALS['__php_scoper_autoload_files']['Humbug']) ? $GLOBALS['__php_scoper_autoload_files']['Humbug'] : [])
+                        + \array_intersect_key($existingComposerAutoloadFiles, $excludedComposerAutoloadFiles);
 
                     $loader = require_once __DIR__.'/autoload.php';
                     // Ensure InstalledVersions is available
                     $installedVersionsPath = __DIR__.'/composer/InstalledVersions.php';
                     if (file_exists($installedVersionsPath)) require_once $installedVersionsPath;
 
-                    // Restore the backup and ensure the excluded files are properly marked as loaded
-                    $GLOBALS['__composer_autoload_files'] = \array_merge(
-                        $existingComposerAutoloadFiles,
-                        \array_fill_keys([], true)
-                    );
+                    // Record the loaded scoped files, restore the backup and ensure the excluded files
+                    // are properly marked as loaded
+                    $GLOBALS['__php_scoper_autoload_files']['Humbug'] = $GLOBALS['__composer_autoload_files'];
+                    $GLOBALS['__composer_autoload_files'] = $existingComposerAutoloadFiles + $excludedComposerAutoloadFiles;
 
                     return $loader;
                 })();
@@ -502,17 +565,24 @@ class ScoperAutoloadGeneratorTest extends TestCase
                     $loader = (static function () {
                         // Backup the autoloaded Composer files
                         $existingComposerAutoloadFiles = isset($GLOBALS['__composer_autoload_files']) ? $GLOBALS['__composer_autoload_files'] : [];
+                        $excludedComposerAutoloadFiles = \array_fill_keys([], true);
+
+                        // Composer identifies an autoloaded file by its package name and path, hence a scoped
+                        // file has the same identifier as its non-scoped counterpart. The scoped files are
+                        // therefore tracked separately, per prefix, to be loaded even if their non-scoped
+                        // counterpart was. The excluded files are not scoped so their record is kept.
+                        $GLOBALS['__composer_autoload_files'] = (isset($GLOBALS['__php_scoper_autoload_files']['Humbug']) ? $GLOBALS['__php_scoper_autoload_files']['Humbug'] : [])
+                            + \array_intersect_key($existingComposerAutoloadFiles, $excludedComposerAutoloadFiles);
 
                         $loader = require_once __DIR__.'/autoload.php';
                         // Ensure InstalledVersions is available
                         $installedVersionsPath = __DIR__.'/composer/InstalledVersions.php';
                         if (file_exists($installedVersionsPath)) require_once $installedVersionsPath;
 
-                        // Restore the backup and ensure the excluded files are properly marked as loaded
-                        $GLOBALS['__composer_autoload_files'] = \array_merge(
-                            $existingComposerAutoloadFiles,
-                            \array_fill_keys([], true)
-                        );
+                        // Record the loaded scoped files, restore the backup and ensure the excluded files
+                        // are properly marked as loaded
+                        $GLOBALS['__php_scoper_autoload_files']['Humbug'] = $GLOBALS['__composer_autoload_files'];
+                        $GLOBALS['__composer_autoload_files'] = $existingComposerAutoloadFiles + $excludedComposerAutoloadFiles;
 
                         return $loader;
                     })();
@@ -590,17 +660,24 @@ class ScoperAutoloadGeneratorTest extends TestCase
                 $loader = (static function () {
                     // Backup the autoloaded Composer files
                     $existingComposerAutoloadFiles = isset($GLOBALS['__composer_autoload_files']) ? $GLOBALS['__composer_autoload_files'] : [];
+                    $excludedComposerAutoloadFiles = \array_fill_keys([], true);
+
+                    // Composer identifies an autoloaded file by its package name and path, hence a scoped
+                    // file has the same identifier as its non-scoped counterpart. The scoped files are
+                    // therefore tracked separately, per prefix, to be loaded even if their non-scoped
+                    // counterpart was. The excluded files are not scoped so their record is kept.
+                    $GLOBALS['__composer_autoload_files'] = (isset($GLOBALS['__php_scoper_autoload_files']['Humbug']) ? $GLOBALS['__php_scoper_autoload_files']['Humbug'] : [])
+                        + \array_intersect_key($existingComposerAutoloadFiles, $excludedComposerAutoloadFiles);
 
                     $loader = require_once __DIR__.'/autoload.php';
                     // Ensure InstalledVersions is available
                     $installedVersionsPath = __DIR__.'/composer/InstalledVersions.php';
                     if (file_exists($installedVersionsPath)) require_once $installedVersionsPath;
 
-                    // Restore the backup and ensure the excluded files are properly marked as loaded
-                    $GLOBALS['__composer_autoload_files'] = \array_merge(
-                        $existingComposerAutoloadFiles,
-                        \array_fill_keys([], true)
-                    );
+                    // Record the loaded scoped files, restore the backup and ensure the excluded files
+                    // are properly marked as loaded
+                    $GLOBALS['__php_scoper_autoload_files']['Humbug'] = $GLOBALS['__composer_autoload_files'];
+                    $GLOBALS['__composer_autoload_files'] = $existingComposerAutoloadFiles + $excludedComposerAutoloadFiles;
 
                     return $loader;
                 })();
@@ -632,17 +709,24 @@ class ScoperAutoloadGeneratorTest extends TestCase
                     $loader = (static function () {
                         // Backup the autoloaded Composer files
                         $existingComposerAutoloadFiles = isset($GLOBALS['__composer_autoload_files']) ? $GLOBALS['__composer_autoload_files'] : [];
+                        $excludedComposerAutoloadFiles = \array_fill_keys([], true);
+
+                        // Composer identifies an autoloaded file by its package name and path, hence a scoped
+                        // file has the same identifier as its non-scoped counterpart. The scoped files are
+                        // therefore tracked separately, per prefix, to be loaded even if their non-scoped
+                        // counterpart was. The excluded files are not scoped so their record is kept.
+                        $GLOBALS['__composer_autoload_files'] = (isset($GLOBALS['__php_scoper_autoload_files']['Humbug']) ? $GLOBALS['__php_scoper_autoload_files']['Humbug'] : [])
+                            + \array_intersect_key($existingComposerAutoloadFiles, $excludedComposerAutoloadFiles);
 
                         $loader = require_once __DIR__.'/autoload.php';
                         // Ensure InstalledVersions is available
                         $installedVersionsPath = __DIR__.'/composer/InstalledVersions.php';
                         if (file_exists($installedVersionsPath)) require_once $installedVersionsPath;
 
-                        // Restore the backup and ensure the excluded files are properly marked as loaded
-                        $GLOBALS['__composer_autoload_files'] = \array_merge(
-                            $existingComposerAutoloadFiles,
-                            \array_fill_keys([], true)
-                        );
+                        // Record the loaded scoped files, restore the backup and ensure the excluded files
+                        // are properly marked as loaded
+                        $GLOBALS['__php_scoper_autoload_files']['Humbug'] = $GLOBALS['__composer_autoload_files'];
+                        $GLOBALS['__composer_autoload_files'] = $existingComposerAutoloadFiles + $excludedComposerAutoloadFiles;
 
                         return $loader;
                     })();
@@ -677,7 +761,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
             functions: [['foo', 'Humbug\foo']],
             functionSignatures: null === $signature ? [] : ['foo' => $signature],
         );
-        $generator = new ScoperAutoloadGenerator($registry, []);
+        $generator = new ScoperAutoloadGenerator($registry, [], 'Humbug');
 
         $actual = $generator->dump();
 
@@ -766,17 +850,24 @@ class ScoperAutoloadGeneratorTest extends TestCase
             \$loader = (static function () {
                 // Backup the autoloaded Composer files
                 \$existingComposerAutoloadFiles = isset(\$GLOBALS['__composer_autoload_files']) ? \$GLOBALS['__composer_autoload_files'] : [];
+                \$excludedComposerAutoloadFiles = \\array_fill_keys([], true);
+
+                // Composer identifies an autoloaded file by its package name and path, hence a scoped
+                // file has the same identifier as its non-scoped counterpart. The scoped files are
+                // therefore tracked separately, per prefix, to be loaded even if their non-scoped
+                // counterpart was. The excluded files are not scoped so their record is kept.
+                \$GLOBALS['__composer_autoload_files'] = (isset(\$GLOBALS['__php_scoper_autoload_files']['Humbug']) ? \$GLOBALS['__php_scoper_autoload_files']['Humbug'] : [])
+                    + \\array_intersect_key(\$existingComposerAutoloadFiles, \$excludedComposerAutoloadFiles);
 
                 \$loader = require_once __DIR__.'/autoload.php';
                 // Ensure InstalledVersions is available
                 \$installedVersionsPath = __DIR__.'/composer/InstalledVersions.php';
                 if (file_exists(\$installedVersionsPath)) require_once \$installedVersionsPath;
 
-                // Restore the backup and ensure the excluded files are properly marked as loaded
-                \$GLOBALS['__composer_autoload_files'] = \\array_merge(
-                    \$existingComposerAutoloadFiles,
-                    \\array_fill_keys([], true)
-                );
+                // Record the loaded scoped files, restore the backup and ensure the excluded files
+                // are properly marked as loaded
+                \$GLOBALS['__php_scoper_autoload_files']['Humbug'] = \$GLOBALS['__composer_autoload_files'];
+                \$GLOBALS['__composer_autoload_files'] = \$existingComposerAutoloadFiles + \$excludedComposerAutoloadFiles;
 
                 return \$loader;
             })();
