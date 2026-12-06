@@ -715,10 +715,7 @@ return $loader;
 ### Exposing constants
 
 Constants are aliased by transforming the constant declaration into a
-`define()` statement, if it is not one already. Note that this introduces a
-difference, since `define()` defines a constant at runtime whereas `const`
-defines it at compile time. A more detailed explanation of the differences is
-available [here](https://stackoverflow.com/a/3193704/3902761).
+`define()` statement, if it is not one already.
 
 Given the following file with the exposed constant `Acme\FOO`:
 
@@ -767,6 +764,44 @@ namespace Humbug\Acme;
 
 echo \FOO, PHP_EOL;
 ```
+
+Declaring a constant with `define()` instead of `const` introduces a
+difference, since `define()` defines a constant at runtime whereas `const`
+defines it at compile time. A more detailed explanation of the differences is
+available [here](https://stackoverflow.com/a/3193704/3902761).
+
+Another difference is that `define()` cannot carry attributes. Since PHP 8.5,
+a `const` declaration can have attributes, but PHP-Scoper drops them when it
+converts the declaration, and logs a warning for each constant concerned. For
+example, the following global constant:
+
+```php
+<?php
+
+#[\Deprecated]
+const OLD = 1;
+```
+
+is scoped to:
+
+```php
+<?php
+
+namespace Humbug;
+
+\define('OLD', 1);
+```
+
+After scoping, using `OLD` no longer emits a deprecation notice, and
+`ReflectionConstant::getAttributes()` returns an empty list.
+
+This applies to every constant declared with `define()` in the scoped code:
+
+- the constants listed in `expose-constants`;
+- the global constants when [`expose-global-constants`](#exposed-symbols) is
+  enabled, which is the default;
+- the [internal constants](#internal-constants), including those listed in
+  `exclude-constants`.
 
 
 ### Symbols summary

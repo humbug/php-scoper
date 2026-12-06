@@ -26,6 +26,8 @@ use PhpParser\NodeTraverser as PhpParserNodeTraverser;
 use PhpParser\NodeTraverserInterface;
 use PhpParser\NodeVisitor as PhpParserNodeVisitor;
 use PhpParser\NodeVisitor\NameResolver;
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 
 /**
  * @private
@@ -36,10 +38,11 @@ class TraverserFactory
         private readonly EnrichedReflector $reflector,
         private readonly string $prefix,
         private readonly SymbolsRegistry $symbolsRegistry,
+        private readonly LoggerInterface $logger = new NullLogger(),
     ) {
     }
 
-    public function create(PhpScoper $scoper): NodeTraverserInterface
+    public function create(PhpScoper $scoper, ?string $filePath = null): NodeTraverserInterface
     {
         return self::createTraverser(
             self::createNodeVisitors(
@@ -47,6 +50,8 @@ class TraverserFactory
                 $this->reflector,
                 $scoper,
                 $this->symbolsRegistry,
+                $this->logger,
+                $filePath,
             ),
         );
     }
@@ -75,6 +80,8 @@ class TraverserFactory
         EnrichedReflector $reflector,
         PhpScoper $scoper,
         SymbolsRegistry $symbolsRegistry,
+        LoggerInterface $logger,
+        ?string $filePath,
     ): array {
         $namespaceStatements = new NamespaceStmtCollection();
         $useStatements = new UseStmtCollection();
@@ -146,6 +153,8 @@ class TraverserFactory
             new NodeVisitor\ConstStmtReplacer(
                 $identifierResolver,
                 $reflector,
+                $logger,
+                $filePath,
             ),
         ];
     }

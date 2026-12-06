@@ -11,6 +11,7 @@
 - [Composer Plugins](#composer-plugins)
 - [PSR-0 Partial support](#psr-0-partial-support)
 - [Declaring a custom namespaced function `function_exists()`](#declaring-a-custom-namespaced-function-function_exists)
+- [Constants declared with `define()`](#constants-declared-with-define)
 
 
 ### Dynamic symbols
@@ -342,6 +343,20 @@ is being called.
 If this does cause a problem, you will need to fix it with [patchers].
 
 
+### Constants declared with `define()`
+
+PHP-Scoper declares exposed constants with `define()` instead of `const`. This
+includes global constants when `expose-global-constants` is enabled, which is
+the default, and the constants listed in `exclude-constants`. This has two
+consequences:
+
+- The constant is defined at runtime rather than at compile time.
+- Its attributes are dropped, e.g. `#[\Deprecated]` no longer emits a
+  deprecation notice. PHP-Scoper logs a warning for each constant concerned.
+
+See [Exposing constants][exposing-constants] for the details.
+
+
 <br />
 <hr />
 
@@ -351,6 +366,7 @@ If this does cause a problem, you will need to fix it with [patchers].
 [autoload-files]: https://getcomposer.org/doc/04-schema.md#files
 [box]: https://github.com/humbug/box
 [exposed-symbols]: configuration.md#exposed-symbols
+[exposing-constants]: configuration.md#exposing-constants
 [#298]: https://github.com/humbug/php-scoper/issues/298
 [#1133]: https://github.com/humbug/php-scoper/issues/1133
 [#1136]: https://github.com/humbug/php-scoper/issues/1136

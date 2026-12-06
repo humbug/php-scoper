@@ -49,19 +49,19 @@ final readonly class PhpScoper implements Scoper
         }
 
         try {
-            return $this->scopePhp($contents);
+            return $this->scopePhp($contents, $filePath);
         } catch (PhpParserError $parsingException) {
             throw ParsingException::forFile($filePath, $parsingException);
         }
     }
 
-    public function scopePhp(string $php): string
+    public function scopePhp(string $php, ?string $filePath = null): string
     {
         $statements = $this->parser->parse($php);
         $oldTokens = $this->parser->getTokens();
 
         $scopedStatements = $this->traverserFactory
-            ->create($this)
+            ->create($this, $filePath)
             ->traverse($statements);
 
         return $this->printer->print(

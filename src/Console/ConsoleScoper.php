@@ -24,6 +24,7 @@ use Humbug\PhpScoper\Scoper\Scoper;
 use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use Humbug\PhpScoper\Throwable\Exception\ParsingException;
 use PhpParser\PhpVersion;
+use Psr\Log\NullLogger;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Filesystem\Path;
 use Throwable;
@@ -50,6 +51,7 @@ final readonly class ConsoleScoper
         private Filesystem $fileSystem,
         private Application $application,
         private ScoperFactory $scoperFactory,
+        private SwitchableLogger $switchableLogger,
     ) {
     }
 
@@ -77,6 +79,8 @@ final readonly class ConsoleScoper
             $paths,
         );
 
+        $this->switchableLogger->setLogger($logger);
+
         try {
             $this->doScope(
                 $config,
@@ -92,6 +96,8 @@ final readonly class ConsoleScoper
             $logger->outputScopingEndWithFailure();
 
             throw $throwable;
+        } finally {
+            $this->switchableLogger->setLogger(new NullLogger());
         }
 
         $logger->outputScopingEnd();

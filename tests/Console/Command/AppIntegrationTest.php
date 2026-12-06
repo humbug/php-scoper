@@ -23,6 +23,7 @@ use Humbug\PhpScoper\Configuration\SymbolsConfigurationFactory;
 use Humbug\PhpScoper\Console\Application;
 use Humbug\PhpScoper\Console\AppTesterAbilities;
 use Humbug\PhpScoper\Console\AppTesterTestCase;
+use Humbug\PhpScoper\Console\SwitchableLogger;
 use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\FileSystemTestCase;
 use Humbug\PhpScoper\Scoper\Factory\DummyScoperFactory;
@@ -199,6 +200,7 @@ class AppIntegrationTest extends FileSystemTestCase implements AppTesterTestCase
                             new RegexChecker(),
                         ),
                     ),
+                    new SwitchableLogger(),
                 ),
             ),
         );

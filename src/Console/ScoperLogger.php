@@ -17,9 +17,12 @@ namespace Humbug\PhpScoper\Console;
 use Fidry\Console\Application\Application as FidryApplication;
 use Fidry\Console\IO;
 use Humbug\PhpScoper\Throwable\Exception\ParsingException;
+use Psr\Log\AbstractLogger;
+use Stringable;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\NullOutput;
 use Symfony\Component\Console\Output\OutputInterface;
+use Webmozart\Assert\Assert;
 use function count;
 use function memory_get_peak_usage;
 use function memory_get_usage;
@@ -32,7 +35,7 @@ use function sprintf;
  * @final
  * @codeCoverageIgnore
  */
-class ScoperLogger
+class ScoperLogger extends AbstractLogger
 {
     private readonly float $startTime;
     private ProgressBar $progressBar;
@@ -108,6 +111,25 @@ class ScoperLogger
         }
 
         $this->progressBar->advance();
+    }
+
+    public function log($level, string|Stringable $message, array $context = []): void
+    {
+        Assert::string($level);
+
+        // Clear the progress bar first, otherwise its next redraw overwrites
+        // the message.
+        $this->progressBar->clear();
+
+        $this->io->writeln(
+            sprintf(
+                '<comment>[%s]</comment> %s',
+                $level,
+                $message,
+            ),
+        );
+
+        $this->progressBar->display();
     }
 
     public function outputWarnOfFailure(string $path, ParsingException $exception): void

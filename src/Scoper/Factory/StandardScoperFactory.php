@@ -29,6 +29,8 @@ use Humbug\PhpScoper\Scoper\SymfonyScoper;
 use Humbug\PhpScoper\Symbol\EnrichedReflectorFactory;
 use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PhpParser\PhpVersion;
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 
 final readonly class StandardScoperFactory implements ScoperFactory
 {
@@ -36,6 +38,7 @@ final readonly class StandardScoperFactory implements ScoperFactory
         private EnrichedReflectorFactory $enrichedReflectorFactory,
         private ParserFactory $parserFactory,
         private PrinterFactory $printerFactory,
+        private LoggerInterface $logger = new NullLogger(),
     ) {
     }
 
@@ -75,6 +78,7 @@ final readonly class StandardScoperFactory implements ScoperFactory
                     $enrichedReflector,
                     $prefix,
                     $symbolsRegistry,
+                    $this->logger,
                 ),
                 $printer,
             ),

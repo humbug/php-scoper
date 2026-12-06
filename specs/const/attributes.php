@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 // https://wiki.php.net/rfc/attributes-on-constants
 return [
@@ -78,4 +79,50 @@ return [
         const CURRENT = 2;
 
         PHP,
+
+    // Known limitation: an exposed constant is declared with define(), which
+    // cannot carry attributes, so they are dropped. PHP-Scoper logs a warning.
+    // See docs/configuration.md#exposing-constants.
+    'Attributes on an exposed constant in the global namespace' => SpecWithConfig::create(
+        exposeGlobalConstants: true,
+        spec: <<<'PHP'
+            <?php
+
+            #[\Deprecated(since: '2.0')]
+            const OLD = 1;
+
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \define('OLD', 1);
+
+            PHP,
+    ),
+
+    'Attributes on an exposed constant in a namespace' => SpecWithConfig::create(
+        exposeConstants: ['Acme\OLD'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            #[\Deprecated(since: '2.0')]
+            const OLD = 1;
+
+            #[\Deprecated(since: '2.0')]
+            const KEPT = 1;
+
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            \define('Acme\OLD', 1);
+            #[\Deprecated(since: '2.0')]
+            const KEPT = 1;
+
+            PHP,
+    ),
 ];
