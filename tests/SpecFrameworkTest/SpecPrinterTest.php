@@ -19,6 +19,8 @@ use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Configuration\SymbolsConfigurationFactory;
 use Humbug\PhpScoper\SpecFramework\SpecPrinter;
 use Humbug\PhpScoper\SpecFramework\SpecScenario;
+use Humbug\PhpScoper\Symbol\FunctionAliasParameter;
+use Humbug\PhpScoper\Symbol\FunctionAliasSignature;
 use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -80,6 +82,7 @@ final class SpecPrinterTest extends TestCase
                 $expectedCode,
                 [],
                 [],
+                [],
             ),
             new SymbolsRegistry(),
             $actualCode,
@@ -119,6 +122,7 @@ final class SpecPrinterTest extends TestCase
 
                 ----------------
                 recorded functions: []
+                recorded function signatures: []
                 recorded classes: []
 
                 =============================================================
@@ -130,6 +134,7 @@ final class SpecPrinterTest extends TestCase
 
                 ----------------
                 recorded functions: []
+                recorded function signatures: []
                 recorded classes: []
 
                 -------------------------------------------------------------------------------
@@ -161,6 +166,7 @@ final class SpecPrinterTest extends TestCase
                 $expectedCode,
                 [['Acme\RecordedClass', 'Humbug\Acme\RecordedClass']],
                 [['Acme\recorded_function', 'Humbug\Acme\recorded_function']],
+                [],
             ),
             new SymbolsRegistry(),
             $actualCode,
@@ -200,6 +206,7 @@ final class SpecPrinterTest extends TestCase
 
                 ----------------
                 recorded functions: [Acme\recorded_function => Humbug\Acme\recorded_function]
+                recorded function signatures: []
                 recorded classes: [Acme\RecordedClass => Humbug\Acme\RecordedClass]
 
                 =============================================================
@@ -211,6 +218,7 @@ final class SpecPrinterTest extends TestCase
 
                 ----------------
                 recorded functions: []
+                recorded function signatures: []
                 recorded classes: []
 
                 -------------------------------------------------------------------------------
@@ -247,6 +255,10 @@ final class SpecPrinterTest extends TestCase
                 [
                     ['Acme\recorded_function', 'Humbug\Acme\recorded_function'],
                     ['Acme\another_recorded_function', 'Humbug\Acme\another_recorded_function'],
+                ],
+                [
+                    'function Acme\recorded_function(&$a)',
+                    'function &Acme\another_recorded_function()',
                 ],
             ),
             new SymbolsRegistry(),
@@ -314,6 +326,10 @@ final class SpecPrinterTest extends TestCase
                   - Acme\recorded_function => Humbug\Acme\recorded_function
                   - Acme\another_recorded_function => Humbug\Acme\another_recorded_function
                 ]
+                recorded function signatures: [
+                  - function Acme\recorded_function(&$a)
+                  - function &Acme\another_recorded_function()
+                ]
                 recorded classes: [
                   - Acme\RecordedClass => Humbug\Acme\RecordedClass
                   - Acme\AnotherRecordedClass => Humbug\Acme\AnotherRecordedClass
@@ -328,6 +344,7 @@ final class SpecPrinterTest extends TestCase
 
                 ----------------
                 recorded functions: []
+                recorded function signatures: []
                 recorded classes: []
 
                 -------------------------------------------------------------------------------
@@ -347,6 +364,7 @@ final class SpecPrinterTest extends TestCase
                 $expectedCode,
                 [],
                 [],
+                [],
             ),
             SymbolsRegistry::create(
                 [
@@ -356,6 +374,14 @@ final class SpecPrinterTest extends TestCase
                 [
                     ['RecordedClass', 'Humbug\RecordedClass'],
                     ['AnotherRecordedClass', 'Humbug\AnotherRecordedClass'],
+                ],
+                [
+                    'recorded_function' => new FunctionAliasSignature(
+                        parameters: [
+                            new FunctionAliasParameter('a', defaultValue: '1'),
+                            new FunctionAliasParameter('b', byReference: true),
+                        ],
+                    ),
                 ],
             ),
             $actualCode,
@@ -395,6 +421,7 @@ final class SpecPrinterTest extends TestCase
 
                 ----------------
                 recorded functions: []
+                recorded function signatures: []
                 recorded classes: []
 
                 =============================================================
@@ -409,6 +436,7 @@ final class SpecPrinterTest extends TestCase
                   - recorded_function => Humbug\recorded_function
                   - another_recorded_function => Humbug\another_recorded_function
                 ]
+                recorded function signatures: [ function recorded_function($a = 1, &$b) ]
                 recorded classes: [
                   - RecordedClass => Humbug\RecordedClass
                   - AnotherRecordedClass => Humbug\AnotherRecordedClass

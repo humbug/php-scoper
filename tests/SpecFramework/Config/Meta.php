@@ -18,6 +18,9 @@ use Humbug\PhpScoper\Configuration\ConfigurationKeys;
 
 final readonly class Meta implements DeclaresSymbolsConfiguration
 {
+    /**
+     * @param list<string> $expectedRecordedFunctionSignatures
+     */
     public function __construct(
         public string $title,
         public string $prefix = 'Humbug',
@@ -37,6 +40,7 @@ final readonly class Meta implements DeclaresSymbolsConfiguration
         public array $excludeFunctions = [],
         public array $expectedRecordedClasses = [],
         public array $expectedRecordedFunctions = [],
+        public array $expectedRecordedFunctionSignatures = [],
     ) {
     }
 

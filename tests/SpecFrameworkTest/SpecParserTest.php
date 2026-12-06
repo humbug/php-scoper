@@ -83,6 +83,7 @@ final class SpecParserTest extends TestCase
                     $expectedCode,
                     [],
                     [],
+                    [],
                 ),
                 'Fixtures/simple-spec-file.php: A spec with a title' => new SpecScenario(
                     null,
@@ -98,6 +99,7 @@ final class SpecParserTest extends TestCase
                         exposeGlobalClasses: false,
                     ),
                     $expectedCode,
+                    [],
                     [],
                     [],
                 ),
@@ -131,6 +133,7 @@ final class SpecParserTest extends TestCase
                     $expectedCode,
                     ['Acme\RecordedClass', 'Humbug\Acme\RecordedClass'],
                     ['Acme\recorded_function', 'Humbug\Acme\recorded_function'],
+                    [],
                 ),
                 'Fixtures/complete-spec-file.php: Spec with the more verbose form' => new SpecScenario(
                     70_200,
@@ -156,6 +159,7 @@ final class SpecParserTest extends TestCase
                     $expectedCode,
                     ['Acme\RecordedClass', 'Humbug\Acme\RecordedClass'],
                     ['Acme\recorded_function', 'Humbug\Acme\recorded_function'],
+                    [],
                 ),
                 'Fixtures/complete-spec-file.php: Spec with overridden meta values' => new SpecScenario(
                     70_300,
@@ -181,6 +185,7 @@ final class SpecParserTest extends TestCase
                     $expectedCode,
                     ['AnotherRecordedClass'],
                     ['AnotherRecordedFunction'],
+                    [],
                 ),
             ],
         ];

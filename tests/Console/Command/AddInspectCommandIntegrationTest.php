@@ -82,6 +82,7 @@ class AddInspectCommandIntegrationTest extends TestCase
                 Humbug\PhpScoper\Symbol\SymbolsRegistry {#140
                   -recordedFunctions: []
                   -recordedClasses: []
+                  -recordedFunctionSignatures: []
                 }
 
                 """
