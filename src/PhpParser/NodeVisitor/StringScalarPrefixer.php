@@ -39,7 +39,6 @@ use PhpParser\Node\Stmt\Return_;
 use PhpParser\NodeVisitorAbstract;
 use function array_filter;
 use function array_key_exists;
-use function array_shift;
 use function array_values;
 use function explode;
 use function implode;
@@ -422,22 +421,16 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
             ),
         );
 
-        $previousValueAlreadyPrefixed = NamePrefix::isPrefixed(
-            implode('\\', $previousValueParts),
-            $this->prefix,
-        );
-
-        if ($previousValueAlreadyPrefixed) {
-            // Remove the prefix and proceed as usual: this ensures that even
-            // if the value was correct-ish it is cleaned up (e.g. of leading
-            // backslashes)
-            array_shift($previousValueParts);
-        }
-
         $previousValue = implode('\\', $previousValueParts);
 
+        // An already prefixed value is still rebuilt, to clean it up (e.g. of
+        // its leading backslashes).
+        $prefixedValue = NamePrefix::isPrefixed($previousValue, $this->prefix)
+            ? $previousValue
+            : (string) FullyQualified::concat($this->prefix, $previousValue);
+
         $string = new String_(
-            (string) FullyQualified::concat($this->prefix, $previousValue),
+            $prefixedValue,
             $previous->getAttributes(),
         );
 
