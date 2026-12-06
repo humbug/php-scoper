@@ -28,13 +28,13 @@ jobs:
         name: Build PHAR
         steps:
             -   name: Checkout
-                uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+                uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
                 with:
                     persist-credentials: false
                     fetch-depth: 0
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+                uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
                 with:
                     php-version: '8.2'
                     ini-values: phar.readonly=0
@@ -60,7 +60,7 @@ jobs:
 
             -   name: Import GPG key
                 if: github.event_name == 'release'
-                uses: crazy-max/ghaction-import-gpg@e89d40939c28e39f97cf32126055eeae86ba74ec # v6.3.0
+                uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
                 with:
                     gpg_private_key: ${{ secrets.GPG_KEY_74A754C9778AA03AA451D1C1A000F927D67184EE }}
                     passphrase: ${{ secrets.GPG_KEY_74A754C9778AA03AA451D1C1A000F927D67184EE_PASSPHRASE }}
@@ -79,7 +79,7 @@ jobs:
                        bin/php-scoper.phar
 
             -   name: Upload the PHAR artifact
-                uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+                uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
                 with:
                     name: php-scoper-phar
                     path: |
@@ -95,7 +95,7 @@ jobs:
         permissions:
             contents: write  # Required to upload the release assets.
         steps:
-            -   uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+            -   uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
                 with:
                     name: php-scoper-phar
                     path: .
@@ -121,16 +121,16 @@ jobs:
             packages: read  # Required to log in to the GitHub Container Registry.
         steps:
             -   name: Checkout
-                uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+                uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
                 with:
                     persist-credentials: false
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+                uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
                 with:
                     php-version: '8.2'
 
-            -   uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+            -   uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
                 with:
                     name: php-scoper-phar
                     path: .
@@ -144,14 +144,14 @@ jobs:
                     ./bin/php-scoper.phar --ansi --version
 
             -   name: Set up QEMU
-                uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
+                uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
 
             -   name: Set up Docker Buildx
-                uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+                uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
             -   name: Login to Docker Container Registry
                 if: github.event_name == 'release'
-                uses: docker/login-action@5e57cd118135c172c3672efd75eb46360885c0ef # v3.6.0
+                uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
                 with:
                     username: ${{ env.DOCKERHUB_USERNAME }}
                     password: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -173,7 +173,7 @@ jobs:
 
             -   name: Login to GitHub Container Registry
                 if: github.event_name != 'release'
-                uses: docker/login-action@5e57cd118135c172c3672efd75eb46360885c0ef # v3.6.0
+                uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
                 with:
                     registry: ghcr.io
                     username: ${{ github.actor }}
@@ -186,7 +186,7 @@ jobs:
                     echo "DOCKER_TEST_TAG=ghcr.io/humbugphp/php-scoper" >> $GITHUB_ENV
 
             -   name: Build and export to Docker
-                uses: docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83 # v6.18.0
+                uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
                 with:
                     context: .
                     file: ${{ env.DOCKERFILE }}
@@ -199,7 +199,7 @@ jobs:
 
             -   name: Build and push
                 if: github.event_name == 'release'
-                uses: docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83 # v6.18.0
+                uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
                 with:
                     context: .
                     file: ${{ env.DOCKERFILE }}

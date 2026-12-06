@@ -25,13 +25,13 @@ jobs:
         if: github.event_name != 'release' && github.event.action != 'created'
         steps:
             -   name: Checkout
-                uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+                uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
                 with:
                     persist-credentials: false
                     fetch-depth: 0
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+                uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
                 with:
                     php-version: '8.5'
                     tools: composer
@@ -39,7 +39,7 @@ jobs:
 
             # This workflow does not publish any artefact.
             -   name: Install Composer dependencies
-                uses: ramsey/composer-install@3cf229dc2919194e9e36783941438d17239e8520 # 3.1.1 # zizmor: ignore[cache-poisoning]
+                uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 3.1.1 # zizmor: ignore[cache-poisoning]
                 with:
                     working-directory: 'composer-root-version-checker'
 
@@ -51,13 +51,13 @@ jobs:
         name: Check the Composer package
         steps:
             -   name: Checkout
-                uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+                uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
                 with:
                     persist-credentials: false
                     fetch-depth: 0
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+                uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
                 with:
                     php-version: '8.5'
                     tools: composer
@@ -83,7 +83,7 @@ jobs:
                     - '7.*.*'
         steps:
             -   name: Checkout
-                uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+                uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
                 with:
                     persist-credentials: false
                     fetch-depth: 0
@@ -95,7 +95,7 @@ jobs:
                 run: echo "SYMFONY_REQUIRE=${SYMFONY_VERSION}" >> $GITHUB_ENV
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+                uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
                 with:
                     php-version: ${{ matrix.php }}
                     tools: composer, flex
@@ -120,13 +120,13 @@ jobs:
         if: github.event_name == 'pull_request'
         steps:
             -   name: Checkout
-                uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+                uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
                 with:
                     persist-credentials: false
                     fetch-depth: 0
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+                uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
                 with:
                     php-version: '8.5'
                     tools: composer
