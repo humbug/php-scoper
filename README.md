@@ -105,7 +105,9 @@ working directory. The prefixed files are written to a `build` directory, and
 can then be used to build your PHAR.
 
 **Warning**: if you rely on Composer for autoloading, you must dump the
-autoloader again after prefixing the files.
+autoloader again after prefixing the files, and load the scoped code with
+`vendor/scoper-autoload.php` instead of `vendor/autoload.php`. See
+[Step 2](#step-2-run-php-scoper).
 
 For a more concrete example, refer to PHP-Scoper's build step in the
 [Makefile](Makefile). This is particularly relevant if you use Composer, as
@@ -161,6 +163,22 @@ everything works as expected:
 ```bash
 composer dump-autoload --working-dir build --classmap-authoritative
 ```
+
+When the scoped code contains a Composer `vendor` directory, PHP-Scoper also
+generates `vendor/scoper-autoload.php` in the output directory. This file
+requires `vendor/autoload.php` and then registers what Composer's autoloader
+does not know about, such as the aliases of the
+[exposed symbols][exposed-symbols]. So your scoped code must require
+`vendor/scoper-autoload.php` instead of `vendor/autoload.php`; you do not need
+to require both:
+
+```php
+// Not: require __DIR__.'/vendor/autoload.php';
+require __DIR__.'/vendor/scoper-autoload.php';
+```
+
+[Box][box] makes this change for you when you use its
+[PHP-Scoper integration][php-scoper-integration].
 
 
 ## Recommendations
@@ -228,6 +246,7 @@ has since moved under the [Humbug umbrella][humbug].
 [@webmozart]: https://twitter.com/webmozart
 [Bernhard Schussek]: https://webmozart.io/
 [box]: https://github.com/box-project/box
+[exposed-symbols]: docs/configuration.md#exposed-symbols
 [humbug]: https://github.com/humbug
 [patchers]: docs/configuration.md#patchers
 [php-scoper-integration]: https://github.com/box-project/box/blob/main/doc/code-isolation.md#phar-code-isolation
