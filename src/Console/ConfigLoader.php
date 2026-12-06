@@ -122,7 +122,7 @@ final readonly class ConfigLoader
     /**
      * @param non-empty-string $defaultConfigFilePath
      *
-     * @return non-empty-string|null Config file path when found otherwise executes the init command
+     * @return non-empty-string|null Config file path when found otherwise executes the init command when interactive
      */
     private function loadDefaultConfig(IO $io, string $defaultConfigFilePath): ?string
     {
@@ -132,17 +132,16 @@ final readonly class ConfigLoader
             return $configFilePath;
         }
 
-        $initInput = new StringInput('');
-        $initInput->setInteractive($io->isInteractive());
-
-        $this->commandRegistry
-            ->getCommand('init')
-            ->execute(
-                new IO(
-                    $initInput,
-                    $io->getOutput(),
-                ),
-            );
+        if ($io->isInteractive()) {
+            $this->commandRegistry
+                ->getCommand('init')
+                ->execute(
+                    new IO(
+                        new StringInput(''),
+                        $io->getOutput(),
+                    ),
+                );
+        }
 
         $io->writeln(
             sprintf(
