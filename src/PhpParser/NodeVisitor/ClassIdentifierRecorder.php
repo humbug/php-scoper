@@ -82,11 +82,16 @@ final class ClassIdentifierRecorder extends NodeVisitorAbstract
             return true;
         }
 
-        // Excluded global classes (for which we found a declaration) need to be
-        // aliased since otherwise any usage will not point to the prefixed
-        // version (since it's an alias) but the declaration will now declare
-        // a prefixed version (due to the namespace).
-        return $this->enrichedReflector->belongsToGlobalNamespace($resolvedName)
-            && $this->enrichedReflector->isClassExcluded($resolvedName);
+        // Excluded classes (for which we found a declaration), e.g. an internal
+        // class declared by a polyfill, need to be aliased since otherwise any
+        // usage will not point to the prefixed version (since it's an alias)
+        // but the declaration will now declare a prefixed version (due to the
+        // namespace). A namespaced class of an excluded namespace is the
+        // exception: its declaration is not prefixed.
+        return $this->enrichedReflector->isClassExcluded($resolvedName)
+            && (
+                $this->enrichedReflector->belongsToGlobalNamespace($resolvedName)
+                || !$this->enrichedReflector->belongsToExcludedNamespace($resolvedName)
+            );
     }
 }
