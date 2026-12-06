@@ -127,11 +127,8 @@ jobs:
             - zizmor
         if: always()
         steps:
-            - name: Successful run
-              if: ${{ !(contains(needs.*.result, 'failure')) }}
-              run: exit 0
-
-            - name: Failing run
-              if: ${{ contains(needs.*.result, 'failure') }}
-              run: exit 1
+            - name: Check that all the required jobs succeeded
+              env:
+                  NEEDS: ${{ toJSON(needs) }}
+              run: jq --exit-status 'all(.[]; .result == "success")' <<< "$NEEDS"
 
