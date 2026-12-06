@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor\UseStmt;
 
+use Humbug\PhpScoper\PhpParser\NamePrefix;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
 use Humbug\PhpScoper\PhpParser\UnexpectedParsingScenario;
 use Humbug\PhpScoper\Symbol\EnrichedReflector;
@@ -50,9 +51,7 @@ final class UseStmtPrefixer extends NodeVisitorAbstract
         $useType = self::findUseType($use);
         $nameString = $use->name->toString();
 
-        $alreadyPrefixed = $this->prefix === $use->name->getFirst();
-
-        if ($alreadyPrefixed) {
+        if (NamePrefix::isPrefixed($use->name, $this->prefix)) {
             return false;
         }
 

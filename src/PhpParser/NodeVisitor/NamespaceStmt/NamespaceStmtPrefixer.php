@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor\NamespaceStmt;
 
+use Humbug\PhpScoper\PhpParser\NamePrefix;
 use Humbug\PhpScoper\Symbol\EnrichedReflector;
 use PhpParser\Node;
 use PhpParser\Node\Name;
@@ -70,9 +71,7 @@ final class NamespaceStmtPrefixer extends NodeVisitorAbstract
             return false;
         }
 
-        $nameFirstPart = $name?->getFirst() ?? '';
-
-        return $this->prefix !== $nameFirstPart;
+        return !NamePrefix::isPrefixed($name, $this->prefix);
     }
 
     private static function prefixStmt(Namespace_ $namespace, string $prefix): void

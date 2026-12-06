@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
+use Humbug\PhpScoper\PhpParser\NamePrefix;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
 use Humbug\PhpScoper\PhpParser\UnexpectedParsingScenario;
 use Humbug\PhpScoper\Symbol\EnrichedReflector;
@@ -421,7 +422,10 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
             ),
         );
 
-        $previousValueAlreadyPrefixed = $this->prefix === $previousValueParts[0];
+        $previousValueAlreadyPrefixed = NamePrefix::isPrefixed(
+            implode('\\', $previousValueParts),
+            $this->prefix,
+        );
 
         if ($previousValueAlreadyPrefixed) {
             // Remove the prefix and proceed as usual: this ensures that even
