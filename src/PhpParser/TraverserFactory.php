@@ -42,7 +42,7 @@ class TraverserFactory
     ) {
     }
 
-    public function create(PhpScoper $scoper, ?string $filePath = null): NodeTraverserInterface
+    public function create(PhpScoper $scoper, string $filePath): NodeTraverserInterface
     {
         return self::createTraverser(
             self::createNodeVisitors(
@@ -81,7 +81,7 @@ class TraverserFactory
         PhpScoper $scoper,
         SymbolsRegistry $symbolsRegistry,
         LoggerInterface $logger,
-        ?string $filePath,
+        string $filePath,
     ): array {
         $namespaceStatements = new NamespaceStmtCollection();
         $useStatements = new UseStmtCollection();
@@ -91,7 +91,11 @@ class TraverserFactory
             ['preserveOriginalNames' => true],
         );
         $identifierResolver = new IdentifierResolver($nameResolver);
-        $stringNodePrefixer = new StringNodePrefixer($scoper);
+        $stringNodePrefixer = new StringNodePrefixer(
+            $scoper,
+            $logger,
+            $filePath,
+        );
 
         $excludedFunctionExistsStringNodeStack = new ExcludedFunctionExistsStringNodeStack();
 
@@ -120,6 +124,11 @@ class TraverserFactory
                 $identifierResolver,
                 $symbolsRegistry,
                 $reflector,
+                new FunctionAliasSignatureFactory(
+                    $reflector,
+                    $logger,
+                    $filePath,
+                ),
             ),
             new NodeVisitor\ClassIdentifierRecorder(
                 $prefix,

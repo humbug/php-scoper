@@ -64,6 +64,7 @@ final class SpecScenarioTest extends TestCase
             expectedCode: '',
             expectedRegisteredClasses: [],
             expectedRegisteredFunctions: [],
+            expectedRecordedFunctionSignatures: [],
         );
     }
 }

@@ -50,8 +50,8 @@ class TraverserFactoryTest extends TestCase
             $symbolsRegistry,
         );
 
-        $firstTraverser = $traverserFactory->create($phpScoper);
-        $secondTraverser = $traverserFactory->create($phpScoper);
+        $firstTraverser = $traverserFactory->create($phpScoper, 'file.php');
+        $secondTraverser = $traverserFactory->create($phpScoper, 'file.php');
 
         self::assertNotSame($firstTraverser, $secondTraverser);
     }

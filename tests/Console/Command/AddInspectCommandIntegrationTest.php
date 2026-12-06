@@ -82,6 +82,7 @@ class AddInspectCommandIntegrationTest extends TestCase
                 Humbug\PhpScoper\Symbol\SymbolsRegistry {#140
                   -recordedFunctions: []
                   -recordedClasses: []
+                  -recordedFunctionSignatures: []
                 }
 
                 """
@@ -124,7 +125,7 @@ class AddInspectCommandIntegrationTest extends TestCase
     private static function normalizeSymbolsRegistryReference(string $output): string
     {
         return preg_replace(
-            '/ \{#\d{3,}/',
+            '/ \{#\d+/',
             ' {#140',
             $output,
         );

@@ -12,6 +12,7 @@
 - [PSR-0 Partial support](#psr-0-partial-support)
 - [Declaring a custom namespaced function `function_exists()`](#declaring-a-custom-namespaced-function-function_exists)
 - [Constants declared with `define()`](#constants-declared-with-define)
+- [Exposed functions with by-reference parameters](#exposed-functions-with-by-reference-parameters)
 
 
 ### Dynamic symbols
@@ -90,6 +91,53 @@ EOF;
 ```
 
 Correctly scoping the relevant classes here would be very difficult.
+
+Nowdocs have no interpolation, so PHP-Scoper does prefix the content of a
+nowdoc that starts with `<?php`, and of a string passed to `eval()` that
+contains PHP code. If that code cannot be parsed, PHP-Scoper leaves it
+unchanged. Consider the following file `src/Foo.php`:
+
+```php
+<?php
+
+namespace Acme;
+
+$valid = <<<'PHP'
+<?php new \Acme\Foo();
+PHP;
+
+$broken = <<<'PHP'
+<?php new \Acme\Foo(
+PHP;
+```
+
+It is scoped into:
+
+```php
+<?php
+
+namespace Humbug\Acme;
+
+$valid = <<<'PHP'
+<?php
+
+namespace Humbug;
+
+new \Humbug\Acme\Foo();
+PHP;
+$broken = <<<'PHP'
+<?php new \Acme\Foo(
+PHP
+;
+```
+
+The content of `$broken` is missing a closing parenthesis, so it is left
+unscoped, and the `add-prefix` command prints a warning with the file and line
+of the string:
+
+```
+ * The PHP code of the nowdoc (src/Foo.php:9) could not be parsed and is left unscoped: Syntax error, unexpected EOF.
+```
 
 To handle such cases, you will need to use [patchers].
 
@@ -357,6 +405,50 @@ consequences:
 See [Exposing constants][exposing-constants] for the details.
 
 
+### Exposed functions with by-reference parameters
+
+When a function is exposed, its [alias][function-aliases] declares the
+parameters up to the last by-reference one, with their default values, so that
+references are passed on. Consider the following exposed function:
+
+```php
+namespace Acme;
+
+const DEFAULT_SEPARATOR = '-';
+
+function split_into(string $value, string $separator = DEFAULT_SEPARATOR, ?array &$parts = null): int
+{
+    $parts = explode($separator, $value);
+
+    return count($parts);
+}
+```
+
+The alias is declared in `vendor/scoper-autoload.php`, possibly in another
+namespace and without the use statements of the original file. So a default
+value such as `DEFAULT_SEPARATOR` could mean something else there. PHP-Scoper
+only copies the default values that mean the same thing anywhere: literals such
+as `1` or `'-'`, `null`, `true`, `false`, arrays of those, and PHP's own
+constants such as `PHP_EOL`.
+
+For any other default value, such as a constant of your own, a class constant
+or `__DIR__`, the alias only has a variadic parameter and does not pass
+references on: calling `split_into('a-b', parts: $parts)` through the alias
+leaves `$parts` unset. PHP-Scoper logs a warning that names the function and
+the parameter.
+
+To avoid it, you can either:
+
+- Use a literal default value, e.g. `string $separator = '-'`.
+- Move the by-reference parameter before the parameter with that default
+  value, as only the parameters up to the last by-reference one are copied.
+
+The alias does not pass references on either when the function is declared
+more than once with different by-reference parameters, for example a polyfill
+declared once for each PHP version. PHP-Scoper cannot know which declaration
+PHP will use.
+
+
 <br />
 <hr />
 
@@ -371,3 +463,4 @@ See [Exposing constants][exposing-constants] for the details.
 [#1133]: https://github.com/humbug/php-scoper/issues/1133
 [#1136]: https://github.com/humbug/php-scoper/issues/1136
 [patchers]: configuration.md#patchers
+[function-aliases]: further-reading.md#function-aliases

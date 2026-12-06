@@ -513,6 +513,59 @@ e2e_046: $(PHP_SCOPER_PHAR_BIN) fixtures/set046-laravel13/vendor
 	diff fixtures/set046-laravel13/expected-output build/set046-laravel13/output
 
 
+.PHONY: e2e_047
+e2e_047: # Runs end-to-end tests for the fixture set 047 — Reporting of a file that cannot be scoped
+e2e_047: $(PHP_SCOPER_PHAR_BIN)
+	COLUMNS=200 $(PHP_SCOPER_PHAR) add-prefix src \
+		--working-dir=fixtures/set047-unscopable-file \
+		--output-dir=../../build/set047 \
+		--force \
+		--no-config \
+		--no-interaction \
+		--no-ansi \
+		> build/set047-output
+	grep --extended-regexp "Could not scope|Increase the verbosity|Prefixed [0-9]+ of" build/set047-output \
+		| sed "s|$(CURDIR)/||; s| *$$||" \
+		> build/set047/output
+	diff fixtures/set047-unscopable-file/expected-output build/set047/output
+	diff fixtures/set047-unscopable-file/src/Broken.php build/set047/src/Broken.php
+
+
+.PHONY: e2e_048
+e2e_048: # Runs end-to-end tests for the fixture set 048 — Reporting of PHP code in a string that cannot be parsed
+e2e_048: $(PHP_SCOPER_PHAR_BIN)
+	COLUMNS=200 $(PHP_SCOPER_PHAR) add-prefix src \
+		--working-dir=fixtures/set048-unparsable-string \
+		--output-dir=../../build/set048 \
+		--force \
+		--no-config \
+		--no-interaction \
+		--no-ansi \
+		> build/set048-output
+	grep --extended-regexp "could not be parsed" build/set048-output \
+		| sed "s|$(CURDIR)/||; s| *$$||" \
+		> build/set048/output
+	diff fixtures/set048-unparsable-string/expected-output build/set048/output
+
+.PHONY: e2e_049
+e2e_049: # Runs end-to-end tests for the fixture set 049 — Exposed functions with by-reference parameters
+e2e_049: $(PHP_SCOPER_PHAR_BIN)
+	rm -rf fixtures/set049-by-reference-functions/vendor || true
+	composer --working-dir=fixtures/set049-by-reference-functions dump-autoload
+
+	$(PHP_SCOPER_PHAR) add-prefix . \
+		--working-dir=fixtures/set049-by-reference-functions \
+		--output-dir=../../build/set049 \
+		--force \
+		--no-interaction \
+		--stop-on-failure
+	composer --working-dir=build/set049 dump-autoload
+
+	php build/set049/index.php > build/set049/output
+
+	diff fixtures/set049-by-reference-functions/expected-output build/set049/output
+
+
 #
 # Rules from files
 #---------------------------------------------------------------------------

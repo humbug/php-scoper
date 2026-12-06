@@ -1,0 +1,3 @@
+ * The PHP code of the nowdoc (fixtures/set048-unparsable-string/src/Templates.php:19) could not be parsed and is left unscoped: Syntax error, unexpected EOF.
+ * The PHP code of the eval() call (fixtures/set048-unparsable-string/src/Templates.php(27) : nowdoc code:3) could not be parsed and is left unscoped: Syntax error, unexpected EOF.
+ * The PHP code of the eval() call (fixtures/set048-unparsable-string/src/Templates.php:37) could not be parsed and is left unscoped: Syntax error, unexpected EOF.

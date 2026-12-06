@@ -15,10 +15,13 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\SpecFramework;
 
 use Humbug\PhpScoper\NotInstantiable;
+use Humbug\PhpScoper\Symbol\FunctionAliasParameter;
+use Humbug\PhpScoper\Symbol\FunctionAliasSignature;
 use Humbug\PhpScoper\Symbol\NamespaceRegistry;
 use Humbug\PhpScoper\Symbol\SymbolRegistry;
 use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PHPUnit\Framework\TestCase;
+use function array_keys;
 use function array_map;
 use function count;
 use function current;
@@ -70,6 +73,11 @@ final class SpecPrinter extends TestCase
         $formattedActualRegisteredClasses = self::formatTupleList($symbolsRegistry->getRecordedClasses());
         $formattedActualRegisteredFunctions = self::formatTupleList($symbolsRegistry->getRecordedFunctions());
 
+        $formattedExpectedFunctionSignatures = self::formatSimpleList($scenario->expectedRecordedFunctionSignatures);
+        $formattedActualFunctionSignatures = self::formatSimpleList(
+            self::formatFunctionSignatures($symbolsRegistry->getRecordedFunctionSignatures()),
+        );
+
         $titleSeparator = str_repeat(
             '=',
             min(
@@ -110,6 +118,7 @@ final class SpecPrinter extends TestCase
             {$expectedCode}
             ----------------
             recorded functions: {$formattedExpectedRegisteredFunctions}
+            recorded function signatures: {$formattedExpectedFunctionSignatures}
             recorded classes: {$formattedExpectedRegisteredClasses}
 
             {$titleSeparator}
@@ -118,10 +127,49 @@ final class SpecPrinter extends TestCase
             {$actualCode}
             ----------------
             recorded functions: {$formattedActualRegisteredFunctions}
+            recorded function signatures: {$formattedActualFunctionSignatures}
             recorded classes: {$formattedActualRegisteredClasses}
 
             -------------------------------------------------------------------------------
             OUTPUT;
+    }
+
+    /**
+     * Formats each signature like the function declaration it was recorded
+     * from, e.g. "function &Acme\foo($a = 10, &$b = null)".
+     *
+     * @param array<string, FunctionAliasSignature> $signatures
+     *
+     * @return list<string>
+     */
+    public static function formatFunctionSignatures(array $signatures): array
+    {
+        return array_map(
+            static fn (string $functionName) => sprintf(
+                'function %s%s(%s)',
+                $signatures[$functionName]->returnsByReference ? '&' : '',
+                $functionName,
+                implode(
+                    ', ',
+                    array_map(
+                        self::formatFunctionParameter(...),
+                        $signatures[$functionName]->parameters,
+                    ),
+                ),
+            ),
+            array_keys($signatures),
+        );
+    }
+
+    private static function formatFunctionParameter(FunctionAliasParameter $parameter): string
+    {
+        return sprintf(
+            '%s%s$%s%s',
+            $parameter->byReference ? '&' : '',
+            $parameter->variadic ? '...' : '',
+            $parameter->name,
+            null === $parameter->defaultValue ? '' : ' = '.$parameter->defaultValue,
+        );
     }
 
     /**

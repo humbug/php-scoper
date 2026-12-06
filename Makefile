@@ -16,13 +16,14 @@ BOX_BIN = bin/box
 BOX = $(BOX_BIN)
 
 COVERAGE_DIR = build/coverage
-COVERAGE_XML = $(COVERAGE_DIR)/xml
 COVERAGE_HTML = $(COVERAGE_DIR)/html
 
 PHPUNIT_BIN = bin/phpunit
 PHPUNIT = $(PHPUNIT_BIN)
-PHPUNIT_COVERAGE_INFECTION = XDEBUG_MODE=coverage $(PHPUNIT) --coverage-xml=$(COVERAGE_XML) --log-junit=$(COVERAGE_DIR)/phpunit.junit.xml
 PHPUNIT_COVERAGE_HTML = XDEBUG_MODE=coverage $(PHPUNIT) --coverage-html=$(COVERAGE_HTML)
+
+INFECTION_BIN = vendor-bin/infection/vendor/bin/infection
+INFECTION = XDEBUG_MODE=coverage $(INFECTION_BIN) --threads=max --show-mutations=max
 
 RECTOR_BIN = vendor-bin/rector/vendor/bin/rector
 RECTOR = $(RECTOR_BIN)
@@ -141,19 +142,23 @@ composer_root_version_update:
 phpunit: $(PHPUNIT_BIN) vendor
 	$(PHPUNIT)
 
-.PHONY: phpunit_coverage_infection
-phpunit_coverage_infection: $(PHPUNIT_BIN) vendor
-	$(PHPUNIT_COVERAGE_INFECTION)
-
 .PHONY: phpunit_coverage_html
 phpunit_coverage_html: ## Runs PHPUnit with code coverage with HTML report
 phpunit_coverage_html: $(PHPUNIT_BIN) vendor
 	$(PHPUNIT_COVERAGE_HTML)
 
 .PHONY: infection
-infection: $(COVERAGE_XML) vendor
-#infection: $(INFECTION_BIN) $(COVERAGE_XML) vendor
-	if [ -d $(COVERAGE_XML) ]; then $(INFECTION); fi
+infection: ## Runs Infection on the changed lines
+infection: $(INFECTION_BIN) vendor
+	$(INFECTION) \
+		--git-diff-lines \
+		--ignore-msi-with-no-mutations \
+		--min-covered-msi=100
+
+.PHONY: infection_all
+infection_all: ## Runs Infection on the whole source code
+infection_all: $(INFECTION_BIN) vendor
+	$(INFECTION)
 
 include .makefile/e2e.file
 .PHONY: e2e
@@ -189,7 +194,10 @@ e2e: e2e_004 \
 		e2e_043 \
 		e2e_044 \
 		e2e_045 \
-		e2e_046
+		e2e_046 \
+		e2e_047 \
+		e2e_048 \
+		e2e_049
 
 .PHONY: blackfire
 blackfire: ## Runs Blackfire profiling
@@ -292,10 +300,18 @@ vendor-bin/rector/composer.lock: vendor-bin/rector/composer.json
 	@echo "$(@) is not up to date. You may want to run the following command:"
 	@echo "$$ composer bin rector update --lock && touch -c $(@)"
 
+.PHONY: infection_install
+infection_install: $(INFECTION_BIN)
+
+$(INFECTION_BIN): vendor-bin/infection/vendor
+	touch -c $@
+vendor-bin/infection/vendor: vendor-bin/infection/composer.lock $(COMPOSER_BIN_PLUGIN_VENDOR)
+	composer bin infection install
+	touch -c $@
+vendor-bin/infection/composer.lock: vendor-bin/infection/composer.json
+	@echo "$(@) is not up to date. You may want to run the following command:"
+	@echo "$$ composer bin infection update --lock && touch -c $(@)"
+
 $(PHP_SCOPER_PHAR_BIN): $(BOX) bin/php-scoper $(SRC_FILES) vendor scoper.inc.php box.json.dist
 	$(BOX) compile --no-parallel
 	touch -c $@
-
-$(COVERAGE_XML): $(PHPUNIT_BIN) $(SRC_FILES)
-	$(MAKE) phpunit_coverage_infection
-	touch -c "$@"

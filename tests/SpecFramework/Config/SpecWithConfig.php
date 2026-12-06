@@ -28,6 +28,9 @@ final readonly class SpecWithConfig implements DeclaresSymbolsConfiguration
         return self::create($spec);
     }
 
+    /**
+     * @param list<string>|null $expectedRecordedFunctionSignatures
+     */
     public static function create(
         string $spec,
         ?string $prefix = null,
@@ -47,6 +50,7 @@ final readonly class SpecWithConfig implements DeclaresSymbolsConfiguration
         ?array $excludeFunctions = null,
         ?array $expectedRecordedClasses = null,
         ?array $expectedRecordedFunctions = null,
+        ?array $expectedRecordedFunctionSignatures = null,
     ): self {
         [$inputCode, $expectedOutputCode] = self::parseSpec($spec);
 
@@ -70,9 +74,13 @@ final readonly class SpecWithConfig implements DeclaresSymbolsConfiguration
             $excludeFunctions,
             $expectedRecordedClasses,
             $expectedRecordedFunctions,
+            $expectedRecordedFunctionSignatures,
         );
     }
 
+    /**
+     * @param list<string>|null $expectedRecordedFunctionSignatures
+     */
     private function __construct(
         public string $inputCode,
         public ?string $expectedOutputCode,
@@ -93,6 +101,7 @@ final readonly class SpecWithConfig implements DeclaresSymbolsConfiguration
         public ?array $excludeFunctions,
         public ?array $expectedRecordedClasses,
         public ?array $expectedRecordedFunctions,
+        public ?array $expectedRecordedFunctionSignatures,
     ) {
     }
 

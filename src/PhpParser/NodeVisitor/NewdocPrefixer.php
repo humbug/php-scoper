@@ -31,7 +31,7 @@ final class NewdocPrefixer extends NodeVisitorAbstract
     public function enterNode(Node $node): Node
     {
         if ($node instanceof String_ && $this->isPhpNowdoc($node)) {
-            $this->stringPrefixer->prefixStringValue($node);
+            $this->stringPrefixer->prefixNowdoc($node);
         }
 
         return $node;

@@ -21,11 +21,15 @@ use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\SkippedWithMessageException;
 use PHPUnit\Framework\TestCase;
 use Throwable;
+use function sort;
 use function usort;
 use const PHP_VERSION_ID;
 
 final readonly class SpecScenario
 {
+    /**
+     * @param list<string> $expectedRecordedFunctionSignatures
+     */
     public function __construct(
         public ?int $minPhpVersion,
         public ?int $maxPhpVersion,
@@ -38,6 +42,7 @@ final readonly class SpecScenario
         public ?string $expectedCode,
         public array $expectedRegisteredClasses,
         public array $expectedRegisteredFunctions,
+        public array $expectedRecordedFunctionSignatures,
     ) {
     }
 
@@ -125,6 +130,20 @@ final readonly class SpecScenario
             $assert,
             $this->expectedRegisteredFunctions,
             $actualRecordedExposedFunctions,
+            $specMessage,
+        );
+
+        $expectedRecordedFunctionSignatures = $this->expectedRecordedFunctionSignatures;
+        $actualRecordedFunctionSignatures = SpecPrinter::formatFunctionSignatures(
+            $symbolsRegistry->getRecordedFunctionSignatures(),
+        );
+
+        sort($expectedRecordedFunctionSignatures);
+        sort($actualRecordedFunctionSignatures);
+
+        $assert->assertSame(
+            $expectedRecordedFunctionSignatures,
+            $actualRecordedFunctionSignatures,
             $specMessage,
         );
     }

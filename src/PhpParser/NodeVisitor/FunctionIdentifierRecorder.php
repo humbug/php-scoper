@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
+use Humbug\PhpScoper\PhpParser\FunctionAliasSignatureFactory;
 use Humbug\PhpScoper\PhpParser\Node\FullyQualifiedFactory;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\IdentifierResolver;
@@ -42,6 +43,7 @@ final class FunctionIdentifierRecorder extends NodeVisitorAbstract
         private readonly IdentifierResolver $identifierResolver,
         private readonly SymbolsRegistry $symbolsRegistry,
         private readonly EnrichedReflector $enrichedReflector,
+        private readonly FunctionAliasSignatureFactory $signatureFactory,
     ) {
     }
 
@@ -60,6 +62,16 @@ final class FunctionIdentifierRecorder extends NodeVisitorAbstract
                 $resolvedName,
                 FullyQualifiedFactory::concat($this->prefix, $resolvedName),
             );
+
+            $parent = ParentNodeAppender::getParent($node);
+
+            $signature = $parent instanceof Function_
+                ? $this->signatureFactory->create($parent, $resolvedName->toString())
+                : null;
+
+            if (null !== $signature) {
+                $this->symbolsRegistry->recordFunctionSignature($resolvedName, $signature);
+            }
         }
 
         return $node;

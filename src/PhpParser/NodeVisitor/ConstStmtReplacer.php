@@ -51,7 +51,7 @@ final class ConstStmtReplacer extends NodeVisitorAbstract
         private readonly IdentifierResolver $identifierResolver,
         private readonly EnrichedReflector $enrichedReflector,
         private readonly LoggerInterface $logger,
-        private readonly ?string $filePath,
+        private readonly string $filePath,
     ) {
     }
 
@@ -108,15 +108,12 @@ final class ConstStmtReplacer extends NodeVisitorAbstract
 
     private function warnOfDroppedAttributes(string $constantName, int $line): void
     {
-        $location = null === $this->filePath
-            ? sprintf('line %d', $line)
-            : sprintf('%s:%d', $this->filePath, $line);
-
         $this->logger->warning(
             sprintf(
-                'The attributes of the exposed constant "%s" (%s) are dropped: it is declared with define(), which cannot carry attributes.',
+                'The attributes of the exposed constant "%s" (%s:%d) are dropped: it is declared with define(), which cannot carry attributes.',
                 $constantName,
-                $location,
+                $this->filePath,
+                $line,
             ),
             [
                 'constant' => $constantName,
