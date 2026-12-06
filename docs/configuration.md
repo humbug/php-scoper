@@ -340,9 +340,7 @@ also registers `Stringable` in `vendor/scoper-autoload.php`, as it does for
 [exposed classes](#exposing-classes): if `Stringable` does not exist, it loads
 `Humbug\Stringable`, which declares the alias.
 
-This does not apply to traits and enums, as aliasing them is not supported yet
-(see [exposing/excluding traits](limitations.md#exposingexcluding-traits) and
-[exposing/excluding enums](limitations.md#exposingexcluding-enums)).
+PHP-Scoper aliases the declaration of an internal trait or enum the same way.
 
 
 ### Internal functions
@@ -611,9 +609,7 @@ exposed.
 
 Namespaces are configured in the same way as when [excluding namespaces](#excluding-namespaces).
 
-Symbols are exposed as described in the following sections. Note, however, that
-exposing traits and enums is not supported yet (see [exposing/excluding traits](limitations.md#exposingexcluding-traits)
-and [exposing/excluding enums](limitations.md#exposingexcluding-enums)).
+Symbols are exposed as described in the following sections.
 
 
 ### Exposing classes
@@ -621,6 +617,10 @@ and [exposing/excluding enums](limitations.md#exposingexcluding-enums)).
 To avoid autoloading issues, exposed classes are prefixed as usual in the
 codebase, but an alias from the original symbol to the newly prefixed one is
 registered.
+
+Interfaces, traits and enums are exposed the same way: list them in
+`expose-classes` too. For example, with the enum `Acme\Status` exposed, code
+outside the scoped build can still call `Acme\Status::from('draft')`.
 
 For example, if the following file is scoped with the class `Acme\Foo` exposed:
 

@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -66,4 +67,57 @@ return [
         }
 
         PHP,
+    'Use statement of an exposed trait' => SpecWithConfig::create(
+        exposeClasses: ['IvoPetkov\Internal\QuerySelector'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace IvoPetkov;
+
+            use IvoPetkov\Internal\QuerySelector;
+
+            class HTML5DOMDocument {
+                use QuerySelector;
+            }
+
+            ----
+            <?php
+
+            namespace Humbug\IvoPetkov;
+
+            use Humbug\IvoPetkov\Internal\QuerySelector;
+            class HTML5DOMDocument
+            {
+                use QuerySelector;
+            }
+
+            PHP,
+    ),
+
+    'Use statement of an excluded trait' => SpecWithConfig::create(
+        excludeClasses: ['IvoPetkov\Internal\QuerySelector'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace IvoPetkov;
+
+            use IvoPetkov\Internal\QuerySelector;
+
+            class HTML5DOMDocument {
+                use QuerySelector;
+            }
+
+            ----
+            <?php
+
+            namespace Humbug\IvoPetkov;
+
+            use IvoPetkov\Internal\QuerySelector;
+            class HTML5DOMDocument
+            {
+                use QuerySelector;
+            }
+
+            PHP,
+    ),
 ];

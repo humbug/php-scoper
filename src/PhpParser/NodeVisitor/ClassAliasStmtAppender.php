@@ -22,10 +22,9 @@ use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PhpParser\Node;
 use PhpParser\Node\Name\FullyQualified;
 use PhpParser\Node\Stmt;
-use PhpParser\Node\Stmt\Class_;
+use PhpParser\Node\Stmt\ClassLike;
 use PhpParser\Node\Stmt\Expression;
 use PhpParser\Node\Stmt\If_;
-use PhpParser\Node\Stmt\Interface_;
 use PhpParser\Node\Stmt\Switch_;
 use PhpParser\Node\Stmt\TryCatch;
 use PhpParser\NodeVisitorAbstract;
@@ -33,7 +32,8 @@ use function array_reduce;
 use function in_array;
 
 /**
- * Appends a `class_alias` statement to the exposed classes.
+ * Appends a `class_alias` statement to the exposed class-likes (classes,
+ * interfaces, traits and enums).
  *
  * ```
  * namespace A;
@@ -124,9 +124,7 @@ final class ClassAliasStmtAppender extends NodeVisitorAbstract
     {
         $stmts[] = $stmt;
 
-        $isClassOrInterface = $stmt instanceof Class_ || $stmt instanceof Interface_;
-
-        if ($isClassOrInterface) {
+        if ($stmt instanceof ClassLike) {
             return $this->appendClassAliasStmtIfNecessary($stmts, $stmt);
         }
 
@@ -153,7 +151,7 @@ final class ClassAliasStmtAppender extends NodeVisitorAbstract
      *
      * @return Stmt[]
      */
-    private function appendClassAliasStmtIfNecessary(array $stmts, Class_|Interface_ $stmt): array
+    private function appendClassAliasStmtIfNecessary(array $stmts, ClassLike $stmt): array
     {
         $name = $stmt->name;
 

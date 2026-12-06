@@ -23,12 +23,12 @@ use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PhpParser\Node;
 use PhpParser\Node\Identifier;
 use PhpParser\Node\Name\FullyQualified;
-use PhpParser\Node\Stmt\Class_;
-use PhpParser\Node\Stmt\Interface_;
+use PhpParser\Node\Stmt\ClassLike;
 use PhpParser\NodeVisitorAbstract;
 
 /**
- * Records the classes that need to be aliased.
+ * Records the class-likes (classes, interfaces, traits and enums) that need
+ * to be aliased.
  *
  * @private
  */
@@ -50,9 +50,7 @@ final class ClassIdentifierRecorder extends NodeVisitorAbstract
 
         $parent = ParentNodeAppender::getParent($node);
 
-        $isClassOrInterface = $parent instanceof Class_ || $parent instanceof Interface_;
-
-        if (!$isClassOrInterface) {
+        if (!($parent instanceof ClassLike)) {
             return $node;
         }
 

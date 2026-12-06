@@ -76,8 +76,6 @@ resulting issues can be very difficult to debug.
     - [Composer Autoloader](docs/limitations.md#composer-autoloader)
     - [Composer Plugins](docs/limitations.md#composer-plugins)
     - [PSR-0 Partial support](docs/limitations.md#psr-0-partial-support)
-    - [Exposing/Excluding traits](docs/limitations.md#exposingexcluding-traits)
-    - [Exposing/Excluding enums](docs/limitations.md#exposingexcluding-enums)
     - [Declaring a custom namespaced function `function_exists()`](docs/limitations.md#declaring-a-custom-namespaced-function-function_exists)
 - [Architecture](docs/architecture.md#architecture)
     - [System architecture](docs/architecture.md#system-architecture)

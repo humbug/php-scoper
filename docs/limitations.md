@@ -9,8 +9,6 @@
 - [Composer Autoloader](#composer-autoloader)
 - [Composer Plugins](#composer-plugins)
 - [PSR-0 Partial support](#psr-0-partial-support)
-- [Exposing/Excluding traits](#exposingexcluding-traits)
-- [Exposing/Excluding enums](#exposingexcluding-enums)
 - [Declaring a custom namespaced function `function_exists()`](#declaring-a-custom-namespaced-function-function_exists)
 
 
@@ -272,20 +270,6 @@ it to PSR-4, which in the case above results in:
 
 This works for the classes under `src/JsonMapper/`, but not for
 `JsonMapper.php`.
-
-
-### Exposing/Excluding traits
-
-Exposing or excluding a trait is not supported yet. Unlike for classes and
-interfaces, PHP-Scoper does not alias the trait, so its declaration is only
-available under its prefixed name.
-
-
-### Exposing/Excluding enums
-
-Exposing or excluding an enum is not supported yet. Unlike for classes and
-interfaces, PHP-Scoper does not alias the enum, so its declaration is only
-available under its prefixed name.
 
 
 ### Declaring a custom namespaced function `function_exists()`
