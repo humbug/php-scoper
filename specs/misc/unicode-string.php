@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -22,26 +23,32 @@ return [
     ),
 
     // https://github.com/humbug/php-scoper/issues/464
-    'String with unicode' => <<<'PHP'
-        <?php
+    'String with unicode' => SpecWithConfig::create(
+        expectedRecordedClasses: [
+            ['MaxMind\Db\Reader', 'Humbug\MaxMind\Db\Reader'],
+        ],
+        spec: <<<'PHP'
+            <?php
 
-        namespace MaxMind\Db;
+            namespace MaxMind\Db;
 
-        class Reader {
-            private static $UNICODE = "äßæ";
-            private static $EMOJIS = "👾 🤖";
-        }
+            class Reader {
+                private static $UNICODE = "äßæ";
+                private static $EMOJIS = "👾 🤖";
+            }
 
-        ----
-        <?php
+            ----
+            <?php
 
-        namespace Humbug\MaxMind\Db;
+            namespace Humbug\MaxMind\Db;
 
-        class Reader
-        {
-            private static $UNICODE = "äßæ";
-            private static $EMOJIS = "👾 🤖";
-        }
+            class Reader
+            {
+                private static $UNICODE = "äßæ";
+                private static $EMOJIS = "👾 🤖";
+            }
+            \class_alias('Humbug\MaxMind\Db\Reader', 'MaxMind\Db\Reader', \false);
 
-        PHP,
+            PHP,
+    ),
 ];

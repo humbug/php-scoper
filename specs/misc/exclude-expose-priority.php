@@ -56,6 +56,9 @@ return [
         exposeClasses: [
             'Acme\X',
         ],
+        expectedRecordedClasses: [
+            ['Acme\X', 'Humbug\Acme\X'],
+        ],
         spec: <<<'PHP'
             <?php
 
@@ -75,6 +78,7 @@ return [
             class X
             {
             }
+            \class_alias('Humbug\Acme\X', 'Acme\X', \false);
             namespace Humbug;
 
             new \Acme\X();

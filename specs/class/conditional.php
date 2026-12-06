@@ -114,6 +114,85 @@ return [
             PHP,
     ),
 
+    'Declaration of an internal class in a namespace' => SpecWithConfig::create(
+        expectedRecordedClasses: [
+            ['Pdo\Mysql', 'Humbug\Pdo\Mysql'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Pdo;
+
+            if (\PHP_VERSION_ID < 80400) {
+                class Mysql extends \PDO {}
+            }
+            ----
+            <?php
+
+            namespace Humbug\Pdo;
+
+            if (\PHP_VERSION_ID < 80400) {
+                class Mysql extends \PDO
+                {
+                }
+                \class_alias('Humbug\Pdo\Mysql', 'Pdo\Mysql', \false);
+            }
+
+            PHP,
+    ),
+
+    'Declaration of an excluded class in a namespace' => SpecWithConfig::create(
+        excludeClasses: ['Foo\A'],
+        expectedRecordedClasses: [
+            ['Foo\A', 'Humbug\Foo\A'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo;
+
+            if (true) {
+                class A {}
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo;
+
+            if (true) {
+                class A
+                {
+                }
+                \class_alias('Humbug\Foo\A', 'Foo\A', \false);
+            }
+
+            PHP,
+    ),
+
+    'Declaration of a class in an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo;
+
+            if (true) {
+                class A {}
+            }
+            ----
+            <?php
+
+            namespace Foo;
+
+            if (true) {
+                class A
+                {
+                }
+            }
+
+            PHP,
+    ),
+
     'Multiple declarations in different namespaces' => <<<'PHP'
         <?php
 
