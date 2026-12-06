@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
+use Humbug\PhpScoper\PhpParser\FunctionAliasSignatureFactory;
 use Humbug\PhpScoper\PhpParser\Node\FullyQualifiedFactory;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\IdentifierResolver;
@@ -37,12 +38,15 @@ use PhpParser\NodeVisitorAbstract;
  */
 final class FunctionIdentifierRecorder extends NodeVisitorAbstract
 {
+    private readonly FunctionAliasSignatureFactory $signatureFactory;
+
     public function __construct(
         private readonly string $prefix,
         private readonly IdentifierResolver $identifierResolver,
         private readonly SymbolsRegistry $symbolsRegistry,
         private readonly EnrichedReflector $enrichedReflector,
     ) {
+        $this->signatureFactory = new FunctionAliasSignatureFactory($enrichedReflector);
     }
 
     public function enterNode(Node $node): Node
@@ -60,6 +64,15 @@ final class FunctionIdentifierRecorder extends NodeVisitorAbstract
                 $resolvedName,
                 FullyQualifiedFactory::concat($this->prefix, $resolvedName),
             );
+
+            $parent = ParentNodeAppender::getParent($node);
+
+            if ($node instanceof Identifier && $parent instanceof Function_) {
+                $this->symbolsRegistry->recordFunctionSignature(
+                    $resolvedName,
+                    $this->signatureFactory->create($parent),
+                );
+            }
         }
 
         return $node;

@@ -392,6 +392,94 @@ final class SymbolsRegistryTest extends TestCase
         );
     }
 
+    public function test_it_can_be_serialized_and_unserialized_with_function_signatures(): void
+    {
+        $registry = SymbolsRegistry::create(
+            functions: [['foo', 'Scoped\foo']],
+            functionSignatures: [
+                'foo' => new FunctionAliasSignature(
+                    returnsByReference: true,
+                    parameters: [
+                        new FunctionAliasParameter('a', defaultValue: 'null'),
+                        new FunctionAliasParameter('b', byReference: true),
+                    ],
+                ),
+            ],
+        );
+
+        $unserializedRegistry = SymbolsRegistry::unserialize(
+            $registry->serialize(),
+        );
+
+        self::assertEquals($registry, $unserializedRegistry);
+    }
+
+    /**
+     * @param array<string, FunctionAliasSignature> $sourceSignatures
+     * @param array<string, FunctionAliasSignature> $targetSignatures
+     * @param array<string, FunctionAliasSignature> $expectedSignatures
+     */
+    #[DataProvider('provideFunctionSignaturesToMerge')]
+    public function test_it_merges_the_function_signatures(
+        array $sourceSignatures,
+        array $targetSignatures,
+        array $expectedSignatures,
+    ): void {
+        $source = SymbolsRegistry::create(functionSignatures: $sourceSignatures);
+        $target = SymbolsRegistry::create(functionSignatures: $targetSignatures);
+
+        $target->merge($source);
+
+        self::assertEquals($expectedSignatures, $target->getRecordedFunctionSignatures());
+    }
+
+    public static function provideFunctionSignaturesToMerge(): iterable
+    {
+        $byReference = new FunctionAliasSignature(
+            parameters: [new FunctionAliasParameter('a', byReference: true)],
+        );
+        $otherByReference = new FunctionAliasSignature(
+            parameters: [
+                new FunctionAliasParameter('a'),
+                new FunctionAliasParameter('b', byReference: true),
+            ],
+        );
+        $noByReference = new FunctionAliasSignature();
+
+        yield 'signature in the source only' => [
+            ['foo' => $byReference],
+            [],
+            ['foo' => $byReference],
+        ];
+
+        yield 'signature in the target only' => [
+            [],
+            ['foo' => $byReference],
+            ['foo' => $byReference],
+        ];
+
+        yield 'same signature in both' => [
+            ['foo' => $byReference],
+            ['foo' => clone $byReference],
+            ['foo' => $byReference],
+        ];
+
+        yield 'different signatures' => [
+            ['foo' => $byReference],
+            ['foo' => $otherByReference],
+            ['foo' => $noByReference],
+        ];
+
+        yield 'signatures of different functions' => [
+            ['foo' => $byReference],
+            ['bar' => $otherByReference],
+            [
+                'bar' => $otherByReference,
+                'foo' => $byReference,
+            ],
+        ];
+    }
+
     private static function assertStateIs(
         SymbolsRegistry $symbolsRegistry,
         array $expectedRecordedFunctions,

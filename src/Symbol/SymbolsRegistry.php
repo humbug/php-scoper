@@ -34,12 +34,19 @@ final class SymbolsRegistry implements Countable
     private array $recordedClasses = [];
 
     /**
+     * @var array<string, FunctionAliasSignature>
+     */
+    private array $recordedFunctionSignatures = [];
+
+    /**
      * @param array<array{string|FullyQualified, string|FullyQualified}> $functions
      * @param array<array{string|FullyQualified, string|FullyQualified}> $classes
+     * @param array<string, FunctionAliasSignature>                      $functionSignatures
      */
     public static function create(
         array $functions = [],
         array $classes = [],
+        array $functionSignatures = [],
     ): self {
         $registry = new self();
 
@@ -55,6 +62,10 @@ final class SymbolsRegistry implements Countable
                 $original instanceof FullyQualified ? $original : new FullyQualified($original),
                 $alias instanceof FullyQualified ? $alias : new FullyQualified($alias),
             );
+        }
+
+        foreach ($functionSignatures as $original => $signature) {
+            $registry->addFunctionSignature($original, $signature);
         }
 
         return $registry;
@@ -78,7 +89,13 @@ final class SymbolsRegistry implements Countable
     {
         return unserialize(
             $serialized,
-            ['allowed_classes' => [self::class]],
+            [
+                'allowed_classes' => [
+                    self::class,
+                    FunctionAliasSignature::class,
+                    FunctionAliasParameter::class,
+                ],
+            ],
         );
     }
 
@@ -96,6 +113,10 @@ final class SymbolsRegistry implements Countable
         foreach ($symbolsRegistry->getRecordedClasses() as [$original, $alias]) {
             $this->recordedClasses[$original] = [$original, $alias];
         }
+
+        foreach ($symbolsRegistry->getRecordedFunctionSignatures() as $original => $signature) {
+            $this->addFunctionSignature($original, $signature);
+        }
     }
 
     public function recordFunction(FullyQualified $original, FullyQualified $alias): void
@@ -109,6 +130,19 @@ final class SymbolsRegistry implements Countable
     public function getRecordedFunctions(): array
     {
         return array_values($this->recordedFunctions);
+    }
+
+    public function recordFunctionSignature(FullyQualified $original, FunctionAliasSignature $signature): void
+    {
+        $this->addFunctionSignature((string) $original, $signature);
+    }
+
+    /**
+     * @return array<string, FunctionAliasSignature>
+     */
+    public function getRecordedFunctionSignatures(): array
+    {
+        return $this->recordedFunctionSignatures;
     }
 
     public function recordClass(FullyQualified $original, FullyQualified $alias): void
@@ -135,5 +169,20 @@ final class SymbolsRegistry implements Countable
     public function count(): int
     {
         return count($this->recordedFunctions) + count($this->recordedClasses);
+    }
+
+    /**
+     * A function declared more than once, e.g. a polyfill declared for each
+     * PHP version, can give different signatures. Which one is declared is
+     * only known at runtime, so its alias then forwards every argument
+     * through its variadic parameter instead.
+     */
+    private function addFunctionSignature(string $original, FunctionAliasSignature $signature): void
+    {
+        $recordedSignature = $this->recordedFunctionSignatures[$original] ?? null;
+
+        $this->recordedFunctionSignatures[$original] = null === $recordedSignature || $recordedSignature->equals($signature)
+            ? $signature
+            : new FunctionAliasSignature();
     }
 }
