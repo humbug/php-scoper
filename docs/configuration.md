@@ -83,11 +83,14 @@ newer version.
 
 ### Output directory
 
-The base output directory in which the prefixed files are generated. If `null`
-is given, `build` is used.
+The base output directory in which the prefixed files are generated. A relative
+path is relative to the directory of the configuration file, so the result does
+not depend on the directory PHP-Scoper is run from. If `null` is given, `build`
+is used, relative to the working directory.
 
 This setting is overridden by the command-line option of the same name, if
-present.
+present. A relative path given to `--output-dir` is relative to the working
+directory, like any other command-line path.
 
 
 ### Finders and paths
@@ -217,7 +220,7 @@ php-scoper inspect /path/to/offending/file
 ### Excluded files
 
 The contents of the files listed in `exclude-files` are left untouched during
-scoping.
+scoping. A relative path is relative to the directory of the configuration file.
 
 
 ### Symbols
