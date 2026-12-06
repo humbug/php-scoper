@@ -15,13 +15,12 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
 use PhpParser\Node;
-use PhpParser\Node\Expr\ConstFetch;
-use PhpParser\Node\Name;
+use PhpParser\Node\Stmt;
 use PhpParser\Node\Stmt\Const_;
-use PhpParser\Node\Stmt\If_;
+use PhpParser\Node\Stmt\Namespace_;
 use PhpParser\NodeVisitorAbstract;
 use function array_map;
-use function count;
+use function array_merge;
 
 /**
  * Replaces multi-constants declarations into multiple single-constant
@@ -40,35 +39,47 @@ use function count;
  * const BAR = 'bar';
  * ```
  *
+ * Split the statements of the namespace (NodeTraverser wraps every file in
+ * one): do not return the new statements from enterNode() or leaveNode(),
+ * as the visitors after this one would then not traverse them.
+ *
  * @private
  */
 final class MultiConstStmtReplacer extends NodeVisitorAbstract
 {
     public function enterNode(Node $node): Node
     {
-        if (!$node instanceof Const_) {
-            return $node;
+        if ($node instanceof Namespace_) {
+            $node->stmts = array_merge(
+                ...array_map(
+                    self::splitConstStmt(...),
+                    $node->stmts,
+                ),
+            );
         }
 
-        if (count($node->consts) <= 1) {
-            return $node;
+        return $node;
+    }
+
+    /**
+     * @return Stmt[]
+     */
+    private static function splitConstStmt(Stmt $statement): array
+    {
+        if (!$statement instanceof Const_) {
+            return [$statement];
         }
 
-        $newStatements = array_map(
-            static function (Node\Const_ $const) use ($node): Const_ {
-                $newConstNode = clone $node;
-                $newConstNode->consts = [$const];
+        // Tested by the specs, see CONTRIBUTING.md#mutation-testing.
+        // @infection-ignore UnwrapArrayMap,CloneRemoval,ArrayItemRemoval
+        return array_map(
+            static function (Node\Const_ $const) use ($statement): Const_ {
+                $newStatement = clone $statement;
+                $newStatement->consts = [$const];
 
-                return $newConstNode;
+                return $newStatement;
             },
-            $node->consts,
-        );
-
-        // Workaround to replace the statement.
-        // See https://github.com/nikic/PHP-Parser/issues/507
-        return new If_(
-            new ConstFetch(new Name('true')),
-            ['stmts' => $newStatements],
+            $statement->consts,
         );
     }
 }

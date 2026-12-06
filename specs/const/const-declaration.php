@@ -47,10 +47,8 @@ return [
         namespace Humbug;
 
         const FOO_CONST = foo();
-        if (\true) {
-            const X = 'x';
-            const Y = '';
-        }
+        const X = 'x';
+        const Y = '';
         if (!\defined('Humbug\BAR_CONST')) {
             \define('Humbug\BAR_CONST', foo());
         }
@@ -97,10 +95,8 @@ return [
 
             namespace {
                 const FOO_CONST = \foo();
-                if (\true) {
-                    const X = 'x';
-                    const Y = '';
-                }
+                const X = 'x';
+                const Y = '';
                 if (!\defined('BAR_CONST')) {
                     \define('BAR_CONST', \foo());
                 }
@@ -162,10 +158,8 @@ return [
             namespace Humbug;
 
             \define('FOO_CONST', foo());
-            if (\true) {
-                const X = 'x';
-                const Y = '';
-            }
+            const X = 'x';
+            const Y = '';
             if (!\defined('BAR_CONST')) {
                 \define('BAR_CONST', foo());
             }
@@ -202,10 +196,8 @@ return [
 
             namespace Humbug;
 
-            if (\true) {
-                \define('X', 'x');
-                const Y = '';
-            }
+            \define('X', 'x');
+            const Y = '';
 
             PHP,
     ),
@@ -221,10 +213,8 @@ return [
 
             namespace Humbug;
 
-            if (\true) {
-                \define('X', 'x');
-                \define('Y', '');
-            }
+            \define('X', 'x');
+            \define('Y', '');
 
             PHP,
     ),
@@ -258,10 +248,8 @@ return [
         namespace Humbug\Acme;
 
         const FOO_CONST = foo();
-        if (true) {
-            const X = 'x';
-            const Y = '';
-        }
+        const X = 'x';
+        const Y = '';
         if (!defined('Humbug\BAR_CONST')) {
             define('Humbug\BAR_CONST', foo());
         }
@@ -311,10 +299,8 @@ return [
             namespace Acme;
 
             const FOO_CONST = foo();
-            if (true) {
-                const X = 'x';
-                const Y = '';
-            }
+            const X = 'x';
+            const Y = '';
             if (!defined('Humbug\BAR_CONST')) {
                 define('Humbug\BAR_CONST', foo());
             }
@@ -365,10 +351,8 @@ return [
             namespace Humbug\Acme;
 
             const FOO_CONST = foo();
-            if (true) {
-                const X = 'x';
-                const Y = '';
-            }
+            const X = 'x';
+            const Y = '';
             if (!defined('Humbug\BAR_CONST')) {
                 define('Humbug\BAR_CONST', foo());
             }
