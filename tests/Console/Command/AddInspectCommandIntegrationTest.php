@@ -124,7 +124,7 @@ class AddInspectCommandIntegrationTest extends TestCase
     private static function normalizeSymbolsRegistryReference(string $output): string
     {
         return preg_replace(
-            '/ \{#\d{3,}/',
+            '/ \{#\d+/',
             ' {#140',
             $output,
         );

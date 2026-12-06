@@ -43,8 +43,10 @@ use Symfony\Component\Filesystem\Filesystem;
 use function count;
 use function Safe\chdir;
 use function Safe\file_get_contents;
+use function Safe\preg_replace;
 use function Safe\realpath;
 use function sprintf;
+use function str_replace;
 use const DIRECTORY_SEPARATOR;
 
 /**
@@ -208,6 +210,25 @@ class AddPrefixCommandTest extends FileSystemTestCase implements AppTesterTestCa
         $this->appTester->run($input);
 
         self::assertSame(0, $this->appTester->getStatusCode());
+
+        $display = preg_replace('/\s+/', ' ', $this->appTester->getDisplay(true));
+
+        self::assertStringContainsString(
+            sprintf(
+                'Could not scope the file "%s", it was copied unchanged: Scoping of the file failed',
+                FS::escapePath($root.'/scoper.inc.php'),
+            ),
+            $display,
+        );
+        self::assertStringContainsString(
+            'Prefixed 4 of 5 files. 1 file could not be scoped and was copied unchanged.',
+            $display,
+        );
+        self::assertStringContainsString(
+            'Increase the verbosity with -vv to see more details about the files that could not be scoped.',
+            str_replace(' // ', ' ', $display),
+        );
+        self::assertStringNotContainsString('Successfully prefixed', $display);
 
         $this->scoperProphecy
             ->scope(Argument::cetera())
