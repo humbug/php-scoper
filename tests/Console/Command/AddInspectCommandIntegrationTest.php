@@ -19,9 +19,9 @@ use Fidry\Console\Test\AppTester;
 use Fidry\Console\Test\OutputAssertions;
 use Humbug\PhpScoper\Console\Application;
 use Humbug\PhpScoper\Container;
+use Humbug\PhpScoper\FileSystemTestCase;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\Group;
-use PHPUnit\Framework\TestCase;
 use function Safe\preg_replace;
 
 /**
@@ -29,7 +29,7 @@ use function Safe\preg_replace;
  */
 #[Group('integration')]
 #[CoversNothing]
-class AddInspectCommandIntegrationTest extends TestCase
+class AddInspectCommandIntegrationTest extends FileSystemTestCase
 {
     private const FIXTURE_PATH = __DIR__.'/../../../fixtures/set002/original';
 
@@ -120,6 +120,50 @@ class AddInspectCommandIntegrationTest extends TestCase
             ExitCode::SUCCESS,
             $this->appTester,
         );
+    }
+
+    public function test_it_does_not_generate_a_configuration_file_when_not_interactive(): void
+    {
+        $input = [
+            'inspect',
+            '--prefix' => 'MyPrefix',
+            'file-path' => self::FIXTURE_PATH.'/file.php',
+            '--no-interaction' => null,
+        ];
+
+        $this->appTester->run($input);
+
+        OutputAssertions::assertSameOutput(
+            <<<'PHP'
+
+                Scoped contents:
+
+                """
+                <?php
+
+                declare (strict_types=1);
+                namespace MyPrefix\MyNamespace;
+
+
+                """
+
+                Symbols Registry:
+
+                """
+                Humbug\PhpScoper\Symbol\SymbolsRegistry {#140
+                  -recordedFunctions: []
+                  -recordedClasses: []
+                  -recordedFunctionSignatures: []
+                }
+
+                """
+
+                PHP,
+            ExitCode::SUCCESS,
+            $this->appTester,
+            self::normalizeSymbolsRegistryReference(...),
+        );
+        self::assertFileDoesNotExist('scoper.inc.php');
     }
 
     private static function normalizeSymbolsRegistryReference(string $output): string
