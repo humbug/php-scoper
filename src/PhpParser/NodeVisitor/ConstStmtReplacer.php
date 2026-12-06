@@ -25,8 +25,10 @@ use PhpParser\Node\Scalar\String_;
 use PhpParser\Node\Stmt\Const_;
 use PhpParser\Node\Stmt\Expression;
 use PhpParser\NodeVisitorAbstract;
+use Psr\Log\LoggerInterface;
 use UnexpectedValueException;
 use function count;
+use function sprintf;
 
 /**
  * Replaces constants `const` declarations by `define` for exposed constants.
@@ -48,6 +50,8 @@ final class ConstStmtReplacer extends NodeVisitorAbstract
     public function __construct(
         private readonly IdentifierResolver $identifierResolver,
         private readonly EnrichedReflector $enrichedReflector,
+        private readonly LoggerInterface $logger,
+        private readonly string $filePath,
     ) {
     }
 
@@ -89,9 +93,33 @@ final class ConstStmtReplacer extends NodeVisitorAbstract
             );
         }
 
+        if ([] !== $const->attrGroups) {
+            $this->warnOfDroppedAttributes(
+                (string) $resolvedConstantName,
+                $const->getStartLine(),
+            );
+        }
+
         return self::createConstDefineNode(
             (string) $resolvedConstantName,
             $constant->value,
+        );
+    }
+
+    private function warnOfDroppedAttributes(string $constantName, int $line): void
+    {
+        $this->logger->warning(
+            sprintf(
+                'The attributes of the exposed constant "%s" (%s:%d) are dropped: it is declared with define(), which cannot carry attributes.',
+                $constantName,
+                $this->filePath,
+                $line,
+            ),
+            [
+                'constant' => $constantName,
+                'file' => $this->filePath,
+                'line' => $line,
+            ],
         );
     }
 

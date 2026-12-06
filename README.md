@@ -78,6 +78,8 @@ resulting issues can be very difficult to debug.
     - [Composer Plugins](docs/limitations.md#composer-plugins)
     - [PSR-0 Partial support](docs/limitations.md#psr-0-partial-support)
     - [Declaring a custom namespaced function `function_exists()`](docs/limitations.md#declaring-a-custom-namespaced-function-function_exists)
+    - [Constants declared with `define()`](docs/limitations.md#constants-declared-with-define)
+    - [Exposed functions with by-reference parameters](docs/limitations.md#exposed-functions-with-by-reference-parameters)
 - [Architecture](docs/architecture.md#architecture)
     - [System architecture](docs/architecture.md#system-architecture)
     - [Code transformation process](docs/architecture.md#code-transformation-process)

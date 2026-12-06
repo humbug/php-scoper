@@ -162,6 +162,8 @@ class TraverserFactory
             new NodeVisitor\ConstStmtReplacer(
                 $identifierResolver,
                 $reflector,
+                $logger,
+                $filePath,
             ),
         ];
     }
