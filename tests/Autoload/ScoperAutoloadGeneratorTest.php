@@ -694,7 +694,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
                 PHP,
         ];
 
-        yield 'no by-reference parameter' => [
+        yield 'signature of conflicting declarations' => [
             new FunctionAliasSignature(),
             <<<'PHP'
                 if (!function_exists('foo')) { function foo(...$args) { return \Humbug\foo(...$args); } }

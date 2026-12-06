@@ -124,6 +124,8 @@ class TraverserFactory
                 $identifierResolver,
                 $symbolsRegistry,
                 $reflector,
+                $logger,
+                $filePath,
             ),
             new NodeVisitor\ClassIdentifierRecorder(
                 $prefix,

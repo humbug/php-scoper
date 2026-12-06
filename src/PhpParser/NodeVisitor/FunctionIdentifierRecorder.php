@@ -30,6 +30,7 @@ use PhpParser\Node\Name\FullyQualified;
 use PhpParser\Node\Scalar\String_;
 use PhpParser\Node\Stmt\Function_;
 use PhpParser\NodeVisitorAbstract;
+use Psr\Log\LoggerInterface;
 
 /**
  * Records the functions that need to be aliased.
@@ -45,8 +46,14 @@ final class FunctionIdentifierRecorder extends NodeVisitorAbstract
         private readonly IdentifierResolver $identifierResolver,
         private readonly SymbolsRegistry $symbolsRegistry,
         private readonly EnrichedReflector $enrichedReflector,
+        LoggerInterface $logger,
+        string $filePath,
     ) {
-        $this->signatureFactory = new FunctionAliasSignatureFactory($enrichedReflector);
+        $this->signatureFactory = new FunctionAliasSignatureFactory(
+            $enrichedReflector,
+            $logger,
+            $filePath,
+        );
     }
 
     public function enterNode(Node $node): Node
@@ -67,11 +74,12 @@ final class FunctionIdentifierRecorder extends NodeVisitorAbstract
 
             $parent = ParentNodeAppender::getParent($node);
 
-            if ($node instanceof Identifier && $parent instanceof Function_) {
-                $this->symbolsRegistry->recordFunctionSignature(
-                    $resolvedName,
-                    $this->signatureFactory->create($parent),
-                );
+            $signature = $node instanceof Identifier && $parent instanceof Function_
+                ? $this->signatureFactory->create($parent, $resolvedName->toString())
+                : null;
+
+            if (null !== $signature) {
+                $this->symbolsRegistry->recordFunctionSignature($resolvedName, $signature);
             }
         }
 

@@ -101,7 +101,8 @@ when:
   where it is written, such as a constant `FOO` that is not one of PHP's own,
   a class constant `Foo::BAR` or `__DIR__`. Literals such as `1` or `'foo'`,
   `null`, `true`, `false`, arrays of those and PHP's own constants such as
-  `PHP_EOL` are copied.
+  `PHP_EOL` are copied. PHP-Scoper logs a warning that names the function and
+  the parameter.
 
 
 ### Laravel support

@@ -17,6 +17,7 @@ namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\PhpParser\TraverserFactory;
+use Humbug\PhpScoper\RecordingLogger;
 use Humbug\PhpScoper\Scoper\FakeScoper;
 use Humbug\PhpScoper\Scoper\PhpScoper;
 use Humbug\PhpScoper\Symbol\EnrichedReflector;
@@ -28,6 +29,8 @@ use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\LogLevel;
+use function sprintf;
 
 /**
  * @internal
@@ -36,25 +39,30 @@ use PHPUnit\Framework\TestCase;
 final class FunctionIdentifierRecorderTest extends TestCase
 {
     /**
-     * @param array<string, FunctionAliasSignature> $expectedSignatures
+     * @param array<string, FunctionAliasSignature>             $expectedSignatures
+     * @param list<array{string, string, array<string, mixed>}> $expectedLogRecords
      */
     #[DataProvider('provideFunctionDeclaration')]
     public function test_it_records_the_signature_of_the_declared_functions(
         string $code,
         array $expectedSignatures,
+        array $expectedLogRecords,
         ?SymbolsConfiguration $symbolsConfiguration = null,
     ): void {
         $symbolsRegistry = new SymbolsRegistry();
+        $logger = new RecordingLogger();
 
         self::createScoper(
             $symbolsConfiguration ?? SymbolsConfiguration::create(),
             $symbolsRegistry,
+            $logger,
         )->scope('file.php', $code);
 
         self::assertEquals(
             $expectedSignatures,
             $symbolsRegistry->getRecordedFunctionSignatures(),
         );
+        self::assertSame($expectedLogRecords, $logger->records);
     }
 
     public static function provideFunctionDeclaration(): iterable
@@ -65,7 +73,8 @@ final class FunctionIdentifierRecorderTest extends TestCase
 
                 function foo($a, $b = 1) {}
                 PHP,
-            ['foo' => new FunctionAliasSignature()],
+            [],
+            [],
         ];
 
         yield 'by-reference parameter' => [
@@ -81,6 +90,7 @@ final class FunctionIdentifierRecorderTest extends TestCase
                     ],
                 ),
             ],
+            [],
         ];
 
         yield 'parameters up to the last by-reference one' => [
@@ -99,6 +109,7 @@ final class FunctionIdentifierRecorderTest extends TestCase
                     ],
                 ),
             ],
+            [],
         ];
 
         yield 'literal default values' => [
@@ -119,6 +130,7 @@ final class FunctionIdentifierRecorderTest extends TestCase
                     ],
                 ),
             ],
+            [],
         ];
 
         yield 'internal constant default values in a namespace' => [
@@ -138,6 +150,7 @@ final class FunctionIdentifierRecorderTest extends TestCase
                     ],
                 ),
             ],
+            [],
             SymbolsConfiguration::create(
                 exposedFunctions: SymbolRegistry::create(['Acme\foo']),
             ),
@@ -149,7 +162,8 @@ final class FunctionIdentifierRecorderTest extends TestCase
 
                 function foo($a = FOO, &$b = null) {}
                 PHP,
-            ['foo' => new FunctionAliasSignature()],
+            [],
+            [self::createDefaultValueWarning('foo', 'a', 3)],
         ];
 
         yield 'class constant default value' => [
@@ -158,7 +172,8 @@ final class FunctionIdentifierRecorderTest extends TestCase
 
                 function foo($a = Bar::BAZ, &$b = null) {}
                 PHP,
-            ['foo' => new FunctionAliasSignature()],
+            [],
+            [self::createDefaultValueWarning('foo', 'a', 3)],
         ];
 
         yield 'magic constant default value' => [
@@ -167,7 +182,8 @@ final class FunctionIdentifierRecorderTest extends TestCase
 
                 function foo($a = __DIR__, &$b = null) {}
                 PHP,
-            ['foo' => new FunctionAliasSignature()],
+            [],
+            [self::createDefaultValueWarning('foo', 'a', 3)],
         ];
 
         yield 'unsupported default value after the last by-reference parameter' => [
@@ -183,6 +199,7 @@ final class FunctionIdentifierRecorderTest extends TestCase
                     ],
                 ),
             ],
+            [],
         ];
 
         yield 'optional parameter before a required one' => [
@@ -199,6 +216,7 @@ final class FunctionIdentifierRecorderTest extends TestCase
                     ],
                 ),
             ],
+            [],
         ];
 
         yield 'by-reference variadic parameter' => [
@@ -215,6 +233,7 @@ final class FunctionIdentifierRecorderTest extends TestCase
                     ],
                 ),
             ],
+            [],
         ];
 
         yield 'returns by reference' => [
@@ -224,6 +243,17 @@ final class FunctionIdentifierRecorderTest extends TestCase
                 function &foo($a) {}
                 PHP,
             ['foo' => new FunctionAliasSignature(returnsByReference: true)],
+            [],
+        ];
+
+        yield 'returns by reference with a default value that cannot be copied' => [
+            <<<'PHP'
+                <?php
+
+                function &foo($a = FOO, &$b = null) {}
+                PHP,
+            ['foo' => new FunctionAliasSignature(returnsByReference: true)],
+            [self::createDefaultValueWarning('foo', 'a', 3)],
         ];
 
         yield 'declarations that give the same signature' => [
@@ -243,6 +273,7 @@ final class FunctionIdentifierRecorderTest extends TestCase
                     ],
                 ),
             ],
+            [],
         ];
 
         yield 'declarations that give different signatures' => [
@@ -252,10 +283,11 @@ final class FunctionIdentifierRecorderTest extends TestCase
                 if (PHP_VERSION_ID >= 80000) {
                     function foo(&$a) {}
                 } else {
-                    function foo($a) {}
+                    function foo($a, &$b) {}
                 }
                 PHP,
             ['foo' => new FunctionAliasSignature()],
+            [],
         ];
 
         yield 'function called but not declared' => [
@@ -267,12 +299,37 @@ final class FunctionIdentifierRecorderTest extends TestCase
                 \foo($a);
                 PHP,
             [],
+            [],
+        ];
+    }
+
+    /**
+     * @return array{string, string, array<string, mixed>}
+     */
+    private static function createDefaultValueWarning(
+        string $functionName,
+        string $parameterName,
+        int $line,
+    ): array {
+        return [
+            LogLevel::WARNING,
+            sprintf(
+                'The alias of the function "%s" does not pass references on: the default value of the parameter $%s (file.php:%d) cannot be copied to it.',
+                $functionName,
+                $parameterName,
+                $line,
+            ),
+            [
+                'file' => 'file.php',
+                'line' => $line,
+            ],
         ];
     }
 
     private static function createScoper(
         SymbolsConfiguration $symbolsConfiguration,
         SymbolsRegistry $symbolsRegistry,
+        RecordingLogger $logger,
     ): PhpScoper {
         $container = new Container();
 
@@ -286,6 +343,7 @@ final class FunctionIdentifierRecorderTest extends TestCase
                 ),
                 'Humbug',
                 $symbolsRegistry,
+                $logger,
             ),
             $container->getPrinter(),
         );

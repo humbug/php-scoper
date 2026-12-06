@@ -30,6 +30,7 @@ use PhpParser\Node\Scalar\Float_;
 use PhpParser\Node\Scalar\Int_;
 use PhpParser\Node\Scalar\String_;
 use PhpParser\Node\Stmt\Function_;
+use Psr\Log\LoggerInterface;
 use function array_slice;
 use function array_unshift;
 use function array_values;
@@ -37,6 +38,7 @@ use function count;
 use function implode;
 use function in_array;
 use function is_string;
+use function sprintf;
 use function strtolower;
 
 /**
@@ -46,19 +48,29 @@ final readonly class FunctionAliasSignatureFactory
 {
     public function __construct(
         private EnrichedReflector $reflector,
+        private LoggerInterface $logger,
+        private string $filePath,
     ) {
     }
 
     /**
-     * Falls back to a signature that copies no parameter when a parameter
-     * cannot be copied, so the alias forwards every argument through its
-     * variadic parameter instead.
+     * Returns null when the alias does not need a signature, so that it
+     * forwards every argument through its variadic parameter: when the
+     * function has no by-reference parameter and does not return by
+     * reference, or when a parameter cannot be copied.
      */
-    public function create(Function_ $function): FunctionAliasSignature
+    public function create(Function_ $function, string $functionName): ?FunctionAliasSignature
     {
-        $fallback = new FunctionAliasSignature(returnsByReference: $function->byRef);
+        $fallback = $function->byRef
+            ? new FunctionAliasSignature(returnsByReference: true)
+            : null;
 
         $copiedParams = self::getParamsUpToTheLastByReferenceOne($function);
+
+        if ([] === $copiedParams) {
+            return $fallback;
+        }
+
         $parameters = [];
         $isFollowedByARequiredParameter = false;
 
@@ -78,6 +90,8 @@ final readonly class FunctionAliasSignatureFactory
                 $defaultValue = $this->printDefaultValue($param->default);
 
                 if (null === $defaultValue) {
+                    $this->warnOfUncopiableDefaultValue($functionName, $name, $param);
+
                     return $fallback;
                 }
             }
@@ -100,6 +114,25 @@ final readonly class FunctionAliasSignatureFactory
         return new FunctionAliasSignature(
             returnsByReference: $function->byRef,
             parameters: $parameters,
+        );
+    }
+
+    private function warnOfUncopiableDefaultValue(string $functionName, string $parameterName, Param $param): void
+    {
+        $line = $param->getStartLine();
+
+        $this->logger->warning(
+            sprintf(
+                'The alias of the function "%s" does not pass references on: the default value of the parameter $%s (%s:%d) cannot be copied to it.',
+                $functionName,
+                $parameterName,
+                $this->filePath,
+                $line,
+            ),
+            [
+                'file' => $this->filePath,
+                'line' => $line,
+            ],
         );
     }
 
