@@ -84,19 +84,19 @@ return [
 
     'Literal default values' => SpecWithConfig::create(
         expectedRecordedFunctionSignatures: [
-            "function foo(\$a = 10, \$b = -1.5, \$c = 'x', \$d = [1, 'k' => true], \$e = null, &\$f = null)",
+            "function foo(\$a = 10, \$b = -1.5, \$c = +2, \$d = 'x', \$e = [1, 'k' => true], \$f = null, &\$g = null)",
         ],
         spec: <<<'PHP'
             <?php
 
-            function foo($a = 10, $b = -1.5, $c = 'x', $d = [1, 'k' => TRUE], $e = Null, &$f = null) {}
+            function foo($a = 10, $b = -1.5, $c = +2, $d = 'x', $e = [1, 'k' => TRUE], $f = Null, &$g = null) {}
 
             ----
             <?php
 
             namespace Humbug;
 
-            function foo($a = 10, $b = -1.5, $c = 'x', $d = [1, 'k' => \TRUE], $e = Null, &$f = null)
+            function foo($a = 10, $b = -1.5, $c = +2, $d = 'x', $e = [1, 'k' => \TRUE], $f = Null, &$g = null)
             {
             }
 
@@ -178,6 +178,47 @@ return [
         }
 
         PHP,
+
+    'Array default value that unpacks another array' => <<<'PHP'
+        <?php
+
+        function foo($a = [...[1, 2]], &$b = null) {}
+
+        ----
+        <?php
+
+        namespace Humbug;
+
+        function foo($a = [...[1, 2]], &$b = null)
+        {
+        }
+
+        PHP,
+
+    'Relative constant default value' => SpecWithConfig::create(
+        exposeGlobalFunctions: false,
+        exposeFunctions: ['Acme\foo'],
+        expectedRecordedFunctions: [
+            ['Acme\foo', 'Humbug\Acme\foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            function foo($a = namespace\PHP_EOL, &$b = null) {}
+
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            function foo($a = namespace\PHP_EOL, &$b = null)
+            {
+            }
+
+            PHP,
+    ),
 
     'Default value that cannot be copied after the last by-reference parameter' => SpecWithConfig::create(
         expectedRecordedFunctionSignatures: [

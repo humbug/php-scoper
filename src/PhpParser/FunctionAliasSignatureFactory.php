@@ -98,6 +98,11 @@ final readonly class FunctionAliasSignatureFactory
      */
     private static function getParamsUpToTheLastByReferenceOne(Function_ $function): array
     {
+        /**
+         * False positive: php-parser always gives the parameters as a list,
+         * array_values() only tells PHPStan so.
+         * @infection-ignore UnwrapArrayValues
+         */
         $params = array_values($function->params);
         $byReferenceIndexes = array_keys(
             array_filter(
@@ -151,6 +156,12 @@ final readonly class FunctionAliasSignatureFactory
      */
     private static function getUsedDefaultValue(array $params, int $index): ?Expr
     {
+        /**
+         * False positive: including the parameter itself changes nothing.
+         * Either it is optional, hence not required, or it is required and
+         * has no default value to drop.
+         * @infection-ignore DecrementInteger
+         */
         $requiredFollowingParams = array_filter(
             array_slice($params, $index + 1),
             self::isRequired(...),
@@ -168,6 +179,9 @@ final readonly class FunctionAliasSignatureFactory
     {
         $name = $param->var instanceof Variable ? $param->var->name : null;
 
+        // Unrealistic: a parameter with a variable variable name, e.g. $$a,
+        // is a parse error, so php-parser never produces it.
+        // @infection-ignore Throw_
         return is_string($name) ? $name : throw UnexpectedParsingScenario::create();
     }
 
@@ -231,7 +245,7 @@ final readonly class FunctionAliasSignatureFactory
     private function printArrayItem(ArrayItem $item): ?string
     {
         return match (true) {
-            $item->byRef, $item->unpack => null,
+            $item->unpack => null,
             null === $item->key => $this->printDefaultValue($item->value),
             default => self::concatenate(
                 $this->printDefaultValue($item->key),

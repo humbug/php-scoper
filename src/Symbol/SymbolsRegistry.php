@@ -87,6 +87,9 @@ final class SymbolsRegistry implements Countable
 
     public static function unserialize(string $serialized): self
     {
+        // Not worth testing: allowed_classes only guards against a tampered
+        // payload, PHP-Scoper only unserializes the registries it serialized.
+        // @infection-ignore ArrayItemRemoval
         return unserialize(
             $serialized,
             [

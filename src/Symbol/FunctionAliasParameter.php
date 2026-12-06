@@ -17,6 +17,10 @@ namespace Humbug\PhpScoper\Symbol;
 final readonly class FunctionAliasParameter
 {
     /**
+     * Not worth testing: FunctionAliasSignatureFactory passes every argument,
+     * the default values only shorten the tests.
+     * @infection-ignore FalseValue
+     *
      * @param string|null $defaultValue PHP code that has the same meaning in any namespace.
      */
     public function __construct(

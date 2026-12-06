@@ -65,7 +65,7 @@ final class FunctionIdentifierRecorder extends NodeVisitorAbstract
 
             $parent = ParentNodeAppender::getParent($node);
 
-            $signature = $node instanceof Identifier && $parent instanceof Function_
+            $signature = $parent instanceof Function_
                 ? $this->signatureFactory->create($parent, $resolvedName->toString())
                 : null;
 
