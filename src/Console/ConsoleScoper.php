@@ -138,7 +138,6 @@ final readonly class ConsoleScoper
             $files,
             $excludedFilesWithContents,
             $symbolsRegistry,
-            $config->getPrefix(),
         );
     }
 
@@ -150,7 +149,6 @@ final readonly class ConsoleScoper
         array $files,
         array $excludedFilesWithContents,
         SymbolsRegistry $symbolsRegistry,
-        string $prefix,
     ): void {
         $excludeFileInputPaths = self::mapFilesToInputPath($excludedFilesWithContents);
 
@@ -180,7 +178,7 @@ final readonly class ConsoleScoper
         );
         $fileHashes = $fileHashGenerator->generateHashes();
 
-        $autoload = (new ScoperAutoloadGenerator($symbolsRegistry, $fileHashes, $prefix))->dump();
+        $autoload = (new ScoperAutoloadGenerator($symbolsRegistry, $fileHashes))->dump();
 
         $this->fileSystem->dumpFile(
             $scopedFilesVendorDir.DIRECTORY_SEPARATOR.'scoper-autoload.php',
