@@ -7,6 +7,7 @@
 - [String values](#string-values)
 - [Native functions and constants shadowing](#native-functions-and-constants-shadowing)
 - [Composer Autoloader](#composer-autoloader)
+- [Composer runtime classes](#composer-runtime-classes)
 - [Composer Plugins](#composer-plugins)
 - [PSR-0 Partial support](#psr-0-partial-support)
 - [Declaring a custom namespaced function `function_exists()`](#declaring-a-custom-namespaced-function-function_exists)
@@ -223,6 +224,53 @@ relative file path. For a workaround, see
 To handle such cases, you will need to use [patchers].
 
 
+### Composer runtime classes
+
+Scoped code that relies on the Composer autoloader still depends on the
+Composer version installed alongside it. If your scoped code runs in the same
+PHP process as other code that uses Composer, test it against the Composer
+versions that code may ship with.
+
+This happens because dumping the autoloader writes Composer's runtime classes
+into `vendor/composer` without a prefix:
+
+- `Composer\Autoload\ClassLoader`, in `vendor/composer/ClassLoader.php`
+- `Composer\InstalledVersions`, in `vendor/composer/InstalledVersions.php`
+
+PHP declares a class only once per process. When several Composer-based
+projects share a process, for example several WordPress plugins that each
+ship their own `vendor` directory, PHP uses whichever copy of these classes
+loads first. Your scoped code may therefore run with the `ClassLoader` or
+`InstalledVersions` of another project, dumped by a different Composer version.
+
+This has caused real failures:
+
+- `InstalledVersions` from Composer 2 relies on
+  `ClassLoader::getRegisteredLoaders()` to find the packages of every project,
+  and the Composer 1 `ClassLoader` does not have this method. If a Composer 1
+  `ClassLoader` loads first, `InstalledVersions::getVersion()` can throw an
+  `OutOfBoundsException` such as `Package "acme/foo" is not installed`
+  (see [#1133]).
+- Composer 2.8.4 and 2.8.5 changed how `InstalledVersions` collects the
+  installed packages. Mixed with another copy of these classes, it can return
+  the version of a package from another project (see [#1136]).
+
+PHP-Scoper does not prefix these classes. The dumped `autoload_*.php` files
+refer to them by their unprefixed names, and dumping the autoloader again
+overwrites any prefixed copy. Changing them would require you to patch the
+dumped autoloader yourself, which PHP-Scoper does not support.
+
+To reduce the risk:
+
+- Avoid calling `Composer\InstalledVersions` from code that may share a process
+  with other Composer-based projects. If you need your own version at runtime,
+  write it to a file or constant at build time instead.
+- Dump the autoloader of the scoped code with a recent Composer 2 release.
+- If your scoped code exposes symbols to other code, consider exposing its
+  version too, so that the other code can check it and fail with a clear
+  message.
+
+
 ### Composer Plugins
 
 Composer plugins are not supported. When
@@ -304,4 +352,6 @@ If this does cause a problem, you will need to fix it with [patchers].
 [box]: https://github.com/humbug/box
 [exposed-symbols]: configuration.md#exposed-symbols
 [#298]: https://github.com/humbug/php-scoper/issues/298
+[#1133]: https://github.com/humbug/php-scoper/issues/1133
+[#1136]: https://github.com/humbug/php-scoper/issues/1136
 [patchers]: configuration.md#patchers
