@@ -196,7 +196,8 @@ class ScoperLogger extends AbstractLogger
             $this->outputSummary($this->progressBar->getMaxSteps());
         }
 
-        if ($this->failureCount > 0
+        if (
+            $this->failureCount > 0
             && $this->io->getVerbosity() < OutputInterface::VERBOSITY_VERY_VERBOSE
         ) {
             $this->io->comment('Increase the verbosity with -vv to see more details about the files that could not be scoped.');
@@ -234,7 +235,10 @@ class ScoperLogger extends AbstractLogger
                 $fileCount,
                 1 === $this->failureCount
                     ? '1 file could not be scoped and was copied unchanged.'
-                    : sprintf('%d files could not be scoped and were copied unchanged.', $this->failureCount),
+                    : sprintf(
+                        '%d files could not be scoped and were copied unchanged.',
+                        $this->failureCount,
+                    ),
             ),
         );
     }
