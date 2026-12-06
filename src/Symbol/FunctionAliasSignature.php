@@ -19,8 +19,7 @@ use function count;
 /**
  * What the function alias declared in scoper-autoload.php copies from the
  * function declaration, so that references are passed through: whether it
- * returns by reference, and its parameters up to the last by-reference one.
- * The alias collects the remaining arguments in a variadic parameter.
+ * returns by reference and its parameters up to the last by-reference one.
  */
 final readonly class FunctionAliasSignature
 {
@@ -35,7 +34,8 @@ final readonly class FunctionAliasSignature
 
     public function equals(self $other): bool
     {
-        if ($this->returnsByReference !== $other->returnsByReference
+        if (
+            $this->returnsByReference !== $other->returnsByReference
             || count($this->parameters) !== count($other->parameters)
         ) {
             return false;

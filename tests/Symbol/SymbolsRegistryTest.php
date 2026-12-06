@@ -29,23 +29,28 @@ final class SymbolsRegistryTest extends TestCase
     /**
      * @param array<array{FullyQualified, FullyQualified}> $functions
      * @param array<array{FullyQualified, FullyQualified}> $classes
+     * @param array<string, FunctionAliasSignature>        $functionSignatures
      * @param list<array{FullyQualified, FullyQualified}>  $expectedRecordedFunctions
      * @param list<array{FullyQualified, FullyQualified}>  $expectedRecordedClasses
+     * @param array<string, FunctionAliasSignature>        $expectedRecordedFunctionSignatures
      */
     #[DataProvider('provideRecords')]
     public function test_it_records_functions_and_classes(
         array $functions,
         array $classes,
+        array $functionSignatures,
         array $expectedRecordedFunctions,
         array $expectedRecordedClasses,
+        array $expectedRecordedFunctionSignatures,
         int $expectedCount,
     ): void {
-        $registry = SymbolsRegistry::create($functions, $classes);
+        $registry = SymbolsRegistry::create($functions, $classes, $functionSignatures);
 
         self::assertStateIs(
             $registry,
             $expectedRecordedFunctions,
             $expectedRecordedClasses,
+            $expectedRecordedFunctionSignatures,
             $expectedCount,
         );
     }
@@ -53,19 +58,21 @@ final class SymbolsRegistryTest extends TestCase
     /**
      * @param array<array{FullyQualified, FullyQualified}> $functions
      * @param array<array{FullyQualified, FullyQualified}> $classes
+     * @param array<string, FunctionAliasSignature>        $functionSignatures
      */
     #[DataProvider('provideRecords')]
     public function test_it_can_be_serialized_and_unserialized(
         array $functions,
         array $classes,
+        array $functionSignatures,
     ): void {
-        $registry = SymbolsRegistry::create($functions, $classes);
+        $registry = SymbolsRegistry::create($functions, $classes, $functionSignatures);
 
         $unserializedRegistry = SymbolsRegistry::unserialize(
             $registry->serialize(),
         );
 
-        self::assertEquals($unserializedRegistry, $registry);
+        self::assertEquals($registry, $unserializedRegistry);
     }
 
     public static function provideRecords(): iterable
@@ -82,7 +89,17 @@ final class SymbolsRegistryTest extends TestCase
         $finder = new FullyQualified('Symfony\Component\Finder\Finder');
         $scopedFinder = new FullyQualified('Scoped\Symfony\Component\Finder\Finder');
 
+        $mainSignature = new FunctionAliasSignature(
+            returnsByReference: true,
+            parameters: [
+                new FunctionAliasParameter('a', defaultValue: 'null'),
+                new FunctionAliasParameter('b', byReference: true),
+            ],
+        );
+
         yield 'empty' => [
+            [],
+            [],
             [],
             [],
             [],
@@ -99,6 +116,7 @@ final class SymbolsRegistryTest extends TestCase
                 [$testCase, $scopedTestCase],
                 [$finder, $scopedFinder],
             ],
+            [],
             [
                 ['PHPUnit\main', 'Scoped\PHPUnit\main'],
                 ['dump', 'Scoped\dump'],
@@ -107,6 +125,7 @@ final class SymbolsRegistryTest extends TestCase
                 ['PHPUnit\TestCase', 'Scoped\PHPUnit\TestCase'],
                 ['Symfony\Component\Finder\Finder', 'Scoped\Symfony\Component\Finder\Finder'],
             ],
+            [],
             4,
         ];
 
@@ -119,22 +138,46 @@ final class SymbolsRegistryTest extends TestCase
                 [$testCase, $scopedTestCase],
                 [$testCase, $scopedFinder],
             ],
+            [],
             [
                 ['PHPUnit\main', 'Scoped\dump'],
             ],
             [
                 ['PHPUnit\TestCase', 'Scoped\Symfony\Component\Finder\Finder'],
             ],
+            [],
+            2,
+        ];
+
+        yield 'function signatures' => [
+            [
+                [$main, $scopedMain],
+                [$dump, $scopedDump],
+            ],
+            [],
+            ['PHPUnit\main' => $mainSignature],
+            [
+                ['PHPUnit\main', 'Scoped\PHPUnit\main'],
+                ['dump', 'Scoped\dump'],
+            ],
+            [],
+            ['PHPUnit\main' => $mainSignature],
             2,
         ];
     }
 
+    /**
+     * @param list<array{FullyQualified, FullyQualified}> $expectedRecordedFunctions
+     * @param list<array{FullyQualified, FullyQualified}> $expectedRecordedClasses
+     * @param array<string, FunctionAliasSignature>       $expectedRecordedFunctionSignatures
+     */
     #[DataProvider('provideRegistryToMerge')]
     public function test_it_can_merge_two_registries_together(
         SymbolsRegistry $source,
         SymbolsRegistry $target,
         array $expectedRecordedFunctions,
         array $expectedRecordedClasses,
+        array $expectedRecordedFunctionSignatures,
         int $expectedCount,
     ): void {
         $originalSource = clone $source;
@@ -147,6 +190,7 @@ final class SymbolsRegistryTest extends TestCase
             $target,
             $expectedRecordedFunctions,
             $expectedRecordedClasses,
+            $expectedRecordedFunctionSignatures,
             $expectedCount,
         );
     }
@@ -165,9 +209,20 @@ final class SymbolsRegistryTest extends TestCase
         $finder = new FullyQualified('Symfony\Component\Finder\Finder');
         $scopedFinder = new FullyQualified('Scoped\Symfony\Component\Finder\Finder');
 
+        $byReferenceSignature = new FunctionAliasSignature(
+            parameters: [new FunctionAliasParameter('a', byReference: true)],
+        );
+        $otherByReferenceSignature = new FunctionAliasSignature(
+            parameters: [
+                new FunctionAliasParameter('a'),
+                new FunctionAliasParameter('b', byReference: true),
+            ],
+        );
+
         yield 'empty' => [
             new SymbolsRegistry(),
             new SymbolsRegistry(),
+            [],
             [],
             [],
             0,
@@ -181,6 +236,7 @@ final class SymbolsRegistryTest extends TestCase
                 [
                     [$testCase, $scopedTestCase],
                 ],
+                ['PHPUnit\main' => $byReferenceSignature],
             ),
             new SymbolsRegistry(),
             [
@@ -189,6 +245,7 @@ final class SymbolsRegistryTest extends TestCase
             [
                 ['PHPUnit\TestCase', 'Scoped\PHPUnit\TestCase'],
             ],
+            ['PHPUnit\main' => $byReferenceSignature],
             2,
         ];
 
@@ -201,6 +258,7 @@ final class SymbolsRegistryTest extends TestCase
                 [
                     [$testCase, $scopedTestCase],
                 ],
+                ['PHPUnit\main' => $byReferenceSignature],
             ),
             [
                 ['PHPUnit\main', 'Scoped\PHPUnit\main'],
@@ -208,6 +266,7 @@ final class SymbolsRegistryTest extends TestCase
             [
                 ['PHPUnit\TestCase', 'Scoped\PHPUnit\TestCase'],
             ],
+            ['PHPUnit\main' => $byReferenceSignature],
             2,
         ];
 
@@ -219,6 +278,7 @@ final class SymbolsRegistryTest extends TestCase
                 [
                     [$testCase, $scopedTestCase],
                 ],
+                ['PHPUnit\main' => $byReferenceSignature],
             ),
             SymbolsRegistry::create(
                 [
@@ -227,6 +287,7 @@ final class SymbolsRegistryTest extends TestCase
                 [
                     [$finder, $scopedFinder],
                 ],
+                ['dump' => $otherByReferenceSignature],
             ),
             [
                 ['dump', 'Scoped\dump'],
@@ -235,6 +296,10 @@ final class SymbolsRegistryTest extends TestCase
             [
                 ['Symfony\Component\Finder\Finder', 'Scoped\Symfony\Component\Finder\Finder'],
                 ['PHPUnit\TestCase', 'Scoped\PHPUnit\TestCase'],
+            ],
+            [
+                'dump' => $otherByReferenceSignature,
+                'PHPUnit\main' => $byReferenceSignature,
             ],
             4,
         ];
@@ -247,6 +312,7 @@ final class SymbolsRegistryTest extends TestCase
                 [
                     [$testCase, $scopedTestCase],
                 ],
+                ['PHPUnit\main' => $byReferenceSignature],
             ),
             SymbolsRegistry::create(
                 [
@@ -257,6 +323,7 @@ final class SymbolsRegistryTest extends TestCase
                     [$testCase, $scopedTestCase],
                     [$finder, $scopedFinder],
                 ],
+                ['PHPUnit\main' => clone $byReferenceSignature],
             ),
             [
                 ['dump', 'Scoped\dump'],
@@ -266,6 +333,7 @@ final class SymbolsRegistryTest extends TestCase
                 ['Symfony\Component\Finder\Finder', 'Scoped\Symfony\Component\Finder\Finder'],
                 ['PHPUnit\TestCase', 'Scoped\PHPUnit\TestCase'],
             ],
+            ['PHPUnit\main' => $byReferenceSignature],
             4,
         ];
 
@@ -279,6 +347,7 @@ final class SymbolsRegistryTest extends TestCase
                     [$testCase, $scopedTestCase],
                     [$finder, $scopedFinder],
                 ],
+                ['dump' => $byReferenceSignature],
             ),
             SymbolsRegistry::create(
                 [
@@ -287,6 +356,7 @@ final class SymbolsRegistryTest extends TestCase
                 [
                     [$finder, $scopedFinder],
                 ],
+                ['dump' => clone $byReferenceSignature],
             ),
             [
                 ['dump', 'Scoped\dump'],
@@ -296,18 +366,46 @@ final class SymbolsRegistryTest extends TestCase
                 ['Symfony\Component\Finder\Finder', 'Scoped\Symfony\Component\Finder\Finder'],
                 ['PHPUnit\TestCase', 'Scoped\PHPUnit\TestCase'],
             ],
+            ['dump' => $byReferenceSignature],
             4,
+        ];
+
+        yield 'different signatures of the same function' => [
+            SymbolsRegistry::create(
+                [
+                    [$main, $scopedMain],
+                ],
+                [],
+                ['PHPUnit\main' => $byReferenceSignature],
+            ),
+            SymbolsRegistry::create(
+                [
+                    [$main, $scopedMain],
+                ],
+                [],
+                ['PHPUnit\main' => $otherByReferenceSignature],
+            ),
+            [
+                ['PHPUnit\main', 'Scoped\PHPUnit\main'],
+            ],
+            [],
+            ['PHPUnit\main' => new FunctionAliasSignature()],
+            1,
         ];
     }
 
     /**
-     * @param SymbolsRegistry[] $sources
+     * @param SymbolsRegistry[]                           $sources
+     * @param list<array{FullyQualified, FullyQualified}> $expectedRecordedFunctions
+     * @param list<array{FullyQualified, FullyQualified}> $expectedRecordedClasses
+     * @param array<string, FunctionAliasSignature>       $expectedRecordedFunctionSignatures
      */
     #[DataProvider('provideRegistriesToMerge')]
     public function test_it_can_merge_registries_together(
         array $sources,
         array $expectedRecordedFunctions,
         array $expectedRecordedClasses,
+        array $expectedRecordedFunctionSignatures,
         int $expectedCount,
     ): void {
         $symbolRegistry = SymbolsRegistry::createFromRegistries($sources);
@@ -316,6 +414,7 @@ final class SymbolsRegistryTest extends TestCase
             $symbolRegistry,
             $expectedRecordedFunctions,
             $expectedRecordedClasses,
+            $expectedRecordedFunctionSignatures,
             $expectedCount,
         );
     }
@@ -340,7 +439,12 @@ final class SymbolsRegistryTest extends TestCase
         $fileSystem = new FullyQualified('Symfony\Component\Filesystem\Filesystem');
         $scopedFileSystem = new FullyQualified('Scoped\Symfony\Component\Filesystem\Filesystem');
 
+        $byReferenceSignature = new FunctionAliasSignature(
+            parameters: [new FunctionAliasParameter('a', byReference: true)],
+        );
+
         yield 'empty' => [
+            [],
             [],
             [],
             [],
@@ -352,6 +456,7 @@ final class SymbolsRegistryTest extends TestCase
                 SymbolsRegistry::create(
                     [[$main, $scopedMain]],
                     [[$testCase, $scopedTestCase]],
+                    ['PHPUnit\main' => $byReferenceSignature],
                 ),
                 SymbolsRegistry::create(
                     [[$dump, $scopedDump]],
@@ -360,6 +465,7 @@ final class SymbolsRegistryTest extends TestCase
                 SymbolsRegistry::create(
                     [[$dd, $scopedDd]],
                     [[$fileSystem, $scopedFileSystem]],
+                    ['dd' => $byReferenceSignature],
                 ),
             ],
             [
@@ -371,6 +477,10 @@ final class SymbolsRegistryTest extends TestCase
                 ['Symfony\Component\Filesystem\Filesystem', 'Scoped\Symfony\Component\Filesystem\Filesystem'],
                 ['Symfony\Component\Finder\Finder', 'Scoped\Symfony\Component\Finder\Finder'],
                 ['PHPUnit\TestCase', 'Scoped\PHPUnit\TestCase'],
+            ],
+            [
+                'dd' => $byReferenceSignature,
+                'PHPUnit\main' => $byReferenceSignature,
             ],
             6,
         ];
@@ -392,98 +502,16 @@ final class SymbolsRegistryTest extends TestCase
         );
     }
 
-    public function test_it_can_be_serialized_and_unserialized_with_function_signatures(): void
-    {
-        $registry = SymbolsRegistry::create(
-            functions: [['foo', 'Scoped\foo']],
-            functionSignatures: [
-                'foo' => new FunctionAliasSignature(
-                    returnsByReference: true,
-                    parameters: [
-                        new FunctionAliasParameter('a', defaultValue: 'null'),
-                        new FunctionAliasParameter('b', byReference: true),
-                    ],
-                ),
-            ],
-        );
-
-        $unserializedRegistry = SymbolsRegistry::unserialize(
-            $registry->serialize(),
-        );
-
-        self::assertEquals($registry, $unserializedRegistry);
-    }
-
     /**
-     * @param array<string, FunctionAliasSignature> $sourceSignatures
-     * @param array<string, FunctionAliasSignature> $targetSignatures
-     * @param array<string, FunctionAliasSignature> $expectedSignatures
+     * @param list<array{FullyQualified, FullyQualified}> $expectedRecordedFunctions
+     * @param list<array{FullyQualified, FullyQualified}> $expectedRecordedClasses
+     * @param array<string, FunctionAliasSignature>       $expectedRecordedFunctionSignatures
      */
-    #[DataProvider('provideFunctionSignaturesToMerge')]
-    public function test_it_merges_the_function_signatures(
-        array $sourceSignatures,
-        array $targetSignatures,
-        array $expectedSignatures,
-    ): void {
-        $source = SymbolsRegistry::create(functionSignatures: $sourceSignatures);
-        $target = SymbolsRegistry::create(functionSignatures: $targetSignatures);
-
-        $target->merge($source);
-
-        self::assertEquals($expectedSignatures, $target->getRecordedFunctionSignatures());
-    }
-
-    public static function provideFunctionSignaturesToMerge(): iterable
-    {
-        $byReference = new FunctionAliasSignature(
-            parameters: [new FunctionAliasParameter('a', byReference: true)],
-        );
-        $otherByReference = new FunctionAliasSignature(
-            parameters: [
-                new FunctionAliasParameter('a'),
-                new FunctionAliasParameter('b', byReference: true),
-            ],
-        );
-        $noByReference = new FunctionAliasSignature();
-
-        yield 'signature in the source only' => [
-            ['foo' => $byReference],
-            [],
-            ['foo' => $byReference],
-        ];
-
-        yield 'signature in the target only' => [
-            [],
-            ['foo' => $byReference],
-            ['foo' => $byReference],
-        ];
-
-        yield 'same signature in both' => [
-            ['foo' => $byReference],
-            ['foo' => clone $byReference],
-            ['foo' => $byReference],
-        ];
-
-        yield 'different signatures' => [
-            ['foo' => $byReference],
-            ['foo' => $otherByReference],
-            ['foo' => $noByReference],
-        ];
-
-        yield 'signatures of different functions' => [
-            ['foo' => $byReference],
-            ['bar' => $otherByReference],
-            [
-                'bar' => $otherByReference,
-                'foo' => $byReference,
-            ],
-        ];
-    }
-
     private static function assertStateIs(
         SymbolsRegistry $symbolsRegistry,
         array $expectedRecordedFunctions,
         array $expectedRecordedClasses,
+        array $expectedRecordedFunctionSignatures,
         int $expectedCount,
     ): void {
         PhpScoperAssertions::assertListEqualsCanonicalizing(
@@ -493,6 +521,10 @@ final class SymbolsRegistryTest extends TestCase
         PhpScoperAssertions::assertListEqualsCanonicalizing(
             $expectedRecordedClasses,
             $symbolsRegistry->getRecordedClasses(),
+        );
+        self::assertEquals(
+            $expectedRecordedFunctionSignatures,
+            $symbolsRegistry->getRecordedFunctionSignatures(),
         );
         self::assertCount($expectedCount, $symbolsRegistry);
     }
