@@ -74,6 +74,7 @@ resulting issues can be very difficult to debug.
     - [String values](docs/limitations.md#string-values)
     - [Native functions and constants shadowing](docs/limitations.md#native-functions-and-constants-shadowing)
     - [Composer Autoloader](docs/limitations.md#composer-autoloader)
+    - [Composer runtime classes](docs/limitations.md#composer-runtime-classes)
     - [Composer Plugins](docs/limitations.md#composer-plugins)
     - [PSR-0 Partial support](docs/limitations.md#psr-0-partial-support)
     - [Declaring a custom namespaced function `function_exists()`](docs/limitations.md#declaring-a-custom-namespaced-function-function_exists)
@@ -177,6 +178,11 @@ require __DIR__.'/vendor/scoper-autoload.php';
 
 [Box][box] makes this change for you when you use its
 [PHP-Scoper integration][php-scoper-integration].
+
+The dumped autoloader includes Composer's own runtime classes, such as
+`Composer\InstalledVersions`, which are not prefixed. If your scoped code runs
+alongside other Composer-based code, see
+[Composer runtime classes](docs/limitations.md#composer-runtime-classes).
 
 
 ## Recommendations
