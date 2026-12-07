@@ -734,5 +734,5 @@ fixtures/set035-composer-files-autoload/composer-variable-access/composer.lock: 
 
 build/set038/phpunit:
 	rm -rf $(E2E_PHPUNIT_DIR) || true
-	git clone --depth=1 --single-branch git@github.com:sebastianbergmann/phpunit.git $@
+	git clone --depth=1 --single-branch https://github.com/sebastianbergmann/phpunit.git $@
 	touch -c $@
