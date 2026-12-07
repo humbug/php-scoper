@@ -65,7 +65,7 @@ final readonly class PhpScoper implements Scoper
 
         $scopedStatements = $this->traverserFactory
             ->create($this, $filePath)
-            ->traverse($statements);
+            ->traverse(self::cloneStatements($statements));
 
         return $this->printer->print(
             $scopedStatements,

@@ -100,13 +100,6 @@ class TraverserFactory
         $excludedFunctionExistsStringNodeStack = new ExcludedFunctionExistsStringNodeStack();
 
         return [
-            new class extends \PhpParser\NodeVisitorAbstract {
-                public function enterNode(\PhpParser\Node $node) {
-                    $clone = clone $node;
-                    if ($node->getStartTokenPos() >= 0) { $clone->setAttribute('origNode', $node); }
-                    return $clone;
-                }
-            },
             $nameResolver,
             new NodeVisitor\AttributeAppender\ParentNodeAppender(),
             new NodeVisitor\AttributeAppender\IdentifierNameAppender($identifierResolver),
