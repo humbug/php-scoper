@@ -17,6 +17,7 @@ namespace Humbug\PhpScoper\Scoper;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\PhpParser\FakeParser;
 use Humbug\PhpScoper\PhpParser\FakePrinter;
+use Humbug\PhpScoper\PhpParser\Printer\FormatPreservingPrinter;
 use Humbug\PhpScoper\PhpParser\Printer\Printer;
 use Humbug\PhpScoper\PhpParser\Printer\StandardPrinter;
 use Humbug\PhpScoper\PhpParser\TraverserFactory;
@@ -88,30 +89,21 @@ class PhpScoperTest extends TestCase
         $this->parser = $this->parserProphecy->reveal();
 
         $this->symbolsRegistry = new SymbolsRegistry();
-        $this->printer = new StandardPrinter(new Standard());
+        $this->printer = new FormatPreservingPrinter(new Standard());
 
-        $this->scoper = new PhpScoper(
-            create_parser(),
-            new FakeScoper(),
-            new TraverserFactory(
-                new EnrichedReflector(
-                    Reflector::createEmpty(),
-                    SymbolsConfiguration::create(),
-                ),
-                self::PREFIX,
-                $this->symbolsRegistry,
-            ),
-            $this->printer,
-        );
+        $this->scoper = $this->createScoper(true);
     }
 
     #[DataProvider('providePhpFiles')]
     public function test_can_scope_php_files(
+        bool $preserveFormatting,
         string $filePath,
         string $contents,
         string $expected,
     ): void {
-        $actual = $this->scoper->scope($filePath, $contents);
+        $scoper = $this->createScoper($preserveFormatting);
+
+        $actual = $scoper->scope($filePath, $contents);
 
         self::assertSame($expected, $actual);
     }
@@ -119,6 +111,7 @@ class PhpScoperTest extends TestCase
     public static function providePhpFiles(): iterable
     {
         yield 'PHP file' => [
+            'preserveFormatting' => true,
             'filePath' => 'file.php',
             'contents' => <<<'PHP'
                 <?php
@@ -136,6 +129,7 @@ class PhpScoperTest extends TestCase
         ];
 
         yield 'PHP file with the wrong extension' => [
+            'preserveFormatting' => true,
             'filePath' => 'file',
             'contents' => <<<'PHP'
                 <?php
@@ -154,6 +148,7 @@ class PhpScoperTest extends TestCase
         ];
 
         yield 'PHP executable' => [
+            'preserveFormatting' => true,
             'filePath' => 'hello',
             'contents' => <<<'PHP'
                 #!/usr/bin/env php
@@ -173,6 +168,7 @@ class PhpScoperTest extends TestCase
         ];
 
         yield 'PHP executable with several statements' => [
+            'preserveFormatting' => true,
             'filePath' => 'hello',
             'contents' => <<<'PHP'
                 #!/usr/bin/env php
@@ -196,6 +192,42 @@ class PhpScoperTest extends TestCase
                     PHP,
             ),
         ];
+
+        yield 'PHP file with a custom formatting' => [
+            'preserveFormatting' => true,
+            'filePath' => 'file.php',
+            'contents' => <<<'PHP'
+                <?php
+
+                echo   "Humbug!" ;
+                PHP,
+            'expected' => <<<'PHP'
+                <?php
+
+                namespace Humbug;
+
+                echo   "Humbug!" ;
+
+                PHP,
+        ];
+
+        yield 'PHP file with a custom formatting without preserving the formatting' => [
+            'preserveFormatting' => false,
+            'filePath' => 'file.php',
+            'contents' => <<<'PHP'
+                <?php
+
+                echo   "Humbug!" ;
+                PHP,
+            'expected' => <<<'PHP'
+                <?php
+
+                namespace Humbug;
+
+                echo "Humbug!";
+
+                PHP,
+        ];
     }
 
     #[DataProvider('provideNonPhpFiles')]
@@ -216,6 +248,7 @@ class PhpScoperTest extends TestCase
             $this->decoratedScoper,
             $this->traverserFactory,
             new FakePrinter(),
+            false,
         );
 
         $actual = $scoper->scope($filePath, $contents);
@@ -334,6 +367,7 @@ class PhpScoperTest extends TestCase
             new FakeScoper(),
             $this->traverserFactory,
             $this->printer,
+            true,
         );
 
         foreach ($files as $file => $contents) {
@@ -352,6 +386,26 @@ class PhpScoperTest extends TestCase
         $secondTraverserProphecy
             ->traverse(Argument::cetera())
             ->shouldHaveBeenCalledTimes(1);
+    }
+
+    private function createScoper(bool $preserveFormatting): Scoper
+    {
+        return new PhpScoper(
+            create_parser(),
+            new FakeScoper(),
+            new TraverserFactory(
+                new EnrichedReflector(
+                    Reflector::createEmpty(),
+                    SymbolsConfiguration::create(),
+                ),
+                self::PREFIX,
+                $this->symbolsRegistry,
+            ),
+            $preserveFormatting
+                ? $this->printer
+                : new StandardPrinter(new Standard()),
+            $preserveFormatting,
+        );
     }
 
     /**

@@ -124,6 +124,9 @@ A few more rules apply:
 - `phpVersionUsed` parses and prints the code for that PHP version instead of
   the one running the tests. The `minPhpVersion` and `maxPhpVersion` checks
   then compare against it as well.
+- `preserveFormatting` prints the scoped code keeping the original formatting.
+  It is enabled by default, like the [`preserve-formatting`][preserve-formatting]
+  setting.
 - `expectedRecordedFunctionSignatures` lists the signatures recorded for the
   [function aliases][function-aliases] of functions with by-reference
   parameters. Each one is written like the declaration its alias copies, e.g.
@@ -231,3 +234,4 @@ much longer.
 [php-parser]: https://github.com/nikic/PHP-Parser
 [PhpScoperSpecTest]: tests/Scoper/PhpScoperSpecTest.php
 [function-aliases]: docs/further-reading.md#function-aliases
+[preserve-formatting]: docs/configuration.md#preserve-formatting

@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Printing of the scoped code',
+        title: 'Printing of the scoped code preserving the formatting',
     ),
 
     'Inline HTML with short echo tags: the formatting is not preserved' => <<<'PHP'

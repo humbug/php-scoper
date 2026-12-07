@@ -18,5 +18,8 @@ use PhpParser\PhpVersion;
 
 interface PrinterFactory
 {
-    public function createPrinter(?PhpVersion $phpVersion = null): Printer;
+    public function createPrinter(
+        ?PhpVersion $phpVersion = null,
+        bool $preserveFormatting = true,
+    ): Printer;
 }

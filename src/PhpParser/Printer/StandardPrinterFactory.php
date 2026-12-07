@@ -19,12 +19,16 @@ use PhpParser\PrettyPrinter\Standard;
 
 final class StandardPrinterFactory implements PrinterFactory
 {
-    public function createPrinter(?PhpVersion $phpVersion = null): Printer
-    {
-        return new StandardPrinter(
-            new Standard([
-                'phpVersion' => $phpVersion ?? PhpVersion::fromComponents(7, 2),
-            ]),
-        );
+    public function createPrinter(
+        ?PhpVersion $phpVersion = null,
+        bool $preserveFormatting = true,
+    ): Printer {
+        $prettyPrinter = new Standard([
+            'phpVersion' => $phpVersion ?? PhpVersion::fromComponents(7, 2),
+        ]);
+
+        return $preserveFormatting
+            ? new FormatPreservingPrinter($prettyPrinter)
+            : new StandardPrinter($prettyPrinter);
     }
 }

@@ -14,15 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\Printer;
 
-use PhpParser\Node;
-use PhpParser\Node\Stmt\InlineHTML;
 use PhpParser\PrettyPrinter;
-use PhpParser\Token;
-use function Safe\preg_replace;
-use function str_ends_with;
-use const T_CLOSE_TAG;
-use const T_INLINE_HTML;
-use const T_OPEN_TAG_WITH_ECHO;
 
 final readonly class StandardPrinter implements Printer
 {
@@ -32,52 +24,8 @@ final readonly class StandardPrinter implements Printer
 
     public function print(array $newStmts, array $oldStmts, array $oldTokens): string
     {
-        if (self::containsInlineHtml($oldTokens)) {
-            return $this->decoratedPrinter->prettyPrintFile($newStmts)."\n";
-        }
+        $printedStatements = $this->decoratedPrinter->prettyPrintFile($newStmts);
 
-        $printedStatements = $this->decoratedPrinter->printFormatPreserving(
-            $newStmts,
-            $oldStmts,
-            $oldTokens,
-        );
-
-        $printedStatements = self::removeOpeningTagBeforeLeadingInlineHtml(
-            $newStmts,
-            $printedStatements,
-        );
-
-        return str_ends_with($printedStatements, "\n")
-            ? $printedStatements
-            : $printedStatements."\n";
-    }
-
-    /**
-     * @param Node[] $statements
-     */
-    private static function removeOpeningTagBeforeLeadingInlineHtml(
-        array $statements,
-        string $printedStatements,
-    ): string {
-        return ($statements[0] ?? null) instanceof InlineHTML
-            ? preg_replace('/^<\?php\s+\?>\r?\n?/', '', $printedStatements)
-            : $printedStatements;
-    }
-
-    /**
-     * @param Token[] $tokens
-     */
-    private static function containsInlineHtml(array $tokens): bool
-    {
-        foreach ($tokens as $index => $token) {
-            if (
-                $token->is([T_OPEN_TAG_WITH_ECHO, T_CLOSE_TAG])
-                || ($index > 0 && $token->is(T_INLINE_HTML))
-            ) {
-                return true;
-            }
-        }
-
-        return false;
+        return $printedStatements."\n";
     }
 }

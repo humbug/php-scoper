@@ -158,6 +158,7 @@ final class ConstStmtReplacerTest extends TestCase
                 $logger,
             ),
             new StandardPrinter(new Standard()),
+            false,
         );
     }
 

@@ -23,8 +23,10 @@ final readonly class DummyPrinterFactory implements PrinterFactory
     ) {
     }
 
-    public function createPrinter(?PhpVersion $phpVersion = null): Printer
-    {
+    public function createPrinter(
+        ?PhpVersion $phpVersion = null,
+        bool $preserveFormatting = true,
+    ): Printer {
         return $this->printer;
     }
 }

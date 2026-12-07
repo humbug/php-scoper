@@ -16,7 +16,9 @@ namespace Humbug\PhpScoper\Scoper\Factory;
 
 use Humbug\PhpScoper\Configuration\Configuration;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
+use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\Patcher\FakePatcher;
+use Humbug\PhpScoper\Patcher\PatcherChain;
 use Humbug\PhpScoper\PhpParser\FakeParser;
 use Humbug\PhpScoper\PhpParser\FakePrinter;
 use Humbug\PhpScoper\PhpParser\Parser\DummyParserFactory;
@@ -25,6 +27,7 @@ use Humbug\PhpScoper\Symbol\EnrichedReflectorFactory;
 use Humbug\PhpScoper\Symbol\Reflector;
 use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -58,5 +61,74 @@ final class StandardScoperFactoryTest extends TestCase
         );
 
         $this->addToAssertionCount(1);
+    }
+
+    #[DataProvider('formattingProvider')]
+    public function test_it_creates_a_scoper_preserving_the_formatting_as_configured(
+        bool $preserveFormatting,
+        string $expected,
+    ): void {
+        $container = new Container();
+
+        $factory = new StandardScoperFactory(
+            new EnrichedReflectorFactory(
+                Reflector::createEmpty(),
+            ),
+            $container->getParserFactory(),
+            $container->getPrinterFactory(),
+        );
+
+        $scoper = $factory->createScoper(
+            new Configuration(
+                null,
+                null,
+                '_Humbug',
+                null,
+                [],
+                [],
+                new PatcherChain([]),
+                SymbolsConfiguration::create(),
+                $preserveFormatting,
+            ),
+            new SymbolsRegistry(),
+        );
+
+        $actual = $scoper->scope(
+            'file.php',
+            <<<'PHP'
+                <?php
+
+                echo   "Humbug!" ;
+                PHP,
+        );
+
+        self::assertSame($expected, $actual);
+    }
+
+    public static function formattingProvider(): iterable
+    {
+        yield 'formatting preserved' => [
+            'preserveFormatting' => true,
+            'expected' => <<<'PHP'
+                <?php
+
+                namespace _Humbug;
+
+                echo   "Humbug!" ;
+
+                PHP,
+        ];
+
+        yield 'formatting not preserved' => [
+            'preserveFormatting' => false,
+            'expected' => <<<'PHP'
+                <?php
+
+                namespace _Humbug;
+
+                echo "Humbug!";
+
+                PHP,
+        ];
     }
 }

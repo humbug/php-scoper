@@ -17,6 +17,9 @@ namespace Humbug\PhpScoper\Scoper;
 use ErrorException;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Container;
+use Humbug\PhpScoper\PhpParser\Printer\FormatPreservingPrinter;
+use Humbug\PhpScoper\PhpParser\Printer\Printer;
+use Humbug\PhpScoper\PhpParser\Printer\StandardPrinter;
 use Humbug\PhpScoper\PhpParser\TraverserFactory;
 use Humbug\PhpScoper\SpecFramework\SpecFinder;
 use Humbug\PhpScoper\SpecFramework\SpecNormalizer;
@@ -28,6 +31,7 @@ use Humbug\PhpScoper\Symbol\Reflector;
 use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PhpParser\Error as PhpParserError;
 use PhpParser\PhpVersion;
+use PhpParser\PrettyPrinter\Standard;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
@@ -73,6 +77,7 @@ class PhpScoperSpecTest extends TestCase
             $scenario->symbolsConfiguration,
             $symbolsRegistry,
             $scenario->getPhpParserVersion(),
+            $scenario->preserveFormatting,
         );
 
         try {
@@ -134,6 +139,7 @@ class PhpScoperSpecTest extends TestCase
         SymbolsConfiguration $symbolsConfiguration,
         SymbolsRegistry $symbolsRegistry,
         ?PhpVersion $phpVersionUsed,
+        bool $preserveFormatting,
     ): Scoper {
         $container = new Container();
 
@@ -157,8 +163,22 @@ class PhpScoperSpecTest extends TestCase
                 $prefix,
                 $symbolsRegistry,
             ),
-            $container->getPrinter($phpVersionUsed),
+            self::createPrinter($phpVersionUsed, $preserveFormatting),
+            $preserveFormatting,
         );
+    }
+
+    private static function createPrinter(
+        ?PhpVersion $phpVersionUsed,
+        bool $preserveFormatting,
+    ): Printer {
+        $prettyPrinter = new Standard(
+            null === $phpVersionUsed ? [] : ['phpVersion' => $phpVersionUsed],
+        );
+
+        return $preserveFormatting
+            ? new FormatPreservingPrinter($prettyPrinter)
+            : new StandardPrinter($prettyPrinter);
     }
 
     private static function handlePhpParserError(

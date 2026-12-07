@@ -39,6 +39,7 @@ final readonly class PhpScoper implements Scoper
         private Scoper $decoratedScoper,
         private TraverserFactory $traverserFactory,
         private Printer $printer,
+        private bool $preserveFormatting,
     ) {
     }
 
@@ -65,7 +66,11 @@ final readonly class PhpScoper implements Scoper
 
         $scopedStatements = $this->traverserFactory
             ->create($this, $filePath)
-            ->traverse(self::cloneStatements($statements));
+            ->traverse(
+                $this->preserveFormatting
+                    ? self::cloneStatements($statements)
+                    : $statements,
+            );
 
         return $this->printer->print(
             $scopedStatements,

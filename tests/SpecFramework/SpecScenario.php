@@ -43,6 +43,7 @@ final readonly class SpecScenario
         public array $expectedRegisteredClasses,
         public array $expectedRegisteredFunctions,
         public array $expectedRecordedFunctionSignatures,
+        public bool $preserveFormatting = true,
     ) {
     }
 
