@@ -44,13 +44,26 @@ final readonly class StandardPrinter implements Printer
             $oldTokens,
         );
 
-        if (($newStmts[0] ?? null) instanceof InlineHTML) {
-            $printedStatements = preg_replace('/^<\?php\s+\?>\r?\n?/', '', $printedStatements);
-        }
+        $printedStatements = self::removeOpeningTagBeforeLeadingInlineHtml(
+            $newStmts,
+            $printedStatements,
+        );
 
         return str_ends_with($printedStatements, "\n")
             ? $printedStatements
             : $printedStatements."\n";
+    }
+
+    /**
+     * @param Node[] $statements
+     */
+    private static function removeOpeningTagBeforeLeadingInlineHtml(
+        array $statements,
+        string $printedStatements,
+    ): string {
+        return ($statements[0] ?? null) instanceof InlineHTML
+            ? preg_replace('/^<\?php\s+\?>\r?\n?/', '', $printedStatements)
+            : $printedStatements;
     }
 
     /**
@@ -59,7 +72,8 @@ final readonly class StandardPrinter implements Printer
     private static function containsInlineHtml(array $tokens): bool
     {
         foreach ($tokens as $index => $token) {
-            if ($token->is([T_OPEN_TAG_WITH_ECHO, T_CLOSE_TAG])
+            if (
+                $token->is([T_OPEN_TAG_WITH_ECHO, T_CLOSE_TAG])
                 || ($index > 0 && $token->is(T_INLINE_HTML))
             ) {
                 return true;
