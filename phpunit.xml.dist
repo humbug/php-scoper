@@ -15,6 +15,10 @@ file that was distributed with this source code.
          colors="true"
          cacheDirectory="build/.phpunit.result.cache"
 >
+    <php>
+        <env name="COLUMNS" value="80" force="true"/>
+    </php>
+
     <testsuites>
         <testsuite name="PHP-Scoper Test Suite">
             <directory>tests</directory>

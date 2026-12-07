@@ -56,6 +56,7 @@ final class InitCommandIntegrationTest extends FileSystemTestCase implements App
             [
                 'interactive' => true,
                 'capture_stderr_separately' => true,
+                'decorated' => false,
             ],
         );
 

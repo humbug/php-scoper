@@ -137,7 +137,10 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
             '-vvv' => null,
         ];
 
-        $this->appTester->run($input, ['capture_stderr_separately' => true]);
+        $this->appTester->run($input, [
+            'capture_stderr_separately' => true,
+            'decorated' => false,
+        ]);
 
         OutputAssertions::assertSameSeparateOutputs(
             <<<'PHP'
@@ -181,7 +184,10 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
             '--no-interaction' => null,
         ];
 
-        $this->appTester->run($input, ['capture_stderr_separately' => true]);
+        $this->appTester->run($input, [
+            'capture_stderr_separately' => true,
+            'decorated' => false,
+        ]);
 
         OutputAssertions::assertSameSeparateOutputs(
             <<<'PHP'
@@ -236,7 +242,10 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
             '--no-interaction' => null,
         ];
 
-        $this->appTester->run($input, ['capture_stderr_separately' => true]);
+        $this->appTester->run($input, [
+            'capture_stderr_separately' => true,
+            'decorated' => false,
+        ]);
 
         OutputAssertions::assertSameSeparateOutputs(
             "\n",
