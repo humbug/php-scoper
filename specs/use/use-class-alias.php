@@ -32,9 +32,7 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
-        }
+        class Foo {}
         use Humbug\Foo as A;
 
         PHP,
@@ -51,9 +49,7 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
-        }
+        class Foo {}
         use Humbug\Foo as A;
 
         PHP,
@@ -82,7 +78,7 @@ return [
 
         namespace Humbug;
 
-        use ArrayIterator as A;
+        use \ArrayIterator as A;
 
         PHP,
 

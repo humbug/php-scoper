@@ -74,9 +74,9 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
                 """
                 <?php
 
-                declare (strict_types=1);
-                namespace MyPrefix\MyNamespace;
+                declare(strict_types=1);
 
+                namespace MyPrefix\MyNamespace;
 
                 """
 
@@ -115,9 +115,9 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
             <<<'PHP'
                 <?php
 
-                declare (strict_types=1);
-                namespace MyPrefix\MyNamespace;
+                declare(strict_types=1);
 
+                namespace MyPrefix\MyNamespace;
 
 
                 PHP,
@@ -147,9 +147,9 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
                 """
                 <?php
 
-                declare (strict_types=1);
-                namespace MyPrefix\MyNamespace;
+                declare(strict_types=1);
 
+                namespace MyPrefix\MyNamespace;
 
                 """
 
@@ -191,9 +191,9 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
                 """
                 <?php
 
-                declare (strict_types=1);
-                namespace MyPrefix\MyNamespace;
+                declare(strict_types=1);
 
+                namespace MyPrefix\MyNamespace;
 
                 """
 

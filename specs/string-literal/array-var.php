@@ -49,8 +49,26 @@ return [
 
         namespace Humbug;
 
-        $x = ['Humbug\Symfony\Component\Yaml\Ya_1' => 'Humbug\Symfony\Component\Yaml\Ya_1', 'Humbug\Symfony\Component\Yaml\Ya_1' => 'Humbug\Symfony\Component\Yaml\Ya_1', 'Humbug\Symfony\Component\Yaml\Ya_1' => 'Humbug\Symfony\Component\Yaml\Ya_1', 'Humbug\Symfony\Component\Yaml\Ya_1' => 'Humbug\Symfony\Component\Yaml\Ya_1', 'Closure', 'usedAttributes', 'FOO', 'PHP_EOL'];
-        (new X())->foo()(['Symfony\Component\Yaml\Ya_1' => 'Symfony\Component\Yaml\Ya_1', '\Symfony\Component\Yaml\Ya_1' => '\Symfony\Component\Yaml\Ya_1', 'Humbug\Symfony\Component\Yaml\Ya_1' => 'Humbug\Symfony\Component\Yaml\Ya_1', '\Humbug\Symfony\Component\Yaml\Ya_1' => '\Humbug\Symfony\Component\Yaml\Ya_1', 'Closure', 'usedAttributes', 'FOO', 'PHP_EOL']);
+        $x = [
+            'Humbug\Symfony\Component\Yaml\Ya_1' => 'Humbug\Symfony\Component\Yaml\Ya_1',
+            'Humbug\Symfony\Component\Yaml\Ya_1' => 'Humbug\Symfony\Component\Yaml\Ya_1',
+            'Humbug\\Symfony\\Component\\Yaml\\Ya_1' => 'Humbug\\Symfony\\Component\\Yaml\\Ya_1',
+            'Humbug\Symfony\Component\Yaml\Ya_1' => 'Humbug\Symfony\Component\Yaml\Ya_1',
+            'Closure',
+            'usedAttributes',
+            'FOO',
+            'PHP_EOL',
+        ];
+        (new X)->foo()([
+            'Symfony\\Component\\Yaml\\Ya_1' => 'Symfony\\Component\\Yaml\\Ya_1',
+            '\\Symfony\\Component\\Yaml\\Ya_1' => '\\Symfony\\Component\\Yaml\\Ya_1',
+            'Humbug\\Symfony\\Component\\Yaml\\Ya_1' => 'Humbug\\Symfony\\Component\\Yaml\\Ya_1',
+            '\\Humbug\\Symfony\\Component\\Yaml\\Ya_1' => '\\Humbug\\Symfony\\Component\\Yaml\\Ya_1',
+            'Closure',
+            'usedAttributes',
+            'FOO',
+            'PHP_EOL',
+        ]);
 
         PHP,
 
@@ -88,10 +106,14 @@ return [
 
         namespace Humbug;
 
-        $subclasses['PDO\Mysql'] = 'PDO\Mysql';
-        $subclasses['Random\Randomizer'] = 'Random\Randomizer';
-        $subclasses['Filter\FilterFailedException'] = 'Filter\FilterFailedException';
-        $x = ['Random\Randomizer' => 'Random\Randomizer', 'PDO\Mysql' => 'PDO\Mysql', 'Filter\FilterFailedException' => 'Filter\FilterFailedException'];
+        $subclasses['PDO\\Mysql'] = 'PDO\\Mysql';
+        $subclasses['Random\\Randomizer'] = 'Random\\Randomizer';
+        $subclasses['Filter\\FilterFailedException'] = 'Filter\\FilterFailedException';
+        $x = [
+            'Random\\Randomizer' => 'Random\\Randomizer',
+            'PDO\\Mysql' => 'PDO\\Mysql',
+            'Filter\\FilterFailedException' => 'Filter\\FilterFailedException',
+        ];
 
         PHP,
 

@@ -76,6 +76,7 @@ final class ConfigurationTest extends TestCase
             ['/path/to/fileB' => ['/path/to/fileB', 'fileBContent']],
             new FakePatcher(),
             SymbolsConfiguration::create(),
+            false,
         ];
 
         $config = new Configuration(...$values);
@@ -103,6 +104,7 @@ final class ConfigurationTest extends TestCase
             ['/path/to/fileB' => ['/path/to/fileB', 'fileBContent']],
             new FakePatcher(),
             SymbolsConfiguration::create(),
+            false,
         ];
 
         $config = new Configuration(...$values);
@@ -120,6 +122,22 @@ final class ConfigurationTest extends TestCase
         self::assertStateIs($newConfig, ...$expectedNewConfigValues);
     }
 
+    public function test_it_preserves_the_formatting_by_default(): void
+    {
+        $configuration = new Configuration(
+            null,
+            null,
+            'Humbug',
+            null,
+            [],
+            [],
+            new PatcherChain([]),
+            SymbolsConfiguration::create(),
+        );
+
+        self::assertTrue($configuration->shouldPreserveFormatting());
+    }
+
     public static function assertStateIs(
         Configuration $configuration,
         ?string $expectedPath,
@@ -130,6 +148,7 @@ final class ConfigurationTest extends TestCase
         array $expectedExcludedFilesWithContents,
         Patcher $expectedPatcher,
         SymbolsConfiguration $expectedSymbolsConfiguration,
+        bool $expectedPreserveFormatting,
     ): void {
         self::assertSame($expectedPath, $configuration->getPath());
         self::assertSame($expectedOutputDir, $configuration->getOutputDir());
@@ -148,5 +167,6 @@ final class ConfigurationTest extends TestCase
             $expectedSymbolsConfiguration,
             $configuration->getSymbolsConfiguration(),
         );
+        self::assertSame($expectedPreserveFormatting, $configuration->shouldPreserveFormatting());
     }
 }

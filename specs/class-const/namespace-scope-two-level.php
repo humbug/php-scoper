@@ -33,14 +33,13 @@ return [
         ----
         <?php
 
-        namespace Humbug\X\PHPUnit;
-
-        class Command
-        {
+        namespace Humbug\X\PHPUnit {
+            class Command {}
         }
-        namespace Humbug\X;
 
-        PHPUnit\Command::MAIN_CONST;
+        namespace Humbug\X {
+            PHPUnit\Command::MAIN_CONST;
+        }
 
         PHP,
 
@@ -57,14 +56,13 @@ return [
         ----
         <?php
 
-        namespace Humbug\PHPUnit;
-
-        class Command
-        {
+        namespace Humbug\PHPUnit {
+            class Command {}
         }
-        namespace Humbug\X;
 
-        \Humbug\PHPUnit\Command::MAIN_CONST;
+        namespace Humbug\X {
+            \Humbug\PHPUnit\Command::MAIN_CONST;
+        }
 
         PHP,
 
@@ -86,15 +84,14 @@ return [
             ----
             <?php
 
-            namespace Humbug\X\PHPUnit;
-
-            class Command
-            {
+            namespace Humbug\X\PHPUnit {
+                class Command {}
+                \class_alias('Humbug\X\PHPUnit\Command', 'X\PHPUnit\Command', \false);
             }
-            \class_alias('Humbug\X\PHPUnit\Command', 'X\PHPUnit\Command', \false);
-            namespace Humbug\X;
 
-            PHPUnit\Command::MAIN_CONST;
+            namespace Humbug\X {
+                PHPUnit\Command::MAIN_CONST;
+            }
 
             PHP,
     ),
@@ -114,14 +111,13 @@ return [
             ----
             <?php
 
-            namespace X\PHPUnit;
-
-            class Command
-            {
+            namespace X\PHPUnit {
+                class Command {}
             }
-            namespace Humbug\X;
 
-            \X\PHPUnit\Command::MAIN_CONST;
+            namespace Humbug\X {
+                \X\PHPUnit\Command::MAIN_CONST;
+            }
 
             PHP,
     ),
@@ -141,14 +137,13 @@ return [
             ----
             <?php
 
-            namespace X\PHPUnit;
-
-            class Command
-            {
+            namespace X\PHPUnit {
+                class Command {}
             }
-            namespace X;
 
-            \X\PHPUnit\Command::MAIN_CONST;
+            namespace X {
+                \X\PHPUnit\Command::MAIN_CONST;
+            }
 
             PHP,
     ),
@@ -171,15 +166,14 @@ return [
             ----
             <?php
 
-            namespace Humbug\PHPUnit;
-
-            class Command
-            {
+            namespace Humbug\PHPUnit {
+                class Command {}
+                \class_alias('Humbug\PHPUnit\Command', 'PHPUnit\Command', \false);
             }
-            \class_alias('Humbug\PHPUnit\Command', 'PHPUnit\Command', \false);
-            namespace Humbug\X;
 
-            \Humbug\PHPUnit\Command::MAIN_CONST;
+            namespace Humbug\X {
+                \Humbug\PHPUnit\Command::MAIN_CONST;
+            }
 
             PHP,
     ),

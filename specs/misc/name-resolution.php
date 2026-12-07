@@ -43,10 +43,9 @@ return [
             namespace Humbug\PHPUnit\Framework;
 
             use function assert;
-            abstract class TestCase extends Assert
-            {
-                function __construct()
-                {
+
+            abstract class TestCase extends Assert {
+                function __construct() {
                     \assert();
                 }
             }
@@ -75,10 +74,9 @@ return [
             namespace Humbug\PHPUnit\Framework;
 
             use const SORT_NUMERIC;
-            abstract class TestCase extends SORT_NUMERIC
-            {
-                function __construct()
-                {
+
+            abstract class TestCase extends SORT_NUMERIC {
+                function __construct() {
                     echo SORT_NUMERIC;
                 }
             }

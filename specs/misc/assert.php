@@ -96,9 +96,11 @@ return [
 
         assert();
         \assert();
+
         namespace Humbug\PhpScoper;
 
         use function assert;
+
         assert();
         \assert();
 
@@ -128,9 +130,11 @@ return [
 
             assert();
             \assert();
+
             namespace Humbug\PhpScoper;
 
             use function assert;
+
             assert();
             \assert();
 
@@ -161,9 +165,11 @@ return [
 
             assert();
             \assert();
+
             namespace Humbug\PhpScoper;
 
             use function assert;
+
             assert();
             \assert();
 

@@ -34,15 +34,15 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\A;
 
-        use Humbug\Foo;
-        new Foo();
+        namespace Humbug\A {
+            use Humbug\Foo;
+
+            new Foo();
+        }
 
         PHP,
 
@@ -61,15 +61,15 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\A;
 
-        use Humbug\Foo;
-        new \Humbug\Foo();
+        namespace Humbug\A {
+            use Humbug\Foo;
+
+            new \Humbug\Foo();
+        }
 
         PHP,
 ];

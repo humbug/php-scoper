@@ -68,7 +68,9 @@ return [
 
         use Humbug\X\Registry;
         use const Humbug\X\CONFIG;
+
         const DEFAULTS = new \stdClass();
+
         DEFAULTS->name = 'acme';
         \Humbug\Acme\DEFAULTS->name = 'acme';
         CONFIG->debug = true;
@@ -95,6 +97,7 @@ return [
             namespace Humbug\Acme;
 
             \define('Acme\DEFAULTS', new \stdClass());
+
             \Acme\DEFAULTS->name = 'acme';
 
             PHP,

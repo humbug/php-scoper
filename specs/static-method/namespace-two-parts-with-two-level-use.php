@@ -39,20 +39,19 @@ return [
         ----
         <?php
 
-        namespace Humbug\X;
-
-        class Foo
-        {
+        namespace Humbug\X {
+            class Foo {}
         }
-        namespace Humbug\X\Foo;
 
-        class Bar
-        {
+        namespace Humbug\X\Foo {
+            class Bar {}
         }
-        namespace Humbug\A;
 
-        use Humbug\X\Foo;
-        Foo\Bar::main();
+        namespace Humbug\A {
+            use Humbug\X\Foo;
+
+            Foo\Bar::main();
+        }
 
         PHP,
 
@@ -75,20 +74,19 @@ return [
         ----
         <?php
 
-        namespace Humbug\X;
-
-        class Foo
-        {
+        namespace Humbug\X {
+            class Foo {}
         }
-        namespace Humbug\Foo;
 
-        class Bar
-        {
+        namespace Humbug\Foo {
+            class Bar {}
         }
-        namespace Humbug\A;
 
-        use Humbug\X\Foo;
-        \Humbug\Foo\Bar::main();
+        namespace Humbug\A {
+            use Humbug\X\Foo;
+
+            \Humbug\Foo\Bar::main();
+        }
 
         PHP,
 
@@ -116,21 +114,20 @@ return [
             ----
             <?php
 
-            namespace Humbug\X;
-
-            class Foo
-            {
+            namespace Humbug\X {
+                class Foo {}
             }
-            namespace Humbug\X\Foo;
 
-            class Bar
-            {
+            namespace Humbug\X\Foo {
+                class Bar {}
+                \class_alias('Humbug\X\Foo\Bar', 'X\Foo\Bar', \false);
             }
-            \class_alias('Humbug\X\Foo\Bar', 'X\Foo\Bar', \false);
-            namespace Humbug\A;
 
-            use Humbug\X\Foo;
-            Foo\Bar::main();
+            namespace Humbug\A {
+                use Humbug\X\Foo;
+
+                Foo\Bar::main();
+            }
 
             PHP,
     ),
@@ -156,20 +153,19 @@ return [
             ----
             <?php
 
-            namespace Humbug\X;
-
-            class Foo
-            {
+            namespace Humbug\X {
+                class Foo {}
             }
-            namespace Humbug\Foo;
 
-            class Bar
-            {
+            namespace Humbug\Foo {
+                class Bar {}
             }
-            namespace Humbug\A;
 
-            use Humbug\X\Foo;
-            \Humbug\Foo\Bar::main();
+            namespace Humbug\A {
+                use Humbug\X\Foo;
+
+                \Humbug\Foo\Bar::main();
+            }
 
             PHP,
     ),

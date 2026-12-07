@@ -31,9 +31,7 @@ return [
 
         namespace Humbug;
 
-        class Command
-        {
-        }
+        class Command {}
         Command::$mainStaticProp;
 
         PHP,
@@ -53,9 +51,7 @@ return [
             <?php
 
             namespace {
-                class Command
-                {
-                }
+                class Command {}
                 \class_alias('Humbug\Command', 'Command', \false);
                 \Command::$mainStaticProp;
             }
@@ -74,9 +70,7 @@ return [
 
         namespace Humbug;
 
-        class Command
-        {
-        }
+        class Command {}
         \Humbug\Command::$mainStaticProp;
 
         PHP,

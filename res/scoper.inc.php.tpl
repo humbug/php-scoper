@@ -77,6 +77,12 @@ return [
     // If none (or `null`) is configured, then the host version will be used.
     'php-version' => null,
 
+    // By default, the scoped code keeps the formatting of the original code. Set this to `false` to print it with the
+    // PHP-Parser standard pretty printer instead, which is faster but reformats the code.
+    //
+    // For more see: https://github.com/humbug/php-scoper/blob/main/docs/configuration.md#preserve-formatting
+    'preserve-formatting' => true,
+
     // When scoping PHP files, there will be scenarios where some of the code being scoped indirectly references the
     // original namespace. These will include, for example, strings or string manipulations. PHP-Scoper has limited
     // support for prefixing such strings. To circumvent that, you can define patchers to manipulate the file to your

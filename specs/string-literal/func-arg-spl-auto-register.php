@@ -42,11 +42,11 @@ return [
         \spl_autoload_register('Humbug\Sodium\compatAutoloader');
         \spl_autoload_register(['Humbug\Swift', 'autoload']);
         \spl_autoload_register(['Humbug\Swift', 'autoload']);
-        \spl_autoload_register(['Humbug\Swift', 'autoload']);
+        \spl_autoload_register(['Humbug\\Swift', 'autoload']);
         \spl_autoload_register(['Humbug\Swift', 'autoload']);
         \spl_autoload_register(['Humbug\Swift', 'autoload']);
         \spl_autoload_register(['DateTime', 'autoload']);
-        \spl_autoload_register(['\DateTime', 'autoload']);
+        \spl_autoload_register(['\\DateTime', 'autoload']);
 
         PHP,
 
@@ -66,7 +66,7 @@ return [
             namespace Humbug;
 
             \spl_autoload_register(['Humbug\Swift', 'autoload']);
-            \spl_autoload_register(['Humbug\Swift', 'autoload']);
+            \spl_autoload_register(['Humbug\\Swift', 'autoload']);
             \spl_autoload_register(['Humbug\Swift', 'autoload']);
             \spl_autoload_register(['DateTime', 'autoload']);
 
@@ -108,7 +108,7 @@ return [
 
             namespace {
                 \spl_autoload_register(['Swift', 'autoload']);
-                \spl_autoload_register(['Humbug\Swift', 'autoload']);
+                \spl_autoload_register(['Humbug\\Swift', 'autoload']);
                 \spl_autoload_register(['Humbug\Swift', 'autoload']);
                 \spl_autoload_register(['DateTime', 'autoload']);
             }
@@ -152,7 +152,7 @@ return [
             namespace Humbug;
 
             \spl_autoload_register(['Humbug\Swift', 'autoload']);
-            \spl_autoload_register(['Humbug\Swift', 'autoload']);
+            \spl_autoload_register(['Humbug\\Swift', 'autoload']);
             \spl_autoload_register(['Humbug\Swift', 'autoload']);
             \spl_autoload_register(['DateTime', 'autoload']);
 
@@ -169,7 +169,7 @@ return [
 
         namespace Humbug;
 
-        \spl_autoload_register(['Swift' . '', 'autoload']);
+        \spl_autoload_register(['Swift'.'', 'autoload']);
 
         PHP,
 
@@ -188,16 +188,15 @@ return [
         ----
         <?php
 
-        namespace Humbug\Symfony\Component\Yaml;
-
-        class Yaml
-        {
+        namespace Humbug\Symfony\Component\Yaml {
+            class Yaml {}
         }
-        namespace Humbug;
 
-        \spl_autoload_register([\Humbug\Swift::class, 'autoload']);
-        \spl_autoload_register([\Humbug\Swift::class, 'autoload']);
-        \spl_autoload_register([\DateTime::class, 'autoload']);
+        namespace Humbug {
+            \spl_autoload_register([\Humbug\Swift::class, 'autoload']);
+            \spl_autoload_register([\Humbug\Swift::class, 'autoload']);
+            \spl_autoload_register([\DateTime::class, 'autoload']);
+        }
 
         PHP,
 
@@ -222,18 +221,17 @@ return [
             ----
             <?php
 
-            namespace Humbug\Symfony\Component\Yaml;
-
-            class Ya_1
-            {
+            namespace Humbug\Symfony\Component\Yaml {
+                class Ya_1 {}
+                \class_alias('Humbug\Symfony\Component\Yaml\Ya_1', 'Symfony\Component\Yaml\Ya_1', \false);
             }
-            \class_alias('Humbug\Symfony\Component\Yaml\Ya_1', 'Symfony\Component\Yaml\Ya_1', \false);
-            namespace Humbug;
 
-            \spl_autoload_register([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload']);
-            \spl_autoload_register([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload']);
-            \spl_autoload_register([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload']);
-            \spl_autoload_register([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload']);
+            namespace Humbug {
+                \spl_autoload_register([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload']);
+                \spl_autoload_register([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload']);
+                \spl_autoload_register([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload']);
+                \spl_autoload_register([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload']);
+            }
 
             PHP,
     ),

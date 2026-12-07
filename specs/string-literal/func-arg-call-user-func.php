@@ -44,11 +44,11 @@ return [
         \call_user_func_array('Humbug\Sodium\compatAutoloader', []);
         \call_user_func_array(['Humbug\Swift', 'autoload'], []);
         \call_user_func_array(['Humbug\Swift', 'autoload'], []);
-        \call_user_func_array(['Humbug\Swift', 'autoload'], []);
+        \call_user_func_array(['Humbug\\Swift', 'autoload'], []);
         \call_user_func_array(['Humbug\Swift', 'autoload'], []);
         \call_user_func_array(['Humbug\Swift', 'autoload'], []);
         \call_user_func_array(['DateTime', 'autoload'], []);
-        \call_user_func_array(['\DateTime', 'autoload'], []);
+        \call_user_func_array(['\\DateTime', 'autoload'], []);
 
         PHP,
 
@@ -68,7 +68,7 @@ return [
             namespace Humbug;
 
             \call_user_func_array(['Humbug\Swift', 'autoload'], []);
-            \call_user_func_array(['Humbug\Swift', 'autoload'], []);
+            \call_user_func_array(['Humbug\\Swift', 'autoload'], []);
             \call_user_func_array(['Humbug\Swift', 'autoload'], []);
             \call_user_func_array(['DateTime', 'autoload'], []);
 
@@ -110,7 +110,7 @@ return [
 
             namespace {
                 \call_user_func_array(['Swift', 'autoload'], []);
-                \call_user_func_array(['Humbug\Swift', 'autoload'], []);
+                \call_user_func_array(['Humbug\\Swift', 'autoload'], []);
                 \call_user_func_array(['Humbug\Swift', 'autoload'], []);
                 \call_user_func_array(['DateTime', 'autoload'], []);
             }
@@ -154,7 +154,7 @@ return [
             namespace Humbug;
 
             \call_user_func_array(['Humbug\Swift', 'autoload'], []);
-            \call_user_func_array(['Humbug\Swift', 'autoload'], []);
+            \call_user_func_array(['Humbug\\Swift', 'autoload'], []);
             \call_user_func_array(['Humbug\Swift', 'autoload'], []);
             \call_user_func_array(['DateTime', 'autoload'], []);
 
@@ -171,7 +171,7 @@ return [
 
         namespace Humbug;
 
-        \call_user_func_array(['Swift' . '', 'autoload'], []);
+        \call_user_func_array(['Swift'.'', 'autoload'], []);
 
         PHP,
 
@@ -190,16 +190,15 @@ return [
         ----
         <?php
 
-        namespace Humbug\Symfony\Component\Yaml;
-
-        class Yaml
-        {
+        namespace Humbug\Symfony\Component\Yaml {
+            class Yaml {}
         }
-        namespace Humbug;
 
-        \call_user_func_array([\Humbug\Swift::class, 'autoload'], []);
-        \call_user_func_array([\Humbug\Swift::class, 'autoload'], []);
-        \call_user_func_array([\DateTime::class, 'autoload'], []);
+        namespace Humbug {
+            \call_user_func_array([\Humbug\Swift::class, 'autoload'], []);
+            \call_user_func_array([\Humbug\Swift::class, 'autoload'], []);
+            \call_user_func_array([\DateTime::class, 'autoload'], []);
+        }
 
         PHP,
 
@@ -224,18 +223,17 @@ return [
             ----
             <?php
 
-            namespace Humbug\Symfony\Component\Yaml;
-
-            class Ya_1
-            {
+            namespace Humbug\Symfony\Component\Yaml {
+                class Ya_1 {}
+                \class_alias('Humbug\Symfony\Component\Yaml\Ya_1', 'Symfony\Component\Yaml\Ya_1', \false);
             }
-            \class_alias('Humbug\Symfony\Component\Yaml\Ya_1', 'Symfony\Component\Yaml\Ya_1', \false);
-            namespace Humbug;
 
-            \call_user_func_array([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload'], []);
-            \call_user_func_array([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload'], []);
-            \call_user_func_array([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload'], []);
-            \call_user_func_array([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload'], []);
+            namespace Humbug {
+                \call_user_func_array([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload'], []);
+                \call_user_func_array([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload'], []);
+                \call_user_func_array([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload'], []);
+                \call_user_func_array([\Humbug\Symfony\Component\Yaml\Ya_1::class, 'autoload'], []);
+            }
 
             PHP,
     ),
@@ -256,10 +254,10 @@ return [
 
         namespace Humbug;
 
-        \call_user_func('Dom\import_simplexml', $x);
-        \call_user_func('Random\Randomizer::getInt');
-        \is_callable('Dom\import_simplexml');
-        \is_callable('Random\Randomizer::getInt');
+        \call_user_func('Dom\\import_simplexml', $x);
+        \call_user_func('Random\\Randomizer::getInt');
+        \is_callable('Dom\\import_simplexml');
+        \is_callable('Random\\Randomizer::getInt');
         \call_user_func('Humbug\Acme\foo');
         \is_callable('Humbug\Acme\Foo::bar');
 

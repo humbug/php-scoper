@@ -34,15 +34,15 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug;
 
-        use Humbug\Foo as X;
-        new X();
+        namespace Humbug {
+            use Humbug\Foo as X;
+
+            new X();
+        }
 
         PHP,
 
@@ -61,15 +61,15 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug;
 
-        use Humbug\Foo as X;
-        new Foo();
+        namespace Humbug {
+            use Humbug\Foo as X;
+
+            new Foo();
+        }
 
         PHP,
 
@@ -89,18 +89,16 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
+            class X {}
         }
-        class X
-        {
-        }
-        namespace Humbug;
 
-        use Humbug\Foo as X;
-        new \Humbug\X();
+        namespace Humbug {
+            use Humbug\Foo as X;
+
+            new \Humbug\X();
+        }
 
         PHP,
 
@@ -120,18 +118,16 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
+            class X {}
         }
-        class X
-        {
-        }
-        namespace Humbug;
 
-        use Humbug\Foo as X;
-        new \Humbug\X();
+        namespace Humbug {
+            use Humbug\Foo as X;
+
+            new \Humbug\X();
+        }
 
         PHP,
 

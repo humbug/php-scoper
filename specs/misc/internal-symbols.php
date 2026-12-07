@@ -67,8 +67,10 @@ return [
 
         // https://github.com/bobthecow/psysh/issues/581#issuecomment-560137900
         use ReflectionClassConstant;
+
         use function mb_str_split;
         use function password_algos;
+
         // https://github.com/humbug/php-scoper/issues/618
         use const STDIN;
         use const STDOUT;
@@ -78,10 +80,12 @@ return [
         use const TRUE;
         use const null;
         use const NULL;
+
         mb_str_split();
         \mb_str_split();
         password_algos();
         \password_algos();
+
         echo STDIN;
         echo \STDIN;
         echo STDOUT;
@@ -120,9 +124,12 @@ return [
         namespace Humbug\Acme;
 
         use function pcov\collect;
+
         use const pcov\all;
+
         collect();
         \pcov\collect();
+
         echo all;
         echo \pcov\all;
 
@@ -149,9 +156,12 @@ return [
         namespace Humbug\Acme;
 
         use parallel\Channel;
+
         use function parallel\bootstrap;
+
         new Channel();
         new \parallel\Channel();
+
         bootstrap();
         \parallel\bootstrap();
 
@@ -173,6 +183,7 @@ return [
         namespace Humbug\Acme;
 
         use Crypto\Cipher;
+
         new Cipher();
         new \Crypto\Cipher();
 
@@ -202,10 +213,13 @@ return [
         namespace Humbug\Acme;
 
         use UV;
+
         use function ares_gethostbyname;
         use function uv_accept;
+
         new UV();
         new \UV();
+
         ares_gethostbyname();
         \ares_gethostbyname();
         uv_accept();
@@ -240,9 +254,12 @@ return [
         namespace Humbug\Acme;
 
         use Swoole\Atomic;
+
         use function go;
         use function swoole_async_dns_lookup_coro;
+
         use const SWOOLE_ASYNC;
+
         new Atomic();
         new \Swoole\Atomic();
         go();
@@ -274,7 +291,9 @@ return [
         namespace Humbug\Acme;
 
         use function tideways_xhprof_enable;
+
         use const TIDEWAYS_XHPROF_FLAGS_MEMORY;
+
         tideways_xhprof_enable();
         \tideways_xhprof_enable();
         echo TIDEWAYS_XHPROF_FLAGS_MEMORY;
@@ -299,6 +318,7 @@ return [
         namespace Humbug\Acme;
 
         use function xdebug_info;
+
         xdebug_info();
         \xdebug_info();
 
@@ -349,10 +369,13 @@ return [
         use MongoUpdateBatch;
         use MongoInsertBatch;
         use MongoDeleteBatch;
+
         use function bson_encode;
         use function bson_decode;
+
         use const MONGODB_VERSION;
         use const MONGODB_STABILITY;
+
         new MongoWriteBatch();
         new \MongoWriteBatch();
         new MongoUpdateBatch();
@@ -361,10 +384,12 @@ return [
         new \MongoInsertBatch();
         new MongoDeleteBatch();
         new \MongoDeleteBatch();
+
         bson_encode();
         \bson_encode();
         bson_decode();
         \bson_decode();
+
         echo MONGODB_VERSION;
         echo \MONGODB_VERSION;
         echo MONGODB_STABILITY;
@@ -398,11 +423,12 @@ return [
         use Dom\HTMLDocument;
         use Uri\Rfc3986\Uri;
         use function array_find;
+
         $a = array_first($items);
         $b = \array_last($items);
         $c = new Uri('https://example.com');
         $d = new \Uri\WhatWg\Url('https://example.com');
-        $e = array_find($items, fn($v) => $v);
+        $e = array_find($items, fn ($v) => $v);
         $f = HTMLDocument::createEmpty();
         $g = \mb_trim(' x ');
         $h = new \Pdo\Sqlite('sqlite::memory:');
@@ -439,6 +465,7 @@ return [
         use Time\Duration;
         use Io\Poll\Context;
         use function clamp;
+
         $a = clamp($v, 0, 10);
         $b = \clamp($v, 0, 10);
         $c = new Duration(seconds: 5);
@@ -447,6 +474,7 @@ return [
         $f = new Context();
         $g = \Io\Poll\Event::Read;
         $h = grapheme_strrev('abc');
+
         try {
         } catch (\Time\TimeException|\Io\IoException|\StreamException $exception) {
         }
@@ -468,14 +496,9 @@ return [
 
         namespace Humbug\SebastianBergmann\Template;
 
-        class Template
-        {
-            public function setVar(array $values, bool $merge = true): void
-            {
-            }
-            public function setVarAlias(array $values, bool $merge = TRUE): void
-            {
-            }
+        class Template {
+            public function setVar(array $values, bool $merge = true): void {}
+            public function setVarAlias(array $values, bool $merge = TRUE): void {}
         }
 
         PHP,

@@ -39,20 +39,19 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\Foo;
 
-        class Bar
-        {
+        namespace Humbug\Foo {
+            class Bar {}
         }
-        namespace Humbug\X;
 
-        use Humbug\Foo;
-        Foo\Bar::MAIN_CONST;
+        namespace Humbug\X {
+            use Humbug\Foo;
+
+            Foo\Bar::MAIN_CONST;
+        }
 
         PHP,
 
@@ -75,20 +74,19 @@ return [
         ----
         <?php
 
-        namespace Humbug\Foo;
-
-        class Bar
-        {
+        namespace Humbug\Foo {
+            class Bar {}
         }
-        namespace Humbug\Foo\Bar;
 
-        class X
-        {
+        namespace Humbug\Foo\Bar {
+            class X {}
         }
-        namespace Humbug\X;
 
-        use Humbug\Foo\Bar;
-        Bar\X::MAIN_CONST;
+        namespace Humbug\X {
+            use Humbug\Foo\Bar;
+
+            Bar\X::MAIN_CONST;
+        }
 
         PHP,
 
@@ -111,20 +109,19 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\Foo;
 
-        class Bar
-        {
+        namespace Humbug\Foo {
+            class Bar {}
         }
-        namespace Humbug\X;
 
-        use Humbug\Foo;
-        \Humbug\Foo\Bar::MAIN_CONST;
+        namespace Humbug\X {
+            use Humbug\Foo;
+
+            \Humbug\Foo\Bar::MAIN_CONST;
+        }
 
         PHP,
 
@@ -152,21 +149,20 @@ return [
             ----
             <?php
 
-            namespace Humbug;
-
-            class Foo
-            {
+            namespace Humbug {
+                class Foo {}
             }
-            namespace Humbug\Foo;
 
-            class Bar
-            {
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
             }
-            \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
-            namespace Humbug\X;
 
-            use Humbug\Foo;
-            Foo\Bar::MAIN_CONST;
+            namespace Humbug\X {
+                use Humbug\Foo;
+
+                Foo\Bar::MAIN_CONST;
+            }
 
             PHP,
     ),
@@ -195,21 +191,20 @@ return [
             ----
             <?php
 
-            namespace Humbug;
-
-            class Foo
-            {
+            namespace Humbug {
+                class Foo {}
             }
-            namespace Humbug\Foo;
 
-            class Bar
-            {
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
             }
-            \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
-            namespace Humbug\X;
 
-            use Humbug\Foo;
-            \Humbug\Foo\Bar::MAIN_CONST;
+            namespace Humbug\X {
+                use Humbug\Foo;
+
+                \Humbug\Foo\Bar::MAIN_CONST;
+            }
 
             PHP,
     ),

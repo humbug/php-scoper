@@ -41,36 +41,17 @@ return [
 
         namespace Humbug\Acme;
 
-        function ($x) {
-            return $x;
-        };
-        function (int $x) {
-            return $x;
-        };
-        function (int $x): int {
-            return $x;
-        };
-        function (Foo $x): Bar {
-            return $x;
-        };
-        function (DateTimeImmutable $x): Closure {
-            return $x;
-        };
-        static function ($x) {
-            return $x;
-        };
-        static function (int $x) {
-            return $x;
-        };
-        static function (int $x): int {
-            return $x;
-        };
-        static function (Foo $x): Bar {
-            return $x;
-        };
-        static function (DateTimeImmutable $x): Closure {
-            return $x;
-        };
+        function ($x) { return $x; };
+        function (int $x) { return $x; };
+        function (int $x): int { return $x; };
+        function (Foo $x): Bar { return $x; };
+        function (DateTimeImmutable $x): Closure { return $x; };
+
+        static function ($x) { return $x; };
+        static function (int $x) { return $x; };
+        static function (int $x): int { return $x; };
+        static function (Foo $x): Bar { return $x; };
+        static function (DateTimeImmutable $x): Closure { return $x; };
 
         PHP,
 
@@ -98,36 +79,17 @@ return [
 
             namespace Humbug\Acme;
 
-            function ($x) {
-                return $x;
-            };
-            function (int $x) {
-                return $x;
-            };
-            function (int $x): int {
-                return $x;
-            };
-            function (Foo $x): Bar {
-                return $x;
-            };
-            function (DateTimeImmutable $x): Closure {
-                return $x;
-            };
-            static function ($x) {
-                return $x;
-            };
-            static function (int $x) {
-                return $x;
-            };
-            static function (int $x): int {
-                return $x;
-            };
-            static function (Foo $x): Bar {
-                return $x;
-            };
-            static function (DateTimeImmutable $x): Closure {
-                return $x;
-            };
+            function ($x) { return $x; };
+            function (int $x) { return $x; };
+            function (int $x): int { return $x; };
+            function (Foo $x): Bar { return $x; };
+            function (DateTimeImmutable $x): Closure { return $x; };
+
+            static function ($x) { return $x; };
+            static function (int $x) { return $x; };
+            static function (int $x): int { return $x; };
+            static function (Foo $x): Bar { return $x; };
+            static function (DateTimeImmutable $x): Closure { return $x; };
 
             PHP,
     ),
@@ -160,36 +122,17 @@ return [
 
             namespace Humbug\Acme;
 
-            function ($x) {
-                return $x;
-            };
-            function (int $x) {
-                return $x;
-            };
-            function (int $x): int {
-                return $x;
-            };
-            function (Foo $x): Bar {
-                return $x;
-            };
-            function (DateTimeImmutable $x): Closure {
-                return $x;
-            };
-            static function ($x) {
-                return $x;
-            };
-            static function (int $x) {
-                return $x;
-            };
-            static function (int $x): int {
-                return $x;
-            };
-            static function (Foo $x): Bar {
-                return $x;
-            };
-            static function (DateTimeImmutable $x): Closure {
-                return $x;
-            };
+            function ($x) { return $x; };
+            function (int $x) { return $x; };
+            function (int $x): int { return $x; };
+            function (Foo $x): Bar { return $x; };
+            function (DateTimeImmutable $x): Closure { return $x; };
+
+            static function ($x) { return $x; };
+            static function (int $x) { return $x; };
+            static function (int $x): int { return $x; };
+            static function (Foo $x): Bar { return $x; };
+            static function (DateTimeImmutable $x): Closure { return $x; };
 
             PHP,
     ),

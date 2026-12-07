@@ -39,15 +39,16 @@ return [
 
         namespace Humbug;
 
-        class A
-        {
+        class A {
             public string $name;
+
             public ?self $instance = null;
+
             public static ?self $staticInstance = null;
+
             public ?B $foo;
-            public function a()
-            {
-            }
+
+            public function a() {}
         }
 
         PHP,
@@ -72,13 +73,12 @@ return [
 
             namespace Humbug;
 
-            class A
-            {
+            class A {
                 public string $name;
+
                 public ?B $foo;
-                public function a()
-                {
-                }
+
+                public function a() {}
             }
             \class_alias('Humbug\A', 'A', \false);
 
@@ -135,13 +135,10 @@ return [
 
             namespace Humbug\Foo;
 
-            class A
-            {
+            class A {
                 public string $name;
                 public ?B $foo;
-                public function a()
-                {
-                }
+                public function a() {}
             }
 
             PHP,
@@ -170,13 +167,10 @@ return [
 
             namespace Humbug\Foo;
 
-            class A
-            {
+            class A {
                 public string $name;
                 public ?B $foo;
-                public function a()
-                {
-                }
+                public function a() {}
             }
             \class_alias('Humbug\Foo\A', 'Foo\A', \false);
 
@@ -209,6 +203,7 @@ return [
 
         use Humbug\Bar\C;
         use DateTimeImmutable;
+
         class A
         {
             public string $name;

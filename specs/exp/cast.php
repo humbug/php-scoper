@@ -65,6 +65,7 @@ return [
             namespace Humbug\Acme;
 
             use function Humbug\X\compute;
+
             (void) compute();
             (void) \Humbug\X\other();
             (void) local();

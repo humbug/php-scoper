@@ -39,20 +39,19 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\Foo;
 
-        class Bar
-        {
+        namespace Humbug\Foo {
+            class Bar {}
         }
-        namespace Humbug;
 
-        use Humbug\Foo as A;
-        new A\Bar();
+        namespace Humbug {
+            use Humbug\Foo as A;
+
+            new A\Bar();
+        }
 
         PHP,
 
@@ -75,20 +74,19 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\Foo;
 
-        class Bar
-        {
+        namespace Humbug\Foo {
+            class Bar {}
         }
-        namespace Humbug;
 
-        use Humbug\Foo\Bar as A;
-        new A();
+        namespace Humbug {
+            use Humbug\Foo\Bar as A;
+
+            new A();
+        }
 
         PHP,
 
@@ -111,20 +109,19 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\A;
 
-        class Bar
-        {
+        namespace Humbug\A {
+            class Bar {}
         }
-        namespace Humbug;
 
-        use Humbug\Foo as A;
-        new \Humbug\A\Bar();
+        namespace Humbug {
+            use Humbug\Foo as A;
+
+            new \Humbug\A\Bar();
+        }
 
         PHP,
 
@@ -147,20 +144,19 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class A
-        {
+        namespace Humbug {
+            class A {}
         }
-        namespace Humbug\Foo;
 
-        class Bar
-        {
+        namespace Humbug\Foo {
+            class Bar {}
         }
-        namespace Humbug;
 
-        use Humbug\Foo\Bar as A;
-        new \Humbug\A();
+        namespace Humbug {
+            use Humbug\Foo\Bar as A;
+
+            new \Humbug\A();
+        }
 
         PHP,
 
@@ -188,21 +184,20 @@ return [
             ----
             <?php
 
-            namespace Humbug;
-
-            class Foo
-            {
+            namespace Humbug {
+                class Foo {}
             }
-            namespace Humbug\Foo;
 
-            class Bar
-            {
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
             }
-            \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
-            namespace Humbug;
 
-            use Humbug\Foo as A;
-            new A\Bar();
+            namespace Humbug {
+                use Humbug\Foo as A;
+
+                new A\Bar();
+            }
 
             PHP,
     ),
@@ -227,16 +222,16 @@ return [
             ----
             <?php
 
-            namespace Humbug\Foo;
-
-            class Bar
-            {
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
             }
-            \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
-            namespace Humbug;
 
-            use Humbug\Foo\Bar as A;
-            new A();
+            namespace Humbug {
+                use Humbug\Foo\Bar as A;
+
+                new A();
+            }
 
             PHP,
     ),

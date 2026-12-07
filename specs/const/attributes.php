@@ -70,10 +70,13 @@ return [
 
         use Deprecated;
         use Humbug\X\Meta;
+
         #[\Deprecated(since: '2.0')]
         const OLD = 1;
+
         #[Deprecated]
         const OLDER = 0;
+
         #[Meta]
         #[\Humbug\X\Other('x')]
         const CURRENT = 2;
@@ -120,6 +123,7 @@ return [
             namespace Humbug\Acme;
 
             \define('Acme\OLD', 1);
+
             #[\Deprecated(since: '2.0')]
             const KEPT = 1;
 

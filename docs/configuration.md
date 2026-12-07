@@ -2,6 +2,7 @@
 
 - [Prefix](#prefix)
 - [PHP-Version](#php-version)
+- [Preserve formatting](#preserve-formatting)
 - [Output directory](#output-directory)
 - [Finders and paths](#finders-and-paths)
 - [Patchers](#patchers)
@@ -37,6 +38,7 @@ $finder = Isolated\Symfony\Component\Finder\Finder::class;
 return [
     'prefix' => null,           // string|null
     'php-version' => null,      // string|null
+    'preserve-formatting' => true, // bool
     'output-dir' => null,       // string|null
     'finders' => [],            // list<Finder>
     'patchers' => [],           // list<callable(string $filePath, string $prefix, string $contents): string>
@@ -79,6 +81,21 @@ version is higher than 7.4, and are formatted without indentation otherwise.
 If `null` or `''` (empty string) is given, the host version is used for the parser and 7.2 for the printer. This
 allows PHP-Scoper to scope a PHP 7.2-compatible codebase without breaking its compatibility, even when the host runs a
 newer version.
+
+
+### Preserve formatting
+
+By default, the scoped code keeps the formatting of the original code: only the
+parts PHP-Scoper changes are re-printed, the rest is kept as it is, including
+its spacing and blank lines. This makes the scoped code easier to compare with the
+original one.
+
+Keeping the formatting has a cost: PHP-Scoper needs to copy the parsed code
+before changing it. If you do not need it, set `preserve-formatting` to `false`
+to print the scoped code with the [PHP-Parser] standard pretty printer instead.
+
+Files mixing PHP and HTML, for example templates, are always printed with the
+standard pretty printer rather than preserving the formatting.
 
 
 ### Output directory

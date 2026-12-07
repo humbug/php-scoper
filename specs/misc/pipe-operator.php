@@ -37,7 +37,12 @@ return [
 
         namespace Humbug;
 
-        $a = $input |> \trim(...) |> slugify(...) |> \Humbug\X\truncate(...) |> Str::lower(...) |> (fn(string $v): string => Str::pad($v));
+        $a = $input
+            |> \trim(...)
+            |> slugify(...)
+            |> \Humbug\X\truncate(...)
+            |> Str::lower(...)
+            |> (fn (string $v): string => Str::pad($v));
 
         PHP,
 
@@ -65,7 +70,15 @@ return [
 
         use Humbug\X\Str;
         use function Humbug\X\slugify;
-        $a = $input |> trim(...) |> \strtoupper(...) |> slugify(...) |> \Humbug\X\truncate(...) |> Str::lower(...) |> (fn(string $v): string => Str::pad($v)) |> normalize(?, 'x');
+
+        $a = $input
+            |> trim(...)
+            |> \strtoupper(...)
+            |> slugify(...)
+            |> \Humbug\X\truncate(...)
+            |> Str::lower(...)
+            |> (fn (string $v): string => Str::pad($v))
+            |> normalize(?, 'x');
 
         PHP,
 

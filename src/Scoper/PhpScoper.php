@@ -18,6 +18,9 @@ use Humbug\PhpScoper\PhpParser\Printer\Printer;
 use Humbug\PhpScoper\PhpParser\TraverserFactory;
 use Humbug\PhpScoper\Throwable\Exception\ParsingException;
 use PhpParser\Error as PhpParserError;
+use PhpParser\Node;
+use PhpParser\NodeTraverser;
+use PhpParser\NodeVisitor\CloningVisitor;
 use PhpParser\Parser;
 use function basename;
 use function func_get_args;
@@ -36,6 +39,7 @@ final readonly class PhpScoper implements Scoper
         private Scoper $decoratedScoper,
         private TraverserFactory $traverserFactory,
         private Printer $printer,
+        private bool $preserveFormatting,
     ) {
     }
 
@@ -57,18 +61,32 @@ final readonly class PhpScoper implements Scoper
 
     public function scopePhp(string $php, string $filePath): string
     {
-        $statements = $this->parser->parse($php);
+        $statements = $this->parser->parse($php) ?? [];
         $oldTokens = $this->parser->getTokens();
 
         $scopedStatements = $this->traverserFactory
             ->create($this, $filePath)
-            ->traverse($statements);
+            ->traverse(
+                $this->preserveFormatting
+                    ? self::cloneStatements($statements)
+                    : $statements,
+            );
 
         return $this->printer->print(
             $scopedStatements,
-            $scopedStatements,
+            $statements,
             $oldTokens,
         );
+    }
+
+    /**
+     * @param Node[] $statements
+     *
+     * @return Node[]
+     */
+    private static function cloneStatements(array $statements): array
+    {
+        return (new NodeTraverser(new CloningVisitor()))->traverse($statements);
     }
 
     private static function isPhpFile(string $filePath, string $contents): bool

@@ -35,15 +35,15 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\X;
 
-        use Humbug\Foo;
-        Foo::$mainStaticProp;
+        namespace Humbug\X {
+            use Humbug\Foo;
+
+            Foo::$mainStaticProp;
+        }
 
         PHP,
 
@@ -62,15 +62,15 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Command
-        {
+        namespace Humbug {
+            class Command {}
         }
-        namespace Humbug\X;
 
-        use Humbug\Command;
-        \Humbug\Command::$mainStaticProp;
+        namespace Humbug\X {
+            use Humbug\Command;
+
+            \Humbug\Command::$mainStaticProp;
+        }
 
         PHP,
 
@@ -88,6 +88,7 @@ return [
         namespace Humbug\X;
 
         use Reflector;
+
         Reflector::$mainStaticProp;
 
         PHP,
@@ -106,6 +107,7 @@ return [
         namespace Humbug\X;
 
         use Reflector;
+
         \Reflector::$mainStaticProp;
 
         PHP,
@@ -126,6 +128,7 @@ return [
             namespace Humbug\X;
 
             use Humbug\Foo;
+
             Foo::$mainStaticProp;
 
             PHP,
@@ -147,6 +150,7 @@ return [
             namespace Humbug\X;
 
             use Humbug\Foo;
+
             \Humbug\Foo::$mainStaticProp;
 
             PHP,

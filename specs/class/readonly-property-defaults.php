@@ -70,6 +70,7 @@ return [
         namespace Humbug\Acme;
 
         use Humbug\X\Status;
+
         final class Config
         {
             public readonly int $max = \PHP_INT_MAX;

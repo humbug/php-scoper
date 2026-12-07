@@ -32,9 +32,7 @@ return [
         namespace Humbug;
 
         if (\true) {
-            class A
-            {
-            }
+            class A {}
         }
 
         PHP,
@@ -56,9 +54,7 @@ return [
             namespace Humbug;
 
             if (\true) {
-                class A
-                {
-                }
+                class A {}
                 \class_alias('Humbug\A', 'A', \false);
             }
 
@@ -79,9 +75,7 @@ return [
         namespace Humbug\Foo;
 
         if (true) {
-            class A
-            {
-            }
+            class A {}
         }
 
         PHP,
@@ -105,9 +99,7 @@ return [
             namespace Humbug\Foo;
 
             if (true) {
-                class A
-                {
-                }
+                class A {}
                 \class_alias('Humbug\Foo\A', 'Foo\A', \false);
             }
 
@@ -132,9 +124,7 @@ return [
             namespace Humbug\Pdo;
 
             if (\PHP_VERSION_ID < 80400) {
-                class Mysql extends \PDO
-                {
-                }
+                class Mysql extends \PDO {}
                 \class_alias('Humbug\Pdo\Mysql', 'Pdo\Mysql', \false);
             }
 
@@ -160,9 +150,7 @@ return [
             namespace Humbug\Foo;
 
             if (true) {
-                class A
-                {
-                }
+                class A {}
                 \class_alias('Humbug\Foo\A', 'Foo\A', \false);
             }
 
@@ -185,9 +173,7 @@ return [
             namespace Foo;
 
             if (true) {
-                class A
-                {
-                }
+                class A {}
             }
 
             PHP,
@@ -216,25 +202,21 @@ return [
         ----
         <?php
 
-        namespace Humbug\X;
-
-        if (true) {
-            class A
-            {
+        namespace Humbug\X {
+            if (true) {
+                class A {}
             }
         }
-        namespace Humbug\Y;
 
-        if (true) {
-            class B
-            {
+        namespace Humbug\Y {
+            if (true) {
+                class B {}
             }
         }
-        namespace Humbug\Z;
 
-        if (true) {
-            class C
-            {
+        namespace Humbug\Z {
+            if (true) {
+                class C {}
             }
         }
 
