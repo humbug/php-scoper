@@ -16,8 +16,6 @@ namespace Humbug\PhpScoper\PhpParser\Printer;
 
 use PhpParser\Node;
 use PhpParser\Node\Stmt\InlineHTML;
-use PhpParser\NodeTraverser;
-use PhpParser\NodeVisitorAbstract;
 use PhpParser\PrettyPrinter;
 use PhpParser\Token;
 use function Safe\preg_replace;
@@ -39,7 +37,7 @@ final readonly class StandardPrinter implements Printer
         }
 
         $printedStatements = $this->decoratedPrinter->printFormatPreserving(
-            self::removeMismatchingOriginalNodes($newStmts),
+            $newStmts,
             $oldStmts,
             $oldTokens,
         );
@@ -81,30 +79,5 @@ final readonly class StandardPrinter implements Printer
         }
 
         return false;
-    }
-
-    /**
-     * @param Node[] $statements
-     *
-     * @return Node[]
-     */
-    private static function removeMismatchingOriginalNodes(array $statements): array
-    {
-        $traverser = new NodeTraverser(
-            new class extends NodeVisitorAbstract {
-                public function enterNode(Node $node): null
-                {
-                    $originalNode = $node->getAttribute('origNode');
-
-                    if ($originalNode instanceof Node && $originalNode::class !== $node::class) {
-                        $node->setAttribute('origNode', null);
-                    }
-
-                    return null;
-                }
-            },
-        );
-
-        return $traverser->traverse($statements);
     }
 }

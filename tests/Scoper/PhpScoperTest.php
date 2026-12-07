@@ -31,6 +31,7 @@ use PhpParser\Node\Name;
 use PhpParser\NodeTraverserInterface;
 use PhpParser\Parser;
 use PhpParser\PrettyPrinter\Standard;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Argument;
 use Prophecy\PhpUnit\ProphecyTrait;
@@ -104,150 +105,104 @@ class PhpScoperTest extends TestCase
         );
     }
 
-    public function test_can_scope_a_php_file(): void
-    {
-        $filePath = 'file.php';
-
-        $contents = <<<'PHP'
-            <?php
-
-            echo "Humbug!";
-            PHP;
-
-        $expected = <<<'PHP'
-            <?php
-
-            namespace Humbug;
-
-            echo "Humbug!";
-
-            PHP;
-
+    #[DataProvider('providePhpFiles')]
+    public function test_can_scope_php_files(
+        string $filePath,
+        string $contents,
+        string $expected,
+    ): void {
         $actual = $this->scoper->scope($filePath, $contents);
 
         self::assertSame($expected, $actual);
     }
 
-    public function test_does_not_scope_file_if_is_not_a_php_file(): void
+    public static function providePhpFiles(): iterable
     {
-        $filePath = 'file.yaml';
-        $fileContents = '';
+        yield 'PHP file' => [
+            'filePath' => 'file.php',
+            'contents' => <<<'PHP'
+                <?php
 
-        $this->decoratedScoperProphecy
-            ->scope($filePath, $fileContents)
-            ->willReturn($expected = 'Scoped content');
+                echo "Humbug!";
+                PHP,
+            'expected' => <<<'PHP'
+                <?php
 
-        $this->traverserFactoryProphecy
-            ->create(Argument::cetera())
-            ->willThrow(new LogicException('Unexpected call.'));
+                namespace Humbug;
 
-        $scoper = new PhpScoper(
-            new FakeParser(),
-            $this->decoratedScoper,
-            $this->traverserFactory,
-            new FakePrinter(),
-        );
+                echo "Humbug!";
 
-        $actual = $scoper->scope($filePath, $fileContents);
+                PHP,
+        ];
 
-        self::assertSame($expected, $actual);
+        yield 'PHP file with the wrong extension' => [
+            'filePath' => 'file',
+            'contents' => <<<'PHP'
+                <?php
 
-        $this->decoratedScoperProphecy
-            ->scope(Argument::cetera())
-            ->shouldHaveBeenCalledTimes(1);
+                echo "Humbug!";
+
+                PHP,
+            'expected' => <<<'PHP'
+                <?php
+
+                namespace Humbug;
+
+                echo "Humbug!";
+
+                PHP,
+        ];
+
+        yield 'PHP executable' => [
+            'filePath' => 'hello',
+            'contents' => <<<'PHP'
+                #!/usr/bin/env php
+                <?php
+
+                echo "Hello world";
+                PHP,
+            'expected' => <<<'PHP'
+                #!/usr/bin/env php
+                <?php
+
+                namespace Humbug;
+
+                echo "Hello world";
+
+                PHP,
+        ];
+
+        yield 'PHP executable with several statements' => [
+            'filePath' => 'hello',
+            'contents' => <<<'PHP'
+                #!/usr/bin/env php
+                <?php
+
+                echo "Hello";
+                echo "world";
+
+                PHP,
+            'expected' => str_replace(
+                '<?php',
+                '<?php ',
+                <<<'PHP'
+                    #!/usr/bin/env php
+                    <?php
+                    namespace Humbug;
+
+                    echo "Hello";
+                    echo "world";
+
+                    PHP,
+            ),
+        ];
     }
 
-    public function test_can_scope_a_php_file_with_the_wrong_extension(): void
-    {
-        $filePath = 'file';
-
-        $contents = <<<'PHP'
-            <?php
-
-            echo "Humbug!";
-
-            PHP;
-
-        $expected = <<<'PHP'
-            <?php
-
-            namespace Humbug;
-
-            echo "Humbug!";
-
-            PHP;
-
-        $actual = $this->scoper->scope($filePath, $contents);
-
-        self::assertSame($expected, $actual);
-    }
-
-    public function test_can_scope_php_executable_files(): void
-    {
-        $filePath = 'hello';
-
-        $contents = <<<'PHP'
-            #!/usr/bin/env php
-            <?php
-
-            echo "Hello world";
-            PHP;
-
-        $expected = <<<'PHP'
-            #!/usr/bin/env php
-            <?php
-
-            namespace Humbug;
-
-            echo "Hello world";
-
-            PHP;
-
-        $actual = $this->scoper->scope($filePath, $contents);
-
-        self::assertSame($expected, $actual);
-    }
-
-    public function test_can_scope_php_executable_files_with_several_statements(): void
-    {
-        $filePath = 'hello';
-
-        $contents = <<<'PHP'
-            #!/usr/bin/env php
-            <?php
-
-            echo "Hello";
-            echo "world";
-
-            PHP;
-
-        $expected = <<<'PHP'
-            #!/usr/bin/env php
-            <?php
-            namespace Humbug;
-
-            echo "Hello";
-            echo "world";
-
-            PHP;
-        $expected = str_replace('<?php', '<?php ', $expected);
-
-        $actual = $this->scoper->scope($filePath, $contents);
-
-        self::assertSame($expected, $actual);
-    }
-
-    public function test_does_not_scope_a_non_php_executable_files(): void
-    {
-        $filePath = 'hello';
-
-        $contents = <<<'PHP'
-            #!/usr/bin/env bash
-            <?php
-
-            echo "Hello world";
-            PHP;
-
+    #[DataProvider('provideNonPhpFiles')]
+    public function test_does_not_scope_non_php_files(
+        string $filePath,
+        string $contents,
+    ): void {
         $this->decoratedScoperProphecy
             ->scope($filePath, $contents)
             ->willReturn($expected = 'Scoped content');
@@ -270,6 +225,24 @@ class PhpScoperTest extends TestCase
         $this->decoratedScoperProphecy
             ->scope(Argument::cetera())
             ->shouldHaveBeenCalledTimes(1);
+    }
+
+    public static function provideNonPhpFiles(): iterable
+    {
+        yield 'file with a non-PHP extension' => [
+            'filePath' => 'file.yaml',
+            'contents' => '',
+        ];
+
+        yield 'non-PHP executable' => [
+            'filePath' => 'hello',
+            'contents' => <<<'PHP'
+                #!/usr/bin/env bash
+                <?php
+
+                echo "Hello world";
+                PHP,
+        ];
     }
 
     public function test_cannot_scope_an_invalid_php_file(): void

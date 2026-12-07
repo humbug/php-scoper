@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
+use Humbug\PhpScoper\PhpParser\Node\NodeAttributes;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
 use Humbug\PhpScoper\PhpParser\UnexpectedParsingScenario;
 use PhpParser\Node;
@@ -171,7 +172,7 @@ final class ExcludedFunctionExistsEnricher extends NodeVisitorAbstract
 
         $scopedBoolExpr = new BooleanNot(
             self::createNewFuncCall($funcCall, $scopedString),
-            $boolExpr->getAttributes(),
+            NodeAttributes::copyWithoutOriginalNode($boolExpr),
         );
 
         $newCondition = self::createNewCondition($ifCondition, $boolExpr, $scopedBoolExpr);

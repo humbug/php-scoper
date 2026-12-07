@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\PhpParser;
 
 use Humbug\PhpScoper\PhpParser\Node\NameFactory;
+use Humbug\PhpScoper\PhpParser\Node\NodeAttributes;
 use PhpParser\Node;
 use PhpParser\Node\Stmt;
 use PhpParser\Node\Stmt\Declare_;
@@ -199,14 +200,11 @@ final readonly class NodeTraverser implements NodeTraverserInterface
             $use->name,
         );
 
-        $attributes = $use->getAttributes();
-        unset($attributes['origNode']);
-
         return new UseItem(
             $prefixedName,
             $use->alias,
             $use->type,
-            $attributes,
+            NodeAttributes::copyWithoutOriginalNode($use),
         );
     }
 }
