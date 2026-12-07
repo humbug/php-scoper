@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Scoper;
 
+use ErrorException;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\PhpParser\TraverserFactory;
@@ -37,6 +38,8 @@ use function array_slice;
 use function array_values;
 use function explode;
 use function implode;
+use function restore_error_handler;
+use function set_error_handler;
 use function sprintf;
 use function str_starts_with;
 
@@ -74,7 +77,7 @@ class PhpScoperSpecTest extends TestCase
 
         try {
             $actual = SpecNormalizer::trimTrailingSpaces(
-                $scoper->scope($filePath, $scenario->inputCode),
+                self::scopeWithoutPhpIssues($scoper, $filePath, $scenario->inputCode),
             );
 
             $scenario->failIfExpectedFailure($this);
@@ -105,6 +108,24 @@ class PhpScoperSpecTest extends TestCase
             foreach ($scenarios as $label => $scenario) {
                 yield $label => [$scenario];
             }
+        }
+    }
+
+    private static function scopeWithoutPhpIssues(
+        Scoper $scoper,
+        string $filePath,
+        string $contents,
+    ): string {
+        set_error_handler(
+            static function (int $severity, string $message, string $file, int $line): never {
+                throw new ErrorException($message, 0, $severity, $file, $line);
+            },
+        );
+
+        try {
+            return $scoper->scope($filePath, $contents);
+        } finally {
+            restore_error_handler();
         }
     }
 
