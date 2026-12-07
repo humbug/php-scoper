@@ -70,7 +70,7 @@ return [
 
         PHP,
 
-    'Use statement of an internal class belonging to the global scope with a fully qualified name' => <<<'PHP'
+    'FQ use statement of an internal class belonging to the global scope with a fully qualified name' => <<<'PHP'
         <?php
 
         use \ArrayIterator;

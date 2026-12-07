@@ -108,7 +108,7 @@ _phpstan_src:
 
 .PHONY: _phpstan_tests
 _phpstan_tests:
-	$(PHPSTAN) analyze tests --memory-limit=-1 --configuration=phpstan-tests.neon
+	$(PHPSTAN) analyze tests specs --memory-limit=-1 --configuration=phpstan-tests.neon
 
 .PHONY: autoreview
 autoreview: ## Runs the AutoReview checks
