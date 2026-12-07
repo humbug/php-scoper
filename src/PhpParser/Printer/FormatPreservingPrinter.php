@@ -33,6 +33,8 @@ final readonly class FormatPreservingPrinter implements Printer
     public function print(array $newStmts, array $oldStmts, array $oldTokens): string
     {
         if (self::containsInlineHtml($oldTokens)) {
+            // Tested by the specs, see CONTRIBUTING.md#mutation-testing.
+            // @infection-ignore Concat,ConcatOperandRemoval,ReturnRemoval
             return $this->decoratedPrinter->prettyPrintFile($newStmts)."\n";
         }
 
@@ -74,6 +76,8 @@ final readonly class FormatPreservingPrinter implements Printer
                 $token->is([T_OPEN_TAG_WITH_ECHO, T_CLOSE_TAG])
                 || ($index > 0 && $token->is(T_INLINE_HTML))
             ) {
+                // Tested by the specs, see CONTRIBUTING.md#mutation-testing.
+                // @infection-ignore TrueValue,ReturnRemoval
                 return true;
             }
         }

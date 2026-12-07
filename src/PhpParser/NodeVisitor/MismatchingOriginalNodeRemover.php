@@ -27,6 +27,8 @@ final class MismatchingOriginalNodeRemover extends NodeVisitorAbstract
         $originalNode = $node->getAttribute('origNode');
 
         if ($originalNode instanceof Node && $originalNode::class !== $node::class) {
+            // Tested by the specs, see CONTRIBUTING.md#mutation-testing.
+            // @infection-ignore MethodCallRemoval
             $node->setAttribute('origNode', null);
         }
 

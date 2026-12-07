@@ -193,6 +193,22 @@ class PhpScoperTest extends TestCase
             ),
         ];
 
+        yield 'PHP file with only a short echo tag' => [
+            'preserveFormatting' => true,
+            'filePath' => 'file.php',
+            'contents' => <<<'PHP'
+                <?= 'Hello';
+                PHP,
+            'expected' => <<<'PHP'
+                <?php
+
+                namespace Humbug;
+
+                echo 'Hello';
+
+                PHP,
+        ];
+
         yield 'PHP file with a custom formatting' => [
             'preserveFormatting' => true,
             'filePath' => 'file.php',

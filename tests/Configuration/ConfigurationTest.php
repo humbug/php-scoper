@@ -122,6 +122,22 @@ final class ConfigurationTest extends TestCase
         self::assertStateIs($newConfig, ...$expectedNewConfigValues);
     }
 
+    public function test_it_preserves_the_formatting_by_default(): void
+    {
+        $configuration = new Configuration(
+            null,
+            null,
+            'Humbug',
+            null,
+            [],
+            [],
+            new PatcherChain([]),
+            SymbolsConfiguration::create(),
+        );
+
+        self::assertTrue($configuration->shouldPreserveFormatting());
+    }
+
     public static function assertStateIs(
         Configuration $configuration,
         ?string $expectedPath,
