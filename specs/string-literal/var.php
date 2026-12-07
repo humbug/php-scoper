@@ -39,12 +39,12 @@ return [
         namespace Humbug;
 
         $x = 'Yaml';
-        $x = '\Yaml';
+        $x = '\\Yaml';
         $x = 'Closure';
-        $x = '\Closure';
+        $x = '\\Closure';
         $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
         $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
-        $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
+        $x = 'Humbug\\Symfony\\Component\\Yaml\\Ya_1';
         $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
         $x = '1\2';
 
@@ -64,11 +64,11 @@ return [
 
         namespace Humbug;
 
-        $x = 'Random\Randomizer';
-        $x = '\Random\Randomizer';
-        $x = 'PDO\Mysql';
-        $x = '\PDO\Mysql';
-        $x = 'Filter\FilterFailedException';
+        $x = 'Random\\Randomizer';
+        $x = '\\Random\\Randomizer';
+        $x = 'PDO\\Mysql';
+        $x = '\\PDO\\Mysql';
+        $x = 'Filter\\FilterFailedException';
 
         PHP,
 
@@ -88,12 +88,12 @@ return [
 
         namespace Humbug;
 
-        $x = 'Dom\import_simplexml';
-        $x = '\Dom\import_simplexml';
-        $x = 'DOM\IMPORT_SIMPLEXML';
-        $x = 'Dom\HTML_NO_DEFAULT_NS';
-        $x = '\Dom\HTML_NO_DEFAULT_NS';
-        $x = 'DOM\HTML_NO_DEFAULT_NS';
+        $x = 'Dom\\import_simplexml';
+        $x = '\\Dom\\import_simplexml';
+        $x = 'DOM\\IMPORT_SIMPLEXML';
+        $x = 'Dom\\HTML_NO_DEFAULT_NS';
+        $x = '\\Dom\\HTML_NO_DEFAULT_NS';
+        $x = 'DOM\\HTML_NO_DEFAULT_NS';
         $x = 'Humbug\Dom\html_no_default_ns';
 
         PHP,
@@ -114,11 +114,11 @@ return [
 
         namespace Humbug;
 
-        $x = 'Random\IntervalBoundary::ClosedOpen';
-        $x = '\Random\IntervalBoundary::ClosedOpen';
-        $x = 'PDO\Mysql::ATTR_COMPRESS';
-        $x = 'Random\Randomizer::getInt';
-        $x = 'random\randomizer::getInt';
+        $x = 'Random\\IntervalBoundary::ClosedOpen';
+        $x = '\\Random\\IntervalBoundary::ClosedOpen';
+        $x = 'PDO\\Mysql::ATTR_COMPRESS';
+        $x = 'Random\\Randomizer::getInt';
+        $x = 'random\\randomizer::getInt';
         $x = 'Humbug\Acme\Foo::BAR';
 
         PHP,
@@ -163,11 +163,11 @@ return [
 
             namespace Humbug;
 
-            $x = 'Acme\ExcludedClass';
-            $x = 'Acme\Regex\Bar';
-            $x = 'Acme\excluded_function';
-            $x = 'Acme\EXCLUDED_CONSTANT';
-            $x = 'Acme\ExcludedClass::BAR';
+            $x = 'Acme\\ExcludedClass';
+            $x = 'Acme\\Regex\\Bar';
+            $x = 'Acme\\excluded_function';
+            $x = 'Acme\\EXCLUDED_CONSTANT';
+            $x = 'Acme\\ExcludedClass::BAR';
             $x = 'Humbug\Acme\Bar';
 
             PHP,
@@ -208,7 +208,7 @@ return [
             $x = 'Humbug\Symfony\Component\Yaml\Ya_1l';
             $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
             $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
-            $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
+            $x = 'Humbug\\Symfony\\Component\\Yaml\\Ya_1';
             $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
 
             PHP,
@@ -231,9 +231,9 @@ return [
             namespace Humbug;
 
             $x = 'Humbug\Symfony\Yaml';
-            $x = 'Symfony\Component\Yaml\Ya_1';
-            $x = '\Symfony\Component\Yaml\Ya_1';
-            $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
+            $x = 'Symfony\\Component\\Yaml\\Ya_1';
+            $x = '\\Symfony\\Component\\Yaml\\Ya_1';
+            $x = 'Humbug\\Symfony\\Component\\Yaml\\Ya_1';
             $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
 
             PHP,
@@ -250,8 +250,8 @@ return [
 
         namespace Humbug;
 
-        $x = 'Symfony\Component' . '\Yaml\Ya_1';
-        $x = '\Symfony\Component' . '\Yaml\Ya_1';
+        $x = 'Symfony\\Component' . '\\Yaml\\Ya_1';
+        $x = '\\Symfony\\Component' . '\\Yaml\\Ya_1';
 
         PHP,
 
@@ -271,17 +271,16 @@ return [
         ----
         <?php
 
-        namespace Humbug\Symfony\Component\Yaml;
-
-        class Yaml
-        {
+        namespace Humbug\Symfony\Component\Yaml {
+            class Yaml {}
         }
-        namespace Humbug;
 
-        $x = Symfony\Component\Yaml\Yaml::class;
-        $x = \Humbug\Symfony\Component\Yaml\Yaml::class;
-        $x = \Humbug\Symfony\Component\Yaml\Yaml::class;
-        $x = \Humbug\Symfony\Component\Yaml\Yaml::class;
+        namespace Humbug {
+            $x = Symfony\Component\Yaml\Yaml::class;
+            $x = \Humbug\Symfony\Component\Yaml\Yaml::class;
+            $x = \Humbug\Symfony\Component\Yaml\Yaml::class;
+            $x = \Humbug\Symfony\Component\Yaml\Yaml::class;
+        }
 
         PHP,
 
@@ -306,18 +305,17 @@ return [
             ----
             <?php
 
-            namespace Humbug\Symfony\Component\Yaml;
-
-            class Ya_1
-            {
+            namespace Humbug\Symfony\Component\Yaml {
+                class Ya_1 {}
+                \class_alias('Humbug\Symfony\Component\Yaml\Ya_1', 'Symfony\Component\Yaml\Ya_1', \false);
             }
-            \class_alias('Humbug\Symfony\Component\Yaml\Ya_1', 'Symfony\Component\Yaml\Ya_1', \false);
-            namespace Humbug;
 
-            $x = \Humbug\Symfony\Component\Yaml\Ya_1::class;
-            $x = \Humbug\Symfony\Component\Yaml\Ya_1::class;
-            $x = \Humbug\Symfony\Component\Yaml\Ya_1::class;
-            $x = \Humbug\Symfony\Component\Yaml\Ya_1::class;
+            namespace Humbug {
+                $x = \Humbug\Symfony\Component\Yaml\Ya_1::class;
+                $x = \Humbug\Symfony\Component\Yaml\Ya_1::class;
+                $x = \Humbug\Symfony\Component\Yaml\Ya_1::class;
+                $x = \Humbug\Symfony\Component\Yaml\Ya_1::class;
+            }
 
             PHP,
     ),

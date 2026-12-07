@@ -36,11 +36,11 @@ return [
 
         namespace Humbug\Acme;
 
-        fn($x) => $x;
-        fn(int $x) => $x;
-        fn(int $x): int => $x;
-        fn(Foo $x): Bar => $x;
-        fn(DateTimeImmutable $x): Closure => $x;
+        fn ($x) => $x;
+        fn (int $x) => $x;
+        fn (int $x): int => $x;
+        fn (Foo $x): Bar => $x;
+        fn (DateTimeImmutable $x): Closure => $x;
 
         PHP,
 
@@ -62,11 +62,11 @@ return [
 
             namespace Humbug\Acme;
 
-            fn($x) => $x;
-            fn(int $x) => $x;
-            fn(int $x): int => $x;
-            fn(Foo $x): Bar => $x;
-            fn(DateTimeImmutable $x): Closure => $x;
+            fn ($x) => $x;
+            fn (int $x) => $x;
+            fn (int $x): int => $x;
+            fn (Foo $x): Bar => $x;
+            fn (DateTimeImmutable $x): Closure => $x;
 
             PHP,
     ),
@@ -93,11 +93,11 @@ return [
 
             namespace Humbug\Acme;
 
-            fn($x) => $x;
-            fn(int $x) => $x;
-            fn(int $x): int => $x;
-            fn(Foo $x): Bar => $x;
-            fn(DateTimeImmutable $x): Closure => $x;
+            fn ($x) => $x;
+            fn (int $x) => $x;
+            fn (int $x): int => $x;
+            fn (Foo $x): Bar => $x;
+            fn (DateTimeImmutable $x): Closure => $x;
 
             PHP,
     ),

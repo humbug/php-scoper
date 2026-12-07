@@ -45,16 +45,16 @@ return [
 
         foo('Humbug\Symfony\Component\Yaml\Ya_1');
         foo('Humbug\Symfony\Component\Yaml\Ya_1');
-        foo('Humbug\Symfony\Component\Yaml\Ya_1');
+        foo('Humbug\\Symfony\\Component\\Yaml\\Ya_1');
         foo('Humbug\Symfony\Component\Yaml\Ya_1');
         foo('DateTime');
-        foo('\DateTime');
+        foo('\\DateTime');
         foo('Swift');
-        foo('\Swift');
+        foo('\\Swift');
         foo(['DateTime', 'autoload']);
-        foo(['\DateTime', 'autoload']);
+        foo(['\\DateTime', 'autoload']);
         foo(['Swift', 'autoload']);
-        foo(['\Swift', 'autoload']);
+        foo(['\\Swift', 'autoload']);
 
         PHP,
 
@@ -80,7 +80,7 @@ return [
 
             foo('Humbug\Symfony\Component\Yaml\Ya_1');
             foo('Humbug\Symfony\Component\Yaml\Ya_1');
-            foo('Humbug\Symfony\Component\Yaml\Ya_1');
+            foo('Humbug\\Symfony\\Component\\Yaml\\Ya_1');
             foo('Humbug\Symfony\Component\Yaml\Ya_1');
             foo('DateTime');
             foo('Swift');
@@ -135,9 +135,9 @@ return [
             <?php
 
             namespace {
-                \foo('Symfony\Component\Yaml\Ya_1');
-                \foo('\Symfony\Component\Yaml\Ya_1');
-                \foo('Humbug\Symfony\Component\Yaml\Ya_1');
+                \foo('Symfony\\Component\\Yaml\\Ya_1');
+                \foo('\\Symfony\\Component\\Yaml\\Ya_1');
+                \foo('Humbug\\Symfony\\Component\\Yaml\\Ya_1');
                 \foo('Humbug\Symfony\Component\Yaml\Ya_1');
                 \foo('DateTime');
                 \foo('Swift');
@@ -161,9 +161,9 @@ return [
 
         namespace Humbug;
 
-        foo('Symfony\Component' . '\Yaml\Ya_1');
-        foo('\Symfony\Component' . '\Yaml\Ya_1');
-        foo('Swift' . '');
+        foo('Symfony\\Component' . '\\Yaml\\Ya_1');
+        foo('\\Symfony\\Component' . '\\Yaml\\Ya_1');
+        foo('Swift'.'');
 
         PHP,
 
@@ -188,21 +188,21 @@ return [
         ----
         <?php
 
-        namespace Humbug\Symfony\Component\Yaml;
-
-        class Yaml
-        {
+        namespace Humbug\Symfony\Component\Yaml {
+            class Yaml {}
         }
-        namespace Humbug;
 
-        foo(Symfony\Component\Yaml\Yaml::class);
-        foo(\Humbug\Symfony\Component\Yaml\Yaml::class);
-        foo(\Humbug\Symfony\Component\Yaml\Yaml::class);
-        foo(\Humbug\Symfony\Component\Yaml\Yaml::class);
-        foo(\DateTime::class);
-        foo(\Humbug\Swift::class);
-        foo([\DateTime::class, 'autoload']);
-        foo([\Humbug\Swift::class, 'autoload']);
+        namespace Humbug {
+            foo(Symfony\Component\Yaml\Yaml::class);
+            foo(\Humbug\Symfony\Component\Yaml\Yaml::class);
+            foo(\Humbug\Symfony\Component\Yaml\Yaml::class);
+            foo(\Humbug\Symfony\Component\Yaml\Yaml::class);
+
+            foo(\DateTime::class);
+            foo(\Humbug\Swift::class);
+            foo([\DateTime::class, 'autoload']);
+            foo([\Humbug\Swift::class, 'autoload']);
+        }
 
         PHP,
 
@@ -227,18 +227,17 @@ return [
             ----
             <?php
 
-            namespace Humbug\Symfony\Component\Yaml;
-
-            class Ya_1
-            {
+            namespace Humbug\Symfony\Component\Yaml {
+                class Ya_1 {}
+                \class_alias('Humbug\Symfony\Component\Yaml\Ya_1', 'Symfony\Component\Yaml\Ya_1', \false);
             }
-            \class_alias('Humbug\Symfony\Component\Yaml\Ya_1', 'Symfony\Component\Yaml\Ya_1', \false);
-            namespace Humbug;
 
-            foo(\Humbug\Symfony\Component\Yaml\Ya_1::class);
-            foo(\Humbug\Symfony\Component\Yaml\Ya_1::class);
-            foo(\Humbug\Symfony\Component\Yaml\Ya_1::class);
-            foo(\Humbug\Symfony\Component\Yaml\Ya_1::class);
+            namespace Humbug {
+                foo(\Humbug\Symfony\Component\Yaml\Ya_1::class);
+                foo(\Humbug\Symfony\Component\Yaml\Ya_1::class);
+                foo(\Humbug\Symfony\Component\Yaml\Ya_1::class);
+                foo(\Humbug\Symfony\Component\Yaml\Ya_1::class);
+            }
 
             PHP,
     ),
@@ -262,13 +261,13 @@ return [
 
         namespace Humbug;
 
-        foo('PDO\Mysql');
-        foo('Dom\import_simplexml');
-        foo('Dom\HTML_NO_DEFAULT_NS');
-        foo('Random\IntervalBoundary::ClosedOpen');
-        \constant('Dom\HTML_NO_DEFAULT_NS');
-        \constant('Random\IntervalBoundary::ClosedOpen');
-        \defined('Random\IntervalBoundary::ClosedOpen');
+        foo('PDO\\Mysql');
+        foo('Dom\\import_simplexml');
+        foo('Dom\\HTML_NO_DEFAULT_NS');
+        foo('Random\\IntervalBoundary::ClosedOpen');
+        \constant('Dom\\HTML_NO_DEFAULT_NS');
+        \constant('Random\\IntervalBoundary::ClosedOpen');
+        \defined('Random\\IntervalBoundary::ClosedOpen');
         \constant('Humbug\Acme\FOO');
         \defined('Humbug\Acme\Foo::BAR');
 

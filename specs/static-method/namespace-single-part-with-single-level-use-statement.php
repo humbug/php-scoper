@@ -34,15 +34,15 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\A;
 
-        use Humbug\Foo;
-        Foo::main();
+        namespace Humbug\A {
+            use Humbug\Foo;
+
+            Foo::main();
+        }
 
         PHP,
 
@@ -61,15 +61,15 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\A;
 
-        use Humbug\Foo;
-        \Humbug\Foo::main();
+        namespace Humbug\A {
+            use Humbug\Foo;
+
+            \Humbug\Foo::main();
+        }
 
         PHP,
 
@@ -87,6 +87,7 @@ return [
         namespace Humbug\A;
 
         use Closure;
+
         Closure::bind();
 
         PHP,
@@ -105,6 +106,7 @@ return [
         namespace Humbug\A;
 
         use Closure;
+
         \Closure::bind();
 
         PHP,

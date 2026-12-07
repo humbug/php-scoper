@@ -34,8 +34,7 @@ return [
 
         namespace Humbug;
 
-        enum Status
-        {
+        enum Status {
             case DRAFT;
             case PUBLISHED;
             case ARCHIVED;
@@ -65,14 +64,13 @@ return [
 
         namespace Humbug;
 
-        enum Status
-        {
+        enum Status {
             case DRAFT;
             case PUBLISHED;
             case ARCHIVED;
-            public function color(): string
-            {
-                return match ($this) {
+
+            public function color(): string {
+                return match($this) {
                     Status::DRAFT => 'grey',
                     Status::PUBLISHED => 'green',
                     self::ARCHIVED => 'red',
@@ -96,8 +94,7 @@ return [
 
         namespace Humbug;
 
-        enum Status implements HasColor
-        {
+        enum Status implements HasColor {
             case DRAFT = 'draft';
             case PUBLISHED = 'published';
             case ARCHIVED = 'archived';
@@ -124,8 +121,8 @@ return [
         namespace Humbug\Acme;
 
         use Humbug\App\Contracts\HasColor;
-        enum Status : string implements HasColor
-        {
+
+        enum Status: string implements HasColor {
             case DRAFT = 'draft';
             case PUBLISHED = 'published';
             case ARCHIVED = 'archived';
@@ -149,8 +146,7 @@ return [
 
         namespace Humbug\Acme;
 
-        enum Status : string implements \Humbug\App\Contracts\HasColor
-        {
+        enum Status: string implements \Humbug\App\Contracts\HasColor {
             case DRAFT = 'draft';
             case PUBLISHED = 'published';
             case ARCHIVED = 'archived';
@@ -168,9 +164,7 @@ return [
 
         namespace Humbug;
 
-        class Enum
-        {
-        }
+        class Enum {}
 
         PHP,
 
@@ -188,8 +182,7 @@ return [
 
         namespace Humbug;
 
-        enum Status : string
-        {
+        enum Status: string {
             case DRAFT = 'draft';
             case PUBLISHED = 'published';
             case ARCHIVED = 'archived';
@@ -216,8 +209,7 @@ return [
 
             namespace Humbug;
 
-            enum Status
-            {
+            enum Status {
                 case DRAFT;
                 case PUBLISHED;
                 case ARCHIVED;
@@ -246,8 +238,7 @@ return [
 
             namespace Humbug;
 
-            enum Status
-            {
+            enum Status {
                 case DRAFT;
                 case PUBLISHED;
                 case ARCHIVED;

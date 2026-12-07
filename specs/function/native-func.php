@@ -52,6 +52,7 @@ return [
         namespace Humbug\Acme;
 
         use function Humbug\Acme\is_array;
+
         $x = is_array([]);
 
         PHP,

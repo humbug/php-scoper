@@ -29,9 +29,7 @@ return [
 
         namespace Humbug;
 
-        final class A
-        {
-        }
+        final class A {}
 
         PHP,
 
@@ -49,9 +47,7 @@ return [
 
             namespace Humbug;
 
-            final class A
-            {
-            }
+            final class A {}
             \class_alias('Humbug\A', 'A', \false);
 
             PHP,
@@ -68,9 +64,7 @@ return [
 
         namespace Humbug\Foo;
 
-        final class A
-        {
-        }
+        final class A {}
 
         PHP,
 
@@ -87,9 +81,7 @@ return [
 
             namespace Humbug\Foo;
 
-            final class A
-            {
-            }
+            final class A {}
 
             PHP,
     ),
@@ -110,9 +102,7 @@ return [
 
             namespace Humbug\Foo;
 
-            final class A
-            {
-            }
+            final class A {}
             \class_alias('Humbug\Foo\A', 'Foo\A', \false);
 
             PHP,
@@ -135,20 +125,16 @@ return [
         ----
         <?php
 
-        namespace Humbug\X;
-
-        final class A
-        {
+        namespace Humbug\X {
+            final class A {}
         }
-        namespace Humbug\Y;
 
-        final class B
-        {
+        namespace Humbug\Y {
+            final class B {}
         }
-        namespace Humbug\Z;
 
-        final class C
-        {
+        namespace Humbug\Z {
+            final class C {}
         }
 
         PHP,

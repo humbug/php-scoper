@@ -28,8 +28,8 @@ return [
         ----
         #!/usr/bin/env php
         <?php
-        namespace Humbug\Foo;
 
+        namespace Humbug\Foo;
 
         PHP,
 ];

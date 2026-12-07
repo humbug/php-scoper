@@ -46,26 +46,23 @@ return [
             ----
             <?php
 
-            namespace Psr\Http\Message;
-
-            class Response
-            {
+            namespace Psr\Http\Message {
+                class Response {}
             }
-            namespace Humbug\Nyholm\Psr7;
 
-            class Response
-            {
+            namespace Humbug\Nyholm\Psr7 {
+                class Response {}
             }
-            namespace Humbug\PsrExt;
 
-            class Response
-            {
+            namespace Humbug\PsrExt {
+                class Response {}
             }
-            namespace Humbug;
 
-            new \Psr\Http\Message\Response();
-            new \Humbug\Nyholm\Psr7\Response();
-            new \Humbug\PsrExt\Response();
+            namespace Humbug {
+                new \Psr\Http\Message\Response();
+                new \Humbug\Nyholm\Psr7\Response();
+                new \Humbug\PsrExt\Response();
+            }
 
             PHP,
     ),
@@ -95,24 +92,22 @@ return [
             ----
             <?php
 
-            namespace Psr\Log;
-
-            function foo()
-            {
+            namespace Psr\Log {
+                function foo() {}
+                const LEVEL = 1;
             }
-            const LEVEL = 1;
-            namespace Humbug\Nyholm\Psr7;
 
-            function foo()
-            {
+            namespace Humbug\Nyholm\Psr7 {
+                function foo() {}
+                const VERSION = 1;
             }
-            const VERSION = 1;
-            namespace Humbug;
 
-            \Psr\Log\foo();
-            \Humbug\Nyholm\Psr7\foo();
-            echo \Psr\Log\LEVEL;
-            echo \Humbug\Nyholm\Psr7\VERSION;
+            namespace Humbug {
+                \Psr\Log\foo();
+                \Humbug\Nyholm\Psr7\foo();
+                echo \Psr\Log\LEVEL;
+                echo \Humbug\Nyholm\Psr7\VERSION;
+            }
 
             PHP,
     ),
@@ -149,6 +144,7 @@ return [
             use function Humbug\Nyholm\Psr7\bar;
             use const Psr\Log\LEVEL;
             use const Humbug\Nyholm\Psr7\VERSION;
+
             new Response();
             new Request();
             foo();
@@ -201,20 +197,18 @@ return [
             ----
             <?php
 
-            namespace Acme\Foo\Bar;
-
-            class X
-            {
+            namespace Acme\Foo\Bar {
+                class X {}
             }
-            namespace Humbug\Acme\FooBar;
 
-            class X
-            {
+            namespace Humbug\Acme\FooBar {
+                class X {}
             }
-            namespace Humbug;
 
-            new \Acme\Foo\Bar\X();
-            new \Humbug\Acme\FooBar\X();
+            namespace Humbug {
+                new \Acme\Foo\Bar\X();
+                new \Humbug\Acme\FooBar\X();
+            }
 
             PHP,
     ),
@@ -255,36 +249,33 @@ return [
             ----
             <?php
 
-            namespace Symfony\Component;
-
-            class Ya_1
-            {
+            namespace Symfony\Component {
+                class Ya_1 {}
             }
-            namespace Symfony\Component\Yaml;
 
-            class Ya_1
-            {
+            namespace Symfony\Component\Yaml {
+                class Ya_1 {}
             }
-            namespace Humbug\Symfony\ComponentSomething;
 
-            class Ya_1
-            {
+            namespace Humbug\Symfony\ComponentSomething {
+                class Ya_1 {}
             }
-            namespace Humbug\Symfony\ComponentSomething\Yaml;
 
-            class Ya_1
-            {
+            namespace Humbug\Symfony\ComponentSomething\Yaml {
+                class Ya_1 {}
             }
-            namespace Humbug;
 
-            new \Symfony\Component\Ya_1();
-            new \Symfony\Component\Yaml\Ya_1();
-            new \Humbug\Symfony\ComponentSomething\Ya_1();
-            new \Humbug\Symfony\ComponentSomething\Yaml\Ya_1();
-            $x = 'Symfony\Component\Ya_1';
-            $x = 'Symfony\Component\Yaml\Ya_1';
-            $x = 'Humbug\Symfony\ComponentSomething\Ya_1';
-            $x = 'Humbug\Symfony\ComponentSomething\Yaml\Ya_1';
+            namespace Humbug {
+                new \Symfony\Component\Ya_1();
+                new \Symfony\Component\Yaml\Ya_1();
+                new \Humbug\Symfony\ComponentSomething\Ya_1();
+                new \Humbug\Symfony\ComponentSomething\Yaml\Ya_1();
+
+                $x = 'Symfony\Component\Ya_1';
+                $x = 'Symfony\Component\Yaml\Ya_1';
+                $x = 'Humbug\Symfony\ComponentSomething\Ya_1';
+                $x = 'Humbug\Symfony\ComponentSomething\Yaml\Ya_1';
+            }
 
             PHP,
     ),
@@ -333,21 +324,17 @@ return [
             ----
             <?php
 
-            namespace Humbug\Psr\Http\Message;
-
-            class Response
-            {
+            namespace Humbug\Psr\Http\Message {
+                class Response {}
+                \class_alias('Humbug\Psr\Http\Message\Response', 'Psr\Http\Message\Response', \false);
             }
-            \class_alias('Humbug\Psr\Http\Message\Response', 'Psr\Http\Message\Response', \false);
-            namespace Humbug\Nyholm\Psr7;
 
-            class Response
-            {
+            namespace Humbug\Nyholm\Psr7 {
+                class Response {}
             }
-            namespace Humbug\PsrExt;
 
-            class Response
-            {
+            namespace Humbug\PsrExt {
+                class Response {}
             }
 
             PHP,
@@ -374,18 +361,15 @@ return [
             ----
             <?php
 
-            namespace Humbug\Psr\Log;
-
-            function foo()
-            {
+            namespace Humbug\Psr\Log {
+                function foo() {}
+                \define('Psr\Log\LEVEL', 1);
             }
-            \define('Psr\Log\LEVEL', 1);
-            namespace Humbug\Nyholm\Psr7;
 
-            function foo()
-            {
+            namespace Humbug\Nyholm\Psr7 {
+                function foo() {}
+                const VERSION = 1;
             }
-            const VERSION = 1;
 
             PHP,
     ),

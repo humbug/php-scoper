@@ -26,6 +26,7 @@ use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use Humbug\PhpScoper\Throwable\Exception\ParsingException;
 use LogicException;
 use PhpParser\Error as PhpParserError;
+use PhpParser\Node;
 use PhpParser\Node\Name;
 use PhpParser\NodeTraverserInterface;
 use PhpParser\Parser;
@@ -195,9 +196,38 @@ class PhpScoperTest extends TestCase
         $expected = <<<'PHP'
             #!/usr/bin/env php
             <?php
+
             namespace Humbug;
 
             echo "Hello world";
+
+            PHP;
+
+        $actual = $this->scoper->scope($filePath, $contents);
+
+        self::assertSame($expected, $actual);
+    }
+
+    public function test_can_scope_php_executable_files_with_several_statements(): void
+    {
+        $filePath = 'hello';
+
+        $contents = <<<'PHP'
+            #!/usr/bin/env php
+            <?php
+
+            echo "Hello";
+            echo "world";
+
+            PHP;
+
+        $expected = <<<'PHP'
+            #!/usr/bin/env php
+            <?php
+            namespace Humbug;
+
+            echo "Hello";
+            echo "world";
 
             PHP;
         $expected = str_replace('<?php', '<?php ', $expected);
@@ -285,10 +315,14 @@ class PhpScoperTest extends TestCase
             ]);
 
         $firstTraverserProphecy = $this->prophesize(NodeTraverserInterface::class);
-        $firstTraverserProphecy->traverse($file1Stmts)->willReturn([]);
+        $firstTraverserProphecy
+            ->traverse(Argument::that(self::createStmtsMatcher($file1Stmts)))
+            ->willReturn([]);
 
         $secondTraverserProphecy = $this->prophesize(NodeTraverserInterface::class);
-        $secondTraverserProphecy->traverse($file2Stmts)->willReturn([]);
+        $secondTraverserProphecy
+            ->traverse(Argument::that(self::createStmtsMatcher($file2Stmts)))
+            ->willReturn([]);
 
         $i = 0;
         $this->traverserFactoryProphecy
@@ -345,5 +379,17 @@ class PhpScoperTest extends TestCase
         $secondTraverserProphecy
             ->traverse(Argument::cetera())
             ->shouldHaveBeenCalledTimes(1);
+    }
+
+    /**
+     * @param Node[] $expectedStmts
+     *
+     * @return callable(array<Node>):bool
+     */
+    private static function createStmtsMatcher(array $expectedStmts): callable
+    {
+        $printer = new Standard();
+
+        return static fn (array $stmts): bool => $printer->prettyPrint($stmts) === $printer->prettyPrint($expectedStmts);
     }
 }

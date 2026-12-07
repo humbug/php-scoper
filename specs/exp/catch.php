@@ -210,6 +210,7 @@ return [
         namespace Humbug\Acme;
 
         use Humbug\X\FooException;
+
         try {
             echo "foo";
         } catch (FooException $t) {
@@ -234,9 +235,10 @@ return [
         namespace Humbug\Acme;
 
         use Humbug\X\FooException;
+
         try {
             echo "foo";
-        } catch (FooException|\Throwable $t) {
+        } catch (FooException | \Throwable $t) {
         }
 
         PHP,
@@ -257,7 +259,7 @@ return [
 
         try {
             echo "foo";
-        } catch (self|parent $t) {
+        } catch (self | parent $t) {
         }
 
         PHP,

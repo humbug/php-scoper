@@ -36,9 +36,8 @@ return [
 
             namespace Humbug\A;
 
-            class Foo
-            {
-            }
+            class Foo {}
+
             new Foo();
 
             PHP,
@@ -58,14 +57,13 @@ return [
             ----
             <?php
 
-            namespace Humbug;
-
-            class Foo
-            {
+            namespace Humbug {
+                class Foo {}
             }
-            namespace Humbug\A;
 
-            new \Humbug\Foo();
+            namespace Humbug\A {
+                new \Humbug\Foo();
+            }
 
             PHP,
     ),

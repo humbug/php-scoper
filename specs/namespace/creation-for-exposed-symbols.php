@@ -64,9 +64,7 @@ return [
 
         namespace Humbug;
 
-        final class AppKernel
-        {
-        }
+        final class AppKernel {}
 
         PHP,
 
@@ -187,9 +185,7 @@ return [
 
         namespace Humbug;
 
-        new class
-        {
-        };
+        new class {};
         class AppKernel
         {
         }
@@ -238,23 +234,22 @@ return [
         ----
         <?php
 
-        namespace Humbug\Foo;
-
-        trait SomeTrait
-        {
+        namespace Humbug\Foo {
+            trait SomeTrait {}
         }
-        namespace Humbug;
 
-        class AppKernel
-        {
-            use Foo\SomeTrait;
+        namespace Humbug {
+            class AppKernel {
+                use Foo\SomeTrait;
+            }
         }
-        namespace Humbug;
 
-        use Humbug\Foo\SomeTrait as X;
-        class Bla
-        {
-            use X;
+        namespace Humbug {
+            use Humbug\Foo\SomeTrait as X;
+
+            class Bla {
+                use X;
+            }
         }
 
         PHP,

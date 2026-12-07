@@ -35,15 +35,15 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\X;
 
-        use Humbug\Foo;
-        Foo::MAIN_CONST;
+        namespace Humbug\X {
+            use Humbug\Foo;
+
+            Foo::MAIN_CONST;
+        }
 
         PHP,
 
@@ -62,15 +62,15 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Command
-        {
+        namespace Humbug {
+            class Command {}
         }
-        namespace Humbug\X;
 
-        use Humbug\Command;
-        \Humbug\Command::MAIN_CONST;
+        namespace Humbug\X {
+            use Humbug\Command;
+
+            \Humbug\Command::MAIN_CONST;
+        }
 
         PHP,
 
@@ -88,6 +88,7 @@ return [
         namespace Humbug\X;
 
         use Reflector;
+
         Reflector::MAIN_CONST;
 
         PHP,
@@ -106,6 +107,7 @@ return [
         namespace Humbug\X;
 
         use Reflector;
+
         \Reflector::MAIN_CONST;
 
         PHP,
@@ -126,6 +128,7 @@ return [
             namespace Humbug\X;
 
             use Humbug\Foo;
+
             Foo::MAIN_CONST;
 
             PHP,
@@ -147,6 +150,7 @@ return [
             namespace Humbug\X;
 
             use Humbug\Foo;
+
             \Humbug\Foo::MAIN_CONST;
 
             PHP,

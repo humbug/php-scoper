@@ -42,8 +42,7 @@ return [
 
             namespace Humbug\MaxMind\Db;
 
-            class Reader
-            {
+            class Reader {
                 private static $UNICODE = "äßæ";
                 private static $EMOJIS = "👾 🤖";
             }

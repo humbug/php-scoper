@@ -49,18 +49,21 @@ return [
 
         use function Humbug\something;
         use Humbug\X\A;
+
         something(...);
         \Humbug\something(...);
+
         A::foo(...);
         \Humbug\X\A::foo(...);
+
         new A(...);
         new \Humbug\X\A(...);
+
         $this->foo(...);
         $this?->foo(...);
+
         #[A(...)]
-        function b()
-        {
-        }
+        function b() {}
 
         PHP,
 ];

@@ -37,9 +37,11 @@ return [
 
         eval('
         <?php
+
         namespace Humbug;
 
         use Humbug\Acme\Foo;
+
         ');
 
         PHP,
@@ -68,7 +70,7 @@ return [
 
         namespace Humbug;
 
-        eval('<?php' . ' echo "Hello!";');
+        eval('<?php'.' echo "Hello!";');
 
         PHP,
 
@@ -102,14 +104,16 @@ return [
 
         use Humbug\Acme\Foo;
 
-        PHP_NOWDOC);
+        PHP_NOWDOC
+        );
         eval(<<<'PHP_NOWDOC'
         <?php
 
         namespace Humbug;
 
         use Humbug\Acme\Foo;
-        PHP_NOWDOC);
+        PHP_NOWDOC
+        );
 
         PHP,
 
@@ -128,7 +132,8 @@ return [
 
         eval(<<<'PHP_NOWDOC'
         Not.php
-        PHP_NOWDOC);
+        PHP_NOWDOC
+        );
 
         PHP,
 
@@ -155,7 +160,8 @@ return [
 
         use Humbug\\Acme\\Foo;
 
-        PHP_HEREDOC);
+        PHP_HEREDOC
+        );
 
         PHP,
 
@@ -184,9 +190,8 @@ return [
 
             namespace Humbug\Acme;
 
-            function foo()
-            {
-            }
+            function foo() {}
+
             ');
 
             PHP,

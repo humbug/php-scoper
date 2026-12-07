@@ -56,29 +56,21 @@ return [
             /** @param Name $name the name to greet */
             Name $name,
             /** The greeting. */
-            string $greeting = 'Hello'
-        ): string
-        {
-            return $greeting . $name;
+            string $greeting = 'Hello',
+        ): string {
+            return $greeting.$name;
         }
+
         final class Foo
         {
             public function __construct(
                 /** The bar. */
-                public readonly Bar $bar
-            )
-            {
-            }
+                public readonly Bar $bar,
+            ) {}
         }
-        $f = function (
-            /** The value. */
-            $value
-        ) {
-        };
-        $g = fn(
-            /** The value. */
-            $value
-        ) => $value;
+
+        $f = function (/** The value. */ $value) {};
+        $g = fn (/** The value. */ $value) => $value;
 
         PHP,
 ];

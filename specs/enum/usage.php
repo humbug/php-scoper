@@ -41,11 +41,12 @@ return [
         namespace Humbug\Acme;
 
         use Humbug\Status;
+
         class BlogPost
         {
-            public function __construct(public Status $status)
-            {
-            }
+            public function __construct(
+                public Status $status,
+            ) {}
         }
         $post = new BlogPost(Status::DRAFT);
 
@@ -67,6 +68,7 @@ return [
         namespace Humbug\Acme;
 
         use Humbug\Status;
+
         $status = Status::ARCHIVED;
         $status->color();
 
@@ -105,6 +107,7 @@ return [
             namespace Humbug\Acme;
 
             use Humbug\Post\Status;
+
             $status = Status::from('draft');
             $status instanceof \Humbug\Post\Status;
 
@@ -129,6 +132,7 @@ return [
             namespace Humbug\Acme;
 
             use Post\Status;
+
             $status = Status::from('draft');
             $status instanceof \Post\Status;
 

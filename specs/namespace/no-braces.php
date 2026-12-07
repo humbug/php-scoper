@@ -29,9 +29,9 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        $x = 'root';
+        namespace Humbug {
+            $x = 'root';
+        }
 
         PHP,
 
@@ -44,8 +44,8 @@ return [
         ----
         <?php
 
-        namespace Humbug\Foo;
-
+        namespace Humbug\Foo {
+        }
 
         PHP,
 
@@ -58,8 +58,8 @@ return [
         ----
         <?php
 
-        namespace Humbug\Foo;
-
+        namespace Humbug\Foo {
+        }
 
         PHP,
 
@@ -72,8 +72,8 @@ return [
         ----
         <?php
 
-        namespace Humbug\Foo\Bar;
-
+        namespace Humbug\Foo\Bar {
+        }
 
         PHP,
 
@@ -86,7 +86,6 @@ return [
         <?php
 
         namespace Humbug\Foo\Bar;
-
 
         PHP,
 
@@ -132,33 +131,39 @@ return [
         <?php
 
         // single level
-        namespace Humbug\A;
+        namespace Humbug\A {
+            $x = 'a';
+        }
 
-        $x = 'a';
         // single level
-        namespace Humbug\B;
+        namespace Humbug\B {
+            $x = 'b';
+        }
 
-        $x = 'b';
         // already prefixed one level
-        namespace Humbug\C;
+        namespace Humbug\C {
+            $x = 'pa';
+        }
 
-        $x = 'pa';
         // two levels
-        namespace Humbug\D\E;
+        namespace Humbug\D\E {
+            $x = 'de';
+        }
 
-        $x = 'de';
         // two levels
-        namespace Humbug\F\G;
+        namespace Humbug\F\G {
+            $x = 'fg';
+        }
 
-        $x = 'fg';
         // already prefixed two levels
-        namespace Humbug\H\I;
+        namespace Humbug\H\I {
+            $x = 'phi';
+        }
 
-        $x = 'phi';
         // root namespace
-        namespace Humbug;
-
-        $x = 'root';
+        namespace Humbug {
+            $x = 'root';
+        }
 
         PHP,
 ];

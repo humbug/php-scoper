@@ -34,9 +34,7 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
-        }
+        class Foo {}
         use Humbug\Foo;
         Foo\DUMMY_CONST;
 
@@ -61,18 +59,19 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\Foo;
 
-        const DUMMY_CONST = '';
-        namespace Humbug;
+        namespace Humbug\Foo {
+            const DUMMY_CONST = '';
+        }
 
-        use Humbug\Foo;
-        \Humbug\Foo\DUMMY_CONST;
+        namespace Humbug {
+            use Humbug\Foo;
+
+            \Humbug\Foo\DUMMY_CONST;
+        }
 
         PHP,
 
@@ -97,18 +96,19 @@ return [
             ----
             <?php
 
-            namespace Humbug;
-
-            class Foo
-            {
+            namespace Humbug {
+                class Foo {}
             }
-            namespace Humbug\Foo;
 
-            \define('Foo\DUMMY_CONST', '');
-            namespace Humbug;
+            namespace Humbug\Foo {
+                \define('Foo\DUMMY_CONST', '');
+            }
 
-            use Humbug\Foo;
-            \Foo\DUMMY_CONST;
+            namespace Humbug {
+                use Humbug\Foo;
+
+                \Foo\DUMMY_CONST;
+            }
 
             PHP,
     ),

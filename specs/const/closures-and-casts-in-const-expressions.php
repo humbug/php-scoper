@@ -37,9 +37,7 @@ return [
 
         namespace Humbug;
 
-        const CHECK = static function (string $v): bool {
-            return Validator::check($v) && \Humbug\X\other($v);
-        };
+        const CHECK = static function (string $v): bool { return Validator::check($v) && \Humbug\X\other($v); };
         const STRLEN = \strlen(...);
         const LOCAL = local(...);
         const FQ = \Humbug\X\other(...);
@@ -88,38 +86,31 @@ return [
 
         use Humbug\X\Validator;
         use function Humbug\X\validate;
-        const CHECK = static function (string $v): bool {
-            return Validator::check($v) && \Humbug\X\other($v);
-        };
+
+        const CHECK = static function (string $v): bool { return Validator::check($v) && \Humbug\X\other($v); };
         const STRLEN = strlen(...);
         const VALIDATE = validate(...);
         const LOCAL = local(...);
         const FQ = \Humbug\X\other(...);
         const STATIC_FCC = Validator::check(...);
         const CAST = (int) Validator::MAX;
+
         final class Rules
         {
-            public const CHECK = static function (string $v): bool {
-                return Validator::check($v);
-            };
+            public const CHECK = static function (string $v): bool { return Validator::check($v); };
             public const FCC = validate(...);
             public const CAST = (string) \Humbug\X\Limits::MAX;
-            public \Closure $property = static function (): string {
-                return Validator::class;
-            };
-            public function __construct(public \Closure $rule = static function (): string {
-                return Validator::class;
-            })
-            {
-            }
+
+            public \Closure $property = static function (): string { return Validator::class; };
+
+            public function __construct(
+                public \Closure $rule = static function (): string { return Validator::class; },
+            ) {}
         }
-        #[Rule(static function ($v) {
-            return Validator::check($v);
-        })]
+
+        #[Rule(static function ($v) { return Validator::check($v); })]
         #[Rule(validate(...))]
-        function f()
-        {
-        }
+        function f() {}
 
         PHP,
 ];

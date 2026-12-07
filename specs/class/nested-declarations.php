@@ -37,11 +37,8 @@ return [
         namespace Humbug;
 
         if ($condition) {
-            class A
-            {
-                public function a()
-                {
-                }
+            class A {
+                public function a() {}
             }
             \class_alias('Humbug\A', 'A', \false);
         }
@@ -62,8 +59,7 @@ return [
         namespace Humbug;
 
         if ($condition) {
-            interface A
-            {
+            interface A {
                 public function a();
             }
             \class_alias('Humbug\A', 'A', \false);
@@ -88,11 +84,8 @@ return [
 
         if ($condition) {
             if ($anotherCondition) {
-                class A
-                {
-                    public function a()
-                    {
-                    }
+                class A {
+                    public function a() {}
                 }
                 \class_alias('Humbug\A', 'A', \false);
             }
@@ -116,11 +109,8 @@ return [
 
         if ($condition) {
         } else {
-            class A
-            {
-                public function a()
-                {
-                }
+            class A {
+                public function a() {}
             }
             \class_alias('Humbug\A', 'A', \false);
         }
@@ -143,11 +133,8 @@ return [
 
         if ($condition) {
         } elseif ($anotherCondition) {
-            class A
-            {
-                public function a()
-                {
-                }
+            class A {
+                public function a() {}
             }
             \class_alias('Humbug\A', 'A', \false);
         }
@@ -177,20 +164,15 @@ return [
 
         switch ($condition) {
             case $case1Condition:
-                class A
-                {
-                    public function a1()
-                    {
-                    }
+                class A {
+                    public function a1() {}
                 }
                 \class_alias('Humbug\A', 'A', \false);
                 break;
+
             case $case2Condition:
-                class A
-                {
-                    public function a2()
-                    {
-                    }
+                class A {
+                    public function a2() {}
                 }
                 \class_alias('Humbug\A', 'A', \false);
                 break;
@@ -213,11 +195,8 @@ return [
         namespace Humbug;
 
         try {
-            class A
-            {
-                public function a()
-                {
-                }
+            class A {
+                public function a() {}
             }
             \class_alias('Humbug\A', 'A', \false);
         } catch (\Error) {
@@ -241,11 +220,8 @@ return [
 
         try {
         } catch (\Error) {
-            class A
-            {
-                public function a()
-                {
-                }
+            class A {
+                public function a() {}
             }
             \class_alias('Humbug\A', 'A', \false);
         }
@@ -268,11 +244,8 @@ return [
 
         try {
         } finally {
-            class A
-            {
-                public function a()
-                {
-                }
+            class A {
+                public function a() {}
             }
             \class_alias('Humbug\A', 'A', \false);
         }

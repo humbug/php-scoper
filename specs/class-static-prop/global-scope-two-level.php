@@ -33,14 +33,13 @@ return [
         ----
         <?php
 
-        namespace Humbug\PHPUnit;
-
-        class Command
-        {
+        namespace Humbug\PHPUnit {
+            class Command {}
         }
-        namespace Humbug;
 
-        PHPUnit\Command::$mainStaticProp;
+        namespace Humbug {
+            PHPUnit\Command::$mainStaticProp;
+        }
 
         PHP,
 
@@ -57,14 +56,13 @@ return [
         ----
         <?php
 
-        namespace Humbug\PHPUnit;
-
-        class Command
-        {
+        namespace Humbug\PHPUnit {
+            class Command {}
         }
-        namespace Humbug;
 
-        \Humbug\PHPUnit\Command::$mainStaticProp;
+        namespace Humbug {
+            \Humbug\PHPUnit\Command::$mainStaticProp;
+        }
 
         PHP,
 
@@ -86,15 +84,14 @@ return [
             ----
             <?php
 
-            namespace Humbug\PHPUnit;
-
-            class Command
-            {
+            namespace Humbug\PHPUnit {
+                class Command {}
+                \class_alias('Humbug\PHPUnit\Command', 'PHPUnit\Command', \false);
             }
-            \class_alias('Humbug\PHPUnit\Command', 'PHPUnit\Command', \false);
-            namespace Humbug;
 
-            \Humbug\PHPUnit\Command::$mainStaticProp;
+            namespace Humbug {
+                \Humbug\PHPUnit\Command::$mainStaticProp;
+            }
 
             PHP,
     ),
@@ -117,15 +114,14 @@ return [
             ----
             <?php
 
-            namespace Humbug\PHPUnit;
-
-            class Command
-            {
+            namespace Humbug\PHPUnit {
+                class Command {}
+                \class_alias('Humbug\PHPUnit\Command', 'PHPUnit\Command', \false);
             }
-            \class_alias('Humbug\PHPUnit\Command', 'PHPUnit\Command', \false);
-            namespace Humbug;
 
-            \Humbug\PHPUnit\Command::$mainStaticProp;
+            namespace Humbug {
+                \Humbug\PHPUnit\Command::$mainStaticProp;
+            }
 
             PHP,
     ),

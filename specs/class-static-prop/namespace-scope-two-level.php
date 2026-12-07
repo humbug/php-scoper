@@ -33,14 +33,13 @@ return [
         ----
         <?php
 
-        namespace Humbug\X\PHPUnit;
-
-        class Command
-        {
+        namespace Humbug\X\PHPUnit {
+            class Command {}
         }
-        namespace Humbug\X;
 
-        PHPUnit\Command::$mainStaticProp;
+        namespace Humbug\X {
+            PHPUnit\Command::$mainStaticProp;
+        }
 
         PHP,
 
@@ -57,14 +56,13 @@ return [
         ----
         <?php
 
-        namespace Humbug\PHPUnit;
-
-        class Command
-        {
+        namespace Humbug\PHPUnit {
+            class Command {}
         }
-        namespace Humbug\X;
 
-        \Humbug\PHPUnit\Command::$mainStaticProp;
+        namespace Humbug\X {
+            \Humbug\PHPUnit\Command::$mainStaticProp;
+        }
 
         PHP,
 
@@ -86,15 +84,14 @@ return [
             ----
             <?php
 
-            namespace Humbug\X\PHPUnit;
-
-            class Command
-            {
+            namespace Humbug\X\PHPUnit {
+                class Command {}
+                \class_alias('Humbug\X\PHPUnit\Command', 'X\PHPUnit\Command', \false);
             }
-            \class_alias('Humbug\X\PHPUnit\Command', 'X\PHPUnit\Command', \false);
-            namespace Humbug\X;
 
-            PHPUnit\Command::$mainStaticProp;
+            namespace Humbug\X {
+                PHPUnit\Command::$mainStaticProp;
+            }
 
             PHP,
     ),
@@ -117,15 +114,14 @@ return [
             ----
             <?php
 
-            namespace Humbug\PHPUnit;
-
-            class Command
-            {
+            namespace Humbug\PHPUnit {
+                class Command {}
+                \class_alias('Humbug\PHPUnit\Command', 'PHPUnit\Command', \false);
             }
-            \class_alias('Humbug\PHPUnit\Command', 'PHPUnit\Command', \false);
-            namespace Humbug\X;
 
-            \Humbug\PHPUnit\Command::$mainStaticProp;
+            namespace Humbug\X {
+                \Humbug\PHPUnit\Command::$mainStaticProp;
+            }
 
             PHP,
     ),

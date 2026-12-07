@@ -199,11 +199,14 @@ final readonly class NodeTraverser implements NodeTraverserInterface
             $use->name,
         );
 
+        $attributes = $use->getAttributes();
+        unset($attributes['origNode']);
+
         return new UseItem(
             $prefixedName,
             $use->alias,
             $use->type,
-            $use->getAttributes(),
+            $attributes,
         );
     }
 }

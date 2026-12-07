@@ -36,12 +36,12 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
+        class Foo {
             const X = 'Humbug\Symfony\Component\Yaml\Ya_1';
             const X = 'Humbug\Symfony\Component\Yaml\Ya_1';
+            const X = 'Humbug\\Symfony\\Component\\Yaml\\Ya_1';
             const X = 'Humbug\Symfony\Component\Yaml\Ya_1';
-            const X = 'Humbug\Symfony\Component\Yaml\Ya_1';
+
             const X = 'HelloWorld';
         }
 

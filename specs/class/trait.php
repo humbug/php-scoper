@@ -46,14 +46,10 @@ return [
 
         namespace Humbug;
 
-        trait A
-        {
-            public function a()
-            {
-            }
+        trait A {
+            public function a() {}
         }
-        class B
-        {
+        class B {
             use C;
             use D {
                 a as protected b;
@@ -102,15 +98,11 @@ return [
 
             namespace Humbug;
 
-            trait A
-            {
-                public function a()
-                {
-                }
+            trait A {
+                public function a() {}
             }
             \class_alias('Humbug\A', 'A', \false);
-            class B
-            {
+            class B {
                 use C;
                 use D {
                     a as protected b;
@@ -157,14 +149,11 @@ return [
 
         namespace Humbug\Foo;
 
-        trait A
-        {
-            public function a()
-            {
-            }
+        trait A {
+            public function a() {}
         }
-        class B
-        {
+
+        class B {
             use C;
             use D {
                 a as protected b;
@@ -214,15 +203,12 @@ return [
 
             namespace Humbug\Foo;
 
-            trait A
-            {
-                public function a()
-                {
-                }
+            trait A {
+                public function a() {}
             }
             \class_alias('Humbug\Foo\A', 'Foo\A', \false);
-            class B
-            {
+
+            class B {
                 use C;
                 use D {
                     a as protected b;
@@ -317,73 +303,75 @@ return [
         ----
         <?php
 
-        namespace Humbug\X;
-
-        trait XA
-        {
-            public function a()
+        namespace Humbug\X {
+            trait XA
             {
+                public function a()
+                {
+                }
             }
-        }
-        class XB
-        {
-            use C;
-            use D {
-                a as protected b;
-                c as d;
-                e as private;
-            }
-            use E, F, G {
-                E::a insteadof F, G;
-                E::b as protected c;
-                E::d as e;
-                E::f as private;
-            }
-        }
-        namespace Humbug\Y;
-
-        trait YA
-        {
-            public function a()
+            class XB
             {
+                use C;
+                use D {
+                    a as protected b;
+                    c as d;
+                    e as private;
+                }
+                use E, F, G {
+                    E::a insteadof F, G;
+                    E::b as protected c;
+                    E::d as e;
+                    E::f as private;
+                }
             }
         }
-        class YB
-        {
-            use C;
-            use D {
-                a as protected b;
-                c as d;
-                e as private;
-            }
-            use E, F, G {
-                E::a insteadof F, G;
-                E::b as protected c;
-                E::d as e;
-                E::f as private;
-            }
-        }
-        namespace Humbug\Z;
 
-        trait ZA
-        {
-            public function a()
+        namespace Humbug\Y {
+            trait YA
             {
+                public function a()
+                {
+                }
+            }
+            class YB
+            {
+                use C;
+                use D {
+                    a as protected b;
+                    c as d;
+                    e as private;
+                }
+                use E, F, G {
+                    E::a insteadof F, G;
+                    E::b as protected c;
+                    E::d as e;
+                    E::f as private;
+                }
             }
         }
-        class ZB
-        {
-            use C;
-            use D {
-                a as protected b;
-                c as d;
-                e as private;
+
+        namespace Humbug\Z {
+            trait ZA
+            {
+                public function a()
+                {
+                }
             }
-            use E, F, G {
-                E::a insteadof F, G;
-                E::b as protected c;
-                E::d as e;
-                E::f as private;
+            class ZB
+            {
+                use C;
+                use D {
+                    a as protected b;
+                    c as d;
+                    e as private;
+                }
+                use E, F, G {
+                    E::a insteadof F, G;
+                    E::b as protected c;
+                    E::d as e;
+                    E::f as private;
+                }
             }
         }
 

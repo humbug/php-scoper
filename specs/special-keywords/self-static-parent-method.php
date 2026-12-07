@@ -71,50 +71,47 @@ return [
 
         namespace Humbug;
 
-        class A
-        {
+        class A {
             private $name;
-            public function __construct(string $name)
-            {
+
+            public function __construct(string $name) {
                 $this->name = $name;
             }
-            public static function who()
-            {
-                echo __METHOD__ . \PHP_EOL;
+
+            public static function who() {
+                echo __METHOD__.\PHP_EOL;
             }
-            public static function test()
-            {
+
+            public static function test() {
                 self::who();
                 static::who();
             }
-            public function getName(): string
-            {
+
+            public function getName(): string {
                 return $this->name;
             }
-            public function create(): self
-            {
+
+            public function create(): self {
                 return new static();
                 return new self();
                 return parent::create();
             }
-            public function with(self $arg): self
-            {
+
+            public function with(self $arg): self {
                 return $arg;
             }
         }
-        class B extends A
-        {
-            public function __construct(string $name)
-            {
+        class B extends A {
+            public function __construct(string $name) {
                 parent::__construct($name);
             }
-            public static function who()
-            {
-                echo __METHOD__ . \PHP_EOL;
+
+            public static function who() {
+                echo __METHOD__.\PHP_EOL;
             }
         }
         B::test();
-        echo (new B('yo'))->getName() . \PHP_EOL;
+        echo (new B('yo'))->getName().\PHP_EOL;
 
         PHP,
 
@@ -174,55 +171,55 @@ return [
         ----
         <?php
 
-        namespace Humbug\Foo;
+        namespace Humbug\Foo {
+            class A {
+                private $name;
 
-        class A
-        {
-            private $name;
-            public function __construct(string $name)
-            {
-                $this->name = $name;
+                public function __construct(string $name) {
+                    $this->name = $name;
+                }
+
+                public static function who() {
+                    echo __METHOD__.PHP_EOL;
+                }
+
+                public static function test() {
+                    self::who();
+                    static::who();
+                }
+
+                public function getName(): string {
+                    return $this->name;
+                }
+
+                public function create(): self {
+                    return new static();
+                    return new self();
+                    return parent::create();
+                }
+
+                public function with(self $arg): self {
+                    return $arg;
+                }
             }
-            public static function who()
-            {
-                echo __METHOD__ . PHP_EOL;
-            }
-            public static function test()
-            {
-                self::who();
-                static::who();
-            }
-            public function getName(): string
-            {
-                return $this->name;
-            }
-            public function create(): self
-            {
-                return new static();
-                return new self();
-                return parent::create();
-            }
-            public function with(self $arg): self
-            {
-                return $arg;
+
+            class B extends A {
+                public function __construct(string $name) {
+                    parent::__construct($name);
+                }
+
+                public static function who() {
+                    echo __METHOD__.PHP_EOL;
+                }
             }
         }
-        class B extends A
-        {
-            public function __construct(string $name)
-            {
-                parent::__construct($name);
-            }
-            public static function who()
-            {
-                echo __METHOD__ . PHP_EOL;
-            }
-        }
-        namespace Humbug;
 
-        use Humbug\Foo\B;
-        B::test();
-        echo (new B('yo'))->getName() . \PHP_EOL;
+        namespace Humbug {
+            use Humbug\Foo\B;
+
+            B::test();
+            echo (new B('yo'))->getName().\PHP_EOL;
+        }
 
         PHP,
 ];

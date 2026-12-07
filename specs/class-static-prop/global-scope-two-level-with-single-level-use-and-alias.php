@@ -39,20 +39,19 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\Foo;
 
-        class Bar
-        {
+        namespace Humbug\Foo {
+            class Bar {}
         }
-        namespace Humbug;
 
-        use Humbug\Foo as X;
-        X\Bar::$mainStaticProp;
+        namespace Humbug {
+            use Humbug\Foo as X;
+
+            X\Bar::$mainStaticProp;
+        }
 
         PHP,
 
@@ -71,15 +70,15 @@ return [
         ----
         <?php
 
-        namespace Humbug\Foo;
-
-        class Bar
-        {
+        namespace Humbug\Foo {
+            class Bar {}
         }
-        namespace Humbug;
 
-        use Humbug\Foo\Bar as X;
-        X::$mainStaticProp;
+        namespace Humbug {
+            use Humbug\Foo\Bar as X;
+
+            X::$mainStaticProp;
+        }
 
         PHP,
 
@@ -102,20 +101,19 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\X;
 
-        class Bar
-        {
+        namespace Humbug\X {
+            class Bar {}
         }
-        namespace Humbug;
 
-        use Humbug\Foo as X;
-        \Humbug\X\Bar::$mainStaticProp;
+        namespace Humbug {
+            use Humbug\Foo as X;
+
+            \Humbug\X\Bar::$mainStaticProp;
+        }
 
         PHP,
 
@@ -143,21 +141,20 @@ return [
             ----
             <?php
 
-            namespace Humbug;
-
-            class Foo
-            {
+            namespace Humbug {
+                class Foo {}
             }
-            namespace Humbug\Foo;
 
-            class Bar
-            {
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
             }
-            \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
-            namespace Humbug;
 
-            use Humbug\Foo as X;
-            X\Bar::$mainStaticProp;
+            namespace Humbug {
+                use Humbug\Foo as X;
+
+                X\Bar::$mainStaticProp;
+            }
 
             PHP,
     ),
@@ -183,20 +180,19 @@ return [
             ----
             <?php
 
-            namespace Humbug;
-
-            class Foo
-            {
+            namespace Humbug {
+                class Foo {}
             }
-            namespace Humbug\X;
 
-            class Bar
-            {
+            namespace Humbug\X {
+                class Bar {}
             }
-            namespace Humbug;
 
-            use Humbug\Foo as X;
-            \Humbug\X\Bar::$mainStaticProp;
+            namespace Humbug {
+                use Humbug\Foo as X;
+
+                \Humbug\X\Bar::$mainStaticProp;
+            }
 
             PHP,
     ),

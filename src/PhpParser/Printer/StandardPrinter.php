@@ -14,7 +14,17 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\Printer;
 
+use PhpParser\Node;
+use PhpParser\Node\Stmt\InlineHTML;
+use PhpParser\NodeTraverser;
+use PhpParser\NodeVisitorAbstract;
 use PhpParser\PrettyPrinter;
+use PhpParser\Token;
+use function Safe\preg_replace;
+use function str_ends_with;
+use const T_CLOSE_TAG;
+use const T_INLINE_HTML;
+use const T_OPEN_TAG_WITH_ECHO;
 
 final readonly class StandardPrinter implements Printer
 {
@@ -24,8 +34,63 @@ final readonly class StandardPrinter implements Printer
 
     public function print(array $newStmts, array $oldStmts, array $oldTokens): string
     {
-        $printedStatements = $this->decoratedPrinter->prettyPrintFile($newStmts);
+        if (self::containsInlineHtml($oldTokens)) {
+            return $this->decoratedPrinter->prettyPrintFile($newStmts)."\n";
+        }
 
-        return $printedStatements."\n";
+        $printedStatements = $this->decoratedPrinter->printFormatPreserving(
+            self::removeMismatchingOriginalNodes($newStmts),
+            $oldStmts,
+            $oldTokens,
+        );
+
+        if (($newStmts[0] ?? null) instanceof InlineHTML) {
+            $printedStatements = preg_replace('/^<\?php\s+\?>\r?\n?/', '', $printedStatements);
+        }
+
+        return str_ends_with($printedStatements, "\n")
+            ? $printedStatements
+            : $printedStatements."\n";
+    }
+
+    /**
+     * @param Token[] $tokens
+     */
+    private static function containsInlineHtml(array $tokens): bool
+    {
+        foreach ($tokens as $index => $token) {
+            if ($token->is([T_OPEN_TAG_WITH_ECHO, T_CLOSE_TAG])
+                || ($index > 0 && $token->is(T_INLINE_HTML))
+            ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param Node[] $statements
+     *
+     * @return Node[]
+     */
+    private static function removeMismatchingOriginalNodes(array $statements): array
+    {
+        $traverser = new NodeTraverser(
+            new class extends NodeVisitorAbstract {
+                public function enterNode(Node $node): null
+                {
+                    $originalNode = $node->getAttribute('origNode');
+
+                    if ($originalNode instanceof Node && $originalNode::class !== $node::class) {
+                        $node->setAttribute('origNode', null);
+                    }
+
+                    return null;
+                }
+            },
+        );
+
+        return $traverser->traverse($statements);
     }
 }

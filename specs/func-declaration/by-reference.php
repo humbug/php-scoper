@@ -34,9 +34,7 @@ return [
 
         namespace Humbug;
 
-        function foo($a, $b = 1)
-        {
-        }
+        function foo($a, $b = 1) {}
 
         PHP,
 
@@ -54,9 +52,7 @@ return [
 
             namespace Humbug;
 
-            function foo(int &$counter, int $step = 1): void
-            {
-            }
+            function foo(int &$counter, int $step = 1): void {}
 
             PHP,
     ),
@@ -75,9 +71,7 @@ return [
 
             namespace Humbug;
 
-            function foo($a, &$b, $c, &$d, $e)
-            {
-            }
+            function foo($a, &$b, $c, &$d, $e) {}
 
             PHP,
     ),
@@ -96,9 +90,7 @@ return [
 
             namespace Humbug;
 
-            function foo($a = 10, $b = -1.5, $c = +2, $d = 'x', $e = [1, 'k' => \TRUE], $f = Null, &$g = null)
-            {
-            }
+            function foo($a = 10, $b = -1.5, $c = +2, $d = 'x', $e = [1, 'k' => \TRUE], $f = Null, &$g = null) {}
 
             PHP,
     ),
@@ -124,9 +116,7 @@ return [
 
             namespace Humbug\Acme;
 
-            function foo($a = PHP_EOL, $b = \E_ALL, &$c = null)
-            {
-            }
+            function foo($a = PHP_EOL, $b = \E_ALL, &$c = null) {}
 
             PHP,
     ),
@@ -141,9 +131,7 @@ return [
 
         namespace Humbug;
 
-        function foo($a = \Humbug\FOO, &$b = null)
-        {
-        }
+        function foo($a = \Humbug\FOO, &$b = null) {}
 
         PHP,
 
@@ -157,9 +145,7 @@ return [
 
         namespace Humbug;
 
-        function foo($a = Bar::BAZ, &$b = null)
-        {
-        }
+        function foo($a = Bar::BAZ, &$b = null) {}
 
         PHP,
 
@@ -173,9 +159,7 @@ return [
 
         namespace Humbug;
 
-        function foo($a = __DIR__, &$b = null)
-        {
-        }
+        function foo($a = __DIR__, &$b = null) {}
 
         PHP,
 
@@ -189,9 +173,7 @@ return [
 
         namespace Humbug;
 
-        function foo($a = [...[1, 2]], &$b = null)
-        {
-        }
+        function foo($a = [...[1, 2]], &$b = null) {}
 
         PHP,
 
@@ -213,9 +195,7 @@ return [
 
             namespace Humbug\Acme;
 
-            function foo($a = namespace\PHP_EOL, &$b = null)
-            {
-            }
+            function foo($a = namespace\PHP_EOL, &$b = null) {}
 
             PHP,
     ),
@@ -234,9 +214,7 @@ return [
 
             namespace Humbug;
 
-            function foo(&$a, $b = \Humbug\FOO)
-            {
-            }
+            function foo(&$a, $b = \Humbug\FOO) {}
 
             PHP,
     ),
@@ -255,9 +233,7 @@ return [
 
             namespace Humbug;
 
-            function foo($a = 1, &$b)
-            {
-            }
+            function foo($a = 1, &$b) {}
 
             PHP,
     ),
@@ -276,9 +252,7 @@ return [
 
             namespace Humbug;
 
-            function foo($a, &...$b)
-            {
-            }
+            function foo($a, &...$b) {}
 
             PHP,
     ),
@@ -297,9 +271,7 @@ return [
 
             namespace Humbug;
 
-            function &foo($a)
-            {
-            }
+            function &foo($a) {}
 
             PHP,
     ),
@@ -318,9 +290,7 @@ return [
 
             namespace Humbug;
 
-            function &foo($a = \Humbug\FOO, &$b = null)
-            {
-            }
+            function &foo($a = \Humbug\FOO, &$b = null) {}
 
             PHP,
     ),
@@ -344,13 +314,9 @@ return [
             namespace Humbug;
 
             if (\PHP_VERSION_ID >= 80000) {
-                function foo(&$a, $b)
-                {
-                }
+                function foo(&$a, $b) {}
             } else {
-                function foo(&$a)
-                {
-                }
+                function foo(&$a) {}
             }
 
             PHP,
@@ -375,13 +341,9 @@ return [
             namespace Humbug;
 
             if (\PHP_VERSION_ID >= 80000) {
-                function foo(&$a)
-                {
-                }
+                function foo(&$a) {}
             } else {
-                function foo($a, &$b)
-                {
-                }
+                function foo($a, &$b) {}
             }
 
             PHP,

@@ -34,11 +34,10 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
+        class Foo {
             var $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
             var $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
-            var $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
+            var $x = 'Humbug\\Symfony\\Component\\Yaml\\Ya_1';
             var $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
         }
 

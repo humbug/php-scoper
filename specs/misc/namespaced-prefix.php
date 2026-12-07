@@ -30,7 +30,6 @@ return [
 
         namespace Humbug\Scoped\Foo;
 
-
         PHP,
 
     'Already prefixed namespace' => <<<'PHP'
@@ -42,7 +41,6 @@ return [
         <?php
 
         namespace Humbug\Scoped\Foo;
-
 
         PHP,
 
@@ -56,7 +54,6 @@ return [
 
         namespace Humbug\Scoped\Humbug\Foo;
 
-
         PHP,
 
     'Namespace starting with the prefix as a string but not as segments' => <<<'PHP'
@@ -68,7 +65,6 @@ return [
         <?php
 
         namespace Humbug\Scoped\Humbug\ScopedFoo;
-
 
         PHP,
 
@@ -87,6 +83,7 @@ return [
         namespace Humbug\Scoped\Foo;
 
         use Humbug\Scoped\Bar\Baz;
+
         new Baz();
 
         PHP,
@@ -120,7 +117,7 @@ return [
 
         namespace Humbug\Scoped\Foo;
 
-        $x = 'Humbug\Scoped\Bar\Baz';
+        $x = 'Humbug\\Scoped\\Bar\\Baz';
         $y = 'Humbug\Scoped\Bar\Baz';
 
         PHP,
@@ -143,6 +140,7 @@ return [
         namespace Humbug\Scoped\Psr\Log;
 
         use Humbug\Scoped\Psr\Log\LoggerInterface as BaseLogger;
+
         interface LoggerInterface extends BaseLogger
         {
             public function log(\Humbug\Scoped\Psr\Log\Level $level): void;

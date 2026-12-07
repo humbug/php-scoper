@@ -250,6 +250,7 @@ return [
         const FOO_CONST = foo();
         const X = 'x';
         const Y = '';
+
         if (!defined('Humbug\BAR_CONST')) {
             define('Humbug\BAR_CONST', foo());
         }
@@ -301,6 +302,7 @@ return [
             const FOO_CONST = foo();
             const X = 'x';
             const Y = '';
+
             if (!defined('Humbug\BAR_CONST')) {
                 define('Humbug\BAR_CONST', foo());
             }
@@ -353,6 +355,7 @@ return [
             const FOO_CONST = foo();
             const X = 'x';
             const Y = '';
+
             if (!defined('Humbug\BAR_CONST')) {
                 define('Humbug\BAR_CONST', foo());
             }
@@ -419,39 +422,39 @@ return [
             ----
             <?php
 
-            namespace Humbug;
+            namespace Humbug {
+                \define('NEW_TOKEN', 501);
+            }
 
-            \define('NEW_TOKEN', 501);
-            namespace Humbug\PHPParser;
-
-            class Lexer
-            {
-                function isNewToken(int $token): bool
-                {
-                    return NEW_TOKEN === $token;
-                }
-                function isAnotherNewToken(int $token): bool
-                {
-                    if (!defined('ANOTHER_NEW_TOKEN')) {
-                        define('ANOTHER_NEW_TOKEN', 502);
+            namespace Humbug\PHPParser {
+                class Lexer {
+                    function isNewToken(int $token): bool {
+                        return NEW_TOKEN === $token;
                     }
-                    return ANOTHER_NEW_TOKEN === $token;
+
+                    function isAnotherNewToken(int $token): bool {
+                        if (!defined('ANOTHER_NEW_TOKEN')) {
+                            define('ANOTHER_NEW_TOKEN', 502);
+                        }
+
+                        return ANOTHER_NEW_TOKEN === $token;
+                    }
                 }
             }
-            namespace Humbug\FQ_PHPParser;
 
-            class Lexer
-            {
-                function isNewToken(int $token): bool
-                {
-                    return \NEW_TOKEN === $token;
-                }
-                function isAnotherNewToken(int $token): bool
-                {
-                    if (!defined('ANOTHER_NEW_TOKEN')) {
-                        define('ANOTHER_NEW_TOKEN', 502);
+            namespace Humbug\FQ_PHPParser {
+                class Lexer {
+                    function isNewToken(int $token): bool {
+                        return \NEW_TOKEN === $token;
                     }
-                    return \ANOTHER_NEW_TOKEN === $token;
+
+                    function isAnotherNewToken(int $token): bool {
+                        if (!defined('ANOTHER_NEW_TOKEN')) {
+                            define('ANOTHER_NEW_TOKEN', 502);
+                        }
+
+                        return \ANOTHER_NEW_TOKEN === $token;
+                    }
                 }
             }
 

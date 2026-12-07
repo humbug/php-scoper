@@ -72,49 +72,33 @@ return [
 
         namespace Humbug;
 
-        (function ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {
-        })();
-        (function ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {
-        })();
-        (function ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {
-        })();
-        (function ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {
-        })();
-        (function ($x = 'DateTime') {
-        })();
-        (function ($x = 'Swift') {
-        })();
-        (function ($x = ['DateTime', 'autoload']) {
-        })();
-        (function ($x = ['Swift', 'autoload']) {
-        })();
-        (static function ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {
-        })();
-        (static function ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {
-        })();
-        (static function ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {
-        })();
-        (static function ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {
-        })();
-        (static function ($x = 'DateTime') {
-        })();
-        (static function ($x = 'Swift') {
-        })();
-        (static function ($x = ['DateTime', 'autoload']) {
-        })();
-        (static function ($x = ['Swift', 'autoload']) {
-        })();
-        (fn($x = 'Humbug\Symfony\Component\Yaml\Ya_1') => null)();
-        (fn($x = 'Humbug\Symfony\Component\Yaml\Ya_1') => null)();
-        (fn($x = 'Humbug\Symfony\Component\Yaml\Ya_1') => null)();
-        (fn($x = 'Humbug\Symfony\Component\Yaml\Ya_1') => null)();
+        (function($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {})();
+        (function($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {})();
+        (function($x = 'Humbug\\Symfony\\Component\\Yaml\\Ya_1') {})();
+        (function($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {})();
+        (function($x = 'DateTime') {})();
+        (function($x = 'Swift') {})();
+        (function($x = ['DateTime', 'autoload']) {})();
+        (function($x = ['Swift', 'autoload']) {})();
+        (static function($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {})();
+        (static function($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {})();
+        (static function($x = 'Humbug\\Symfony\\Component\\Yaml\\Ya_1') {})();
+        (static function($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {})();
+        (static function($x = 'DateTime') {})();
+        (static function($x = 'Swift') {})();
+        (static function($x = ['DateTime', 'autoload']) {})();
+        (static function($x = ['Swift', 'autoload']) {})();
+        (fn ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') => null)();
+        (fn ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') => null)();
+        (fn ($x = 'Humbug\\Symfony\\Component\\Yaml\\Ya_1') => null)();
+        (fn ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') => null)();
         (fn($x = 'DateTime') => null)();
         (fn($x = 'Swift') => null)();
         (fn($x = ['DateTime', 'autoload']) => null)();
         (fn($x = ['Swift', 'autoload']) => null)();
         (static fn($x = 'Humbug\Symfony\Component\Yaml\Ya_1') => null)();
         (static fn($x = 'Humbug\Symfony\Component\Yaml\Ya_1') => null)();
-        (static fn($x = 'Humbug\Symfony\Component\Yaml\Ya_1') => null)();
+        (static fn($x = 'Humbug\\Symfony\\Component\\Yaml\\Ya_1') => null)();
         (static fn($x = 'Humbug\Symfony\Component\Yaml\Ya_1') => null)();
         (static fn($x = 'DateTime') => null)();
         (static fn($x = 'Swift') => null)();
@@ -122,7 +106,7 @@ return [
         (static fn($x = ['Swift', 'autoload']) => null)();
         ($this->colorize)('fg-green', '✔');
         ($this->colorize)(['Soft', 'autoload']);
-        ($this->colorize)(['\Soft', 'autoload']);
+        ($this->colorize)(['\\Soft', 'autoload']);
 
         PHP,
 
@@ -146,22 +130,14 @@ return [
 
             namespace Humbug;
 
-            (function ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {
-            })();
-            (function ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {
-            })();
-            (function ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {
-            })();
-            (function ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {
-            })();
-            (function ($x = 'DateTime') {
-            })();
-            (function ($x = 'Swift') {
-            })();
-            (function ($x = ['DateTime', 'autoload']) {
-            })();
-            (function ($x = ['Swift', 'autoload']) {
-            })();
+            (function($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {})();
+            (function($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {})();
+            (function($x = 'Humbug\\Symfony\\Component\\Yaml\\Ya_1') {})();
+            (function($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {})();
+            (function($x = 'DateTime') {})();
+            (function($x = 'Swift') {})();
+            (function($x = ['DateTime', 'autoload']) {})();
+            (function($x = ['Swift', 'autoload']) {})();
 
             PHP,
     ),
@@ -181,14 +157,10 @@ return [
 
             namespace Humbug;
 
-            (function ($x = 'DateTime') {
-            })();
-            (function ($x = 'Swift') {
-            })();
-            (function ($x = ['DateTime', 'autoload']) {
-            })();
-            (function ($x = ['Swift', 'autoload']) {
-            })();
+            (function($x = 'DateTime') {})();
+            (function($x = 'Swift') {})();
+            (function($x = ['DateTime', 'autoload']) {})();
+            (function($x = ['Swift', 'autoload']) {})();
 
             PHP,
     ),
@@ -215,22 +187,14 @@ return [
             <?php
 
             namespace {
-                (function ($x = 'Symfony\Component\Yaml\Ya_1') {
-                })();
-                (function ($x = '\Symfony\Component\Yaml\Ya_1') {
-                })();
-                (function ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {
-                })();
-                (function ($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {
-                })();
-                (function ($x = 'DateTime') {
-                })();
-                (function ($x = 'Swift') {
-                })();
-                (function ($x = ['DateTime', 'autoload']) {
-                })();
-                (function ($x = ['Swift', 'autoload']) {
-                })();
+                (function($x = 'Symfony\\Component\\Yaml\\Ya_1') {})();
+                (function($x = '\\Symfony\\Component\\Yaml\\Ya_1') {})();
+                (function($x = 'Humbug\\Symfony\\Component\\Yaml\\Ya_1') {})();
+                (function($x = 'Humbug\Symfony\Component\Yaml\Ya_1') {})();
+                (function($x = 'DateTime') {})();
+                (function($x = 'Swift') {})();
+                (function($x = ['DateTime', 'autoload']) {})();
+                (function($x = ['Swift', 'autoload']) {})();
             }
 
             PHP,
@@ -257,29 +221,21 @@ return [
         ----
         <?php
 
-        namespace Humbug\Symfony\Component\Yaml;
-
-        class Yaml
-        {
+        namespace Humbug\Symfony\Component\Yaml {
+            class Yaml {}
         }
-        namespace Humbug;
 
-        (function ($x = Symfony\Component\Yaml\Yaml::class) {
-        })();
-        (function ($x = \Humbug\Symfony\Component\Yaml\Yaml::class) {
-        })();
-        (function ($x = \Humbug\Symfony\Component\Yaml\Yaml::class) {
-        })();
-        (function ($x = \Humbug\Symfony\Component\Yaml\Yaml::class) {
-        })();
-        (function ($x = \DateTime::class) {
-        })();
-        (function ($x = \Humbug\Swift::class) {
-        })();
-        (function ($x = [\DateTime::class, 'autoload']) {
-        })();
-        (function ($x = [\Humbug\Swift::class, 'autoload']) {
-        })();
+        namespace Humbug {
+            (function($x = Symfony\Component\Yaml\Yaml::class) {})();
+            (function($x = \Humbug\Symfony\Component\Yaml\Yaml::class) {})();
+            (function($x = \Humbug\Symfony\Component\Yaml\Yaml::class) {})();
+            (function($x = \Humbug\Symfony\Component\Yaml\Yaml::class) {})();
+
+            (function($x = \DateTime::class) {})();
+            (function($x = \Humbug\Swift::class) {})();
+            (function($x = [\DateTime::class, 'autoload']) {})();
+            (function($x = [\Humbug\Swift::class, 'autoload']) {})();
+        }
 
         PHP,
 
@@ -304,22 +260,17 @@ return [
             ----
             <?php
 
-            namespace Humbug\Symfony\Component\Yaml;
-
-            class Ya_1
-            {
+            namespace Humbug\Symfony\Component\Yaml {
+                class Ya_1 {}
+                \class_alias('Humbug\Symfony\Component\Yaml\Ya_1', 'Symfony\Component\Yaml\Ya_1', \false);
             }
-            \class_alias('Humbug\Symfony\Component\Yaml\Ya_1', 'Symfony\Component\Yaml\Ya_1', \false);
-            namespace Humbug;
 
-            (function ($x = \Humbug\Symfony\Component\Yaml\Ya_1::class) {
-            })();
-            (function ($x = \Humbug\Symfony\Component\Yaml\Ya_1::class) {
-            })();
-            (function ($x = \Humbug\Symfony\Component\Yaml\Ya_1::class) {
-            })();
-            (function ($x = \Humbug\Symfony\Component\Yaml\Ya_1::class) {
-            })();
+            namespace Humbug {
+                (function ($x = \Humbug\Symfony\Component\Yaml\Ya_1::class) {})();
+                (function ($x = \Humbug\Symfony\Component\Yaml\Ya_1::class) {})();
+                (function ($x = \Humbug\Symfony\Component\Yaml\Ya_1::class) {})();
+                (function ($x = \Humbug\Symfony\Component\Yaml\Ya_1::class) {})();
+            }
 
             PHP,
     ),

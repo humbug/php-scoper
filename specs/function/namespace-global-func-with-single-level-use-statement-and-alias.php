@@ -33,6 +33,7 @@ return [
         namespace Humbug\X;
 
         use function Humbug\main as foo;
+
         foo();
 
         PHP,
@@ -51,6 +52,7 @@ return [
         namespace Humbug\X;
 
         use function Humbug\main as foo;
+
         \Humbug\foo();
 
         PHP,

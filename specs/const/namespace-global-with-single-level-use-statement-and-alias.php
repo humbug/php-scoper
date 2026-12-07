@@ -34,6 +34,7 @@ return [
         namespace Humbug\A;
 
         use const Humbug\DUMMY_CONST as FOO;
+
         FOO;
 
         PHP,
@@ -52,6 +53,7 @@ return [
         namespace Humbug\A;
 
         use const Humbug\DUMMY_CONST as FOO;
+
         \Humbug\FOO;
 
         PHP,
@@ -72,6 +74,7 @@ return [
             namespace Humbug\A;
 
             use const DUMMY_CONST as FOO;
+
             \Humbug\FOO;
 
             PHP,
