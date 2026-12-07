@@ -3,7 +3,12 @@
 namespace Acme;
 
 use Composer\InstalledVersions;
+use function error_reporting;
+use const E_ALL;
+use const E_DEPRECATED;
 use const PHP_EOL;
+
+error_reporting(E_ALL & ~E_DEPRECATED);
 
 // Autoload the scoped vendor guzzle. This is to mimic a scoped code that would
 // load this code.
