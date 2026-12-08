@@ -375,6 +375,98 @@ return [
             PHP,
     ),
 
+    'Exposed namespaced constant used unqualified in its namespace' => SpecWithConfig::create(
+        exposeConstants: ['Acme\VERSION'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            const VERSION = '1.0';
+            const OTHER = '2.0';
+
+            echo VERSION;
+            echo OTHER;
+            echo PHP_EOL;
+            echo Sub\VERSION;
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            \define('Acme\VERSION', '1.0');
+            const OTHER = '2.0';
+
+            echo \Acme\VERSION;
+            echo OTHER;
+            echo PHP_EOL;
+            echo Sub\VERSION;
+
+            PHP,
+    ),
+
+    'Excluded namespaced constant used unqualified in its namespace' => SpecWithConfig::create(
+        excludeConstants: ['Acme\VERSION'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            const VERSION = '1.0';
+
+            echo VERSION;
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            \define('Acme\VERSION', '1.0');
+
+            echo \Acme\VERSION;
+
+            PHP,
+    ),
+
+    'Constant of an exposed namespace used unqualified in its namespace' => SpecWithConfig::create(
+        exposeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            const VERSION = '1.0';
+
+            echo VERSION;
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            \define('Acme\VERSION', '1.0');
+
+            echo \Acme\VERSION;
+
+            PHP,
+    ),
+
+    'Exposed namespaced constant used unqualified in another namespace' => SpecWithConfig::create(
+        exposeConstants: ['Acme\VERSION'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo;
+
+            echo VERSION;
+            ----
+            <?php
+
+            namespace Humbug\Foo;
+
+            echo VERSION;
+
+            PHP,
+    ),
+
     'Token compatibility regression test' => SpecWithConfig::create(
         excludeConstants: [
             'NEW_TOKEN',

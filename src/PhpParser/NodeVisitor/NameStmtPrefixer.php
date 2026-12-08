@@ -385,6 +385,18 @@ final class NameStmtPrefixer extends NodeVisitorAbstract
         // It is not only unlikely but sketchy, hence should not be an issue
         // in practice.
 
+        $namespacedName = $resolvedName->getAttribute('namespacedName');
+
+        if (
+            $namespacedName instanceof FullyQualified
+            && $this->enrichedReflector->isExposedConstant($namespacedName->toString())
+        ) {
+            return new FullyQualified(
+                $namespacedName,
+                $resolvedName->getAttributes(),
+            );
+        }
+
         // Internal constants are left as is, like internal functions. Check
         // them first: they are also considered exposed.
         if ($this->enrichedReflector->isConstantInternal($resolvedNameString)) {
