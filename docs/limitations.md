@@ -7,6 +7,7 @@
 - [String values](#string-values)
 - [Native functions and constants shadowing](#native-functions-and-constants-shadowing)
 - [Composer Autoloader](#composer-autoloader)
+- [Composer files declaring symbols under their original name](#composer-files-declaring-symbols-under-their-original-name)
 - [Composer runtime classes](#composer-runtime-classes)
 - [Composer Plugins](#composer-plugins)
 - [PSR-0 Partial support](#psr-0-partial-support)
@@ -267,12 +268,84 @@ after prefixing an application.
 
 Note: if you use [Box][box], it can take care of this step for you.
 
-PHP-Scoper also cannot handle Composer's static file autoloaders, because
-Composer loads files based on a hash generated from the package name and the
-relative file path. For a workaround, see
-[#298](https://github.com/humbug/php-scoper/issues/298#issuecomment-525700081).
 
-To handle such cases, you will need to use [patchers].
+### Composer files declaring symbols under their original name
+
+Some symbols keep their original name after scoping: the symbols of an
+[excluded namespace][excluding-namespaces], and the
+[exposed constants][exposing-constants] and [exposed classes][exposing-classes].
+When a file that Composer [autoloads][autoload-files] declares such a symbol,
+its scoped copy and its non-scoped copy declare the same symbol.
+
+`vendor/scoper-autoload.php` loads the scoped copy even when the non-scoped
+copy was loaded before, for example by the application that runs your scoped
+code. PHP then complains about the second declaration:
+
+- **A symbol of an excluded namespace:** PHP stops with the fatal error
+  "Cannot redeclare …".
+- **An exposed constant:** PHP raises the warning "Constant … already
+  defined". The constant keeps the value of the non-scoped copy.
+- **An exposed class:** PHP raises the warning "Cannot redeclare class …". The
+  original class name refers to the non-scoped class.
+
+The scoped code still runs after a warning. Many frameworks and test tools,
+however, turn warnings into exceptions.
+
+You can avoid this in one of the following ways:
+
+- **Let PHP-Scoper prefix the symbol:** remove its namespace from
+  [`exclude-namespaces`][excluding-namespaces], or stop exposing it: remove it
+  from `expose-constants` or `expose-classes`, or set `expose-global-constants`
+  or `expose-global-classes` to `false`. The scoped file then only declares
+  prefixed symbols, and the scoped code uses its own copy, which matters when
+  the two copies are different versions. Choose this unless code outside the
+  scoped code needs the symbol under its original name.
+- **List the file in [`exclude-files`][excluded-files]:** PHP-Scoper does not
+  scope the file, and the scoped code uses the non-scoped copy when it was
+  loaded first. This only works if the file does not use any symbol that
+  PHP-Scoper prefixes, as the file would then refer to the non-prefixed
+  symbols.
+- **Guard the declaration with a [patcher][patchers]:** for an exposed constant
+  or class, declare the symbol only if it does not exist yet:
+
+  ```php
+  <?php declare(strict_types=1);
+
+  // scoper.inc.php
+
+  return [
+      'patchers' => [
+          static function (string $filePath, string $prefix, string $content): string {
+              if (!str_ends_with($filePath, 'vendor/acme/helpers/src/bootstrap.php')) {
+                  return $content;
+              }
+
+              return str_replace(
+                  [
+                      "\\define('ACME_VERSION',",
+                      "\\class_alias('{$prefix}\\Acme', 'Acme', \\false);",
+                  ],
+                  [
+                      "\\defined('ACME_VERSION') || \\define('ACME_VERSION',",
+                      "\\class_exists('Acme', \\false) || \\class_alias('{$prefix}\\Acme', 'Acme', \\false);",
+                  ],
+                  $content,
+              );
+          },
+      ],
+  ];
+  ```
+
+  For an interface or a trait, use `interface_exists()` or `trait_exists()`
+  instead of `class_exists()`. The original name then refers to the copy loaded
+  first, without a warning. See
+  [Same symbol exposed by several scoped codebases](#same-symbol-exposed-by-several-scoped-codebases)
+  for why PHP-Scoper does not do this itself.
+
+A constant declared with `define()` behind a guard, e.g.
+`if (!defined('ACME_VERSION'))`, keeps its guard after scoping and is not
+affected. A `const` statement has no such guard: it becomes a `\define()` call
+without one.
 
 
 ### Composer runtime classes
@@ -538,6 +611,9 @@ To avoid it, expose a symbol in only one of the codebases loaded together.
 [box]: https://github.com/humbug/box
 [exposed-symbols]: configuration.md#exposed-symbols
 [exposing-constants]: configuration.md#exposing-constants
+[exposing-classes]: configuration.md#exposing-classes
+[excluding-namespaces]: configuration.md#excluding-namespaces
+[excluded-files]: configuration.md#excluded-files
 [#298]: https://github.com/humbug/php-scoper/issues/298
 [#1133]: https://github.com/humbug/php-scoper/issues/1133
 [#1136]: https://github.com/humbug/php-scoper/issues/1136

@@ -141,6 +141,14 @@ final class ScoperAutoloadGenerator
                         // Backup the autoloaded Composer files
                         \$existingComposerAutoloadFiles = isset(\$GLOBALS['__composer_autoload_files']) ? \$GLOBALS['__composer_autoload_files'] : [];
 
+                        // Composer identifies an autoloaded file by its package name and path, so a scoped file
+                        // has the same identifier as the original file. Keep only the excluded files, which are
+                        // not scoped, so that the scoped files are loaded even if the original files were loaded.
+                        \$GLOBALS['__composer_autoload_files'] = \\array_intersect_key(
+                            \$existingComposerAutoloadFiles,
+                            \\array_fill_keys({$excludedComposerAutoloadFiles}, true)
+                        );
+
                         \$loader = require_once __DIR__.'/autoload.php';
                         // Ensure InstalledVersions is available
                         \$installedVersionsPath = __DIR__.'/composer/InstalledVersions.php';
@@ -172,6 +180,14 @@ final class ScoperAutoloadGenerator
                 \$loader = (static function () {
                     // Backup the autoloaded Composer files
                     \$existingComposerAutoloadFiles = isset(\$GLOBALS['__composer_autoload_files']) ? \$GLOBALS['__composer_autoload_files'] : [];
+
+                    // Composer identifies an autoloaded file by its package name and path, so a scoped file
+                    // has the same identifier as the original file. Keep only the excluded files, which are
+                    // not scoped, so that the scoped files are loaded even if the original files were loaded.
+                    \$GLOBALS['__composer_autoload_files'] = \\array_intersect_key(
+                        \$existingComposerAutoloadFiles,
+                        \\array_fill_keys({$excludedComposerAutoloadFiles}, true)
+                    );
 
                     \$loader = require_once __DIR__.'/autoload.php';
                     // Ensure InstalledVersions is available
