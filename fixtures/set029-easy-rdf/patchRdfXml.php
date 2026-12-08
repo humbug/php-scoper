@@ -37,4 +37,10 @@ $patchedContent = str_replace(
     file_get_contents($file),
 );
 
+$patchedContent = str_replace(
+    "        xml_parser_free(\$this->xmlParser);\n",
+    '',
+    $patchedContent,
+);
+
 file_put_contents($file, $patchedContent);
