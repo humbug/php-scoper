@@ -51,9 +51,11 @@ help:
 check: ## Runs all checks
 check: composer_root_version_lint cs autoreview test composer_root_version_check
 
+SBX_KITS := $(patsubst %/,--kit=./%,$(sort $(wildcard .sbx/*/)))
+
 .PHONY: sbx_create
 sbx_create:
-	sbx create claude --kit=./.sbx/ant --kit=./.sbx/otel --kit=./.sbx/php . --name=demo
+	sbx run claude $(SBX_KITS)
 
 .PHONY: build
 build: ## Builds the PHAR
