@@ -214,6 +214,26 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
                 PHP,
             'expected' => <<<'TXT'
                 Composer requires original/functions.php
+                Composer requires scoped/functions.php
+                Fatal error in scoped/functions.php:3
+                TXT,
+        ];
+
+        yield 'function of an excluded namespace in an excluded file declared by the original code loaded first' => [
+            'originalFiles' => [
+                'functions' => self::functionsFile('functions.php', 'Excluded', 'excluded helper'),
+            ],
+            'scopedFiles' => [
+                'functions' => self::functionsFile('functions.php', 'Excluded', 'excluded helper'),
+            ],
+            'excludedFileIdentifiers' => ['functions'],
+            'registry' => new SymbolsRegistry(),
+            'loadOrder' => ['original', 'scoped'],
+            'check' => <<<'PHP'
+                echo \Excluded\helper(), PHP_EOL;
+                PHP,
+            'expected' => <<<'TXT'
+                Composer requires original/functions.php
                 excluded helper
                 Composer files marked as loaded: functions
                 TXT,
@@ -236,6 +256,42 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
                         <?php
                         namespace Humbug;
                         \define('ACME_VERSION', '1.0');
+                        function version() { return \ACME_VERSION; }
+                        PHP,
+                ],
+            ],
+            'excludedFileIdentifiers' => [],
+            'registry' => new SymbolsRegistry(),
+            'loadOrder' => ['original', 'scoped'],
+            'check' => <<<'PHP'
+                echo \Humbug\version(), PHP_EOL;
+                PHP,
+            'expected' => <<<'TXT'
+                Composer requires original/constants.php
+                Composer requires scoped/constants.php
+                Warning in scoped/constants.php:3
+                1.0
+                Composer files marked as loaded: constants
+                TXT,
+        ];
+
+        yield 'guarded exposed global constant declared by the original code loaded first' => [
+            'originalFiles' => [
+                'constants' => [
+                    'constants.php',
+                    <<<'PHP'
+                        <?php
+                        const ACME_VERSION = '1.0';
+                        PHP,
+                ],
+            ],
+            'scopedFiles' => [
+                'constants' => [
+                    'constants.php',
+                    <<<'PHP'
+                        <?php
+                        namespace Humbug;
+                        \defined('ACME_VERSION') || \define('ACME_VERSION', '1.0');
                         function version() { return \ACME_VERSION; }
                         PHP,
                 ],
@@ -272,6 +328,46 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
                         namespace Humbug;
                         class Acme {}
                         \class_alias('Humbug\Acme', 'Acme', \false);
+                        PHP,
+                ],
+            ],
+            'excludedFileIdentifiers' => [],
+            'registry' => self::createRegistry(
+                classes: [['Acme', 'Humbug\Acme']],
+            ),
+            'loadOrder' => ['original', 'scoped'],
+            'check' => <<<'PHP'
+                echo \get_class(new \Acme()), PHP_EOL;
+                echo \get_class(new \Humbug\Acme()), PHP_EOL;
+                PHP,
+            'expected' => <<<'TXT'
+                Composer requires original/classes.php
+                Composer requires scoped/classes.php
+                Warning in scoped/classes.php:4
+                Acme
+                Humbug\Acme
+                Composer files marked as loaded: classes
+                TXT,
+        ];
+
+        yield 'guarded exposed class declared by the original code loaded first' => [
+            'originalFiles' => [
+                'classes' => [
+                    'classes.php',
+                    <<<'PHP'
+                        <?php
+                        class Acme {}
+                        PHP,
+                ],
+            ],
+            'scopedFiles' => [
+                'classes' => [
+                    'classes.php',
+                    <<<'PHP'
+                        <?php
+                        namespace Humbug;
+                        class Acme {}
+                        \class_exists('Acme', \false) || \class_alias('Humbug\Acme', 'Acme', \false);
                         PHP,
                 ],
             ],
@@ -409,6 +505,20 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
                 <<<'PHP'
                     <?php
 
+                    set_error_handler(static function (int $type, string $message, string $file, int $line): bool {
+                        echo (E_WARNING === $type ? 'Warning' : 'Error '.$type).' in '.$file.':'.$line.PHP_EOL;
+
+                        return true;
+                    });
+
+                    register_shutdown_function(static function (): void {
+                        $error = error_get_last();
+
+                        if (null !== $error && in_array($error['type'], [E_ERROR, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
+                            echo 'Fatal error in '.$error['file'].':'.$error['line'].PHP_EOL;
+                        }
+                    });
+
                     %s
 
                     %s
@@ -428,9 +538,8 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
             [
                 PHP_BINARY,
                 '-n',
-                '-d', 'display_errors=1',
+                '-d', 'display_errors=0',
                 '-d', 'log_errors=0',
-                '-d', 'html_errors=0',
                 '-d', 'error_reporting=-1',
                 'run.php',
             ],

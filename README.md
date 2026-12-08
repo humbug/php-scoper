@@ -74,6 +74,7 @@ resulting issues can be very difficult to debug.
     - [String values](docs/limitations.md#string-values)
     - [Native functions and constants shadowing](docs/limitations.md#native-functions-and-constants-shadowing)
     - [Composer Autoloader](docs/limitations.md#composer-autoloader)
+    - [Composer files declaring symbols under their original name](docs/limitations.md#composer-files-declaring-symbols-under-their-original-name)
     - [Composer runtime classes](docs/limitations.md#composer-runtime-classes)
     - [Composer Plugins](docs/limitations.md#composer-plugins)
     - [PSR-0 Partial support](docs/limitations.md#psr-0-partial-support)

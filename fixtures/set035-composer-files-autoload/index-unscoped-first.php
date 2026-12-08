@@ -2,7 +2,12 @@
 
 namespace Acme;
 
+use function error_reporting;
+use const E_ALL;
+use const E_DEPRECATED;
 use const PHP_EOL;
+
+error_reporting(E_ALL & ~E_DEPRECATED);
 
 // Autoload the non-scoped code first. This autoloads the files of the
 // non-scoped `react/promise`, whose Composer hash is identical to the scoped
