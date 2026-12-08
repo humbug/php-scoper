@@ -268,15 +268,6 @@ after prefixing an application.
 
 Note: if you use [Box][box], it can take care of this step for you.
 
-Composer identifies the [files it autoloads][autoload-files] by a hash of the
-package name and the file path, and skips a file when a file with the same hash
-was already loaded. A scoped file has the same hash as its non-scoped
-counterpart. `vendor/scoper-autoload.php` therefore makes Composer load the
-scoped files even when their non-scoped counterparts were loaded before, for
-example by the application that runs your scoped code. This does not work for
-every file: see
-[Composer files declaring symbols under their original name](#composer-files-declaring-symbols-under-their-original-name).
-
 
 ### Composer files declaring symbols under their original name
 
