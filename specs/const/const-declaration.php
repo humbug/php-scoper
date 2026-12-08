@@ -375,6 +375,175 @@ return [
             PHP,
     ),
 
+    'Exposed namespaced constant used unqualified in its namespace' => SpecWithConfig::create(
+        exposeConstants: ['Acme\VERSION'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            const VERSION = '1.0';
+            const OTHER = '2.0';
+
+            echo VERSION;
+            echo OTHER;
+            echo PHP_EOL;
+            echo Sub\VERSION;
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            \define('Acme\VERSION', '1.0');
+            const OTHER = '2.0';
+
+            echo \Acme\VERSION;
+            echo OTHER;
+            echo PHP_EOL;
+            echo Sub\VERSION;
+
+            PHP,
+    ),
+
+    'Excluded namespaced constant used unqualified in its namespace' => SpecWithConfig::create(
+        excludeConstants: ['Acme\VERSION'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            const VERSION = '1.0';
+
+            echo VERSION;
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            \define('Acme\VERSION', '1.0');
+
+            echo \Acme\VERSION;
+
+            PHP,
+    ),
+
+    'Constant of an exposed namespace used unqualified in its namespace' => SpecWithConfig::create(
+        exposeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            const VERSION = '1.0';
+
+            echo VERSION;
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            \define('Acme\VERSION', '1.0');
+
+            echo VERSION;
+
+            PHP,
+    ),
+
+    'Constant matched by an exposed constant regex used unqualified in its namespace' => SpecWithConfig::create(
+        exposeConstants: ['/^Acme\\\VER.*$/'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            const VERSION = '1.0';
+
+            echo VERSION;
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            \define('Acme\VERSION', '1.0');
+
+            echo VERSION;
+
+            PHP,
+    ),
+
+    'Internal and global constants used unqualified in an exposed namespace' => SpecWithConfig::create(
+        exposeNamespaces: ['Acme'],
+        excludeConstants: ['EXCLUDED_CONST'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                const GLOBAL_CONST = 1;
+            }
+
+            namespace Acme {
+                var_dump(true, FALSE, null);
+                echo PHP_EOL;
+                echo E_ALL;
+                echo GLOBAL_CONST;
+                echo EXCLUDED_CONST;
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                const GLOBAL_CONST = 1;
+            }
+
+            namespace Humbug\Acme {
+                var_dump(true, FALSE, null);
+                echo PHP_EOL;
+                echo E_ALL;
+                echo GLOBAL_CONST;
+                echo EXCLUDED_CONST;
+            }
+
+            PHP,
+    ),
+
+    'Internal constants used unqualified in a namespace matched by an exposed constant regex' => SpecWithConfig::create(
+        exposeConstants: ['/^Acme\\\.*$/'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            var_dump(true, false);
+            echo PHP_EOL;
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            var_dump(true, false);
+            echo PHP_EOL;
+
+            PHP,
+    ),
+
+    'Exposed namespaced constant used unqualified in another namespace' => SpecWithConfig::create(
+        exposeConstants: ['Acme\VERSION'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo;
+
+            echo VERSION;
+            ----
+            <?php
+
+            namespace Humbug\Foo;
+
+            echo VERSION;
+
+            PHP,
+    ),
+
     'Token compatibility regression test' => SpecWithConfig::create(
         excludeConstants: [
             'NEW_TOKEN',
