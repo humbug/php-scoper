@@ -2,7 +2,7 @@
 MAKEFLAGS += --warn-undefined-variables
 MAKEFLAGS += --no-builtin-rules
 
-SRC_FILES := $(shell find bin/ src/ vendor-hotfix/ -type f)
+SRC_FILES := $(shell find bin/ src/ vendor-hotfix/ -type f -not -path bin/php-scoper.phar)
 
 PHP_SCOPER_PHAR_BIN = bin/php-scoper.phar
 PHP_SCOPER_PHAR = $(PHP_SCOPER_PHAR_BIN)
