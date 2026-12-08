@@ -385,22 +385,26 @@ final class NameStmtPrefixer extends NodeVisitorAbstract
         // It is not only unlikely but sketchy, hence should not be an issue
         // in practice.
 
+        // Internal constants are left as is, like internal functions. Check
+        // them first: they are also considered exposed.
+        if ($this->enrichedReflector->isConstantInternal($resolvedNameString)) {
+            return $resolvedName;
+        }
+
+        // Only a constant listed by its exact name is known to be declared
+        // with its original name. A regex or an exposed namespace may also
+        // match a constant that is not declared, e.g. a global constant used
+        // through the fallback.
         $namespacedName = $resolvedName->getAttribute('namespacedName');
 
         if (
             $namespacedName instanceof FullyQualified
-            && $this->enrichedReflector->isExposedConstant($namespacedName->toString())
+            && $this->enrichedReflector->isConstantExposedOrExcludedByName($namespacedName->toString())
         ) {
             return new FullyQualified(
                 $namespacedName,
                 $resolvedName->getAttributes(),
             );
-        }
-
-        // Internal constants are left as is, like internal functions. Check
-        // them first: they are also considered exposed.
-        if ($this->enrichedReflector->isConstantInternal($resolvedNameString)) {
-            return $resolvedName;
         }
 
         if ($this->enrichedReflector->isExposedConstant($resolvedNameString)) {

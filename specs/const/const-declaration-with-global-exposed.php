@@ -232,7 +232,7 @@ return [
             \define('Acme\FOO_CONST', foo());
             define('BAR_CONST', foo());
             define('Acme\BAR_CONST', foo());
-            define(\Acme\FOO_CONST, foo());
+            define(FOO_CONST, foo());
             define(\FOO_CONST, foo());
             define(\Acme\BAR_CONST, foo());
 

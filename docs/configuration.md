@@ -784,10 +784,10 @@ echo \FOO, PHP_EOL;
 ```
 
 PHP falls back to the global namespace only, so the rule above does not work
-for a namespaced constant. An unqualified usage that refers to a namespaced
-constant declared with its original name, whether it is listed in
-`expose-constants` or `exclude-constants` or belongs to an exposed namespace,
-is made fully qualified. With `'expose-constants' => ['Acme\VERSION']`:
+for a namespaced constant. When a namespaced constant is listed by its exact
+name in `expose-constants` or `exclude-constants`, an unqualified usage of it
+in its namespace is made fully qualified. With
+`'expose-constants' => ['Acme\VERSION']`:
 
 ```php
 <?php
@@ -813,6 +813,9 @@ echo \Acme\VERSION;
 
 Left unqualified, `VERSION` would refer to `Humbug\Acme\VERSION`, which does
 not exist.
+
+This does not apply to a constant matched by a regex or that belongs to an
+exposed namespace: see [Unqualified namespaced constants][unqualified-namespaced-constants].
 
 Declaring a constant with `define()` instead of `const` introduces a
 difference, since `define()` defines a constant at runtime whereas `const`
@@ -890,3 +893,4 @@ aliased.
 [PHP-Parser]: https://github.com/nikic/PHP-Parser
 [phpstorm-stubs]: https://github.com/JetBrains/phpstorm-stubs
 [symfony_finder]: https://symfony.com/doc/current/components/finder.html
+[unqualified-namespaced-constants]: limitations.md#unqualified-namespaced-constants

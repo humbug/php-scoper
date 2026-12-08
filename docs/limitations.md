@@ -12,6 +12,7 @@
 - [PSR-0 Partial support](#psr-0-partial-support)
 - [Declaring a custom namespaced function `function_exists()`](#declaring-a-custom-namespaced-function-function_exists)
 - [Constants declared with `define()`](#constants-declared-with-define)
+- [Unqualified namespaced constants](#unqualified-namespaced-constants)
 - [Exposed functions with by-reference parameters](#exposed-functions-with-by-reference-parameters)
 - [Same symbol exposed by several scoped codebases](#same-symbol-exposed-by-several-scoped-codebases)
 
@@ -404,6 +405,54 @@ consequences:
   deprecation notice. PHP-Scoper logs a warning for each constant concerned.
 
 See [Exposing constants][exposing-constants] for the details.
+
+
+### Unqualified namespaced constants
+
+A namespaced constant that is exposed or excluded keeps its original name, but
+the namespace it is used in gets prefixed. PHP-Scoper makes an unqualified
+usage of it fully qualified only when the constant is listed by its exact name
+in `expose-constants` or `exclude-constants`. It does not when the constant is
+matched by a regex or belongs to an exposed namespace. With
+`'expose-namespaces' => ['Acme']`:
+
+```php
+<?php
+
+namespace Acme;
+
+const VERSION = '1.0';
+
+echo VERSION;
+```
+
+becomes:
+
+```php
+<?php
+
+namespace Humbug\Acme;
+
+\define('Acme\VERSION', '1.0');
+
+echo VERSION;
+```
+
+`VERSION` now refers to `Humbug\Acme\VERSION`, which does not exist, so the
+scoped code fails with a fatal error.
+
+PHP-Scoper does not know which constants a namespace declares. An unqualified
+`FOO` in `namespace Acme` can mean `Acme\FOO` or the global `FOO`, and a regex
+or an exposed namespace also matches constants that are not declared, such as
+`Acme\PHP_EOL`. Making them all fully qualified would break the usages of
+`PHP_EOL`, `true` or any global constant in that namespace.
+
+To avoid it, you can either:
+
+- List the constant by its exact name in `expose-constants`, e.g.
+  `'expose-constants' => ['Acme\VERSION']`.
+- Use the fully qualified name in your code, e.g. `\Acme\VERSION`, or import
+  it with `use const Acme\VERSION;`.
 
 
 ### Exposed functions with by-reference parameters

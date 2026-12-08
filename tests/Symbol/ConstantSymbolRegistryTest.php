@@ -96,6 +96,50 @@ class ConstantSymbolRegistryTest extends TestCase
     }
 
     /**
+     * @param string[] $regexes
+     * @param string[] $names
+     */
+    #[DataProvider('provideSymbolsForNameMatch')]
+    public function test_it_can_tell_if_it_matches_the_symbol_by_name(
+        array $names,
+        array $regexes,
+        string $symbol,
+        bool $expected,
+    ): void {
+        $this->validateRegexes($regexes);
+
+        $registry = SymbolRegistry::createForConstants(
+            $names,
+            $regexes,
+        );
+
+        $actual = $registry->matchesName($symbol);
+
+        self::assertSame($expected, $actual);
+    }
+
+    public static function provideSymbolsForNameMatch(): iterable
+    {
+        foreach (self::provideNames() as $title => [$names, $symbol, $expected]) {
+            yield '[name only] '.$title => [
+                $names,
+                [],
+                $symbol,
+                $expected,
+            ];
+        }
+
+        foreach (self::provideRegex() as $title => [$regexes, $symbol]) {
+            yield '[regex only] '.$title => [
+                [],
+                $regexes,
+                $symbol,
+                false,
+            ];
+        }
+    }
+
+    /**
      * @param string[]     $regexes
      * @param string[]     $names
      * @param list<string> $regexes

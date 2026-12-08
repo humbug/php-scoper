@@ -131,6 +131,19 @@ final readonly class EnrichedReflector
             );
     }
 
+    public function isConstantExposedOrExcludedByName(string $name): bool
+    {
+        return !$this->belongsToExcludedNamespace($name)
+            && (
+                $this->symbolsConfiguration
+                    ->getExposedConstants()
+                    ->matchesName($name)
+                || $this->symbolsConfiguration
+                    ->getExcludedConstants()
+                    ->matchesName($name)
+            );
+    }
+
     public function isExposedConstantFromGlobalNamespace(string $constantName): bool
     {
         return $this->symbolsConfiguration->shouldExposeGlobalConstants()
