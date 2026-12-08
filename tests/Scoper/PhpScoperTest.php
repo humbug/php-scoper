@@ -382,8 +382,8 @@ class PhpScoperTest extends TestCase
             $this->parser,
             new FakeScoper(),
             $this->traverserFactory,
-            $this->printer,
-            true,
+            new StandardPrinter(new Standard()),
+            preserveFormatting: false,
         );
 
         foreach ($files as $file => $contents) {
