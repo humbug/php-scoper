@@ -121,7 +121,10 @@ class AddPrefixCommandIntegrationTest extends FileSystemTestCase implements AppT
             '--no-interaction' => null,
         ];
 
-        $this->appTester->run($input, ['capture_stderr_separately' => true]);
+        $this->appTester->run($input, [
+            'capture_stderr_separately' => true,
+            'decorated' => false,
+        ]);
 
         $expected = <<<'EOF'
 
