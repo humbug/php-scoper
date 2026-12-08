@@ -17,6 +17,9 @@ namespace Humbug\PhpScoper\PhpParser\Printer;
 use PhpParser\PhpVersion;
 use PhpParser\PrettyPrinter\Standard;
 
+/**
+ * @internal
+ */
 final class StandardPrinterFactory implements PrinterFactory
 {
     public function createPrinter(

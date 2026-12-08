@@ -18,6 +18,9 @@ use Humbug\PhpScoper\NotInstantiable;
 use Humbug\PhpScoper\Symbol\NamespaceRegistry;
 use Humbug\PhpScoper\Symbol\SymbolRegistry;
 
+/**
+ * @internal
+ */
 final readonly class SymbolsConfiguration
 {
     use NotInstantiable;

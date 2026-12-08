@@ -20,6 +20,8 @@ use function count;
  * What the function alias declared in scoper-autoload.php copies from the
  * function declaration, so that references are passed through: whether it
  * returns by reference and its parameters up to the last by-reference one.
+ *
+ * @internal
  */
 final readonly class FunctionAliasSignature
 {

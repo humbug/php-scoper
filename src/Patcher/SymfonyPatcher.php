@@ -18,6 +18,9 @@ use function Safe\preg_replace;
 use function sprintf;
 use function str_contains;
 
+/**
+ * @internal
+ */
 final class SymfonyPatcher implements Patcher
 {
     private const PATHS = [

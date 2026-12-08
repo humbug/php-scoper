@@ -19,6 +19,9 @@ use function str_contains;
 use function str_replace;
 use function strlen;
 
+/**
+ * @internal
+ */
 final class SymfonyParentTraitPatcher implements Patcher
 {
     private const PATHS = [

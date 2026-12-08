@@ -16,6 +16,9 @@ namespace Humbug\PhpScoper\PhpParser\Printer;
 
 use PhpParser\PhpVersion;
 
+/**
+ * @internal
+ */
 interface PrinterFactory
 {
     public function createPrinter(

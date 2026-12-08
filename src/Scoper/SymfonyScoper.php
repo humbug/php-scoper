@@ -22,6 +22,8 @@ use function func_get_args;
 
 /**
  * Scopes the Symfony configuration related files.
+ *
+ * @internal
  */
 final readonly class SymfonyScoper implements Scoper
 {

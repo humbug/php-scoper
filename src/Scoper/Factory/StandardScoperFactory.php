@@ -32,6 +32,9 @@ use PhpParser\PhpVersion;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 
+/**
+ * @internal
+ */
 final readonly class StandardScoperFactory implements ScoperFactory
 {
     public function __construct(

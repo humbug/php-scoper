@@ -17,6 +17,9 @@ namespace Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver;
 use Humbug\PhpScoper\NotInstantiable;
 use PhpParser\Node\Name;
 
+/**
+ * @internal
+ */
 final class OriginalNameResolver
 {
     use NotInstantiable;

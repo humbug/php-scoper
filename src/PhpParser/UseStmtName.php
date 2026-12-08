@@ -21,6 +21,9 @@ use PhpParser\Node\Stmt\UseUse;
 use function count;
 use function sprintf;
 
+/**
+ * @internal
+ */
 final readonly class UseStmtName
 {
     public function __construct(private Name $name)

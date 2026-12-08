@@ -29,6 +29,9 @@ use function strtolower;
 use function trim;
 use const SORT_STRING;
 
+/**
+ * @internal
+ */
 final readonly class NamespaceRegistry
 {
     private bool $containsGlobalNamespace;
@@ -113,8 +116,6 @@ final readonly class NamespaceRegistry
     }
 
     /**
-     * @internal
-     *
      * @return list<string>
      */
     public function getNames(): array
@@ -123,8 +124,6 @@ final readonly class NamespaceRegistry
     }
 
     /**
-     * @internal
-     *
      * @return list<string>
      */
     public function getRegexes(): array

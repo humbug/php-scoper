@@ -21,6 +21,9 @@ use PhpParser\Node\Expr\Eval_;
 use PhpParser\Node\Scalar\String_;
 use PhpParser\NodeVisitorAbstract;
 
+/**
+ * @internal
+ */
 final class EvalPrefixer extends NodeVisitorAbstract
 {
     public function __construct(private readonly StringNodePrefixer $stringPrefixer)

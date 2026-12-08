@@ -20,6 +20,9 @@ use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Name\FullyQualified;
 use PhpParser\Node\Scalar\String_;
 
+/**
+ * @internal
+ */
 final class ClassAliasFuncCall extends FuncCall
 {
     public function __construct(FullyQualified $prefixedName, FullyQualified $originalName, array $attributes = [])

@@ -30,6 +30,8 @@ use function substr;
 
 /**
  * Scopes the Symfony YAML configuration files.
+ *
+ * @internal
  */
 final readonly class YamlScoper implements Scoper
 {

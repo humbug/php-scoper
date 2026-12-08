@@ -27,6 +27,9 @@ use function sprintf;
 use const JSON_PRETTY_PRINT;
 use const JSON_THROW_ON_ERROR;
 
+/**
+ * @internal
+ */
 final readonly class InstalledPackagesScoper implements Scoper
 {
     private const COMPOSER_INSTALLED_FILE_PATTERN = '/composer(\/|\\\)installed\.json$/';

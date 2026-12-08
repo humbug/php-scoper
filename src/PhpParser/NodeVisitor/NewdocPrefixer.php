@@ -22,6 +22,9 @@ use function ltrim;
 use function str_starts_with;
 use function substr;
 
+/**
+ * @internal
+ */
 final class NewdocPrefixer extends NodeVisitorAbstract
 {
     public function __construct(private readonly StringNodePrefixer $stringPrefixer)

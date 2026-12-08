@@ -29,6 +29,9 @@ use function Safe\preg_match;
 use function strtolower;
 use function trim;
 
+/**
+ * @internal
+ */
 final readonly class SymbolRegistry
 {
     /**
@@ -139,8 +142,6 @@ final readonly class SymbolRegistry
     }
 
     /**
-     * @internal
-     *
      * @return list<string>
      */
     public function getNames(): array
@@ -149,8 +150,6 @@ final readonly class SymbolRegistry
     }
 
     /**
-     * @internal
-     *
      * @return list<string>
      */
     public function getRegexes(): array

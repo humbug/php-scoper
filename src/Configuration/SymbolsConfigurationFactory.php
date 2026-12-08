@@ -29,6 +29,9 @@ use function str_contains;
 use function strrpos;
 use function substr;
 
+/**
+ * @internal
+ */
 final readonly class SymbolsConfigurationFactory
 {
     public function __construct(private RegexChecker $regexChecker)
