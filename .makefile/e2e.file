@@ -399,7 +399,7 @@ e2e_037: $(PHP_SCOPER_PHAR_BIN) build/set011/bin/greet.phar
 	cp -R fixtures/set037-double-scoping/tests/ build/set037/tests/
 	composer --working-dir=build/set037 dump-autoload
 
-	php build/set037/bin/greet.php > build/set037/output
+	php -d display_errors=stderr build/set037/bin/greet.php > build/set037/output
 	diff fixtures/set037-double-scoping/expected-output build/set037/output
 
 
