@@ -57,5 +57,10 @@ capabilities:
                             php-pcov \
                             unzip \
                             composer
+
+                        ini_dir=/usr/local/share/php-scoper
+                        ln -sf "$ini_dir/development.ini" "$ini_dir/php-scoper.ini" \
+                            "$(php -r 'echo PHP_CONFIG_FILE_SCAN_DIR;')/"
                     user: "0"
                     description: Install PHP and Composer.
+
