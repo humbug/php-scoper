@@ -18,11 +18,10 @@ use Fidry\FileSystem\FS;
 use Humbug\PhpScoper\FileSystemTestCase;
 use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PhpParser\Node\Name\FullyQualified;
-use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\Process\Process;
 use function array_map;
-use function escapeshellarg;
-use function exec;
 use function implode;
 use function sprintf;
 use function str_replace;
@@ -32,7 +31,7 @@ use const PHP_BINARY;
 /**
  * @internal
  */
-#[CoversClass(ScoperAutoloadGenerator::class)]
+#[CoversNothing]
 final class ScoperAutoloadExecutionTest extends FileSystemTestCase
 {
     /**
@@ -59,7 +58,7 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
         );
         self::dumpRunner($loadOrder, $check);
 
-        $actual = $this->run_();
+        $actual = $this->executeRunner();
 
         self::assertSame($expected, $actual);
     }
@@ -423,22 +422,27 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
         );
     }
 
-    private function run_(): string
+    private function executeRunner(): string
     {
-        exec(
-            sprintf(
-                '%s -n -d display_errors=1 -d log_errors=0 -d html_errors=0 -d error_reporting=-1 %s 2>&1',
-                escapeshellarg(PHP_BINARY),
-                escapeshellarg($this->tmp.'/run.php'),
-            ),
-            $output,
+        $process = new Process(
+            [
+                PHP_BINARY,
+                '-n',
+                '-d', 'display_errors=1',
+                '-d', 'log_errors=0',
+                '-d', 'html_errors=0',
+                '-d', 'error_reporting=-1',
+                'run.php',
+            ],
+            $this->tmp,
         );
+        $process->run();
 
         return trim(
             str_replace(
                 $this->tmp.'/',
                 '',
-                implode("\n", $output),
+                $process->getOutput().$process->getErrorOutput(),
             ),
         );
     }
