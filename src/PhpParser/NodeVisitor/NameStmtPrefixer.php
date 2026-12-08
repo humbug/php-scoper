@@ -391,6 +391,22 @@ final class NameStmtPrefixer extends NodeVisitorAbstract
             return $resolvedName;
         }
 
+        // Only a constant listed by its exact name is known to be declared
+        // with its original name. A regex or an exposed namespace may also
+        // match a constant that is not declared, e.g. a global constant used
+        // through the fallback.
+        $namespacedName = $resolvedName->getAttribute('namespacedName');
+
+        if (
+            $namespacedName instanceof FullyQualified
+            && $this->enrichedReflector->isConstantExposedOrExcludedByName($namespacedName->toString())
+        ) {
+            return new FullyQualified(
+                $namespacedName,
+                $resolvedName->getAttributes(),
+            );
+        }
+
         if ($this->enrichedReflector->isExposedConstant($resolvedNameString)) {
             return $this->enrichedReflector->isExposedConstantFromGlobalNamespace($resolvedNameString)
                 ? $resolvedName

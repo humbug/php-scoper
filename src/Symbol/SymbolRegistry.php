@@ -91,14 +91,11 @@ final readonly class SymbolRegistry
 
     public function matches(string $symbol): bool
     {
-        $originalSymbol = ltrim($symbol, '\\');
-        $symbol = $this->constants
-            ? self::lowerCaseConstantName($originalSymbol)
-            : strtolower($originalSymbol);
-
-        if (array_key_exists($symbol, $this->names)) {
+        if ($this->matchesName($symbol)) {
             return true;
         }
+
+        $originalSymbol = ltrim($symbol, '\\');
 
         foreach ($this->regexes as $regex) {
             if (preg_match($regex, $originalSymbol)) {
@@ -107,6 +104,16 @@ final readonly class SymbolRegistry
         }
 
         return false;
+    }
+
+    public function matchesName(string $symbol): bool
+    {
+        $symbol = ltrim($symbol, '\\');
+        $symbol = $this->constants
+            ? self::lowerCaseConstantName($symbol)
+            : strtolower($symbol);
+
+        return array_key_exists($symbol, $this->names);
     }
 
     public function merge(self $registry): self

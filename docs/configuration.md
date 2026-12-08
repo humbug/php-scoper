@@ -453,7 +453,8 @@ Code from the global namespace is different: PHP-Scoper moves it into the
 prefix namespace, so an unqualified `PHP_EOL` there becomes `\PHP_EOL`.
 Otherwise PHP would look for `Humbug\PHP_EOL` first.
 
-The constants listed in `exclude-constants` are handled in the same way.
+The constants listed in `exclude-constants` are handled in the same way, with
+one exception for namespaced constants: see [Exposing constants](#exposing-constants).
 
 PHP evaluates a fully qualified internal constant such as `\PHP_EOL` when it
 compiles the file, but an unqualified one in a namespace only when the code
@@ -782,6 +783,40 @@ namespace Humbug\Acme;
 echo \FOO, PHP_EOL;
 ```
 
+PHP falls back to the global namespace only, so the rule above does not work
+for a namespaced constant. When a namespaced constant is listed by its exact
+name in `expose-constants` or `exclude-constants`, an unqualified usage of it
+in its namespace is made fully qualified. With
+`'expose-constants' => ['Acme\VERSION']`:
+
+```php
+<?php
+
+namespace Acme;
+
+const VERSION = '1.0';
+
+echo VERSION;
+```
+
+becomes:
+
+```php
+<?php
+
+namespace Humbug\Acme;
+
+\define('Acme\VERSION', '1.0');
+
+echo \Acme\VERSION;
+```
+
+Left unqualified, `VERSION` would refer to `Humbug\Acme\VERSION`, which does
+not exist.
+
+This does not apply to a constant matched by a regex or that belongs to an
+exposed namespace: see [Unqualified namespaced constants][unqualified-namespaced-constants].
+
 Declaring a constant with `define()` instead of `const` introduces a
 difference, since `define()` defines a constant at runtime whereas `const`
 defines it at compile time. A more detailed explanation of the differences is
@@ -858,3 +893,4 @@ aliased.
 [PHP-Parser]: https://github.com/nikic/PHP-Parser
 [phpstorm-stubs]: https://github.com/JetBrains/phpstorm-stubs
 [symfony_finder]: https://symfony.com/doc/current/components/finder.html
+[unqualified-namespaced-constants]: limitations.md#unqualified-namespaced-constants
