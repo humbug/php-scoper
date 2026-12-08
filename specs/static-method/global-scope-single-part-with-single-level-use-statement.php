@@ -33,9 +33,7 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
-        }
+        class Foo {}
         use Humbug\Foo;
         Foo::main();
 
@@ -54,9 +52,7 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
-        }
+        class Foo {}
         use Humbug\Foo;
         \Humbug\Foo::main();
 

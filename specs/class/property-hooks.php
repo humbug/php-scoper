@@ -57,19 +57,25 @@ return [
         // https://stitcher.io/blog/new-in-php-84#property-hooks-rfc
         class BookViewModel
         {
-            public function __construct(private array $authors)
-            {
-            }
+            public function __construct(
+                private array $authors,
+            ) {}
+
             public string $credits {
                 get {
-                    return \implode(', ', \array_map(fn(Author $author) => $author->name, $this->authors));
+                    return \implode(', ', \array_map(
+                        fn (Author $author) => $author->name,
+                        $this->authors,
+                    ));
                 }
             }
+
             public Author $mainAuthor {
-                set(Author $mainAuthor) {
+                set (Author $mainAuthor) {
                     $this->authors[] = $mainAuthor;
                     $this->mainAuthor = $mainAuthor;
                 }
+
                 get => $this->mainAuthor;
             }
         }
@@ -115,19 +121,25 @@ return [
 
             class BookViewModel
             {
-                public function __construct(private array $authors)
-                {
-                }
+                public function __construct(
+                    private array $authors,
+                ) {}
+
                 public string $credits {
                     get {
-                        return \implode(', ', \array_map(fn(Author $author) => $author->name, $this->authors));
+                        return \implode(', ', \array_map(
+                            fn (Author $author) => $author->name,
+                            $this->authors,
+                        ));
                     }
                 }
+
                 public Author $mainAuthor {
-                    set(Author $mainAuthor) {
+                    set (Author $mainAuthor) {
                         $this->authors[] = $mainAuthor;
                         $this->mainAuthor = $mainAuthor;
                     }
+
                     get => $this->mainAuthor;
                 }
             }
@@ -172,19 +184,25 @@ return [
 
         class BookViewModel
         {
-            public function __construct(private array $authors)
-            {
-            }
+            public function __construct(
+                private array $authors,
+            ) {}
+
             public string $credits {
                 get {
-                    return implode(', ', array_map(fn(Author $author) => $author->name, $this->authors));
+                    return implode(', ', array_map(
+                        fn (Author $author) => $author->name,
+                        $this->authors,
+                    ));
                 }
             }
+
             public Author $mainAuthor {
-                set(Author $mainAuthor) {
+                set (Author $mainAuthor) {
                     $this->authors[] = $mainAuthor;
                     $this->mainAuthor = $mainAuthor;
                 }
+
                 get => $this->mainAuthor;
             }
         }
@@ -229,19 +247,25 @@ return [
 
             class BookViewModel
             {
-                public function __construct(private array $authors)
-                {
-                }
+                public function __construct(
+                    private array $authors,
+                ) {}
+
                 public string $credits {
                     get {
-                        return implode(', ', array_map(fn(Author $author) => $author->name, $this->authors));
+                        return implode(', ', array_map(
+                            fn (Author $author) => $author->name,
+                            $this->authors,
+                        ));
                     }
                 }
+
                 public Author $mainAuthor {
-                    set(Author $mainAuthor) {
+                    set (Author $mainAuthor) {
                         $this->authors[] = $mainAuthor;
                         $this->mainAuthor = $mainAuthor;
                     }
+
                     get => $this->mainAuthor;
                 }
             }
@@ -293,19 +317,25 @@ return [
 
             class BookViewModel
             {
-                public function __construct(private array $authors)
-                {
-                }
+                public function __construct(
+                    private array $authors,
+                ) {}
+
                 public string $credits {
                     get {
-                        return implode(', ', array_map(fn(Author $author) => $author->name, $this->authors));
+                        return implode(', ', array_map(
+                            fn (Author $author) => $author->name,
+                            $this->authors,
+                        ));
                     }
                 }
+
                 public Author $mainAuthor {
-                    set(Author $mainAuthor) {
+                    set (Author $mainAuthor) {
                         $this->authors[] = $mainAuthor;
                         $this->mainAuthor = $mainAuthor;
                     }
+
                     get => $this->mainAuthor;
                 }
             }
@@ -371,35 +401,46 @@ return [
 
         use Humbug\Bar\C;
         use DateTimeImmutable;
+
         class BookViewModel
         {
-            public function __construct(private array $authors)
-            {
-            }
+            public function __construct(
+                private array $authors,
+            ) {}
+
             public string $credits {
                 get {
-                    return implode(', ', array_map(fn(Author $author) => $author->name, $this->authors));
+                    return implode(', ', array_map(
+                        fn (Author $author) => $author->name,
+                        $this->authors,
+                    ));
                 }
             }
+
             public Author $mainAuthor {
-                set(Author $mainAuthor) {
+                set (Author $mainAuthor) {
                     $this->authors[] = $mainAuthor;
                     $this->mainAuthor = $mainAuthor;
                 }
+
                 get => $this->mainAuthor;
             }
+
             public \Humbug\Baz\Author $secondAuthor {
-                set(\Humbug\Baz\Author $secondAuthor) {
+                set (\Humbug\Baz\Author $secondAuthor) {
                     $this->authors[] = $secondAuthor;
                     $this->secondAuthor = $secondAuthor;
                 }
+
                 get => $this->secondAuthor;
             }
+
             public C $thirdAuthor {
                 set(C $thirdAuthor) {
                     $this->authors[] = $thirdAuthor;
                     $this->thirdAuthor = $thirdAuthor;
                 }
+
                 get => $this->thirdAuthor;
             }
         }
@@ -433,22 +474,18 @@ return [
         namespace Humbug\Acme;
 
         use Humbug\X\Name;
+
         interface HasName
         {
-            public Name $name {
-                get;
-            }
-            public \Humbug\X\Label $label {
-                set;
-            }
+            public Name $name { get; }
+            public \Humbug\X\Label $label { set; }
         }
+
         abstract class Base implements HasName
         {
-            abstract public Name $name {
-                get;
-            }
+            abstract public Name $name { get; }
             public \Humbug\X\Label $label {
-                set(\Humbug\X\Label|string $value) => $this->label = $value;
+                set (\Humbug\X\Label|string $value) => $this->label = $value;
             }
         }
 
@@ -484,17 +521,20 @@ return [
 
         use Humbug\X\Name;
         use function Humbug\X\normalize;
+
         final class User
         {
-            public function __construct(public Name $name {
-                set(Name|string $value) => $value instanceof Name ? $value : new Name($value);
-            }, public string $slug = '' {
-                set => normalize($value);
-            }, public \Humbug\X\Email $email {
-                get => \Humbug\X\Email::fromString($this->email);
-            })
-            {
-            }
+            public function __construct(
+                public Name $name {
+                    set (Name|string $value) => $value instanceof Name ? $value : new Name($value);
+                },
+                public string $slug = '' {
+                    set => normalize($value);
+                },
+                public \Humbug\X\Email $email {
+                    get => \Humbug\X\Email::fromString($this->email);
+                },
+            ) {}
         }
 
         PHP,
@@ -544,10 +584,12 @@ return [
 
         use Humbug\X\Normalizer;
         use const Humbug\X\SEPARATOR;
+
         class Base
         {
             public string $label = '';
         }
+
         final class User extends Base
         {
             public string $label = Normalizer::DEFAULT {
@@ -555,9 +597,11 @@ return [
                 get => parent::$label::get() . SEPARATOR;
                 final set => \Humbug\X\trim($value);
             }
+
             public array $tags = [\Humbug\X\Tag::DEFAULT] {
                 &get => $this->tags;
             }
+
             public string $prop {
                 #[Logged]
                 get => __PROPERTY__ . \Humbug\Acme\suffix() . \strlen($this->prop) . Normalizer::clean($this->prop);
@@ -565,6 +609,7 @@ return [
                     if (!\Humbug\X\is_valid($value)) {
                         throw new \InvalidArgumentException(INVALID_MESSAGE);
                     }
+
                     $this->prop = $value;
                 }
             }
@@ -596,11 +641,12 @@ return [
 
         final class User extends Base
         {
-            public function __construct(public Name $name {
-                set(Name|string $value) => $value instanceof Name ? $value : new Name($value);
-            })
-            {
-            }
+            public function __construct(
+                public Name $name {
+                    set (Name|string $value) => $value instanceof Name ? $value : new Name($value);
+                },
+            ) {}
+
             public string $label {
                 get => parent::$label::get() . \Humbug\SEPARATOR . \strlen($this->label) . Formatter::clean($this->label);
                 set => normalize($value);

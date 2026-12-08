@@ -31,9 +31,7 @@ return [
 
         namespace Humbug;
 
-        class Command
-        {
-        }
+        class Command {}
         Command::MAIN_CONST;
 
         PHP,
@@ -53,9 +51,7 @@ return [
             <?php
 
             namespace {
-                class Command
-                {
-                }
+                class Command {}
                 \class_alias('Humbug\Command', 'Command', \false);
                 \Command::MAIN_CONST;
             }
@@ -74,9 +70,7 @@ return [
 
         namespace Humbug;
 
-        class Command
-        {
-        }
+        class Command {}
         \Humbug\Command::MAIN_CONST;
 
         PHP,

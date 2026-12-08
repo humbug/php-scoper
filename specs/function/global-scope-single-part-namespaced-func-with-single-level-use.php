@@ -33,9 +33,7 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
-        }
+        class Foo {}
         use Humbug\Foo;
         Foo\main();
 
@@ -54,9 +52,7 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
-        }
+        class Foo {}
         use Humbug\Foo;
         \Humbug\Foo\main();
 
@@ -86,20 +82,19 @@ return [
             ----
             <?php
 
-            namespace Humbug;
-
-            class Foo
-            {
+            namespace Humbug {
+                class Foo {}
             }
-            namespace Humbug\Foo;
 
-            function main()
-            {
+            namespace Humbug\Foo {
+                function main() {}
             }
-            namespace Humbug;
 
-            use Humbug\Foo;
-            Foo\main();
+            namespace Humbug {
+                use Humbug\Foo;
+
+                Foo\main();
+            }
 
             PHP,
     ),

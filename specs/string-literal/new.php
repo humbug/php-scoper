@@ -38,12 +38,12 @@ return [
         namespace Humbug;
 
         new X('Yaml', ['Yaml']);
-        new X('\Yaml', ['\Yaml']);
+        new X('\\Yaml', ['\\Yaml']);
         new X('Closure', ['Closure']);
-        new X('\Closure', ['\Closure']);
+        new X('\\Closure', ['\\Closure']);
         new X('Humbug\Symfony\Component\Yaml\Ya_1', ['Humbug\Symfony\Component\Yaml\Ya_1']);
         new X('Humbug\Symfony\Component\Yaml\Ya_1', ['Humbug\Symfony\Component\Yaml\Ya_1']);
-        new X('Humbug\Symfony\Component\Yaml\Ya_1', ['Humbug\Symfony\Component\Yaml\Ya_1']);
+        new X('Humbug\\Symfony\\Component\\Yaml\\Ya_1', ['Humbug\\Symfony\\Component\\Yaml\\Ya_1']);
         new X('Humbug\Symfony\Component\Yaml\Ya_1', ['Humbug\Symfony\Component\Yaml\Ya_1']);
 
         PHP,
@@ -68,13 +68,13 @@ return [
 
         namespace Humbug;
 
-        new X('Random\Randomizer');
-        new X('\Random\Randomizer');
-        new X('PDO\Mysql');
-        new X('\PDO\Mysql');
-        new X('Pdo\Sqlite');
-        new X('Filter\FilterFailedException');
-        new X('\Filter\FilterFailedException');
+        new X('Random\\Randomizer');
+        new X('\\Random\\Randomizer');
+        new X('PDO\\Mysql');
+        new X('\\PDO\\Mysql');
+        new X('Pdo\\Sqlite');
+        new X('Filter\\FilterFailedException');
+        new X('\\Filter\\FilterFailedException');
         new X('Humbug\Symfony\Component\Yaml\Ya_1');
         new X('Yaml');
         new \DateTime('now');
@@ -100,7 +100,7 @@ return [
             new X('Humbug\Symfony\Component\Yaml\Ya_1l', ['Humbug\Symfony\Component\Yaml\Ya_1l']);
             new X('Humbug\Symfony\Component\Yaml\Ya_1', ['Humbug\Symfony\Component\Yaml\Ya_1']);
             new X('Humbug\Symfony\Component\Yaml\Ya_1', ['Humbug\Symfony\Component\Yaml\Ya_1']);
-            new X('Humbug\Symfony\Component\Yaml\Ya_1', ['Humbug\Symfony\Component\Yaml\Ya_1']);
+            new X('Humbug\\Symfony\\Component\\Yaml\\Ya_1', ['Humbug\\Symfony\\Component\\Yaml\\Ya_1']);
             new X('Humbug\Symfony\Component\Yaml\Ya_1', ['Humbug\Symfony\Component\Yaml\Ya_1']);
 
             PHP,
@@ -123,9 +123,9 @@ return [
             namespace Humbug;
 
             new X('Humbug\Symfony\Yaml', ['Humbug\Symfony\Yaml']);
-            new X('Symfony\Component\Yaml\Ya_1', ['Symfony\Component\Yaml\Ya_1']);
-            new X('\Symfony\Component\Yaml\Ya_1', ['\Symfony\Component\Yaml\Ya_1']);
-            new X('Humbug\Symfony\Component\Yaml\Ya_1', ['Humbug\Symfony\Component\Yaml\Ya_1']);
+            new X('Symfony\\Component\\Yaml\\Ya_1', ['Symfony\\Component\\Yaml\\Ya_1']);
+            new X('\\Symfony\\Component\\Yaml\\Ya_1', ['\\Symfony\\Component\\Yaml\\Ya_1']);
+            new X('Humbug\\Symfony\\Component\\Yaml\\Ya_1', ['Humbug\\Symfony\\Component\\Yaml\\Ya_1']);
             new X('Humbug\Symfony\Component\Yaml\Ya_1', ['Humbug\Symfony\Component\Yaml\Ya_1']);
 
             PHP,
@@ -142,8 +142,8 @@ return [
 
         namespace Humbug;
 
-        new X('Symfony\Component' . '\Yaml\Ya_1', ['Symfony\Component' . '\Yaml\Ya_1']);
-        new X('\Symfony\Component' . '\Yaml\Ya_1', ['\Symfony\Component' . '\Yaml\Ya_1']);
+        new X('Symfony\\Component' . '\\Yaml\\Ya_1', ['Symfony\\Component' . '\\Yaml\\Ya_1']);
+        new X('\\Symfony\\Component' . '\\Yaml\\Ya_1', ['\\Symfony\\Component' . '\\Yaml\\Ya_1']);
 
         PHP,
 
@@ -163,17 +163,16 @@ return [
         ----
         <?php
 
-        namespace Humbug\Symfony\Component\Yaml;
-
-        class Yaml
-        {
+        namespace Humbug\Symfony\Component\Yaml {
+            class Yaml {}
         }
-        namespace Humbug;
 
-        new X(Symfony\Component\Yaml\Yaml::class, [Symfony\Component\Yaml\Yaml::class]);
-        new X(\Humbug\Symfony\Component\Yaml\Yaml::class, [\Humbug\Symfony\Component\Yaml\Yaml::class]);
-        new X(\Humbug\Symfony\Component\Yaml\Yaml::class, [\Humbug\Symfony\Component\Yaml\Yaml::class]);
-        new X(\Humbug\Symfony\Component\Yaml\Yaml::class, [\Humbug\Symfony\Component\Yaml\Yaml::class]);
+        namespace Humbug {
+            new X(Symfony\Component\Yaml\Yaml::class, [Symfony\Component\Yaml\Yaml::class]);
+            new X(\Humbug\Symfony\Component\Yaml\Yaml::class, [\Humbug\Symfony\Component\Yaml\Yaml::class]);
+            new X(\Humbug\Symfony\Component\Yaml\Yaml::class, [\Humbug\Symfony\Component\Yaml\Yaml::class]);
+            new X(\Humbug\Symfony\Component\Yaml\Yaml::class, [\Humbug\Symfony\Component\Yaml\Yaml::class]);
+        }
 
         PHP,
 
@@ -198,18 +197,17 @@ return [
             ----
             <?php
 
-            namespace Humbug\Symfony\Component\Yaml;
-
-            class Ya_1
-            {
+            namespace Humbug\Symfony\Component\Yaml {
+                class Ya_1 {}
+                \class_alias('Humbug\Symfony\Component\Yaml\Ya_1', 'Symfony\Component\Yaml\Ya_1', \false);
             }
-            \class_alias('Humbug\Symfony\Component\Yaml\Ya_1', 'Symfony\Component\Yaml\Ya_1', \false);
-            namespace Humbug;
 
-            new X(\Humbug\Symfony\Component\Yaml\Ya_1::class, [\Humbug\Symfony\Component\Yaml\Ya_1::class]);
-            new X(\Humbug\Symfony\Component\Yaml\Ya_1::class, [\Humbug\Symfony\Component\Yaml\Ya_1::class]);
-            new X(\Humbug\Symfony\Component\Yaml\Ya_1::class, [\Humbug\Symfony\Component\Yaml\Ya_1::class]);
-            new X(\Humbug\Symfony\Component\Yaml\Ya_1::class, [\Humbug\Symfony\Component\Yaml\Ya_1::class]);
+            namespace Humbug {
+                new X(\Humbug\Symfony\Component\Yaml\Ya_1::class, [\Humbug\Symfony\Component\Yaml\Ya_1::class]);
+                new X(\Humbug\Symfony\Component\Yaml\Ya_1::class, [\Humbug\Symfony\Component\Yaml\Ya_1::class]);
+                new X(\Humbug\Symfony\Component\Yaml\Ya_1::class, [\Humbug\Symfony\Component\Yaml\Ya_1::class]);
+                new X(\Humbug\Symfony\Component\Yaml\Ya_1::class, [\Humbug\Symfony\Component\Yaml\Ya_1::class]);
+            }
 
             PHP,
     ),
@@ -224,12 +222,10 @@ return [
 
         ----
         <?php
-
         namespace Humbug\Acme;
 
-        class BplaaYai
-        {
-        }
+        class BplaaYai {}
+
         new BplaaYai('abc');
 
         PHP,
@@ -245,12 +241,10 @@ return [
 
         ----
         <?php
-
         namespace Humbug\Acme;
 
-        class BplaaYai
-        {
-        }
+        class BplaaYai {}
+
         $class = 'Humbug\Acme\BplaaYai';
         new $class('abc');
 
@@ -267,12 +261,10 @@ return [
 
         ----
         <?php
-
         namespace Humbug\Acme;
 
-        class BplaaYai
-        {
-        }
+        class BplaaYai {}
+
         $class = 'Humbug\Acme\BplaaYai';
         new $class('abc');
 
@@ -288,15 +280,11 @@ return [
 
         ----
         <?php
-
         namespace Humbug\Acme;
 
-        class BplaaYai
-        {
-        }
-        new class('abc')
-        {
-        };
+        class BplaaYai {}
+
+        new class('abc') {};
 
         PHP,
 ];

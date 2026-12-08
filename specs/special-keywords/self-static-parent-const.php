@@ -60,35 +60,36 @@ return [
 
         namespace Humbug;
 
-        class A
-        {
+        class A {
             protected const FOO = 'FOO';
+
             private $name;
-            public function __construct(string $name)
-            {
+
+            public function __construct(string $name) {
                 $this->name = $name;
             }
-            public static function test()
-            {
+
+            public static function test() {
                 self::FOO;
                 static::FOO;
             }
+
             public function getName(): string
             {
                 return $this->name;
             }
         }
-        class B extends A
-        {
+        class B extends A {
             const FOO = 'BAR';
-            public function __construct(string $name)
-            {
+
+            public function __construct(string $name) {
                 parent::__construct($name);
+
                 parent::FOO;
             }
         }
         B::test();
-        echo (new B('yo'))->getName() . \PHP_EOL;
+        echo (new B('yo'))->getName().\PHP_EOL;
 
         PHP,
 
@@ -137,40 +138,44 @@ return [
         ----
         <?php
 
-        namespace Humbug\Foo;
+        namespace Humbug\Foo {
+            class A {
+                protected const FOO = 'FOO';
 
-        class A
-        {
-            protected const FOO = 'FOO';
-            private $name;
-            public function __construct(string $name)
-            {
-                $this->name = $name;
+                private $name;
+
+                public function __construct(string $name) {
+                    $this->name = $name;
+                }
+
+                public static function test() {
+                    self::FOO;
+                    static::FOO;
+                }
+
+                public function getName(): string
+                {
+                    return $this->name;
+                }
             }
-            public static function test()
-            {
-                self::FOO;
-                static::FOO;
-            }
-            public function getName(): string
-            {
-                return $this->name;
+
+            class B extends A {
+                const FOO = 'BAR';
+
+                public function __construct(string $name) {
+                    parent::__construct($name);
+
+                    parent::FOO;
+                }
             }
         }
-        class B extends A
-        {
-            const FOO = 'BAR';
-            public function __construct(string $name)
-            {
-                parent::__construct($name);
-                parent::FOO;
-            }
-        }
-        namespace Humbug;
 
-        use Humbug\Foo\B;
-        B::test();
-        echo (new B('yo'))->getName() . \PHP_EOL;
+        namespace Humbug {
+            use Humbug\Foo\B;
+
+            B::test();
+            echo (new B('yo'))->getName().\PHP_EOL;
+        }
 
         PHP,
 ];

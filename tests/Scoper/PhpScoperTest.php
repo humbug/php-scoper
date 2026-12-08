@@ -17,6 +17,7 @@ namespace Humbug\PhpScoper\Scoper;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\PhpParser\FakeParser;
 use Humbug\PhpScoper\PhpParser\FakePrinter;
+use Humbug\PhpScoper\PhpParser\Printer\FormatPreservingPrinter;
 use Humbug\PhpScoper\PhpParser\Printer\Printer;
 use Humbug\PhpScoper\PhpParser\Printer\StandardPrinter;
 use Humbug\PhpScoper\PhpParser\TraverserFactory;
@@ -26,10 +27,12 @@ use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use Humbug\PhpScoper\Throwable\Exception\ParsingException;
 use LogicException;
 use PhpParser\Error as PhpParserError;
+use PhpParser\Node;
 use PhpParser\Node\Name;
 use PhpParser\NodeTraverserInterface;
 use PhpParser\Parser;
 use PhpParser\PrettyPrinter\Standard;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Argument;
 use Prophecy\PhpUnit\ProphecyTrait;
@@ -86,138 +89,168 @@ class PhpScoperTest extends TestCase
         $this->parser = $this->parserProphecy->reveal();
 
         $this->symbolsRegistry = new SymbolsRegistry();
-        $this->printer = new StandardPrinter(new Standard());
+        $this->printer = new FormatPreservingPrinter(new Standard());
 
-        $this->scoper = new PhpScoper(
-            create_parser(),
-            new FakeScoper(),
-            new TraverserFactory(
-                new EnrichedReflector(
-                    Reflector::createEmpty(),
-                    SymbolsConfiguration::create(),
-                ),
-                self::PREFIX,
-                $this->symbolsRegistry,
+        $this->scoper = $this->createScoper(true);
+    }
+
+    #[DataProvider('providePhpFiles')]
+    public function test_can_scope_php_files(
+        bool $preserveFormatting,
+        string $filePath,
+        string $contents,
+        string $expected,
+    ): void {
+        $scoper = $this->createScoper($preserveFormatting);
+
+        $actual = $scoper->scope($filePath, $contents);
+
+        self::assertSame($expected, $actual);
+    }
+
+    public static function providePhpFiles(): iterable
+    {
+        yield 'PHP file' => [
+            'preserveFormatting' => true,
+            'filePath' => 'file.php',
+            'contents' => <<<'PHP'
+                <?php
+
+                echo "Humbug!";
+                PHP,
+            'expected' => <<<'PHP'
+                <?php
+
+                namespace Humbug;
+
+                echo "Humbug!";
+
+                PHP,
+        ];
+
+        yield 'PHP file with the wrong extension' => [
+            'preserveFormatting' => true,
+            'filePath' => 'file',
+            'contents' => <<<'PHP'
+                <?php
+
+                echo "Humbug!";
+
+                PHP,
+            'expected' => <<<'PHP'
+                <?php
+
+                namespace Humbug;
+
+                echo "Humbug!";
+
+                PHP,
+        ];
+
+        yield 'PHP executable' => [
+            'preserveFormatting' => true,
+            'filePath' => 'hello',
+            'contents' => <<<'PHP'
+                #!/usr/bin/env php
+                <?php
+
+                echo "Hello world";
+                PHP,
+            'expected' => <<<'PHP'
+                #!/usr/bin/env php
+                <?php
+
+                namespace Humbug;
+
+                echo "Hello world";
+
+                PHP,
+        ];
+
+        yield 'PHP executable with several statements' => [
+            'preserveFormatting' => true,
+            'filePath' => 'hello',
+            'contents' => <<<'PHP'
+                #!/usr/bin/env php
+                <?php
+
+                echo "Hello";
+                echo "world";
+
+                PHP,
+            'expected' => str_replace(
+                '<?php',
+                '<?php ',
+                <<<'PHP'
+                    #!/usr/bin/env php
+                    <?php
+                    namespace Humbug;
+
+                    echo "Hello";
+                    echo "world";
+
+                    PHP,
             ),
-            $this->printer,
-        );
+        ];
+
+        yield 'PHP file with only a short echo tag' => [
+            'preserveFormatting' => true,
+            'filePath' => 'file.php',
+            'contents' => <<<'PHP'
+                <?= 'Hello';
+                PHP,
+            'expected' => <<<'PHP'
+                <?php
+
+                namespace Humbug;
+
+                echo 'Hello';
+
+                PHP,
+        ];
+
+        yield 'PHP file with a custom formatting' => [
+            'preserveFormatting' => true,
+            'filePath' => 'file.php',
+            'contents' => <<<'PHP'
+                <?php
+
+                echo   "Humbug!" ;
+                PHP,
+            'expected' => <<<'PHP'
+                <?php
+
+                namespace Humbug;
+
+                echo   "Humbug!" ;
+
+                PHP,
+        ];
+
+        yield 'PHP file with a custom formatting without preserving the formatting' => [
+            'preserveFormatting' => false,
+            'filePath' => 'file.php',
+            'contents' => <<<'PHP'
+                <?php
+
+                echo   "Humbug!" ;
+                PHP,
+            'expected' => <<<'PHP'
+                <?php
+
+                namespace Humbug;
+
+                echo "Humbug!";
+
+                PHP,
+        ];
     }
 
-    public function test_can_scope_a_php_file(): void
-    {
-        $filePath = 'file.php';
-
-        $contents = <<<'PHP'
-            <?php
-
-            echo "Humbug!";
-            PHP;
-
-        $expected = <<<'PHP'
-            <?php
-
-            namespace Humbug;
-
-            echo "Humbug!";
-
-            PHP;
-
-        $actual = $this->scoper->scope($filePath, $contents);
-
-        self::assertSame($expected, $actual);
-    }
-
-    public function test_does_not_scope_file_if_is_not_a_php_file(): void
-    {
-        $filePath = 'file.yaml';
-        $fileContents = '';
-
-        $this->decoratedScoperProphecy
-            ->scope($filePath, $fileContents)
-            ->willReturn($expected = 'Scoped content');
-
-        $this->traverserFactoryProphecy
-            ->create(Argument::cetera())
-            ->willThrow(new LogicException('Unexpected call.'));
-
-        $scoper = new PhpScoper(
-            new FakeParser(),
-            $this->decoratedScoper,
-            $this->traverserFactory,
-            new FakePrinter(),
-        );
-
-        $actual = $scoper->scope($filePath, $fileContents);
-
-        self::assertSame($expected, $actual);
-
-        $this->decoratedScoperProphecy
-            ->scope(Argument::cetera())
-            ->shouldHaveBeenCalledTimes(1);
-    }
-
-    public function test_can_scope_a_php_file_with_the_wrong_extension(): void
-    {
-        $filePath = 'file';
-
-        $contents = <<<'PHP'
-            <?php
-
-            echo "Humbug!";
-
-            PHP;
-
-        $expected = <<<'PHP'
-            <?php
-
-            namespace Humbug;
-
-            echo "Humbug!";
-
-            PHP;
-
-        $actual = $this->scoper->scope($filePath, $contents);
-
-        self::assertSame($expected, $actual);
-    }
-
-    public function test_can_scope_php_executable_files(): void
-    {
-        $filePath = 'hello';
-
-        $contents = <<<'PHP'
-            #!/usr/bin/env php
-            <?php
-
-            echo "Hello world";
-            PHP;
-
-        $expected = <<<'PHP'
-            #!/usr/bin/env php
-            <?php
-            namespace Humbug;
-
-            echo "Hello world";
-
-            PHP;
-        $expected = str_replace('<?php', '<?php ', $expected);
-
-        $actual = $this->scoper->scope($filePath, $contents);
-
-        self::assertSame($expected, $actual);
-    }
-
-    public function test_does_not_scope_a_non_php_executable_files(): void
-    {
-        $filePath = 'hello';
-
-        $contents = <<<'PHP'
-            #!/usr/bin/env bash
-            <?php
-
-            echo "Hello world";
-            PHP;
-
+    #[DataProvider('provideNonPhpFiles')]
+    public function test_does_not_scope_non_php_files(
+        string $filePath,
+        string $contents,
+    ): void {
         $this->decoratedScoperProphecy
             ->scope($filePath, $contents)
             ->willReturn($expected = 'Scoped content');
@@ -231,6 +264,7 @@ class PhpScoperTest extends TestCase
             $this->decoratedScoper,
             $this->traverserFactory,
             new FakePrinter(),
+            false,
         );
 
         $actual = $scoper->scope($filePath, $contents);
@@ -240,6 +274,24 @@ class PhpScoperTest extends TestCase
         $this->decoratedScoperProphecy
             ->scope(Argument::cetera())
             ->shouldHaveBeenCalledTimes(1);
+    }
+
+    public static function provideNonPhpFiles(): iterable
+    {
+        yield 'file with a non-PHP extension' => [
+            'filePath' => 'file.yaml',
+            'contents' => '',
+        ];
+
+        yield 'non-PHP executable' => [
+            'filePath' => 'hello',
+            'contents' => <<<'PHP'
+                #!/usr/bin/env bash
+                <?php
+
+                echo "Hello world";
+                PHP,
+        ];
     }
 
     public function test_cannot_scope_an_invalid_php_file(): void
@@ -285,10 +337,14 @@ class PhpScoperTest extends TestCase
             ]);
 
         $firstTraverserProphecy = $this->prophesize(NodeTraverserInterface::class);
-        $firstTraverserProphecy->traverse($file1Stmts)->willReturn([]);
+        $firstTraverserProphecy
+            ->traverse(Argument::that(self::createStmtsMatcher($file1Stmts)))
+            ->willReturn([]);
 
         $secondTraverserProphecy = $this->prophesize(NodeTraverserInterface::class);
-        $secondTraverserProphecy->traverse($file2Stmts)->willReturn([]);
+        $secondTraverserProphecy
+            ->traverse(Argument::that(self::createStmtsMatcher($file2Stmts)))
+            ->willReturn([]);
 
         $i = 0;
         $this->traverserFactoryProphecy
@@ -326,7 +382,8 @@ class PhpScoperTest extends TestCase
             $this->parser,
             new FakeScoper(),
             $this->traverserFactory,
-            $this->printer,
+            new StandardPrinter(new Standard()),
+            preserveFormatting: false,
         );
 
         foreach ($files as $file => $contents) {
@@ -345,5 +402,37 @@ class PhpScoperTest extends TestCase
         $secondTraverserProphecy
             ->traverse(Argument::cetera())
             ->shouldHaveBeenCalledTimes(1);
+    }
+
+    private function createScoper(bool $preserveFormatting): Scoper
+    {
+        return new PhpScoper(
+            create_parser(),
+            new FakeScoper(),
+            new TraverserFactory(
+                new EnrichedReflector(
+                    Reflector::createEmpty(),
+                    SymbolsConfiguration::create(),
+                ),
+                self::PREFIX,
+                $this->symbolsRegistry,
+            ),
+            $preserveFormatting
+                ? $this->printer
+                : new StandardPrinter(new Standard()),
+            $preserveFormatting,
+        );
+    }
+
+    /**
+     * @param Node[] $expectedStmts
+     *
+     * @return callable(array<Node>):bool
+     */
+    private static function createStmtsMatcher(array $expectedStmts): callable
+    {
+        $printer = new Standard();
+
+        return static fn (array $stmts): bool => $printer->prettyPrint($stmts) === $printer->prettyPrint($expectedStmts);
     }
 }

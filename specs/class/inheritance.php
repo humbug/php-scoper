@@ -34,14 +34,10 @@ return [
 
         namespace Humbug;
 
-        class A
-        {
-            public function a()
-            {
-            }
+        class A {
+            public function a() {}
         }
-        class B extends A implements \Iterator
-        {
+        class B extends A implements \Iterator {
         }
 
         PHP,
@@ -65,14 +61,12 @@ return [
         namespace Humbug\Foo;
 
         use Iterator;
-        class A
-        {
-            public function a()
-            {
-            }
+
+        class A {
+            public function a() {}
         }
-        class B extends A implements Iterator
-        {
+
+        class B extends A implements Iterator {
         }
 
         PHP,
@@ -98,14 +92,11 @@ return [
 
             namespace Humbug\Foo;
 
-            class A
-            {
-                public function a()
-                {
-                }
+            class A {
+                public function a() {}
             }
-            class B extends A
-            {
+
+            class B extends A {
             }
             \class_alias('Humbug\Foo\B', 'Foo\B', \false);
 
@@ -132,17 +123,15 @@ return [
 
         namespace Humbug\Foo;
 
-        class A
-        {
-            public function a()
-            {
-            }
+        class A {
+            public function a() {}
         }
+
         namespace Humbug\Bar;
 
         use Humbug\Foo\A;
-        class B extends A
-        {
+
+        class B extends A {
         }
 
         PHP,
@@ -165,16 +154,13 @@ return [
 
         namespace Humbug\Foo;
 
-        class A
-        {
-            public function a()
-            {
-            }
+        class A {
+            public function a() {}
         }
+
         namespace Humbug\Bar;
 
-        class B extends \Humbug\Foo\A
-        {
+        class B extends \Humbug\Foo\A {
         }
 
         PHP,

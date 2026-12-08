@@ -38,11 +38,8 @@ return [
 
             namespace Humbug\Acme;
 
-            class Foo
-            {
-                public function foo()
-                {
-                }
+            class Foo {
+                public function foo() {}
             }
             \class_alias('Humbug\Acme\Foo', 'Acme\Foo', \false);
 
@@ -124,23 +121,25 @@ return [
 
             namespace Acme;
 
-            class Foo
-            {
-                public function foo()
-                {
-                }
+            class Foo {
+                public function foo() {}
             }
+
             const FOO = 'foo';
             define('Acme\BAR', 'bar');
+
             namespace Humbug\Bar;
 
             use Acme\Foo;
             use const Acme\FOO;
             use const Acme\BAR;
+
             new Foo();
             new \acmE\Foo();
+
             FOO;
             \acmE\FOO;
+
             BAR;
             \acmE\BAR;
 

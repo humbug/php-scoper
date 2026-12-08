@@ -33,9 +33,7 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
-        }
+        class Foo {}
         use Humbug\Foo as X;
         X::$mainStaticProp;
 
@@ -55,12 +53,8 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
-        }
-        class X
-        {
-        }
+        class Foo {}
+        class X {}
         use Humbug\Foo as X;
         \Humbug\X::$mainStaticProp;
 
@@ -95,9 +89,7 @@ return [
 
         namespace Humbug;
 
-        class X
-        {
-        }
+        class X {}
         use Reflector as X;
         \Humbug\X::$mainStaticProp;
 
@@ -137,9 +129,7 @@ return [
 
             namespace Humbug;
 
-            class X
-            {
-            }
+            class X {}
             use Humbug\Foo as X;
             \Humbug\X::$mainStaticProp;
 

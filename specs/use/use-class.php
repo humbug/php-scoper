@@ -34,9 +34,7 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
-        }
+        class Foo {}
         use Humbug\Foo;
 
         PHP,
@@ -53,9 +51,7 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
-        }
+        class Foo {}
         use Humbug\Foo;
 
         PHP,
@@ -74,7 +70,7 @@ return [
 
         PHP,
 
-    'Use statement of an internal class belonging to the global scope' => <<<'PHP'
+    'FQ use statement of an internal class belonging to the global scope with a fully qualified name' => <<<'PHP'
         <?php
 
         use \ArrayIterator;
@@ -84,7 +80,7 @@ return [
 
         namespace Humbug;
 
-        use ArrayIterator;
+        use \ArrayIterator;
 
         PHP,
 
@@ -119,9 +115,7 @@ return [
 
             namespace Humbug;
 
-            class Foo
-            {
-            }
+            class Foo {}
             \class_alias('Humbug\Foo', 'Foo', \false);
             use Humbug\Foo;
 
@@ -144,9 +138,7 @@ return [
             <?php
 
             namespace {
-                class Foo
-                {
-                }
+                class Foo {}
                 \class_alias('Humbug\Foo', 'Foo', \false);
                 use Foo;
             }
@@ -171,9 +163,7 @@ return [
             <?php
 
             namespace {
-                class Foo
-                {
-                }
+                class Foo {}
                 \class_alias('Humbug\Foo', 'Foo', \false);
                 use Foo;
             }
@@ -195,14 +185,13 @@ return [
         ----
         <?php
 
-        namespace Humbug\Foo;
-
-        class Bar
-        {
+        namespace Humbug\Foo {
+            class Bar {}
         }
-        namespace Humbug;
 
-        use Humbug\Foo\Bar;
+        namespace Humbug {
+            use Humbug\Foo\Bar;
+        }
 
         PHP,
 
@@ -220,14 +209,13 @@ return [
         ----
         <?php
 
-        namespace Humbug\Foo;
-
-        class Bar
-        {
+        namespace Humbug\Foo {
+            class Bar {}
         }
-        namespace Humbug;
 
-        use Humbug\Foo\Bar;
+        namespace Humbug {
+            use Humbug\Foo\Bar;
+        }
 
         PHP,
 
@@ -250,15 +238,14 @@ return [
             ----
             <?php
 
-            namespace Humbug\Foo;
-
-            class Bar
-            {
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
             }
-            \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
-            namespace Humbug;
 
-            use Humbug\Foo\Bar;
+            namespace Humbug {
+                use Humbug\Foo\Bar;
+            }
 
             PHP,
     ),
@@ -279,14 +266,13 @@ return [
             ----
             <?php
 
-            namespace Foo;
-
-            class Bar
-            {
+            namespace Foo {
+                class Bar {}
             }
-            namespace Humbug;
 
-            use Foo\Bar;
+            namespace Humbug {
+                use Foo\Bar;
+            }
 
             PHP,
     ),
@@ -308,14 +294,13 @@ return [
             ----
             <?php
 
-            namespace Foo;
-
-            class Bar
-            {
+            namespace Foo {
+                class Bar {}
             }
-            namespace Humbug;
 
-            use Foo\Bar;
+            namespace Humbug {
+                use Foo\Bar;
+            }
 
             PHP,
     ),

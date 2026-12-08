@@ -34,14 +34,9 @@ return [
 
         namespace Humbug;
 
-        class C
-        {
-        }
-        class D
-        {
-        }
-        interface A extends C, D, \Iterator
-        {
+        class C {}
+        class D {}
+        interface A extends C, D, \Iterator {
             public function a();
         }
 
@@ -61,9 +56,7 @@ return [
 
             namespace Humbug;
 
-            interface NewPhp20Interface
-            {
-            }
+            interface NewPhp20Interface {}
             \class_alias('Humbug\NewPhp20Interface', 'NewPhp20Interface', \false);
 
             PHP,
@@ -86,9 +79,7 @@ return [
             namespace Humbug;
 
             if (\PHP_VERSION_ID <= 200000) {
-                interface NewPhp20Interface
-                {
-                }
+                interface NewPhp20Interface {}
                 \class_alias('Humbug\NewPhp20Interface', 'NewPhp20Interface', \false);
             }
 
@@ -116,16 +107,11 @@ return [
 
             namespace Humbug;
 
-            class C
-            {
-            }
+            class C {}
             \class_alias('Humbug\C', 'C', \false);
-            class D
-            {
-            }
+            class D {}
             \class_alias('Humbug\D', 'D', \false);
-            interface A extends C, D, \Iterator
-            {
+            interface A extends C, D, \Iterator {
                 public function a();
             }
             \class_alias('Humbug\A', 'A', \false);
@@ -153,12 +139,10 @@ return [
         namespace Humbug\Foo;
 
         use Iterator;
-        class C
-        {
-        }
-        class D
-        {
-        }
+
+        class C {}
+        class D {}
+
         interface A extends C, D, Iterator
         {
             public function a();
@@ -188,12 +172,10 @@ return [
             namespace Humbug\Foo;
 
             use Iterator;
-            class C
-            {
-            }
-            class D
-            {
-            }
+
+            class C {}
+            class D {}
+
             interface A extends C, D, Iterator
             {
                 public function a();
@@ -227,12 +209,10 @@ return [
             namespace Humbug\Foo;
 
             use Iterator;
-            class C
-            {
-            }
-            class D
-            {
-            }
+
+            class C {}
+            class D {}
+
             interface A extends C, D, Iterator
             {
                 public function a();
@@ -277,41 +257,34 @@ return [
         ----
         <?php
 
-        namespace Humbug\X;
+        namespace Humbug\X {
+            class D {}
+            class E {}
 
-        class D
-        {
+            interface A extends D, E
+            {
+                public function a();
+            }
         }
-        class E
-        {
-        }
-        interface A extends D, E
-        {
-            public function a();
-        }
-        namespace Humbug\Y;
 
-        class D
-        {
-        }
-        class E
-        {
-        }
-        interface B extends D, E
-        {
-            public function a();
-        }
-        namespace Humbug\Z;
+        namespace Humbug\Y {
+            class D {}
+            class E {}
 
-        class D
-        {
+            interface B extends D, E
+            {
+                public function a();
+            }
         }
-        class E
-        {
-        }
-        interface C extends D, E
-        {
-            public function a();
+
+        namespace Humbug\Z {
+            class D {}
+            class E {}
+
+            interface C extends D, E
+            {
+                public function a();
+            }
         }
 
         PHP,

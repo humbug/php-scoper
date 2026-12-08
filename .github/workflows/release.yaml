@@ -37,6 +37,7 @@ jobs:
                 uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
                 with:
                     php-version: '8.2'
+                    ini-file: development
                     ini-values: phar.readonly=0
                     tools: composer
                     coverage: none
@@ -129,6 +130,7 @@ jobs:
                 uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
                 with:
                     php-version: '8.2'
+                    ini-file: development
 
             -   uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
                 with:

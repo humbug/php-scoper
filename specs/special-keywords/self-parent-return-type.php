@@ -57,8 +57,7 @@ return [
 
         namespace Humbug;
 
-        class A
-        {
+        class A {
             protected $name;
             public function __construct(string $name)
             {
@@ -75,8 +74,8 @@ return [
                 return $this->name;
             }
         }
-        class B extends A
-        {
+        class B extends A {
+
             public function normalize(): parent
             {
                 $instance = clone $this;
@@ -84,7 +83,7 @@ return [
                 return $instance;
             }
         }
-        echo (new B('yo'))->normalize()->getName() . \PHP_EOL;
+        echo (new B('yo'))->normalize()->getName().\PHP_EOL;
 
         PHP,
 
@@ -129,39 +128,40 @@ return [
         ----
         <?php
 
-        namespace Humbug\Foo;
+        namespace Humbug\Foo {
+            class A {
+                protected $name;
+                public function __construct(string $name)
+                {
+                    $this->name = $name;
+                }
+                public function normalize(): self
+                {
+                    $instance = clone $this;
+                    $instance->name = \strtolower($this->name);
+                    return $instance;
+                }
+                public function getName(): string
+                {
+                    return $this->name;
+                }
+            }
 
-        class A
-        {
-            protected $name;
-            public function __construct(string $name)
-            {
-                $this->name = $name;
-            }
-            public function normalize(): self
-            {
-                $instance = clone $this;
-                $instance->name = \strtolower($this->name);
-                return $instance;
-            }
-            public function getName(): string
-            {
-                return $this->name;
+            class B extends A {
+                public function normalize(): parent
+                {
+                    $instance = clone $this;
+                    $instance->name = strtoupper($this->name);
+                    return $instance;
+                }
             }
         }
-        class B extends A
-        {
-            public function normalize(): parent
-            {
-                $instance = clone $this;
-                $instance->name = strtoupper($this->name);
-                return $instance;
-            }
-        }
-        namespace Humbug;
 
-        use Humbug\Foo\B;
-        echo (new B('yo'))->normalize()->getName() . \PHP_EOL;
+        namespace Humbug {
+            use Humbug\Foo\B;
+
+            echo (new B('yo'))->normalize()->getName().\PHP_EOL;
+        }
 
         PHP,
 ];

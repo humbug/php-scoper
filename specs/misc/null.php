@@ -44,11 +44,8 @@ return [
         const UPPERCASE_NULL = null;
         $lowerCaseNull = null;
         $upperCaseNull = null;
-        function foo($lowerCaseNull = null, $upperCaseNull = NULL)
-        {
-        }
-        class X
-        {
+        function foo($lowerCaseNull = null, $upperCaseNull = NULL) {}
+        class X {
             var $lowerCaseNull = null;
             var $upperCaseNull = NULL;
         }

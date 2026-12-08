@@ -15,6 +15,12 @@ file that was distributed with this source code.
          colors="true"
          cacheDirectory="build/.phpunit.result.cache"
 >
+    <php>
+        <!-- The Symfony `Terminal` asks stty if the terminal is interactive, and falls back to 80 otherwise. -->
+        <!-- Setting this ensures the same width is used in an interactive shell, e.g. locally, and the CI. -->
+        <env name="COLUMNS" value="80" force="true"/>
+    </php>
+
     <testsuites>
         <testsuite name="PHP-Scoper Test Suite">
             <directory>tests</directory>

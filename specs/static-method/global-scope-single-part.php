@@ -30,9 +30,7 @@ return [
 
         namespace Humbug;
 
-        class Command
-        {
-        }
+        class Command {}
         Command::main();
 
         PHP,
@@ -48,9 +46,7 @@ return [
 
         namespace Humbug;
 
-        class Command
-        {
-        }
+        class Command {}
         \Humbug\Command::main();
 
         PHP,

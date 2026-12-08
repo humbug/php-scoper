@@ -14,8 +14,12 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Scoper;
 
+use ErrorException;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Container;
+use Humbug\PhpScoper\PhpParser\Printer\FormatPreservingPrinter;
+use Humbug\PhpScoper\PhpParser\Printer\Printer;
+use Humbug\PhpScoper\PhpParser\Printer\StandardPrinter;
 use Humbug\PhpScoper\PhpParser\TraverserFactory;
 use Humbug\PhpScoper\SpecFramework\SpecFinder;
 use Humbug\PhpScoper\SpecFramework\SpecNormalizer;
@@ -27,6 +31,7 @@ use Humbug\PhpScoper\Symbol\Reflector;
 use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PhpParser\Error as PhpParserError;
 use PhpParser\PhpVersion;
+use PhpParser\PrettyPrinter\Standard;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
@@ -37,6 +42,8 @@ use function array_slice;
 use function array_values;
 use function explode;
 use function implode;
+use function restore_error_handler;
+use function set_error_handler;
 use function sprintf;
 use function str_starts_with;
 
@@ -70,11 +77,12 @@ class PhpScoperSpecTest extends TestCase
             $scenario->symbolsConfiguration,
             $symbolsRegistry,
             $scenario->getPhpParserVersion(),
+            $scenario->preserveFormatting,
         );
 
         try {
             $actual = SpecNormalizer::trimTrailingSpaces(
-                $scoper->scope($filePath, $scenario->inputCode),
+                self::scopeWithoutPhpIssues($scoper, $filePath, $scenario->inputCode),
             );
 
             $scenario->failIfExpectedFailure($this);
@@ -108,11 +116,30 @@ class PhpScoperSpecTest extends TestCase
         }
     }
 
+    private static function scopeWithoutPhpIssues(
+        Scoper $scoper,
+        string $filePath,
+        string $contents,
+    ): string {
+        set_error_handler(
+            static function (int $severity, string $message, string $file, int $line): never {
+                throw new ErrorException($message, 0, $severity, $file, $line);
+            },
+        );
+
+        try {
+            return $scoper->scope($filePath, $contents);
+        } finally {
+            restore_error_handler();
+        }
+    }
+
     private static function createScoper(
         string $prefix,
         SymbolsConfiguration $symbolsConfiguration,
         SymbolsRegistry $symbolsRegistry,
         ?PhpVersion $phpVersionUsed,
+        bool $preserveFormatting,
     ): Scoper {
         $container = new Container();
 
@@ -136,8 +163,22 @@ class PhpScoperSpecTest extends TestCase
                 $prefix,
                 $symbolsRegistry,
             ),
-            $container->getPrinter($phpVersionUsed),
+            self::createPrinter($phpVersionUsed, $preserveFormatting),
+            $preserveFormatting,
         );
+    }
+
+    private static function createPrinter(
+        ?PhpVersion $phpVersionUsed,
+        bool $preserveFormatting,
+    ): Printer {
+        $prettyPrinter = new Standard(
+            null === $phpVersionUsed ? [] : ['phpVersion' => $phpVersionUsed],
+        );
+
+        return $preserveFormatting
+            ? new FormatPreservingPrinter($prettyPrinter)
+            : new StandardPrinter($prettyPrinter);
     }
 
     private static function handlePhpParserError(

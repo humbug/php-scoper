@@ -48,9 +48,11 @@ return [
             public private(set) Name $name;
             public protected(set) ?\Humbug\X\Email $email = null;
             public private(set) static Name $default;
-            public function __construct(public private(set) Name $first, final public \Humbug\X\Name $second)
-            {
-            }
+
+            public function __construct(
+                public private(set) Name $first,
+                final public \Humbug\X\Name $second,
+            ) {}
         }
 
         PHP,
@@ -84,6 +86,7 @@ return [
         namespace Humbug\Acme;
 
         use Humbug\X\Name;
+
         final class User
         {
             public private(set) Name $name;
@@ -91,9 +94,13 @@ return [
             private(set) Name $alias;
             public private(set) static Name $default;
             protected protected(set) static int $count = 0;
-            public function __construct(public private(set) Name $first, protected(set) readonly \Humbug\X\Email $second, final public Name $third, final Name $fourth)
-            {
-            }
+
+            public function __construct(
+                public private(set) Name $first,
+                protected(set) readonly \Humbug\X\Email $second,
+                final public Name $third,
+                final Name $fourth,
+            ) {}
         }
 
         PHP,

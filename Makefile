@@ -2,7 +2,7 @@
 MAKEFLAGS += --warn-undefined-variables
 MAKEFLAGS += --no-builtin-rules
 
-SRC_FILES := $(shell find bin/ src/ vendor-hotfix/ -type f)
+SRC_FILES := $(shell find bin/ src/ vendor-hotfix/ -type f -not -path bin/php-scoper.phar)
 
 PHP_SCOPER_PHAR_BIN = bin/php-scoper.phar
 PHP_SCOPER_PHAR = $(PHP_SCOPER_PHAR_BIN)
@@ -51,9 +51,11 @@ help:
 check: ## Runs all checks
 check: composer_root_version_lint cs autoreview test composer_root_version_check
 
+SBX_KITS := $(patsubst %/,--kit=./%,$(sort $(wildcard .sbx/*/)))
+
 .PHONY: sbx_create
 sbx_create:
-	sbx run claude --kit=./.sbx/otel --kit=./.sbx/php
+	sbx run claude $(SBX_KITS)
 
 .PHONY: build
 build: ## Builds the PHAR
@@ -108,7 +110,7 @@ _phpstan_src:
 
 .PHONY: _phpstan_tests
 _phpstan_tests:
-	$(PHPSTAN) analyze tests --memory-limit=-1 --configuration=phpstan-tests.neon
+	$(PHPSTAN) analyze tests specs --memory-limit=-1 --configuration=phpstan-tests.neon
 
 .PHONY: autoreview
 autoreview: ## Runs the AutoReview checks

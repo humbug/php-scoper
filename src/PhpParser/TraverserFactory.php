@@ -165,6 +165,7 @@ class TraverserFactory
                 $logger,
                 $filePath,
             ),
+            new NodeVisitor\MismatchingOriginalNodeRemover(),
         ];
     }
 }

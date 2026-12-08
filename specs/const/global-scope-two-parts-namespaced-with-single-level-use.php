@@ -33,9 +33,7 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
-        }
+        class Foo {}
         use Humbug\Foo;
         Foo\Bar\DUMMY_CONST;
 
@@ -54,9 +52,7 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
-        }
+        class Foo {}
         use Humbug\Foo;
         \Humbug\Foo\Bar\DUMMY_CONST;
 
@@ -77,9 +73,7 @@ return [
 
             namespace Humbug;
 
-            class Foo
-            {
-            }
+            class Foo {}
             use Humbug\Foo;
             \Foo\Bar\DUMMY_CONST;
 

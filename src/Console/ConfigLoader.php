@@ -62,12 +62,14 @@ final readonly class ConfigLoader
         array $paths,
         string $cwd,
     ): Configuration {
+        $errorIo = $io->getErrorIO();
+
         $prefix = trim($prefix);
         $defaultConfigFilePath = $this->canonicalizePath($defaultConfigFilePath, $cwd);
 
         if ($noConfig) {
             return $this->loadConfigWithoutConfigFile(
-                $io,
+                $errorIo,
                 $prefix,
                 $paths,
                 $cwd,
@@ -76,7 +78,7 @@ final readonly class ConfigLoader
 
         if (null === $configFilePath && !$isInitCommandExecuted) {
             $configFilePath = $this->loadDefaultConfig(
-                $io,
+                $errorIo,
                 $defaultConfigFilePath,
             );
 
@@ -94,7 +96,7 @@ final readonly class ConfigLoader
             }
         }
 
-        self::logConfigFilePathFound($io, $configFilePath);
+        self::logConfigFilePathFound($errorIo, $configFilePath);
 
         return $this->loadConfiguration($configFilePath, $prefix, $paths, $cwd);
     }
@@ -122,7 +124,7 @@ final readonly class ConfigLoader
     /**
      * @param non-empty-string $defaultConfigFilePath
      *
-     * @return non-empty-string|null Config file path when found otherwise executes the init command
+     * @return non-empty-string|null Config file path when found otherwise executes the init command when interactive
      */
     private function loadDefaultConfig(IO $io, string $defaultConfigFilePath): ?string
     {
@@ -132,17 +134,16 @@ final readonly class ConfigLoader
             return $configFilePath;
         }
 
-        $initInput = new StringInput('');
-        $initInput->setInteractive($io->isInteractive());
-
-        $this->commandRegistry
-            ->getCommand('init')
-            ->execute(
-                new IO(
-                    $initInput,
-                    $io->getOutput(),
-                ),
-            );
+        if ($io->isInteractive()) {
+            $this->commandRegistry
+                ->getCommand('init')
+                ->execute(
+                    new IO(
+                        new StringInput(''),
+                        $io->getOutput(),
+                    ),
+                );
+        }
 
         $io->writeln(
             sprintf(

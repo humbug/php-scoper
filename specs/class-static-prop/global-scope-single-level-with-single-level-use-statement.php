@@ -33,9 +33,7 @@ return [
 
         namespace Humbug;
 
-        class Command
-        {
-        }
+        class Command {}
         use Humbug\Command;
         Command::$mainStaticProp;
 
@@ -54,9 +52,7 @@ return [
 
         namespace Humbug;
 
-        class Command
-        {
-        }
+        class Command {}
         use Humbug\Command;
         \Humbug\Command::$mainStaticProp;
 

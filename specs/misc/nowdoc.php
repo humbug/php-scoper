@@ -167,7 +167,7 @@ return [
         $x = <<<PHP_HEREDOC
         <?php
 
-        use Acme\\Foo;
+        use Acme\Foo;
 
         PHP_HEREDOC;
 
@@ -206,11 +206,10 @@ return [
             END;
             // 4 spaces of indentation
             echo <<<END
-              a
-             b
-            c
-            END
-            ;
+                  a
+                 b
+                c
+                END;
 
             PHP,
     ),

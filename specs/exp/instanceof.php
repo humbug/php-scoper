@@ -50,6 +50,7 @@ return [
         namespace Humbug\Acme;
 
         use stdClass;
+
         $x = new stdClass();
         $x instanceof stdClass;
 
@@ -104,6 +105,7 @@ return [
         namespace Humbug\Acme;
 
         $file = new \stdClass();
+
         $file instanceof \SplFileInfo ? $file : new \SplFileInfo($file);
 
         PHP,

@@ -33,14 +33,13 @@ return [
         ----
         <?php
 
-        namespace Humbug\Foo;
-
-        class Bar
-        {
+        namespace Humbug\Foo {
+            class Bar {}
         }
-        namespace Humbug;
 
-        Foo\Bar::main();
+        namespace Humbug {
+            Foo\Bar::main();
+        }
 
         PHP,
 
@@ -81,15 +80,14 @@ return [
             ----
             <?php
 
-            namespace Humbug\Foo;
-
-            class Bar
-            {
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
             }
-            \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
-            namespace Humbug;
 
-            \Humbug\Foo\Bar::main();
+            namespace Humbug {
+                \Humbug\Foo\Bar::main();
+            }
 
             PHP,
     ),
@@ -112,15 +110,14 @@ return [
             ----
             <?php
 
-            namespace Humbug\Foo;
-
-            class Bar
-            {
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
             }
-            \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
-            namespace Humbug;
 
-            \Humbug\Foo\Bar::main();
+            namespace Humbug {
+                \Humbug\Foo\Bar::main();
+            }
 
             PHP,
     ),

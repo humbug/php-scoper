@@ -404,7 +404,7 @@ e2e_037: $(PHP_SCOPER_PHAR_BIN) build/set011/bin/greet.phar
 	cp -R fixtures/set037-double-scoping/tests/ build/set037/tests/
 	composer --working-dir=build/set037 dump-autoload
 
-	php build/set037/bin/greet.php > build/set037/output
+	php -d display_errors=stderr build/set037/bin/greet.php > build/set037/output
 	diff fixtures/set037-double-scoping/expected-output build/set037/output
 
 
@@ -528,7 +528,7 @@ e2e_047: $(PHP_SCOPER_PHAR_BIN)
 		--no-config \
 		--no-interaction \
 		--no-ansi \
-		> build/set047-output
+		2> build/set047-output
 	grep --extended-regexp "Could not scope|Increase the verbosity|Prefixed [0-9]+ of" build/set047-output \
 		| sed "s|$(CURDIR)/||; s| *$$||" \
 		> build/set047/output
@@ -546,7 +546,7 @@ e2e_048: $(PHP_SCOPER_PHAR_BIN)
 		--no-config \
 		--no-interaction \
 		--no-ansi \
-		> build/set048-output
+		2> build/set048-output
 	grep --extended-regexp "could not be parsed" build/set048-output \
 		| sed "s|$(CURDIR)/||; s| *$$||" \
 		> build/set048/output
@@ -739,5 +739,5 @@ fixtures/set035-composer-files-autoload/composer-variable-access/composer.lock: 
 
 build/set038/phpunit:
 	rm -rf $(E2E_PHPUNIT_DIR) || true
-	git clone --depth=1 --single-branch git@github.com:sebastianbergmann/phpunit.git $@
+	git clone --depth=1 --single-branch https://github.com/sebastianbergmann/phpunit.git $@
 	touch -c $@

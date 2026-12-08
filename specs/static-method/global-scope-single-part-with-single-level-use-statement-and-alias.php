@@ -33,9 +33,7 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
-        }
+        class Foo {}
         use Humbug\Foo as X;
         X::main();
 
@@ -55,12 +53,8 @@ return [
 
         namespace Humbug;
 
-        class Foo
-        {
-        }
-        class X
-        {
-        }
+        class Foo {}
+        class X {}
         use Humbug\Foo as X;
         \Humbug\X::main();
 
@@ -103,9 +97,7 @@ return [
 
             namespace Humbug;
 
-            class X
-            {
-            }
+            class X {}
             \class_alias('Humbug\X', 'X', \false);
             use Closure as X;
             \Humbug\X::bind();

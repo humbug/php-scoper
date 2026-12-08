@@ -48,6 +48,7 @@ return [
         namespace Humbug\Acme;
 
         use stdClass;
+
         $x ??= new stdClass();
 
         PHP,

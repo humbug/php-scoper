@@ -37,14 +37,13 @@ return [
             ----
             <?php
 
-            namespace Acme;
-
-            class X
-            {
+            namespace Acme {
+                class X {}
             }
-            namespace Humbug;
 
-            new \Acme\X();
+            namespace Humbug {
+                new \Acme\X();
+            }
 
             PHP,
     ),
@@ -73,15 +72,14 @@ return [
             ----
             <?php
 
-            namespace Humbug\Acme;
-
-            class X
-            {
+            namespace Humbug\Acme {
+                class X {}
+                \class_alias('Humbug\Acme\X', 'Acme\X', \false);
             }
-            \class_alias('Humbug\Acme\X', 'Acme\X', \false);
-            namespace Humbug;
 
-            new \Acme\X();
+            namespace Humbug {
+                new \Acme\X();
+            }
 
             PHP,
     ),

@@ -38,12 +38,12 @@ return [
         namespace Humbug;
 
         const X = 'Yaml';
-        const X = '\Yaml';
+        const X = '\\Yaml';
         const X = 'Closure';
-        const X = '\Closure';
+        const X = '\\Closure';
         const X = 'Humbug\Symfony\Component\Yaml\Ya_1';
         const X = 'Humbug\Symfony\Component\Yaml\Ya_1';
-        const X = 'Humbug\Symfony\Component\Yaml\Ya_1';
+        const X = 'Humbug\\Symfony\\Component\\Yaml\\Ya_1';
         const X = 'Humbug\Symfony\Component\Yaml\Ya_1';
 
         PHP,
@@ -67,7 +67,7 @@ return [
             const X = 'Humbug\Symfony\Component\Yaml\Ya_1l';
             const X = 'Humbug\Symfony\Component\Yaml\Ya_1';
             const X = 'Humbug\Symfony\Component\Yaml\Ya_1';
-            const X = 'Humbug\Symfony\Component\Yaml\Ya_1';
+            const X = 'Humbug\\Symfony\\Component\\Yaml\\Ya_1';
             const X = 'Humbug\Symfony\Component\Yaml\Ya_1';
 
             PHP,
@@ -90,9 +90,9 @@ return [
             namespace Humbug;
 
             const X = 'Humbug\Symfony\Yaml';
-            const X = 'Symfony\Component\Yaml\Ya_1';
-            const X = '\Symfony\Component\Yaml\Ya_1';
-            const X = 'Humbug\Symfony\Component\Yaml\Ya_1';
+            const X = 'Symfony\\Component\\Yaml\\Ya_1';
+            const X = '\\Symfony\\Component\\Yaml\\Ya_1';
+            const X = 'Humbug\\Symfony\\Component\\Yaml\\Ya_1';
             const X = 'Humbug\Symfony\Component\Yaml\Ya_1';
 
             PHP,
@@ -109,8 +109,8 @@ return [
 
         namespace Humbug;
 
-        const X = 'Symfony\Component' . '\Yaml\Ya_1';
-        const X = '\Symfony\Component' . '\Yaml\Ya_1';
+        const X = 'Symfony\\Component' . '\\Yaml\\Ya_1';
+        const X = '\\Symfony\\Component' . '\\Yaml\\Ya_1';
 
         PHP,
 
@@ -130,17 +130,16 @@ return [
         ----
         <?php
 
-        namespace Humbug\Symfony\Component\Yaml;
-
-        class Yaml
-        {
+        namespace Humbug\Symfony\Component\Yaml {
+            class Yaml {}
         }
-        namespace Humbug;
 
-        const X = Symfony\Component\Yaml\Yaml::class;
-        const X = \Humbug\Symfony\Component\Yaml\Yaml::class;
-        const X = \Humbug\Symfony\Component\Yaml\Yaml::class;
-        const X = \Humbug\Symfony\Component\Yaml\Yaml::class;
+        namespace Humbug {
+            const X = Symfony\Component\Yaml\Yaml::class;
+            const X = \Humbug\Symfony\Component\Yaml\Yaml::class;
+            const X = \Humbug\Symfony\Component\Yaml\Yaml::class;
+            const X = \Humbug\Symfony\Component\Yaml\Yaml::class;
+        }
 
         PHP,
 
@@ -165,18 +164,17 @@ return [
             ----
             <?php
 
-            namespace Humbug\Symfony\Component\Yaml;
-
-            class Ya_1
-            {
+            namespace Humbug\Symfony\Component\Yaml {
+                class Ya_1 {}
+                \class_alias('Humbug\Symfony\Component\Yaml\Ya_1', 'Symfony\Component\Yaml\Ya_1', \false);
             }
-            \class_alias('Humbug\Symfony\Component\Yaml\Ya_1', 'Symfony\Component\Yaml\Ya_1', \false);
-            namespace Humbug;
 
-            const X = \Humbug\Symfony\Component\Yaml\Ya_1::class;
-            const X = \Humbug\Symfony\Component\Yaml\Ya_1::class;
-            const X = \Humbug\Symfony\Component\Yaml\Ya_1::class;
-            const X = \Humbug\Symfony\Component\Yaml\Ya_1::class;
+            namespace Humbug {
+                const X = \Humbug\Symfony\Component\Yaml\Ya_1::class;
+                const X = \Humbug\Symfony\Component\Yaml\Ya_1::class;
+                const X = \Humbug\Symfony\Component\Yaml\Ya_1::class;
+                const X = \Humbug\Symfony\Component\Yaml\Ya_1::class;
+            }
 
             PHP,
     ),

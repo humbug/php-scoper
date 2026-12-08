@@ -33,13 +33,9 @@ return [
 
             namespace Humbug;
 
-            interface StringableLike
-            {
-            }
+            interface StringableLike {}
             \class_alias('Humbug\StringableLike', 'StringableLike', \false);
-            class PhpTokens implements \Humbug\StringableLike
-            {
-            }
+            class PhpTokens implements \Humbug\StringableLike {}
             \class_alias('Humbug\PhpTokens', 'PhpTokens', \false);
 
             PHP,
@@ -61,13 +57,9 @@ return [
 
             namespace Humbug;
 
-            class PhpTokens implements \Humbug\StringableLike
-            {
-            }
+            class PhpTokens implements \Humbug\StringableLike {}
             \class_alias('Humbug\PhpTokens', 'PhpTokens', \false);
-            interface StringableLike
-            {
-            }
+            interface StringableLike {}
             \class_alias('Humbug\StringableLike', 'StringableLike', \false);
 
             PHP,
@@ -92,25 +84,15 @@ return [
 
             namespace Humbug;
 
-            class Frame extends \Humbug\Window
-            {
-            }
+            class Frame extends \Humbug\Window {}
             \class_alias('Humbug\Frame', 'Frame', \false);
-            abstract class Window implements \Humbug\ObjectInterface
-            {
-            }
+            abstract class Window implements \Humbug\ObjectInterface {}
             \class_alias('Humbug\Window', 'Window', \false);
-            interface Component extends \Humbug\FrameInterface, \Humbug\ObjectInterface
-            {
-            }
+            interface Component extends \Humbug\FrameInterface, \Humbug\ObjectInterface {}
             \class_alias('Humbug\Component', 'Component', \false);
-            interface FrameInterface
-            {
-            }
+            interface FrameInterface {}
             \class_alias('Humbug\FrameInterface', 'FrameInterface', \false);
-            interface ObjectInterface
-            {
-            }
+            interface ObjectInterface {}
             \class_alias('Humbug\ObjectInterface', 'ObjectInterface', \false);
 
             PHP,

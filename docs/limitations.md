@@ -13,6 +13,7 @@
 - [Declaring a custom namespaced function `function_exists()`](#declaring-a-custom-namespaced-function-function_exists)
 - [Constants declared with `define()`](#constants-declared-with-define)
 - [Exposed functions with by-reference parameters](#exposed-functions-with-by-reference-parameters)
+- [Same symbol exposed by several scoped codebases](#same-symbol-exposed-by-several-scoped-codebases)
 
 
 ### Dynamic symbols
@@ -457,6 +458,35 @@ declared once for each PHP version. PHP-Scoper cannot know which declaration
 PHP will use.
 
 
+### Same symbol exposed by several scoped codebases
+
+Each scoped codebase declares its own prefixed copy of an
+[exposed symbol][exposed-symbols], and an alias under the original name. When
+two scoped codebases that expose the same class or function run in the same
+process, for example a scoped application that loads a scoped PHAR, each keeps
+using its own prefixed copy. The original name, however, can only point to one
+of them: the one loaded first.
+
+For a function, the [alias][function-aliases] is only declared if no function
+with that name exists yet, so the second alias is skipped without a notice.
+There is no other option there: declaring a function twice is a fatal error,
+and it happens in practice, for example with polyfills.
+
+For a class, the [alias][class-aliases] is registered with `class_alias()`. The
+second call fails with a warning:
+
+```
+Warning: Cannot redeclare interface Acme\Foo (previously declared in ...)
+```
+
+PHP-Scoper does not silence this warning: it tells you that two copies of
+`Acme\Foo` exist and that the original name only points to one of them. If the
+two copies differ, e.g. two versions of the same library, code using
+`Acme\Foo` may get the copy it was not written for.
+
+To avoid it, expose a symbol in only one of the codebases loaded together.
+
+
 <br />
 <hr />
 
@@ -472,3 +502,4 @@ PHP will use.
 [#1136]: https://github.com/humbug/php-scoper/issues/1136
 [patchers]: configuration.md#patchers
 [function-aliases]: further-reading.md#function-aliases
+[class-aliases]: further-reading.md#class-aliases

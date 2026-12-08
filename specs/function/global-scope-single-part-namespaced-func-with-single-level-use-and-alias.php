@@ -39,20 +39,19 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\Foo;
 
-        function main()
-        {
+        namespace Humbug\Foo {
+            function main() {}
         }
-        namespace Humbug;
 
-        use Humbug\Foo as X;
-        X\main();
+        namespace Humbug {
+            use Humbug\Foo as X;
+
+            X\main();
+        }
 
         PHP,
 
@@ -75,20 +74,19 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\X;
 
-        function main()
-        {
+        namespace Humbug\X {
+            function main() {}
         }
-        namespace Humbug;
 
-        use Humbug\Foo as X;
-        \Humbug\X\main();
+        namespace Humbug {
+            use Humbug\Foo as X;
+
+            \Humbug\X\main();
+        }
 
         PHP,
 
@@ -116,20 +114,19 @@ return [
             ----
             <?php
 
-            namespace Humbug;
-
-            class Foo
-            {
+            namespace Humbug {
+                class Foo {}
             }
-            namespace Humbug\Foo;
 
-            function main()
-            {
+            namespace Humbug\Foo {
+                function main() {}
             }
-            namespace Humbug;
 
-            use Humbug\Foo as X;
-            X\main();
+            namespace Humbug {
+                use Humbug\Foo as X;
+
+                X\main();
+            }
 
             PHP,
     ),

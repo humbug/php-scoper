@@ -31,9 +31,7 @@ return [
         }
 
         ----
-        <?php
-
-        declare (strict_types=1);
+        <?php declare(strict_types=1);
         namespace Humbug;
 
         if (\true) {
@@ -59,8 +57,7 @@ return [
 
         ----
         #!/usr/bin/env php
-        <?php
-        declare (strict_types=1);
+        <?php declare(strict_types=1);
         namespace Humbug;
 
         if (\true) {

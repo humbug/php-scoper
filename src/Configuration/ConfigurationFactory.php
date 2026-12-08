@@ -39,6 +39,7 @@ use function dirname;
 use function file_exists;
 use function Humbug\PhpScoper\chain;
 use function is_array;
+use function is_bool;
 use function is_callable;
 use function is_dir;
 use function is_file;
@@ -109,6 +110,7 @@ final readonly class ConfigurationFactory
             self::retrieveFilesWithContents($excludedFiles),
             new PatcherChain($patchers),
             $symbolsConfiguration,
+            self::retrievePreserveFormatting($config),
         );
     }
 
@@ -208,6 +210,20 @@ final readonly class ConfigurationFactory
         } catch (Exception $exception) {
             throw InvalidConfigurationValue::forInvalidPhpVersion($stringVersion, $exception);
         }
+    }
+
+    /**
+     * @throws InvalidConfigurationValue
+     */
+    private static function retrievePreserveFormatting(array $config): bool
+    {
+        $preserveFormatting = $config[ConfigurationKeys::PRESERVE_FORMATTING_KEYWORD] ?? true;
+
+        if (!is_bool($preserveFormatting)) {
+            throw InvalidConfigurationValue::forInvalidPreserveFormattingType($preserveFormatting);
+        }
+
+        return $preserveFormatting;
     }
 
     /**

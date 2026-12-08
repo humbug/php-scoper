@@ -210,6 +210,7 @@ final class StringNodePrefixerTest extends TestCase
                 $logger,
             ),
             new StandardPrinter(new Standard()),
+            false,
         );
     }
 }

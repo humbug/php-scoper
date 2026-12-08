@@ -41,6 +41,7 @@ jobs:
                 uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
                 with:
                     php-version: ${{ matrix.php }}
+                    ini-file: development
                     ini-values: phar.readonly=0
                     tools: composer
                     coverage: none
@@ -133,6 +134,7 @@ jobs:
                 uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
                 with:
                     php-version: ${{ matrix.php }}
+                    ini-file: development
                     ini-values: phar.readonly=0
                     tools: ${{ matrix.composer }}
                     coverage: pcov
@@ -237,6 +239,7 @@ jobs:
                 uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
                 with:
                     php-version: ${{ matrix.php-version }}
+                    ini-file: development
                     coverage: ${{ matrix.coverage }}
                     extensions: ${{ env.PHP_EXTENSIONS }}
                     ini-values: ${{ env.PHP_INI_VALUES }}

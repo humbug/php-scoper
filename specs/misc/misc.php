@@ -27,17 +27,13 @@ return [
         ----
         <?php
 
-
-
         PHP,
 
     'Empty php file with a declare statement' => <<<'PHP'
         <?php declare(strict_types=1);
 
         ----
-        <?php
-
-        declare (strict_types=1);
+        <?php declare(strict_types=1);
 
         PHP,
 
@@ -59,20 +55,18 @@ return [
         ----
         <?php
 
-        namespace Humbug\Foo;
-
-        class X
-        {
+        namespace Humbug\Foo {
+            class X {}
+            class StdClasS {}
         }
-        class StdClasS
-        {
-        }
-        namespace Humbug;
 
-        use Humbug\FOO\x as Y;
-        use Humbug\Foo\stdClass;
-        \var_dump(new y());
-        \var_dump(new STDCLASS());
+        namespace Humbug {
+            use Humbug\FOO\x as Y;
+            use Humbug\Foo\stdClass;
+
+            \var_dump(new y());
+            \var_dump(new STDCLASS());
+        }
 
         PHP,
 ];

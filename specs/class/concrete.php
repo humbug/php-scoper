@@ -31,11 +31,8 @@ return [
 
         namespace Humbug;
 
-        class A
-        {
-            public function a()
-            {
-            }
+        class A {
+            public function a() {}
         }
 
         PHP,
@@ -56,11 +53,8 @@ return [
 
             namespace Humbug;
 
-            class A
-            {
-                public function a()
-                {
-                }
+            class A {
+                public function a() {}
             }
             \class_alias('Humbug\A', 'A', \false);
 
@@ -86,11 +80,8 @@ return [
             namespace Humbug;
 
             if ($condition) {
-                class A
-                {
-                    public function a()
-                    {
-                    }
+                class A {
+                    public function a() {}
                 }
                 \class_alias('Humbug\A', 'A', \false);
             }
@@ -111,9 +102,7 @@ return [
 
             namespace Humbug;
 
-            class Normalizer
-            {
-            }
+            class Normalizer {}
             \class_alias('Humbug\Normalizer', 'Normalizer', \false);
 
             PHP,
@@ -132,11 +121,8 @@ return [
 
         namespace Humbug\Foo;
 
-        class A
-        {
-            public function a()
-            {
-            }
+        class A {
+            public function a() {}
         }
 
         PHP,
@@ -156,11 +142,8 @@ return [
 
             namespace Humbug\Foo;
 
-            class A
-            {
-                public function a()
-                {
-                }
+            class A {
+                public function a() {}
             }
 
             PHP,
@@ -184,11 +167,8 @@ return [
 
             namespace Humbug\Foo;
 
-            class A
-            {
-                public function a()
-                {
-                }
+            class A {
+                public function a() {}
             }
             \class_alias('Humbug\Foo\A', 'Foo\A', \false);
 
@@ -215,11 +195,8 @@ return [
 
             namespace Humbug\Foo;
 
-            class A
-            {
-                public function a()
-                {
-                }
+            class A {
+                public function a() {}
             }
             \class_alias('Humbug\Foo\A', 'Foo\A', \false);
 
@@ -252,28 +229,24 @@ return [
         ----
         <?php
 
-        namespace Humbug\Foo;
+        namespace Humbug\Foo {
 
-        class A
-        {
-            public function a()
-            {
+            class A {
+                public function a() {}
             }
         }
-        namespace Humbug\Bar;
 
-        class B
-        {
-            public function b()
-            {
+        namespace Humbug\Bar {
+
+            class B {
+                public function b() {}
             }
         }
-        namespace Humbug;
 
-        class C
-        {
-            public function c()
-            {
+        namespace Humbug {
+
+            class C {
+                public function c() {}
             }
         }
 
@@ -338,66 +311,50 @@ return [
             ----
             <?php
 
-            namespace Humbug\Foo;
+            namespace Humbug\Foo {
 
-            class A
-            {
-                public function a()
-                {
+                class A {
+                    public function a() {}
                 }
-            }
-            \class_alias('Humbug\Foo\A', 'Foo\A', \false);
-            class B
-            {
-                public function b()
-                {
-                }
-            }
-            class C
-            {
-                public function c()
-                {
-                }
-            }
-            namespace Humbug\Bar;
+                \class_alias('Humbug\Foo\A', 'Foo\A', \false);
 
-            class A
-            {
-                public function a()
-                {
+                class B {
+                    public function b() {}
                 }
-            }
-            class B
-            {
-                public function b()
-                {
-                }
-            }
-            \class_alias('Humbug\Bar\B', 'Bar\B', \false);
-            class C
-            {
-                public function c()
-                {
-                }
-            }
-            namespace Humbug;
 
-            class A
-            {
-                public function a()
-                {
+                class C {
+                    public function c() {}
                 }
             }
-            class B
-            {
-                public function b()
-                {
+
+            namespace Humbug\Bar {
+
+                class A {
+                    public function a() {}
+                }
+
+                class B {
+                    public function b() {}
+                }
+                \class_alias('Humbug\Bar\B', 'Bar\B', \false);
+
+                class C {
+                    public function c() {}
                 }
             }
-            class C
-            {
-                public function c()
-                {
+
+            namespace Humbug {
+
+                class A {
+                    public function a() {}
+                }
+
+                class B {
+                    public function b() {}
+                }
+
+                class C {
+                    public function c() {}
                 }
             }
 

@@ -33,9 +33,7 @@ return [
         namespace Humbug\PhpScoper\Command;
 
         #[\Humbug\PhpScoper\Attribute\AsCommand(name: "main")]
-        class MainCommand
-        {
-        }
+        class MainCommand {}
 
         PHP,
 
@@ -55,10 +53,9 @@ return [
         namespace Humbug\PhpScoper\Command;
 
         use Humbug\PhpScoper\Attribute\AsCommand;
+
         #[AsCommand(name: "main")]
-        class MainCommand
-        {
-        }
+        class MainCommand {}
 
         PHP,
 
@@ -91,11 +88,15 @@ return [
 
         class PhpVersion
         {
-            #[\Deprecated(message: "use PhpVersion::getVersion() instead", since: "8.4")]
+            #[\Deprecated(
+                message: "use PhpVersion::getVersion() instead",
+                since: "8.4",
+            )]
             public function getPhpVersion(): string
             {
                 return $this->getVersion();
             }
+
             public function getVersion(): string
             {
                 return '8.4';
@@ -139,30 +140,25 @@ return [
         namespace Humbug\Acme;
 
         use NoDiscard;
+
         #[\NoDiscard]
-        function compute(): int
-        {
-            return 1;
-        }
+        function compute(): int { return 1; }
+
         #[NoDiscard('use the result')]
-        function other(): int
-        {
-            return 1;
-        }
+        function other(): int { return 1; }
+
         final class Child extends ParentClass
         {
             #[\Override]
             public string $name = 'child';
+
             #[\DelayedTargetValidation]
             #[\Override]
-            public function run(): void
-            {
-            }
+            public function run(): void {}
         }
+
         #[\Deprecated]
-        trait Legacy
-        {
-        }
+        trait Legacy {}
 
         PHP,
 
@@ -200,18 +196,22 @@ return [
         namespace Humbug\Acme;
 
         use Override;
+
         interface HasVersion
         {
             const VERSION = '1.0';
         }
+
         final class Foo implements HasVersion
         {
             #[\Override]
             public const VERSION = '2.0';
+
             #[Override]
             final public const string NAME = 'foo';
         }
-        enum Suit : string implements HasCases
+
+        enum Suit: string implements HasCases
         {
             #[\Override]
             case Hearts = 'H';

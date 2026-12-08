@@ -49,35 +49,21 @@ return [
 
         namespace Humbug;
 
-        interface B
-        {
-        }
-        interface C
-        {
-        }
-        new class
-        {
-            public function test()
-            {
-            }
+        interface B {}
+        interface C {}
+        new class {
+            public function test() {}
         };
-        new class extends A implements B, C, \Iterator
-        {
-        };
-        new class
-        {
+        new class extends A implements B, C, \Iterator {};
+        new class() {
             public $foo;
         };
-        new class($a, $b) extends A
-        {
+        new class($a, $b) extends A {
             use T;
         };
-        class A
-        {
-            public function test()
-            {
-                return new class($this) extends A
-                {
+        class A {
+            public function test() {
+                return new class($this) extends A {
                     const A = 'B';
                 };
             }
@@ -121,37 +107,23 @@ return [
 
             namespace Humbug;
 
-            interface B
-            {
-            }
+            interface B {}
             \class_alias('Humbug\B', 'B', \false);
-            interface C
-            {
-            }
+            interface C {}
             \class_alias('Humbug\C', 'C', \false);
-            new class
-            {
-                public function test()
-                {
-                }
+            new class {
+                public function test() {}
             };
-            new class extends A implements B, C, \Iterator
-            {
-            };
-            new class
-            {
+            new class extends A implements B, C, \Iterator {};
+            new class() {
                 public $foo;
             };
-            new class($a, $b) extends A
-            {
+            new class($a, $b) extends A {
                 use T;
             };
-            class A
-            {
-                public function test()
-                {
-                    return new class($this) extends A
-                    {
+            class A {
+                public function test() {
+                    return new class($this) extends A {
                         const A = 'B';
                     };
                 }
@@ -196,37 +168,23 @@ return [
             <?php
 
             namespace {
-                interface B
-                {
-                }
+                interface B {}
                 \class_alias('Humbug\B', 'B', \false);
-                interface C
-                {
-                }
+                interface C {}
                 \class_alias('Humbug\C', 'C', \false);
-                new class
-                {
-                    public function test()
-                    {
-                    }
+                new class {
+                    public function test() {}
                 };
-                new class extends \A implements \B, \C, \Iterator
-                {
-                };
-                new class
-                {
+                new class extends \A implements \B, \C, \Iterator {};
+                new class() {
                     public $foo;
                 };
-                new class($a, $b) extends \A
-                {
+                new class($a, $b) extends \A {
                     use \T;
                 };
-                class A
-                {
-                    public function test()
-                    {
-                        return new class($this) extends \A
-                        {
+                class A {
+                    public function test() {
+                        return new class($this) extends \A {
                             const A = 'B';
                         };
                     }
@@ -272,36 +230,22 @@ return [
 
             namespace Humbug;
 
-            interface B
-            {
-            }
-            interface C
-            {
-            }
+            interface B {}
+            interface C {}
             \class_alias('Humbug\C', 'C', \false);
-            new class
-            {
-                public function test()
-                {
-                }
+            new class {
+                public function test() {}
             };
-            new class extends \Humbug\A implements B, \Humbug\C, \Iterator
-            {
-            };
-            new class
-            {
+            new class extends \Humbug\A implements B, \Humbug\C, \Iterator {};
+            new class() {
                 public $foo;
             };
-            new class($a, $b) extends \Humbug\A
-            {
+            new class($a, $b) extends \Humbug\A {
                 use T;
             };
-            class A
-            {
-                public function test()
-                {
-                    return new class($this) extends \Humbug\A
-                    {
+            class A {
+                public function test() {
+                    return new class($this) extends \Humbug\A {
                         const A = 'B';
                     };
                 }
@@ -345,35 +289,26 @@ return [
 
         namespace Humbug\Foo;
 
-        interface B
-        {
-        }
-        interface C
-        {
-        }
-        new class
-        {
-            public function test()
-            {
-            }
+        interface B {}
+        interface C {}
+
+        new class {
+            public function test() {}
         };
-        new class extends A implements B, C, \Iterator
-        {
-        };
-        new class
-        {
+
+        new class extends A implements B, C, \Iterator {};
+
+        new class() {
             public $foo;
         };
-        new class($a, $b) extends A
-        {
+
+        new class($a, $b) extends A {
             use T;
         };
-        class A
-        {
-            public function test()
-            {
-                return new class($this) extends A
-                {
+
+        class A {
+            public function test() {
+                return new class($this) extends A {
                     const A = 'B';
                 };
             }
@@ -422,47 +357,40 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class A
-        {
-            public function test()
-            {
-                return new class($this) extends A
-                {
-                    const A = 'B';
-                };
+        namespace Humbug {
+            class A {
+                public function test() {
+                    return new class($this) extends A {
+                        const A = 'B';
+                    };
+                }
             }
         }
-        namespace Humbug\Foo;
 
-        use Humbug\A;
-        interface B
-        {
-        }
-        interface C
-        {
-        }
-        new class
-        {
-            public function test()
-            {
-            }
-        };
-        new class extends A implements B, C, \Iterator
-        {
-        };
-        namespace Humbug\Bar;
+        namespace Humbug\Foo {
+            use Humbug\A;
 
-        use Humbug\A;
-        new class
-        {
-            public $foo;
-        };
-        new class($a, $b) extends A
-        {
-            use T;
-        };
+            interface B {}
+            interface C {}
+
+            new class {
+                public function test() {}
+            };
+
+            new class extends A implements B, C, \Iterator {};
+        }
+
+        namespace Humbug\Bar {
+            use Humbug\A;
+
+            new class() {
+                public $foo;
+            };
+
+            new class($a, $b) extends A {
+                use T;
+            };
+        }
 
         PHP,
 ];

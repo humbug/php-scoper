@@ -141,7 +141,9 @@ final class AddPrefixCommand implements Command, CommandAware
 
     public function execute(IO $io): int
     {
-        $io->newLine();
+        $errorIo = $io->getErrorIO();
+
+        $errorIo->newLine();
 
         ChangeableDirectory::changeWorkingDirectory($io);
 
@@ -157,16 +159,16 @@ final class AddPrefixCommand implements Command, CommandAware
             $this->getOutputDir($io, $config),
             $cwd,
         );
-        $this->checkOutputDir($io, $outputDir);
+        $this->checkOutputDir($errorIo, $outputDir);
 
         $this->getScoper()->scope(
-            $io,
+            $errorIo,
             $config,
             $phpVersion,
             $paths,
             $cwd,
             $outputDir,
-            self::getStopOnFailure($io),
+            self::getStopOnFailure($errorIo),
         );
 
         return ExitCode::SUCCESS;
@@ -178,7 +180,7 @@ final class AddPrefixCommand implements Command, CommandAware
         $continueOnFailure = $io->getTypedOption(self::CONTINUE_ON_FAILURE_OPT)->asBoolean();
 
         if ($stopOnFailure) {
-            $io->info(
+            $io->warning(
                 sprintf(
                     'Using the option "%s" is now deprecated. Any non PHP-Parser parsing error will now halt the process. To continue upon non-PHP-Parser parsing errors, use the option "%s".',
                     self::STOP_ON_FAILURE_OPT,
@@ -188,7 +190,7 @@ final class AddPrefixCommand implements Command, CommandAware
         }
 
         if (true === $stopOnFailure && true === $continueOnFailure) {
-            $io->info(
+            $io->warning(
                 sprintf(
                     'Only one of the two options "%s" and "%s" can be used at the same time.',
                     self::STOP_ON_FAILURE_OPT,

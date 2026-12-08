@@ -51,8 +51,10 @@ final readonly class StandardScoperFactory implements ScoperFactory
         $symbolsConfiguration = $configuration->getSymbolsConfiguration();
         $enrichedReflector = $this->enrichedReflectorFactory->create($symbolsConfiguration);
 
+        $preserveFormatting = $configuration->shouldPreserveFormatting();
+
         $parser = $this->parserFactory->createParser($phpVersion);
-        $printer = $this->printerFactory->createPrinter($phpVersion);
+        $printer = $this->printerFactory->createPrinter($phpVersion, $preserveFormatting);
 
         $autoloadPrefixer = new AutoloadPrefixer(
             $prefix,
@@ -81,6 +83,7 @@ final readonly class StandardScoperFactory implements ScoperFactory
                     $this->logger,
                 ),
                 $printer,
+                $preserveFormatting,
             ),
             $prefix,
             $configuration->getPatcher(),

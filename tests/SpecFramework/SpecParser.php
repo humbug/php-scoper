@@ -130,6 +130,7 @@ class SpecParser extends TestCase
             $specWithConfigOrSimpleSpec->expectedRecordedClasses ?? $meta->expectedRecordedClasses,
             $specWithConfigOrSimpleSpec->expectedRecordedFunctions ?? $meta->expectedRecordedFunctions,
             $specWithConfigOrSimpleSpec->expectedRecordedFunctionSignatures ?? $meta->expectedRecordedFunctionSignatures,
+            $specWithConfig->preserveFormatting ?? $meta->preserveFormatting,
         );
     }
 

@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
 use Humbug\PhpScoper\PhpParser\Node\ClassAliasFuncCall;
+use Humbug\PhpScoper\PhpParser\Node\NodeAttributes;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\IdentifierResolver;
 use Humbug\PhpScoper\PhpParser\UnexpectedParsingScenario;
@@ -179,15 +180,17 @@ final class ClassAliasStmtAppender extends NodeVisitorAbstract
         string $prefixedName,
         Node $stmt,
     ): Expression {
+        $attributes = NodeAttributes::copyWithoutOriginalNode($stmt);
+
         $call = new ClassAliasFuncCall(
             new FullyQualified($prefixedName),
             new FullyQualified($originalName),
-            $stmt->getAttributes(),
+            $attributes,
         );
 
         $expression = new Expression(
             $call,
-            $stmt->getAttributes(),
+            $attributes,
         );
 
         ParentNodeAppender::setParent($call, $expression);

@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Configuration;
 
 use Fidry\FileSystem\FS;
+use Humbug\PhpScoper\Configuration\Throwable\InvalidConfigurationValue;
 use Humbug\PhpScoper\Configuration\Throwable\UnknownConfigurationKey;
 use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\FileSystemTestCase;
@@ -69,6 +70,7 @@ class ConfigurationFactoryTest extends FileSystemTestCase
             ]),
             $configuration->getPatcher(),
         );
+        self::assertTrue($configuration->shouldPreserveFormatting());
     }
 
     public function test_it_cannot_create_a_configuration_with_an_invalid_key(): void
@@ -98,6 +100,7 @@ class ConfigurationFactoryTest extends FileSystemTestCase
                 return [
                     'prefix' => 'MyPrefix',
                     'php-version' => '7.2',
+                    'preserve-formatting' => false,
                     'output-dir' => 'dist',
                     'exclude-files' => ['file1', 'file2'],
                     'patchers' => [],
@@ -161,7 +164,26 @@ class ConfigurationFactoryTest extends FileSystemTestCase
                 SymbolRegistry::create(),
                 SymbolRegistry::createForConstants(),
             ),
+            expectedPreserveFormatting: false,
         );
+    }
+
+    public function test_it_cannot_create_a_configuration_with_a_non_boolean_preserve_formatting(): void
+    {
+        self::dumpStandardConfigFile(
+            <<<'PHP'
+                <?php
+
+                return [
+                    'preserve-formatting' => 'yes',
+                ];
+                PHP,
+        );
+
+        $this->expectException(InvalidConfigurationValue::class);
+        $this->expectExceptionMessage('Expected the preserve formatting setting to be a boolean, got "string" instead.');
+
+        $this->createConfigFromStandardFile();
     }
 
     /**

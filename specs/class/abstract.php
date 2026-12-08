@@ -32,11 +32,8 @@ return [
 
         namespace Humbug;
 
-        abstract class A
-        {
-            public function a()
-            {
-            }
+        abstract class A {
+            public function a() {}
             abstract public function b();
         }
 
@@ -59,11 +56,8 @@ return [
 
             namespace Humbug;
 
-            abstract class A
-            {
-                public function a()
-                {
-                }
+            abstract class A {
+                public function a() {}
                 abstract public function b();
             }
             \class_alias('Humbug\A', 'A', \false);
@@ -87,11 +81,8 @@ return [
             <?php
 
             namespace {
-                abstract class A
-                {
-                    public function a()
-                    {
-                    }
+                abstract class A {
+                    public function a() {}
                     abstract public function b();
                 }
                 \class_alias('Humbug\A', 'A', \false);
@@ -117,11 +108,8 @@ return [
 
             namespace Humbug;
 
-            abstract class A
-            {
-                public function a()
-                {
-                }
+            abstract class A {
+                public function a() {}
                 abstract public function b();
             }
             \class_alias('Humbug\A', 'A', \false);
@@ -146,11 +134,8 @@ return [
             <?php
 
             namespace {
-                abstract class A
-                {
-                    public function a()
-                    {
-                    }
+                abstract class A {
+                    public function a() {}
                     abstract public function b();
                 }
                 \class_alias('Humbug\A', 'A', \false);
@@ -173,11 +158,8 @@ return [
 
         namespace Humbug\Foo;
 
-        abstract class A
-        {
-            public function a()
-            {
-            }
+        abstract class A {
+            public function a() {}
             abstract public function b();
         }
 
@@ -199,11 +181,8 @@ return [
 
             namespace Humbug\Foo;
 
-            abstract class A
-            {
-                public function a()
-                {
-                }
+            abstract class A {
+                public function a() {}
                 abstract public function b();
             }
 
@@ -226,11 +205,8 @@ return [
 
             namespace Foo;
 
-            abstract class A
-            {
-                public function a()
-                {
-                }
+            abstract class A {
+                public function a() {}
                 abstract public function b();
             }
 
@@ -256,11 +232,8 @@ return [
 
             namespace Humbug\Foo;
 
-            abstract class A
-            {
-                public function a()
-                {
-                }
+            abstract class A {
+                public function a() {}
                 abstract public function b();
             }
             \class_alias('Humbug\Foo\A', 'Foo\A', \false);
@@ -287,11 +260,8 @@ return [
 
             namespace Humbug\Foo;
 
-            abstract class A
-            {
-                public function a()
-                {
-                }
+            abstract class A {
+                public function a() {}
                 abstract public function b();
             }
             \class_alias('Humbug\Foo\A', 'Foo\A', \false);
@@ -323,23 +293,17 @@ return [
 
             namespace Foo;
 
-            abstract class A
-            {
-                public function a()
-                {
-                }
+            abstract class A {
+                public function a() {}
             }
-            abstract class AA
-            {
-            }
-            abstract class B
-            {
-            }
+
+            abstract class AA {}
+
+            abstract class B {}
+
             namespace Foo\A;
 
-            abstract class B
-            {
-            }
+            abstract class B {}
 
             PHP,
     ),
@@ -360,11 +324,8 @@ return [
 
             namespace Foo;
 
-            abstract class A
-            {
-                public function a()
-                {
-                }
+            abstract class A {
+                public function a() {}
                 abstract public function b();
             }
 
@@ -416,51 +377,41 @@ return [
             ----
             <?php
 
-            namespace Humbug\Foo;
+            namespace Humbug\Foo {
 
-            abstract class A
-            {
-                public function a()
-                {
+                abstract class A {
+                    public function a() {}
                 }
-            }
-            abstract class WA
-            {
-                public function a()
-                {
-                }
-            }
-            \class_alias('Humbug\Foo\WA', 'Foo\WA', \false);
-            namespace Humbug\Bar;
 
-            abstract class B
-            {
-                public function b()
-                {
+                abstract class WA {
+                    public function a() {}
                 }
+                \class_alias('Humbug\Foo\WA', 'Foo\WA', \false);
             }
-            abstract class WB
-            {
-                public function b()
-                {
-                }
-            }
-            \class_alias('Humbug\Bar\WB', 'Bar\WB', \false);
-            namespace Humbug;
 
-            abstract class C
-            {
-                public function c()
-                {
+            namespace Humbug\Bar {
+
+                abstract class B {
+                    public function b() {}
                 }
-            }
-            abstract class WC
-            {
-                public function c()
-                {
+
+                abstract class WB {
+                    public function b() {}
                 }
+                \class_alias('Humbug\Bar\WB', 'Bar\WB', \false);
             }
-            \class_alias('Humbug\WC', 'WC', \false);
+
+            namespace Humbug {
+
+                abstract class C {
+                    public function c() {}
+                }
+
+                abstract class WC {
+                    public function c() {}
+                }
+                \class_alias('Humbug\WC', 'WC', \false);
+            }
 
             PHP,
     ),

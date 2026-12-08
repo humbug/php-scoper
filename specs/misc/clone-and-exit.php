@@ -41,7 +41,7 @@ return [
         namespace Humbug;
 
         $a = clone $p;
-        $b = clone $p;
+        $b = clone($p);
         $c = \clone($p, ['x' => 1]);
         $d = \clone(object: $p, withProperties: ['x' => Point::ORIGIN]);
         $e = \array_map(\clone(...), $points);
@@ -73,12 +73,14 @@ return [
         namespace Humbug\Acme;
 
         use Humbug\X\Point;
+
         $a = clone $p;
-        $b = clone $p;
+        $b = clone($p);
         $c = clone($p, ['x' => 1]);
         $d = clone(object: $p, withProperties: ['x' => Point::ORIGIN]);
         $e = array_map(clone(...), $points);
         $f = \clone($p, ['x' => 1]);
+
         exit(status: 1);
         exit(1);
         die('message');

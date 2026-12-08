@@ -60,14 +60,13 @@ return [
         namespace Humbug\Acme;
 
         use Humbug\X\Builder;
+
         $a = new Builder()->build();
         $b = new \Humbug\X\Builder()::VERSION;
         $c = new Builder()?->name;
         $d = new Builder()['key'];
         $e = new Builder()::create();
-        $f = new class
-        {
-        }->run();
+        $f = new class () {}->run();
 
         PHP,
 
@@ -85,7 +84,7 @@ return [
 
             namespace Humbug\Acme;
 
-            $a = (new \Humbug\X\Builder())->build();
+            $a = new \Humbug\X\Builder()->build();
 
             PHP,
     ),

@@ -73,6 +73,7 @@ return [
 
         use function Humbug\Other\process;
         use Humbug\X\A;
+
         $f = foo(1, ?, 3);
         $f = \Humbug\Other\foo(?, ...);
         $f = process(?, flag: true);

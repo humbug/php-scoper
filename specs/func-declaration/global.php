@@ -30,9 +30,7 @@ return [
 
         namespace Humbug;
 
-        function foo()
-        {
-        }
+        function foo() {}
 
         PHP,
 
@@ -51,9 +49,7 @@ return [
 
             namespace Humbug;
 
-            function foo()
-            {
-            }
+            function foo() {}
 
             PHP,
     ),
@@ -73,9 +69,7 @@ return [
 
             namespace Humbug;
 
-            function foo()
-            {
-            }
+            function foo() {}
 
             PHP,
     ),
@@ -115,27 +109,34 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\Foo;
 
-        class Bar
-        {
+        namespace Humbug\Foo {
+            class Bar {}
         }
-        namespace Humbug\X;
 
-        class Y
-        {
+        namespace Humbug\X {
+            class Y {}
         }
-        namespace Humbug;
 
-        const FOO_CONST = 'foo';
-        const BAR_CONST = 'foo';
-        function foo(Foo $arg0, \Humbug\Foo $arg1, Foo\Bar $arg2, \Humbug\Foo\Bar $arg3, \ArrayIterator $arg4, \ArrayIterator $arg5, X\Y $arg6, \Humbug\X\Y $arg7, string $foo = \Humbug\FOO_CONST, string $bar = \Humbug\BAR_CONST)
-        {
+        namespace Humbug {
+            const FOO_CONST = 'foo';
+            const BAR_CONST = 'foo';
+
+            function foo(
+                Foo $arg0,
+                \Humbug\Foo $arg1,
+                Foo\Bar $arg2,
+                \Humbug\Foo\Bar $arg3,
+                \ArrayIterator $arg4,
+                \ArrayIterator $arg5,
+                X\Y $arg6,
+                \Humbug\X\Y $arg7,
+                string $foo = \Humbug\FOO_CONST,
+                string $bar = \Humbug\BAR_CONST
+            ) {}
         }
 
         PHP,
@@ -156,9 +157,7 @@ return [
 
             namespace Humbug;
 
-            function foo(string $foo = \FOO_CONST)
-            {
-            }
+            function foo(string $foo = \FOO_CONST) {}
 
             PHP,
     ),
@@ -219,27 +218,54 @@ return [
         ----
         <?php
 
-        namespace Humbug;
-
-        class Foo
-        {
+        namespace Humbug {
+            class Foo {}
         }
-        namespace Humbug\Foo;
 
-        class Bar
-        {
+        namespace Humbug\Foo {
+            class Bar {}
         }
-        namespace Humbug\X;
 
-        class Y
-        {
+        namespace Humbug\X {
+            class Y {}
         }
-        namespace Humbug;
 
-        use Humbug\Foo;
-        use ArrayIterator;
-        function foo(string $arg0, ?string $arg1, ?string $arg2 = null, Foo $arg3, ?Foo $arg4, Foo $arg5 = null, \Humbug\Foo $arg6, ?\Humbug\Foo $arg7, \Humbug\Foo $arg8 = null, Foo\Bar $arg9, ?Foo\Bar $arg10, Foo\Bar $arg11 = null, \Humbug\Foo\Bar $arg7, ?\Humbug\Foo\Bar $arg12, \Humbug\Foo\Bar $arg13 = null, ArrayIterator $arg14, ?ArrayIterator $arg15, ?ArrayIterator $arg16 = null, \ArrayIterator $arg17, ?\ArrayIterator $arg18, \ArrayIterator $arg19 = null, X\Y $arg20, \Humbug\X\Y $arg21)
-        {
+        namespace Humbug {
+            use Humbug\Foo;
+            use ArrayIterator;
+
+            function foo(
+                string $arg0,
+                ?string $arg1,
+                ?string $arg2 = null,
+
+                Foo $arg3,
+                ?Foo $arg4,
+                Foo $arg5 = null,
+
+                \Humbug\Foo $arg6,
+                ?\Humbug\Foo $arg7,
+                \Humbug\Foo $arg8 = null,
+
+                Foo\Bar $arg9,
+                ?Foo\Bar $arg10,
+                Foo\Bar $arg11 = null,
+
+                \Humbug\Foo\Bar $arg7,
+                ?\Humbug\Foo\Bar $arg12,
+                \Humbug\Foo\Bar $arg13 = null,
+
+                ArrayIterator $arg14,
+                ?ArrayIterator $arg15,
+                ?ArrayIterator $arg16 = null,
+
+                \ArrayIterator $arg17,
+                ?\ArrayIterator $arg18,
+                \ArrayIterator $arg19 = null,
+
+                X\Y $arg20,
+                \Humbug\X\Y $arg21
+            ) {}
         }
 
         PHP,
@@ -316,124 +342,67 @@ return [
             ----
             <?php
 
-            namespace Humbug;
+            namespace Humbug {
+                class Foo {}
+            }
 
-            class Foo
-            {
+            namespace Humbug\Foo {
+                class Bar {}
             }
-            namespace Humbug\Foo;
 
-            class Bar
-            {
+            namespace Humbug\X {
+                class Y {}
+                \class_alias('Humbug\X\Y', 'X\Y', \false);
             }
-            namespace Humbug\X;
 
-            class Y
-            {
-            }
-            \class_alias('Humbug\X\Y', 'X\Y', \false);
-            namespace Humbug;
+            namespace Humbug {
+                use Humbug\Foo;
+                use ArrayIterator;
 
-            use Humbug\Foo;
-            use ArrayIterator;
-            function foo(): void
-            {
-            }
-            function foo(): self
-            {
-            }
-            function foo(): static
-            {
-            }
-            function foo(): never
-            {
-            }
-            function foo(): false
-            {
-            }
-            function foo(): true
-            {
-            }
-            function foo(): null
-            {
-            }
-            function foo(): bool
-            {
-            }
-            function foo(): ?bool
-            {
-            }
-            function foo(): int
-            {
-            }
-            function foo(): ?int
-            {
-            }
-            function foo(): float
-            {
-            }
-            function foo(): ?float
-            {
-            }
-            function foo(): string
-            {
-            }
-            function foo(): ?string
-            {
-            }
-            function foo(): array
-            {
-            }
-            function foo(): ?array
-            {
-            }
-            function foo(): iterable
-            {
-            }
-            function foo(): ?iterable
-            {
-            }
-            function foo(): callable
-            {
-            }
-            function foo(): ?callable
-            {
-            }
-            function foo(): Foo
-            {
-            }
-            function foo(): \Humbug\Foo
-            {
-            }
-            function foo(): ?Foo
-            {
-            }
-            function foo(): ?\Humbug\Foo
-            {
-            }
-            function foo(): ArrayIterator
-            {
-            }
-            function foo(): \ArrayIterator
-            {
-            }
-            function foo(): ?ArrayIterator
-            {
-            }
-            function foo(): ?\ArrayIterator
-            {
-            }
-            function foo(): \Humbug\X\Y
-            {
-            }
-            function foo(): \Humbug\X\Y
-            {
-            }
-            function foo(): ?\Humbug\X\Y
-            {
-            }
-            function foo(): ?\Humbug\X\Y
-            {
+                function foo(): void {}
+                function foo(): self {}
+                function foo(): static {}
+                function foo(): never {}
+
+                function foo(): false {}
+                function foo(): true {}
+                function foo(): null {}
+
+                function foo(): bool {}
+                function foo(): ?bool {}
+
+                function foo(): int {}
+                function foo(): ?int {}
+
+                function foo(): float {}
+                function foo(): ?float {}
+
+                function foo(): string {}
+                function foo(): ?string {}
+
+                function foo(): array {}
+                function foo(): ?array {}
+
+                function foo(): iterable {}
+                function foo(): ?iterable {}
+
+                function foo(): callable {}
+                function foo(): ?callable {}
+
+                function foo(): Foo {}
+                function foo(): \Humbug\Foo {}
+                function foo(): ?Foo {}
+                function foo(): ?\Humbug\Foo {}
+
+                function foo(): ArrayIterator {}
+                function foo(): \ArrayIterator {}
+                function foo(): ?ArrayIterator {}
+                function foo(): ?\ArrayIterator {}
+
+                function foo(): \Humbug\X\Y {}
+                function foo(): \Humbug\X\Y {}
+                function foo(): ?\Humbug\X\Y {}
+                function foo(): ?\Humbug\X\Y {}
             }
 
             PHP,
@@ -465,20 +434,21 @@ return [
             ----
             <?php
 
-            namespace Humbug;
-
-            if (!\function_exists('Humbug\trigger_deprecation')) {
-                function trigger_deprecation()
-                {
+            namespace Humbug {
+                if (!\function_exists('Humbug\trigger_deprecation')) {
+                   function trigger_deprecation() {}
                 }
             }
-            namespace Humbug\A;
 
-            trigger_deprecation();
-            namespace Humbug\B;
+            namespace Humbug\A {
+                trigger_deprecation();
+            }
 
-            use function Humbug\trigger_deprecation;
-            trigger_deprecation();
+            namespace Humbug\B {
+                use function Humbug\trigger_deprecation;
+
+                trigger_deprecation();
+            }
 
             PHP,
     ),
@@ -506,20 +476,21 @@ return [
             ----
             <?php
 
-            namespace Humbug;
-
-            if (!\function_exists('Humbug\trigger_deprecation')) {
-                function trigger_deprecation()
-                {
+            namespace Humbug {
+                if (!\function_exists('Humbug\trigger_deprecation')) {
+                   function trigger_deprecation() {}
                 }
             }
-            namespace Humbug\A;
 
-            trigger_deprecation();
-            namespace Humbug\B;
+            namespace Humbug\A {
+                trigger_deprecation();
+            }
 
-            use function Humbug\trigger_deprecation;
-            trigger_deprecation();
+            namespace Humbug\B {
+                use function Humbug\trigger_deprecation;
+
+                trigger_deprecation();
+            }
 
             PHP,
     ),
@@ -550,20 +521,21 @@ return [
             ----
             <?php
 
-            namespace Humbug;
-
-            if (!\function_exists('Humbug\trigger_deprecation')) {
-                function trigger_deprecation()
-                {
+            namespace Humbug {
+                if (!\function_exists('Humbug\trigger_deprecation')) {
+                   function trigger_deprecation() {}
                 }
             }
-            namespace Humbug\A;
 
-            trigger_deprecation();
-            namespace Humbug\B;
+            namespace Humbug\A {
+                trigger_deprecation();
+            }
 
-            use function Humbug\trigger_deprecation;
-            trigger_deprecation();
+            namespace Humbug\B {
+                use function Humbug\trigger_deprecation;
+
+                trigger_deprecation();
+            }
 
             PHP,
     ),
@@ -596,20 +568,21 @@ return [
             ----
             <?php
 
-            namespace Humbug;
-
-            if (!\function_exists('trigger_deprecation') && !\function_exists('Humbug\trigger_deprecation')) {
-                function trigger_deprecation()
-                {
+            namespace Humbug {
+                if (!\function_exists('trigger_deprecation') && !\function_exists('Humbug\trigger_deprecation')) {
+                   function trigger_deprecation() {}
                 }
             }
-            namespace Humbug\A;
 
-            trigger_deprecation();
-            namespace Humbug\B;
+            namespace Humbug\A {
+                trigger_deprecation();
+            }
 
-            use function trigger_deprecation;
-            trigger_deprecation();
+            namespace Humbug\B {
+                use function trigger_deprecation;
+
+                trigger_deprecation();
+            }
 
             PHP,
     ),

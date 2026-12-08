@@ -29,9 +29,9 @@ return [
         ----
         <?php
 
-        declare (A='B');
-        namespace Humbug\Foo;
+        declare(A='B');
 
+        namespace Humbug\Foo;
 
         PHP,
 
@@ -46,8 +46,8 @@ return [
         <?php
 
         /* Comment */
-        namespace Humbug\Foo;
 
+        namespace Humbug\Foo;
 
         PHP,
 
@@ -62,8 +62,8 @@ return [
         <?php
 
         // Comment
-        namespace Humbug\Foo;
 
+        namespace Humbug\Foo;
 
         PHP,
 
@@ -78,8 +78,8 @@ return [
         <?php
 
         /** Comment */
-        namespace Humbug\Foo;
 
+        namespace Humbug\Foo;
 
         PHP,
 ];

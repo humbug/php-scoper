@@ -38,6 +38,7 @@ class TraverserFactoryTest extends TestCase
             new FakeScoper(),
             (new ReflectionClass(TraverserFactory::class))->newInstanceWithoutConstructor(),
             new FakePrinter(),
+            false,
         );
         $symbolsRegistry = new SymbolsRegistry();
 

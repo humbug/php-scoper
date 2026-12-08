@@ -45,11 +45,12 @@ return [
         use Humbug\X\Bar;
         use DateTimeImmutable;
         use Closure;
-        fn($x) => $x;
-        fn(int $x) => $x;
-        fn(int $x): int => $x;
-        fn(Foo $x): Bar => $x;
-        fn(DateTimeImmutable $x): Closure => $x;
+
+        fn ($x) => $x;
+        fn (int $x) => $x;
+        fn (int $x): int => $x;
+        fn (Foo $x): Bar => $x;
+        fn (DateTimeImmutable $x): Closure => $x;
 
         PHP,
 
@@ -80,11 +81,12 @@ return [
             use Humbug\X\Bar;
             use DateTimeImmutable;
             use Closure;
-            fn($x) => $x;
-            fn(int $x) => $x;
-            fn(int $x): int => $x;
-            fn(Foo $x): Bar => $x;
-            fn(DateTimeImmutable $x): Closure => $x;
+
+            fn ($x) => $x;
+            fn (int $x) => $x;
+            fn (int $x): int => $x;
+            fn (Foo $x): Bar => $x;
+            fn (DateTimeImmutable $x): Closure => $x;
 
             PHP,
     ),
@@ -118,11 +120,12 @@ return [
             use Humbug\X\Bar;
             use DateTimeImmutable;
             use Closure;
-            fn($x) => $x;
-            fn(int $x) => $x;
-            fn(int $x): int => $x;
-            fn(Foo $x): Bar => $x;
-            fn(DateTimeImmutable $x): Closure => $x;
+
+            fn ($x) => $x;
+            fn (int $x) => $x;
+            fn (int $x): int => $x;
+            fn (Foo $x): Bar => $x;
+            fn (DateTimeImmutable $x): Closure => $x;
 
             PHP,
     ),

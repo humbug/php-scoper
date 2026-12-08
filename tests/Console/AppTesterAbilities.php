@@ -47,4 +47,23 @@ trait AppTesterAbilities
             ...$extraNormalizers,
         );
     }
+
+    /**
+     * @param callable(string):string $extraNormalizers
+     */
+    private function assertExpectedSeparateOutputs(
+        string $expectedOutput,
+        string $expectedErrorOutput,
+        int $expectedStatusCode,
+        callable ...$extraNormalizers,
+    ): void {
+        OutputAssertions::assertSameSeparateOutputs(
+            $expectedOutput,
+            $expectedErrorOutput,
+            $expectedStatusCode,
+            $this->getAppTester(),
+            DisplayNormalizer::normalize(...),
+            ...$extraNormalizers,
+        );
+    }
 }

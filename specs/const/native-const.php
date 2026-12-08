@@ -38,6 +38,7 @@ return [
         namespace Humbug\Acme;
 
         $x = DIRECTORY_SEPARATOR;
+
         if (!defined('PATH_SEPARATOR')) {
             define('PATH_SEPARATOR', "\n");
         }
@@ -63,7 +64,9 @@ return [
         namespace Humbug\Acme;
 
         use const Humbug\Acme\DIRECTORY_SEPARATOR;
+
         $x = DIRECTORY_SEPARATOR;
+
         if (!defined('PATH_SEPARATOR')) {
             define('PATH_SEPARATOR', "\n");
         }
@@ -128,6 +131,7 @@ return [
         namespace Humbug\Acme;
 
         const E_ALL = 1;
+
         echo E_ALL;
         echo \E_ALL;
 

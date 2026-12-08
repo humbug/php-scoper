@@ -29,7 +29,6 @@ return [
 
         namespace Humbug\Foo;
 
-
         PHP,
 
     'Two levels namespace' => <<<'PHP'
@@ -41,7 +40,6 @@ return [
         <?php
 
         namespace Humbug\Foo\Bar;
-
 
         PHP,
 ];
