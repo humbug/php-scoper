@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dd2cd4b4aec9dabff9ec31e6ba5f50df",
+    "content-hash": "81cfddc25895d43a884bba2bbc5f9941",
     "packages": [
         {
             "name": "fidry/console",
