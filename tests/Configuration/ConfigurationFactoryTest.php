@@ -27,7 +27,6 @@ use Humbug\PhpScoper\Symbol\SymbolRegistry;
 use PhpParser\PhpVersion;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Filesystem\Path;
 use function array_keys;
 use function Safe\touch;
@@ -39,7 +38,6 @@ use const DIRECTORY_SEPARATOR;
  * @internal
  */
 #[CoversClass(ConfigurationFactory::class)]
-#[Group('integration')]
 class ConfigurationFactoryTest extends FileSystemTestCase
 {
     private ConfigurationFactory $configFactory;

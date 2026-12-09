@@ -21,6 +21,7 @@ use Humbug\PhpScoper\SpecFramework\SpecParser;
 use Humbug\PhpScoper\SpecFramework\SpecScenario;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Path;
 use Symfony\Component\Finder\SplFileInfo;
@@ -31,6 +32,7 @@ use function iter\toArrayWithKeys;
  * @internal
  */
 #[CoversClass(SpecParser::class)]
+#[Group('specs')]
 final class SpecParserTest extends TestCase
 {
     private const FIXTURE_DIR = __DIR__.'/Fixtures';

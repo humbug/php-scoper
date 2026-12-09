@@ -24,12 +24,14 @@ use Humbug\PhpScoper\Symbol\FunctionAliasSignature;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
  */
 #[CoversClass(SpecPrinter::class)]
+#[Group('specs')]
 final class SpecPrinterTest extends TestCase
 {
     #[DataProvider('scenarioProvider')]

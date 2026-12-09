@@ -20,6 +20,7 @@ use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Node\Name\FullyQualified;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Process\Process;
 use function array_map;
 use function implode;
@@ -32,6 +33,7 @@ use const PHP_BINARY;
  * @internal
  */
 #[CoversNothing]
+#[Group('integration')]
 final class ScoperAutoloadExecutionTest extends FileSystemTestCase
 {
     /**

@@ -39,6 +39,12 @@ bin/phpunit tests/Path/To/SomeTest.php
 bin/phpunit --filter=test_name
 ```
 
+To run only the [specs](#specs) and the tests of the specs framework:
+
+```bash
+bin/phpunit --group=specs
+```
+
 
 ### Tests
 
@@ -213,6 +219,11 @@ Infection skips the mutants that only the [specs](#specs) cover:
 `infection.json5`. A skipped mutant does not fail the check, but no test
 checked it either. Check that a specification fails with the mutation, then
 ignore it with an `@infection-ignore` comment that refers to this section.
+
+Infection does not run the tests of the `integration` group: they are marked
+with `#[CoversNothing]`, so they cannot kill a mutant. A test that covers
+nothing must be in this group, and a test in this group must cover nothing.
+`tests/AutoReview/TestGroupsTest.php` checks this.
 
 To run Infection on the whole source code, use `make infection_all`. This takes
 much longer.

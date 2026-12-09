@@ -18,12 +18,14 @@ use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use KevinGH\Box\Composer\AutoloadDumper;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
  */
 #[CoversNothing]
+#[Group('integration')]
 final class AutoloadDumperTest extends TestCase
 {
     private const VENDOR_DIR = 'vendorDir';
