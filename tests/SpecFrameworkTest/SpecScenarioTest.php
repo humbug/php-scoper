@@ -19,12 +19,14 @@ use Humbug\PhpScoper\SpecFramework\SpecScenario;
 use PhpParser\PhpVersion;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
  */
 #[CoversClass(SpecScenario::class)]
+#[Group('specs')]
 final class SpecScenarioTest extends TestCase
 {
     #[DataProvider('phpVersionProvider')]

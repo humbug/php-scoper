@@ -50,7 +50,7 @@ use function str_starts_with;
 /**
  * @internal
  */
-#[Group('integration')]
+#[Group('specs')]
 class PhpScoperSpecTest extends TestCase
 {
     /**

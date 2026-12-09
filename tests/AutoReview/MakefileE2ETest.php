@@ -18,6 +18,7 @@ use Fidry\Makefile\Parser;
 use Fidry\Makefile\Rule;
 use Fidry\Makefile\Test\BaseMakefileTestCase;
 use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\Group;
 use function array_filter;
 use function array_map;
 use function array_values;
@@ -30,6 +31,7 @@ use function str_starts_with;
  * @internal
  */
 #[CoversNothing]
+#[Group('integration')]
 class MakefileE2ETest extends BaseMakefileTestCase
 {
     protected static function getMakefilePath(): string

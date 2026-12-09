@@ -20,14 +20,12 @@ use Humbug\PhpScoper\Console\Application;
 use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\FileSystemTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\Group;
 use function Safe\file_get_contents;
 use const DIRECTORY_SEPARATOR;
 
 /**
  * @internal
  */
-#[Group('integration')]
 #[CoversClass(AddPrefixCommand::class)]
 final class AddPrefixCommandTest extends FileSystemTestCase
 {
