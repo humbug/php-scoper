@@ -19,6 +19,7 @@ use Humbug\PhpScoper\Console\Command\AddPrefixCommand;
 use Humbug\PhpScoper\Console\Command\InitCommand;
 use Humbug\PhpScoper\Console\Command\InspectCommand;
 use Humbug\PhpScoper\Console\Command\InspectSymbolCommand;
+use Humbug\PhpScoper\Console\Command\ScopeCommand;
 use Humbug\PhpScoper\Container;
 use Symfony\Component\Console\Helper\FormatterHelper;
 use function Humbug\PhpScoper\get_php_scoper_version;
@@ -98,13 +99,8 @@ final readonly class Application implements FidryApplication
     public function getCommands(): array
     {
         return [
-            new AddPrefixCommand(
-                $this->container->getFileSystem(),
-                $this->container->getScoperFactory(),
-                $this,
-                $this->container->getConfigurationFactory(),
-                $this->container->getLogger(),
-            ),
+            $this->createScopeCommand(),
+            new AddPrefixCommand($this->createScopeCommand()),
             new InspectCommand(
                 $this->container->getFileSystem(),
                 $this->container->getScoperFactory(),
@@ -135,5 +131,16 @@ final readonly class Application implements FidryApplication
     public function areExceptionsCaught(): bool
     {
         return $this->areExceptionsCaught;
+    }
+
+    private function createScopeCommand(): ScopeCommand
+    {
+        return new ScopeCommand(
+            $this->container->getFileSystem(),
+            $this->container->getScoperFactory(),
+            $this,
+            $this->container->getConfigurationFactory(),
+            $this->container->getLogger(),
+        );
     }
 }

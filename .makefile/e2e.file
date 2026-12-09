@@ -68,7 +68,7 @@ e2e_015: $(PHP_SCOPER_PHAR_BIN) fixtures/set015/vendor
 .PHONY: e2e_016
 e2e_016: # Runs end-to-end tests for the fixture set 016 — Scoping of the Symfony Finder component
 e2e_016: $(PHP_SCOPER_PHAR_BIN) fixtures/set016-symfony-finder/vendor
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set016-symfony-finder \
 		--output-dir=../../build/set016-symfony-finder \
 		--force \
@@ -82,7 +82,7 @@ e2e_016: $(PHP_SCOPER_PHAR_BIN) fixtures/set016-symfony-finder/vendor
 .PHONY: e2e_017
 e2e_017: # Runs end-to-end tests for the fixture set 017 — Scoping of the Symfony DependencyInjection component
 e2e_017: $(PHP_SCOPER_PHAR_BIN) fixtures/set017-symfony-di/vendor
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set017-symfony-di \
 		--output-dir=../../build/set017-symfony-di \
 		--force \
@@ -96,7 +96,7 @@ e2e_017: $(PHP_SCOPER_PHAR_BIN) fixtures/set017-symfony-di/vendor
 .PHONY: e2e_018
 e2e_018: # Runs end-to-end tests for the fixture set 018 — Scoping of nikic/php-parser
 e2e_018: $(PHP_SCOPER_PHAR_BIN) fixtures/set018-nikic-parser/vendor
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set018-nikic-parser \
 		--prefix=_Prefixed \
 		--output-dir=../../build/set018-nikic-parser \
@@ -110,7 +110,7 @@ e2e_018: $(PHP_SCOPER_PHAR_BIN) fixtures/set018-nikic-parser/vendor
 .PHONY: e2e_019
 e2e_019: # Runs end-to-end tests for the fixture set 019 — Scoping of the Symfony Console component
 e2e_019: $(PHP_SCOPER_PHAR_BIN) fixtures/set019-symfony-console/vendor
-	$(PHP_SCOPER_PHAR) add-prefix --working-dir=fixtures/set019-symfony-console \
+	$(PHP_SCOPER_PHAR) scope --working-dir=fixtures/set019-symfony-console \
 		--prefix=_Prefixed \
 		--output-dir=../../build/set019-symfony-console \
 		--force \
@@ -125,7 +125,7 @@ e2e_019: $(PHP_SCOPER_PHAR_BIN) fixtures/set019-symfony-console/vendor
 e2e_020: # Runs end-to-end tests for the fixture set 020 — Scoping of Infection
 e2e_020: $(PHP_SCOPER_PHAR_BIN) fixtures/set020-infection/vendor
 # Skip it for now: there is autoloading issues with the Safe functions
-#	$(PHP_SCOPER_PHAR) add-prefix --working-dir=fixtures/set020-infection \
+#	$(PHP_SCOPER_PHAR) scope --working-dir=fixtures/set020-infection \
 #		--output-dir=../../build/set020-infection \
 #		--force \
 #		--no-interaction
@@ -155,7 +155,7 @@ e2e_020: $(PHP_SCOPER_PHAR_BIN) fixtures/set020-infection/vendor
 .PHONY: e2e_024
 e2e_024: # Runs end-to-end tests for the fixture set 024 — Scoping of a codebase with global functions exposed
 e2e_024: $(PHP_SCOPER_PHAR_BIN) fixtures/set024/vendor
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set024 \
 		--output-dir=../../build/set024 \
 		--force \
@@ -168,7 +168,7 @@ e2e_024: $(PHP_SCOPER_PHAR_BIN) fixtures/set024/vendor
 .PHONY: e2e_025
 e2e_025: # Runs end-to-end tests for the fixture set 025 — Scoping of a codebase using third-party exposed functions
 e2e_025: $(PHP_SCOPER_PHAR_BIN) fixtures/set025/vendor
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set025 \
 		--output-dir=../../build/set025 \
 		--force \
@@ -181,7 +181,7 @@ e2e_025: $(PHP_SCOPER_PHAR_BIN) fixtures/set025/vendor
 .PHONY: e2e_027
 e2e_027: # Runs end-to-end tests for the fixture set 027 — Scoping of a Laravel
 e2e_027: $(PHP_SCOPER_PHAR_BIN) fixtures/set027-laravel/vendor
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set027-laravel \
 		--output-dir=../../build/set027-laravel \
 		--force \
@@ -194,7 +194,7 @@ e2e_027: $(PHP_SCOPER_PHAR_BIN) fixtures/set027-laravel/vendor
 .PHONY: e2e_041
 e2e_041: # Runs end-to-end tests for the fixture set 041 — Scoping of a Symfony project
 e2e_041: $(PHP_SCOPER_PHAR_BIN) fixtures/set041-symfony64/vendor
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set041-symfony64 \
 		--output-dir=../../build/set041-symfony64 \
 		--force \
@@ -211,7 +211,7 @@ e2e_041: $(PHP_SCOPER_PHAR_BIN) fixtures/set041-symfony64/vendor
 .PHONY: e2e_042
 e2e_042: # Runs end-to-end tests for the fixture set 042 — Scoping of a Symfony project
 e2e_042: $(PHP_SCOPER_PHAR_BIN) fixtures/set042-symfony7/vendor
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set042-symfony7 \
 		--output-dir=../../build/set042-symfony7 \
 		--force \
@@ -228,7 +228,7 @@ e2e_042: $(PHP_SCOPER_PHAR_BIN) fixtures/set042-symfony7/vendor
 .PHONY: e2e_043
 e2e_043: # Runs end-to-end tests for the fixture set 043 — Scoping of a Symfony project
 e2e_043: $(PHP_SCOPER_PHAR_BIN) fixtures/set043-symfony8/vendor
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set043-symfony8 \
 		--output-dir=../../build/set043-symfony8 \
 		--force \
@@ -245,7 +245,7 @@ e2e_043: $(PHP_SCOPER_PHAR_BIN) fixtures/set043-symfony8/vendor
 .PHONY: e2e_029
 e2e_029: # Runs end-to-end tests for the fixture set 029 — Scoping of the EasyRdf project
 e2e_029: $(PHP_SCOPER_PHAR_BIN) fixtures/set029-easy-rdf/vendor
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set029-easy-rdf \
 		--output-dir=../../build/set029-easy-rdf \
 		--no-config \
@@ -262,7 +262,7 @@ e2e_029: $(PHP_SCOPER_PHAR_BIN) fixtures/set029-easy-rdf/vendor
 .PHONY: e2e_030
 e2e_030: # Runs end-to-end tests for the fixture set 030 — Scoping of a codebase with globally registered functions
 e2e_030: $(PHP_SCOPER_PHAR_BIN) fixtures/set030/vendor
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set030 \
 		--output-dir=../../build/set030 \
 		--no-config \
@@ -279,7 +279,7 @@ e2e_030: $(PHP_SCOPER_PHAR_BIN) fixtures/set030/vendor
 .PHONY: e2e_031
 e2e_031: # Runs end-to-end tests for the fixture set 031 — Scoping of a codebase using symbols of a non-loaded PHP extension
 e2e_031: $(PHP_SCOPER_PHAR_BIN)
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set031-extension-symbol \
 		--output-dir=../../build/set031-extension-symbol \
 		--force \
@@ -290,7 +290,7 @@ e2e_031: $(PHP_SCOPER_PHAR_BIN)
 .PHONY: e2e_032
 e2e_032: # Runs end-to-end tests for the fixture set 032 — Scoping of a codebase using the isolated finder in the configuration
 e2e_032: $(PHP_SCOPER_PHAR_BIN)
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set032-isolated-finder \
 		--output-dir=../../build/set032-isolated-finder \
 		--force \
@@ -303,7 +303,7 @@ e2e_032: $(PHP_SCOPER_PHAR_BIN)
 .PHONY: e2e_033
 e2e_033: # Runs end-to-end tests for the fixture set 033 — Scoping of a codebase a function registered in the global namespace
 e2e_033: $(PHP_SCOPER_PHAR_BIN) fixtures/set033-user-global-function/vendor
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set033-user-global-function \
 		--output-dir=../../build/set033-user-global-function \
 		--force \
@@ -319,7 +319,7 @@ e2e_033: $(PHP_SCOPER_PHAR_BIN) fixtures/set033-user-global-function/vendor
 .PHONY: e2e_034
 e2e_034: # Runs end-to-end tests for the fixture set 034 — Leverage Composer InstalledVersions
 e2e_034: $(PHP_SCOPER_PHAR_BIN) fixtures/set034-installed-versions/vendor
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set034-installed-versions \
 		--output-dir=../../build/set034-installed-versions \
 		--force \
@@ -341,7 +341,7 @@ e2e_035: $(PHP_SCOPER_PHAR_BIN) \
 	rm -rf build/set035-composer-files-autoload || true
 	cp -R fixtures/set035-composer-files-autoload build/set035-composer-files-autoload
 
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set035-composer-files-autoload/guzzle5-include \
 		--output-dir=../../../build/set035-composer-files-autoload/scoped-guzzle5-include \
 		--force \
@@ -352,7 +352,7 @@ e2e_035: $(PHP_SCOPER_PHAR_BIN) \
 	composer --working-dir=build/set035-composer-files-autoload/guzzle5-include config autoloader-suffix NonScoped
 	composer --working-dir=build/set035-composer-files-autoload/guzzle5-include dump-autoload
 
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set035-composer-files-autoload/composer-variable-access \
 		--output-dir=../../../build/set035-composer-files-autoload/scoped-composer-variable-access \
 		--force \
@@ -376,7 +376,7 @@ e2e_036: $(PHP_SCOPER_PHAR_BIN)
 
 	composer --working-dir=fixtures/set036 dump-autoload
 
-	$(PHP_SCOPER_PHAR) add-prefix . \
+	$(PHP_SCOPER_PHAR) scope . \
 		--working-dir=fixtures/set036 \
 		--output-dir=../../build/set036 \
 		--force \
@@ -396,7 +396,7 @@ e2e_037: $(PHP_SCOPER_PHAR_BIN) build/set011/bin/greet.phar
 	composer --working-dir=fixtures/set037-double-scoping dump-autoload
 	cp build/set011/bin/greet.phar fixtures/set037-double-scoping/bin/scoped-greet.phar
 
-	$(PHP_SCOPER_PHAR) add-prefix . \
+	$(PHP_SCOPER_PHAR) scope . \
 		--working-dir=fixtures/set037-double-scoping \
 		--output-dir=../../build/set037 \
 		--force \
@@ -433,7 +433,7 @@ e2e_039: $(PHP_SCOPER_PHAR_BIN)
 
 	composer --working-dir=fixtures/set039-min-php-version install
 
-	$(PHP_SCOPER_PHAR) add-prefix . \
+	$(PHP_SCOPER_PHAR) scope . \
 		--working-dir=fixtures/set039-min-php-version \
 		--output-dir=../../build/set039 \
 		--force \
@@ -457,7 +457,7 @@ e2e_040: $(PHP_SCOPER_PHAR_BIN)
 	rm -rf fixtures/set040-polyfills/vendor || true
 	composer --working-dir=fixtures/set040-polyfills dump-autoload
 
-	$(PHP_SCOPER_PHAR) add-prefix . \
+	$(PHP_SCOPER_PHAR) scope . \
 		--working-dir=fixtures/set040-polyfills \
 		--output-dir=../../build/set040 \
 		--force \
@@ -474,7 +474,7 @@ e2e_044: $(PHP_SCOPER_PHAR_BIN)
 	rm -rf fixtures/set044-exposed-symbols-hierarchy/vendor || true
 	composer --working-dir=fixtures/set044-exposed-symbols-hierarchy dump-autoload
 
-	$(PHP_SCOPER_PHAR) add-prefix . \
+	$(PHP_SCOPER_PHAR) scope . \
 		--working-dir=fixtures/set044-exposed-symbols-hierarchy \
 		--output-dir=../../build/set044 \
 		--force \
@@ -492,7 +492,7 @@ e2e_045: $(PHP_SCOPER_PHAR_BIN)
 	rm -rf fixtures/set045-exposed-symbols-hierarchy/vendor || true
 	composer --working-dir=fixtures/set045-exposed-symbols-hierarchy dump-autoload
 
-	$(PHP_SCOPER_PHAR) add-prefix . \
+	$(PHP_SCOPER_PHAR) scope . \
 		--working-dir=fixtures/set045-exposed-symbols-hierarchy \
 		--output-dir=../../build/set045 \
 		--force \
@@ -507,7 +507,7 @@ e2e_045: $(PHP_SCOPER_PHAR_BIN)
 .PHONY: e2e_046
 e2e_046: # Runs end-to-end tests for the fixture set 046 — Scoping of a Laravel 13 project
 e2e_046: $(PHP_SCOPER_PHAR_BIN) fixtures/set046-laravel13/vendor
-	$(PHP_SCOPER_PHAR) add-prefix \
+	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set046-laravel13 \
 		--output-dir=../../build/set046-laravel13 \
 		--force \
@@ -521,7 +521,7 @@ e2e_046: $(PHP_SCOPER_PHAR_BIN) fixtures/set046-laravel13/vendor
 .PHONY: e2e_047
 e2e_047: # Runs end-to-end tests for the fixture set 047 — Reporting of a file that cannot be scoped
 e2e_047: $(PHP_SCOPER_PHAR_BIN)
-	COLUMNS=200 $(PHP_SCOPER_PHAR) add-prefix src \
+	COLUMNS=200 $(PHP_SCOPER_PHAR) scope src \
 		--working-dir=fixtures/set047-unscopable-file \
 		--output-dir=../../build/set047 \
 		--force \
@@ -539,7 +539,7 @@ e2e_047: $(PHP_SCOPER_PHAR_BIN)
 .PHONY: e2e_048
 e2e_048: # Runs end-to-end tests for the fixture set 048 — Reporting of PHP code in a string that cannot be parsed
 e2e_048: $(PHP_SCOPER_PHAR_BIN)
-	COLUMNS=200 $(PHP_SCOPER_PHAR) add-prefix src \
+	COLUMNS=200 $(PHP_SCOPER_PHAR) scope src \
 		--working-dir=fixtures/set048-unparsable-string \
 		--output-dir=../../build/set048 \
 		--force \
@@ -558,7 +558,7 @@ e2e_049: $(PHP_SCOPER_PHAR_BIN)
 	rm -rf fixtures/set049-by-reference-functions/vendor || true
 	composer --working-dir=fixtures/set049-by-reference-functions dump-autoload
 
-	$(PHP_SCOPER_PHAR) add-prefix . \
+	$(PHP_SCOPER_PHAR) scope . \
 		--working-dir=fixtures/set049-by-reference-functions \
 		--output-dir=../../build/set049 \
 		--force \

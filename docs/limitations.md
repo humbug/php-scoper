@@ -135,7 +135,7 @@ PHP
 ```
 
 The content of `$broken` is missing a closing parenthesis, so it is left
-unscoped, and the `add-prefix` command prints a warning with the file and line
+unscoped, and the `scope` command prints a warning with the file and line
 of the string:
 
 ```
