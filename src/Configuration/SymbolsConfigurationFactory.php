@@ -202,20 +202,6 @@ final readonly class SymbolsConfigurationFactory
     {
         $this->assertValidRegex($regex, $key, (string) $index);
 
-        $errorMessage = $this->regexChecker->validateRegex($regex);
-
-        if (null !== $errorMessage) {
-            throw new InvalidArgumentException(
-                sprintf(
-                    'Expected "%s" to be an array of valid regexes. The element "%s" with the index "%s" is not: %s.',
-                    $key,
-                    $regex,
-                    $index,
-                    $errorMessage,
-                ),
-            );
-        }
-
         $flags = self::getRegexFlags($regex);
 
         if (!str_contains($flags, 'i')) {
