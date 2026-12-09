@@ -15,8 +15,6 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Configuration;
 
 use Throwable;
-use function array_pop;
-use function count;
 use function explode;
 use function in_array;
 use function preg_last_error_msg;
@@ -26,6 +24,7 @@ use function set_error_handler;
 use function sprintf;
 use function str_split;
 use function strlen;
+use function substr;
 
 /**
  * Tells whether a symbol given in the configuration is a regex rather than a
@@ -43,6 +42,13 @@ final class RegexChecker
         '_',
     ];
 
+    private const BRACKET_DELIMITERS = [
+        '(' => ')',
+        '[' => ']',
+        '{' => '}',
+        '<' => '>',
+    ];
+
     // https://www.php.net/manual/en/reference.pcre.pattern.modifiers.php
     private const PATTERN_MODIFIERS = [
         'i',
@@ -56,36 +62,37 @@ final class RegexChecker
         'X',
         'J',
         'u',
+        'n',
+        'r',
     ];
 
     public function isRegexLike(string $value): bool
     {
-        $valueLength = strlen($value);
-
-        if ($valueLength < 2) {
+        if (strlen($value) < 2) {
             return false;
         }
 
-        /** @var non-empty-string $firstCharacter */
-        $firstCharacter = $value[0];
+        $openingDelimiter = $value[0];
 
-        if (!self::isValidDelimiter($firstCharacter)) {
+        if (!self::isValidDelimiter($openingDelimiter)) {
             return false;
         }
 
-        $parts = explode($firstCharacter, $value);
+        $closingDelimiter = self::BRACKET_DELIMITERS[$openingDelimiter] ?? $openingDelimiter;
 
-        if (count($parts) !== 3) {
+        $closingDelimiterPosition = self::findClosingDelimiterPosition(
+            $value,
+            $openingDelimiter,
+            $closingDelimiter,
+        );
+
+        if (null === $closingDelimiterPosition) {
             return false;
         }
 
-        $lastPart = array_pop($parts);
-
-        if (!self::isValidRegexFlags($lastPart)) {
-            return false;
-        }
-
-        return true;
+        return self::isValidRegexFlags(
+            substr($value, $closingDelimiterPosition + 1),
+        );
     }
 
     public function validateRegex(string $regex): ?string
@@ -133,7 +140,39 @@ final class RegexChecker
     private static function isValidDelimiter(string $delimiter): bool
     {
         return !in_array($delimiter, self::INVALID_REGEX_DELIMITERS, true)
-            && native_preg_match('/^\p{L}$/u', $delimiter) === 0;
+            && self::isAsciiPunctuation($delimiter);
+    }
+
+    private static function isAsciiPunctuation(string $character): bool
+    {
+        return native_preg_match('/^[[:punct:]]$/', $character) === 1;
+    }
+
+    private static function findClosingDelimiterPosition(
+        string $value,
+        string $openingDelimiter,
+        string $closingDelimiter,
+    ): ?int {
+        $valueLength = strlen($value);
+        $depth = 0;
+
+        for ($position = 1; $position < $valueLength; ++$position) {
+            $character = $value[$position];
+
+            if ('\\' === $character) {
+                ++$position;
+            } elseif ($character === $closingDelimiter) {
+                if (0 === $depth) {
+                    return $position;
+                }
+
+                --$depth;
+            } elseif ($character === $openingDelimiter) {
+                ++$depth;
+            }
+        }
+
+        return null;
     }
 
     private static function isValidRegexFlags(string $value): bool

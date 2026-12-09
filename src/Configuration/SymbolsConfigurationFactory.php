@@ -24,9 +24,10 @@ use function gettype;
 use function is_array;
 use function is_bool;
 use function is_string;
+use function rtrim;
 use function sprintf;
 use function str_contains;
-use function strrpos;
+use function strlen;
 use function substr;
 
 /**
@@ -212,19 +213,9 @@ final readonly class SymbolsConfigurationFactory
         return $regex;
     }
 
-    /**
-     * @param non-empty-string $regex
-     */
     private static function getRegexFlags(string $regex): string
     {
-        $separator = $regex[0];
-        $lastSeparatorPosition = strrpos($regex, $separator);
-
-        if (false === $lastSeparatorPosition) {
-            return '';
-        }
-
-        return substr($regex, $lastSeparatorPosition);
+        return substr($regex, strlen(rtrim($regex, 'a..zA..Z')));
     }
 
     /**

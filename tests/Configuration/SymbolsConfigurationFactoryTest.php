@@ -157,6 +157,34 @@ final class SymbolsConfigurationFactoryTest extends TestCase
             ),
         ];
 
+        yield 'exclude namespace regex with an escaped delimiter' => [
+            [
+                ConfigurationKeys::EXCLUDE_NAMESPACES_KEYWORD => [
+                    '/^PHPUnit\/Runner$/',
+                ],
+            ],
+            SymbolsConfiguration::create(
+                excludedNamespaces: NamespaceRegistry::create(
+                    [],
+                    ['/^PHPUnit\/Runner$/i'],
+                ),
+            ),
+        ];
+
+        yield 'exclude namespace regex with bracket delimiters' => [
+            [
+                ConfigurationKeys::EXCLUDE_NAMESPACES_KEYWORD => [
+                    '{^PHPUnit\\\Runner$}u',
+                ],
+            ],
+            SymbolsConfiguration::create(
+                excludedNamespaces: NamespaceRegistry::create(
+                    [],
+                    ['{^PHPUnit\\\Runner$}ui'],
+                ),
+            ),
+        ];
+
         yield 'nominal' => [
             [
                 ConfigurationKeys::EXPOSE_GLOBAL_CONSTANTS_KEYWORD => false,
