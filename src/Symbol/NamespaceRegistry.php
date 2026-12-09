@@ -36,6 +36,8 @@ final readonly class NamespaceRegistry
     /**
      * @param string[] $namespaceNames
      * @param string[] $namespaceRegexes
+     *
+     * @internal
      */
     public static function create(
         array $namespaceNames = [],
@@ -113,8 +115,6 @@ final readonly class NamespaceRegistry
     }
 
     /**
-     * @internal
-     *
      * @return list<string>
      */
     public function getNames(): array
@@ -123,8 +123,6 @@ final readonly class NamespaceRegistry
     }
 
     /**
-     * @internal
-     *
      * @return list<string>
      */
     public function getRegexes(): array

@@ -28,6 +28,8 @@ use function str_contains;
  * - internal symbols
  * - exposed symbols
  * - whether symbols from the global namespace should be exposed or not
+ *
+ * @internal
  */
 final readonly class EnrichedReflector
 {

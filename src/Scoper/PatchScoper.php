@@ -17,6 +17,9 @@ namespace Humbug\PhpScoper\Scoper;
 use Humbug\PhpScoper\Patcher\Patcher;
 use function func_get_args;
 
+/**
+ * @internal
+ */
 final readonly class PatchScoper implements Scoper
 {
     public function __construct(

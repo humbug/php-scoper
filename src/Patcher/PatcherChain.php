@@ -18,6 +18,8 @@ use function array_reduce;
 
 /**
  * @phpstan-import-type PatcherCallable from Patcher
+ *
+ * @internal
  */
 final readonly class PatcherChain implements Patcher
 {

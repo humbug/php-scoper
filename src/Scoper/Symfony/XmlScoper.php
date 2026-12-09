@@ -30,6 +30,8 @@ use function substr;
 
 /**
  * Scopes the Symfony XML configuration files.
+ *
+ * @internal
  */
 final readonly class XmlScoper implements Scoper
 {

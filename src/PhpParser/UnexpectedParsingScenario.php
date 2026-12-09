@@ -16,6 +16,9 @@ namespace Humbug\PhpScoper\PhpParser;
 
 use UnexpectedValueException;
 
+/**
+ * @internal
+ */
 final class UnexpectedParsingScenario extends UnexpectedValueException
 {
     public static function create(): self

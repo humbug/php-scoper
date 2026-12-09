@@ -19,6 +19,9 @@ use Iterator;
 use function str_starts_with;
 use function substr;
 
+/**
+ * @internal
+ */
 function get_php_scoper_version(): string
 {
     // Since PHP-Scoper relies on COMPOSER_ROOT_VERSION the version parsed by PackageVersions, we rely on Box
@@ -39,6 +42,8 @@ function get_php_scoper_version(): string
  *
  * @param  iterable<T> ...$iterables
  * @return Iterator<T>
+ *
+ * @internal
  */
 function chain(iterable ...$iterables): Iterator
 {
