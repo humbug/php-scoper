@@ -90,6 +90,7 @@ resulting issues can be very difficult to debug.
     - [Symbol prefixing decision flow](docs/architecture.md#symbol-prefixing-decision-flow)
     - [Reflector](docs/architecture.md#reflector)
     - [Exposed symbols and the scoper autoload](docs/architecture.md#exposed-symbols-and-the-scoper-autoload)
+- [Backward compatibility](#backward-compatibility)
 - [Contributing](CONTRIBUTING.md#contributing)
     - [Commands](CONTRIBUTING.md#commands)
     - [Tests](CONTRIBUTING.md#tests)
@@ -237,6 +238,26 @@ the whole scoping process:
 ```shell
 php-scoper inspect path/to/my-file.php
 ```
+
+
+## Backward compatibility
+
+PHP-Scoper is a command-line tool. You install it as a PHAR or as a Composer
+dependency and run it with a configuration file. Its backward compatibility
+(BC) promise covers:
+
+- The `php-scoper` commands and their options.
+- The [configuration](docs/configuration.md#configuration) file `scoper.inc.php` and its keys.
+- The signature of [patchers](docs/configuration.md#patchers).
+- The (isolated) Symfony Finder class to use in the configuration.
+- The patcher factory `res/create-symfony-php-services-patcher.php` described
+  in [Symfony support](docs/further-reading.md#symfony-support).
+
+The classes and functions under the `Humbug\PhpScoper\` namespace are covered
+too, unless they are tagged `@internal` or `@private`. Tagged ones can change in
+any release, including a patch release, so do not use them. Static analysis
+tools such as PHPStan report a use of an `@internal` symbol from outside
+PHP-Scoper.
 
 
 ## Contributing
