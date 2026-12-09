@@ -12,20 +12,20 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\Symbol;
+namespace Humbug\PhpScoper\Symbol\Reflector;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 
 /**
  * @internal
  */
-final readonly class EnrichedReflectorFactory
+final readonly class ConfigurationSymbolReflectorFactory
 {
-    public function __construct(private Reflector $reflector)
+    public function __construct(private InternalSymbolReflector $reflector)
     {
     }
 
-    public function create(SymbolsConfiguration $symbolsConfiguration): EnrichedReflector
+    public function create(SymbolsConfiguration $symbolsConfiguration): ConfigurationSymbolReflector
     {
         $configuredReflector = $this->reflector->withAdditionalSymbols(
             $symbolsConfiguration->getExcludedClasses(),
@@ -33,7 +33,7 @@ final readonly class EnrichedReflectorFactory
             $symbolsConfiguration->getExcludedConstants(),
         );
 
-        return new EnrichedReflector(
+        return new ConfigurationSymbolReflector(
             $configuredReflector,
             $symbolsConfiguration,
         );

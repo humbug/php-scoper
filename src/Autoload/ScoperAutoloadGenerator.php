@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Autoload;
 
 use Humbug\PhpScoper\Symbol\FunctionAliasSignature;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Node\Name\FullyQualified;
 use function array_keys;
 use function array_map;
@@ -90,7 +90,7 @@ final class ScoperAutoloadGenerator
      * @param string[] $excludedComposerAutoloadFileHashes
      */
     public function __construct(
-        private readonly SymbolsRegistry $registry,
+        private readonly SymbolRecorder $symbolRecorder,
         private readonly array $excludedComposerAutoloadFileHashes,
     ) {
         self::$eol = chr(10);
@@ -99,21 +99,21 @@ final class ScoperAutoloadGenerator
     public function dump(): string
     {
         $exposedFunctions = self::sortExposedFunctions(
-            $this->registry->getRecordedFunctions(),
+            $this->symbolRecorder->getRecordedFunctions(),
         );
 
         $wrapInNamespace = self::hasNamespacedFunctions($exposedFunctions);
 
         $statements = [
             ...self::createClassAliasStatementsSection(
-                $this->registry->getRecordedClasses(),
+                $this->symbolRecorder->getRecordedClasses(),
                 $wrapInNamespace,
             ),
             self::$eol,
             self::$eol,
             ...self::createFunctionAliasStatements(
                 $exposedFunctions,
-                $this->registry->getRecordedFunctionSignatures(),
+                $this->symbolRecorder->getRecordedFunctionSignatures(),
                 $wrapInNamespace,
             ),
         ];

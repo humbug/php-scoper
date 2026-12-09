@@ -20,8 +20,8 @@ use Humbug\PhpScoper\PhpParser\NodeVisitor\NamespaceStmt\NamespaceStmtCollection
 use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\IdentifierResolver;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\UseStmt\UseStmtCollection;
 use Humbug\PhpScoper\Scoper\PhpScoper;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\NodeTraverser as PhpParserNodeTraverser;
 use PhpParser\NodeTraverserInterface;
 use PhpParser\NodeVisitor as PhpParserNodeVisitor;
@@ -35,9 +35,9 @@ use Psr\Log\NullLogger;
 class TraverserFactory
 {
     public function __construct(
-        private readonly EnrichedReflector $reflector,
+        private readonly ConfigurationSymbolReflector $reflector,
         private readonly string $prefix,
-        private readonly SymbolsRegistry $symbolsRegistry,
+        private readonly SymbolRecorder $symbolRecorder,
         private readonly LoggerInterface $logger = new NullLogger(),
     ) {
     }
@@ -49,7 +49,7 @@ class TraverserFactory
                 $this->prefix,
                 $this->reflector,
                 $scoper,
-                $this->symbolsRegistry,
+                $this->symbolRecorder,
                 $this->logger,
                 $filePath,
             ),
@@ -77,9 +77,9 @@ class TraverserFactory
      */
     private static function createNodeVisitors(
         string $prefix,
-        EnrichedReflector $reflector,
+        ConfigurationSymbolReflector $reflector,
         PhpScoper $scoper,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
         LoggerInterface $logger,
         string $filePath,
     ): array {
@@ -122,7 +122,7 @@ class TraverserFactory
             new NodeVisitor\FunctionIdentifierRecorder(
                 $prefix,
                 $identifierResolver,
-                $symbolsRegistry,
+                $symbolRecorder,
                 $reflector,
                 new FunctionAliasSignatureFactory(
                     $reflector,
@@ -133,7 +133,7 @@ class TraverserFactory
             new NodeVisitor\ClassIdentifierRecorder(
                 $prefix,
                 $identifierResolver,
-                $symbolsRegistry,
+                $symbolRecorder,
                 $reflector,
             ),
             new NodeVisitor\NameStmtPrefixer(
@@ -152,7 +152,7 @@ class TraverserFactory
 
             new NodeVisitor\ClassAliasStmtAppender(
                 $identifierResolver,
-                $symbolsRegistry,
+                $symbolRecorder,
             ),
             new ExcludedFunctionExistsEnricher(
                 $prefix,

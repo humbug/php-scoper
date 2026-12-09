@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Autoload;
 
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use KevinGH\Box\Composer\AutoloadDumper;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -30,13 +30,13 @@ final class AutoloadDumperTest extends TestCase
 
     #[DataProvider('autoloadProvider')]
     public function test_it_can_generate_the_autoload(
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
         array $excludedComposerAutoloadFiles,
         string $autoloadContents,
         string $expected,
     ): void {
         $actual = AutoloadDumper::generateAutoloadStatements(
-            $symbolsRegistry,
+            $symbolRecorder,
             self::VENDOR_DIR,
             $excludedComposerAutoloadFiles,
             $autoloadContents,
@@ -48,7 +48,7 @@ final class AutoloadDumperTest extends TestCase
     public static function autoloadProvider(): iterable
     {
         yield 'no symbols' => [
-            new SymbolsRegistry(),
+            new SymbolRecorder(),
             [],
             <<<'PHP'
                 <?php
@@ -109,7 +109,7 @@ final class AutoloadDumperTest extends TestCase
         ];
 
         yield 'global symbols' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     ['bar', 'Humbug\bar'],
                     ['foo', 'Humbug\foo'],
@@ -213,7 +213,7 @@ final class AutoloadDumperTest extends TestCase
         ];
 
         yield 'global symbols with file hashes' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     ['bar', 'Humbug\bar'],
                     ['foo', 'Humbug\foo'],
@@ -320,7 +320,7 @@ final class AutoloadDumperTest extends TestCase
         ];
 
         yield 'namespaced symbols' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     ['Acme\bar', 'Humbug\Acme\bar'],
                     ['Acme\foo', 'Humbug\Acme\foo'],

@@ -23,8 +23,8 @@ use PHPUnit\Framework\TestCase;
 /**
  * @internal
  */
-#[CoversClass(SymbolsRegistry::class)]
-final class SymbolsRegistryTest extends TestCase
+#[CoversClass(SymbolRecorder::class)]
+final class SymbolRecorderTest extends TestCase
 {
     /**
      * @param array<array{FullyQualified, FullyQualified}> $functions
@@ -44,10 +44,10 @@ final class SymbolsRegistryTest extends TestCase
         array $expectedRecordedFunctionSignatures,
         int $expectedCount,
     ): void {
-        $registry = SymbolsRegistry::create($functions, $classes, $functionSignatures);
+        $symbolRecorder = SymbolRecorder::create($functions, $classes, $functionSignatures);
 
         self::assertStateIs(
-            $registry,
+            $symbolRecorder,
             $expectedRecordedFunctions,
             $expectedRecordedClasses,
             $expectedRecordedFunctionSignatures,
@@ -66,13 +66,13 @@ final class SymbolsRegistryTest extends TestCase
         array $classes,
         array $functionSignatures,
     ): void {
-        $registry = SymbolsRegistry::create($functions, $classes, $functionSignatures);
+        $symbolRecorder = SymbolRecorder::create($functions, $classes, $functionSignatures);
 
-        $unserializedRegistry = SymbolsRegistry::unserialize(
-            $registry->serialize(),
+        $unserializedSymbolRecorder = SymbolRecorder::unserialize(
+            $symbolRecorder->serialize(),
         );
 
-        self::assertEquals($registry, $unserializedRegistry);
+        self::assertEquals($symbolRecorder, $unserializedSymbolRecorder);
     }
 
     public static function provideRecords(): iterable
@@ -171,10 +171,10 @@ final class SymbolsRegistryTest extends TestCase
      * @param list<array{FullyQualified, FullyQualified}> $expectedRecordedClasses
      * @param array<string, FunctionAliasSignature>       $expectedRecordedFunctionSignatures
      */
-    #[DataProvider('provideRegistryToMerge')]
-    public function test_it_can_merge_two_registries_together(
-        SymbolsRegistry $source,
-        SymbolsRegistry $target,
+    #[DataProvider('provideSymbolRecorderToMerge')]
+    public function test_it_can_merge_two_recorders_together(
+        SymbolRecorder $source,
+        SymbolRecorder $target,
         array $expectedRecordedFunctions,
         array $expectedRecordedClasses,
         array $expectedRecordedFunctionSignatures,
@@ -195,7 +195,7 @@ final class SymbolsRegistryTest extends TestCase
         );
     }
 
-    public static function provideRegistryToMerge(): iterable
+    public static function provideSymbolRecorderToMerge(): iterable
     {
         $main = new FullyQualified('PHPUnit\main');
         $scopedMain = new FullyQualified('Scoped\PHPUnit\main');
@@ -220,8 +220,8 @@ final class SymbolsRegistryTest extends TestCase
         );
 
         yield 'empty' => [
-            new SymbolsRegistry(),
-            new SymbolsRegistry(),
+            new SymbolRecorder(),
+            new SymbolRecorder(),
             [],
             [],
             [],
@@ -229,7 +229,7 @@ final class SymbolsRegistryTest extends TestCase
         ];
 
         yield 'elements in the source' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     [$main, $scopedMain],
                 ],
@@ -238,7 +238,7 @@ final class SymbolsRegistryTest extends TestCase
                 ],
                 ['PHPUnit\main' => $byReferenceSignature],
             ),
-            new SymbolsRegistry(),
+            new SymbolRecorder(),
             [
                 ['PHPUnit\main', 'Scoped\PHPUnit\main'],
             ],
@@ -250,8 +250,8 @@ final class SymbolsRegistryTest extends TestCase
         ];
 
         yield 'elements in the target' => [
-            new SymbolsRegistry(),
-            SymbolsRegistry::create(
+            new SymbolRecorder(),
+            SymbolRecorder::create(
                 [
                     [$main, $scopedMain],
                 ],
@@ -271,7 +271,7 @@ final class SymbolsRegistryTest extends TestCase
         ];
 
         yield 'elements on both sides' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     [$main, $scopedMain],
                 ],
@@ -280,7 +280,7 @@ final class SymbolsRegistryTest extends TestCase
                 ],
                 ['PHPUnit\main' => $byReferenceSignature],
             ),
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     [$dump, $scopedDump],
                 ],
@@ -305,7 +305,7 @@ final class SymbolsRegistryTest extends TestCase
         ];
 
         yield 'elements on both sides with duplicates entries from the target' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     [$main, $scopedMain],
                 ],
@@ -314,7 +314,7 @@ final class SymbolsRegistryTest extends TestCase
                 ],
                 ['PHPUnit\main' => $byReferenceSignature],
             ),
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     [$main, $scopedMain],
                     [$dump, $scopedDump],
@@ -338,7 +338,7 @@ final class SymbolsRegistryTest extends TestCase
         ];
 
         yield 'elements on both sides with duplicates entries from the source' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     [$main, $scopedMain],
                     [$dump, $scopedDump],
@@ -349,7 +349,7 @@ final class SymbolsRegistryTest extends TestCase
                 ],
                 ['dump' => $byReferenceSignature],
             ),
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     [$dump, $scopedDump],
                 ],
@@ -371,14 +371,14 @@ final class SymbolsRegistryTest extends TestCase
         ];
 
         yield 'different signatures of the same function' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     [$main, $scopedMain],
                 ],
                 [],
                 ['PHPUnit\main' => $byReferenceSignature],
             ),
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     [$main, $scopedMain],
                 ],
@@ -395,20 +395,20 @@ final class SymbolsRegistryTest extends TestCase
     }
 
     /**
-     * @param SymbolsRegistry[]                           $sources
+     * @param SymbolRecorder[]                            $sources
      * @param list<array{FullyQualified, FullyQualified}> $expectedRecordedFunctions
      * @param list<array{FullyQualified, FullyQualified}> $expectedRecordedClasses
      * @param array<string, FunctionAliasSignature>       $expectedRecordedFunctionSignatures
      */
-    #[DataProvider('provideRegistriesToMerge')]
-    public function test_it_can_merge_registries_together(
+    #[DataProvider('provideSymbolRecordersToMerge')]
+    public function test_it_can_merge_recorders_together(
         array $sources,
         array $expectedRecordedFunctions,
         array $expectedRecordedClasses,
         array $expectedRecordedFunctionSignatures,
         int $expectedCount,
     ): void {
-        $symbolRegistry = SymbolsRegistry::createFromRegistries($sources);
+        $symbolRegistry = SymbolRecorder::createFromRegistries($sources);
 
         self::assertStateIs(
             $symbolRegistry,
@@ -419,7 +419,7 @@ final class SymbolsRegistryTest extends TestCase
         );
     }
 
-    public static function provideRegistriesToMerge(): iterable
+    public static function provideSymbolRecordersToMerge(): iterable
     {
         $main = new FullyQualified('PHPUnit\main');
         $scopedMain = new FullyQualified('Scoped\PHPUnit\main');
@@ -453,16 +453,16 @@ final class SymbolsRegistryTest extends TestCase
 
         yield 'nominal' => [
             [
-                SymbolsRegistry::create(
+                SymbolRecorder::create(
                     [[$main, $scopedMain]],
                     [[$testCase, $scopedTestCase]],
                     ['PHPUnit\main' => $byReferenceSignature],
                 ),
-                SymbolsRegistry::create(
+                SymbolRecorder::create(
                     [[$dump, $scopedDump]],
                     [[$finder, $scopedFinder]],
                 ),
-                SymbolsRegistry::create(
+                SymbolRecorder::create(
                     [[$dd, $scopedDd]],
                     [[$fileSystem, $scopedFileSystem]],
                     ['dd' => $byReferenceSignature],
@@ -488,17 +488,17 @@ final class SymbolsRegistryTest extends TestCase
 
     public function test_it_exposes_recorded_classes(): void
     {
-        $registry = SymbolsRegistry::create(
+        $symbolRecorder = SymbolRecorder::create(
             [[new FullyQualified('foo'), new FullyQualified('Humbug\foo')]],
             [[new FullyQualified('Bar'), new FullyQualified('Humbug\Bar')]],
         );
 
-        self::assertNull($registry->getRecordedClass('foo'));
-        self::assertNull($registry->getRecordedClass('bar'));
-        self::assertNull($registry->getRecordedClass('Humbug\Bar'));
+        self::assertNull($symbolRecorder->getRecordedClass('foo'));
+        self::assertNull($symbolRecorder->getRecordedClass('bar'));
+        self::assertNull($symbolRecorder->getRecordedClass('Humbug\Bar'));
         self::assertEquals(
             ['Bar', 'Humbug\Bar'],
-            $registry->getRecordedClass('Bar'),
+            $symbolRecorder->getRecordedClass('Bar'),
         );
     }
 
@@ -508,7 +508,7 @@ final class SymbolsRegistryTest extends TestCase
      * @param array<string, FunctionAliasSignature>       $expectedRecordedFunctionSignatures
      */
     private static function assertStateIs(
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
         array $expectedRecordedFunctions,
         array $expectedRecordedClasses,
         array $expectedRecordedFunctionSignatures,
@@ -516,16 +516,16 @@ final class SymbolsRegistryTest extends TestCase
     ): void {
         PhpScoperAssertions::assertListEqualsCanonicalizing(
             $expectedRecordedFunctions,
-            $symbolsRegistry->getRecordedFunctions(),
+            $symbolRecorder->getRecordedFunctions(),
         );
         PhpScoperAssertions::assertListEqualsCanonicalizing(
             $expectedRecordedClasses,
-            $symbolsRegistry->getRecordedClasses(),
+            $symbolRecorder->getRecordedClasses(),
         );
         self::assertEquals(
             $expectedRecordedFunctionSignatures,
-            $symbolsRegistry->getRecordedFunctionSignatures(),
+            $symbolRecorder->getRecordedFunctionSignatures(),
         );
-        self::assertCount($expectedCount, $symbolsRegistry);
+        self::assertCount($expectedCount, $symbolRecorder);
     }
 }

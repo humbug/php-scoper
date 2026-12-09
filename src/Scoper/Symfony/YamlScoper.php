@@ -15,8 +15,8 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Scoper\Symfony;
 
 use Humbug\PhpScoper\Scoper\Scoper;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Node\Name\FullyQualified;
 use function array_filter;
 use function func_get_args;
@@ -41,8 +41,8 @@ final readonly class YamlScoper implements Scoper
     public function __construct(
         private Scoper $decoratedScoper,
         private string $prefix,
-        private EnrichedReflector $enrichedReflector,
-        private SymbolsRegistry $symbolsRegistry,
+        private ConfigurationSymbolReflector $symbolReflector,
+        private SymbolRecorder $symbolRecorder,
     ) {
     }
 
@@ -61,8 +61,8 @@ final readonly class YamlScoper implements Scoper
             array_filter($matches['singleSeparator']),
             $this->prefix,
             $contents,
-            $this->enrichedReflector,
-            $this->symbolsRegistry,
+            $this->symbolReflector,
+            $this->symbolRecorder,
         );
 
         return self::replaceClasses(
@@ -70,8 +70,8 @@ final readonly class YamlScoper implements Scoper
             array_filter($matches['separator']),
             $this->prefix,
             $contents,
-            $this->enrichedReflector,
-            $this->symbolsRegistry,
+            $this->symbolReflector,
+            $this->symbolRecorder,
         );
     }
 
@@ -84,8 +84,8 @@ final readonly class YamlScoper implements Scoper
         array $separators,
         string $prefix,
         string $contents,
-        EnrichedReflector $enrichedReflector,
-        SymbolsRegistry $symbolsRegistry,
+        ConfigurationSymbolReflector $symbolReflector,
+        SymbolRecorder $symbolRecorder,
     ): string {
         if ([] === $classes) {
             return $contents;
@@ -106,7 +106,7 @@ final readonly class YamlScoper implements Scoper
 
                 $prefixedClass = $prefix.$separator.$class;
 
-                $scopedContents .= $enrichedReflector->belongsToExcludedNamespace($class.$separator.'__UnknownService__')
+                $scopedContents .= $symbolReflector->belongsToExcludedNamespace($class.$separator.'__UnknownService__')
                     ? $stringToScope
                     : str_replace($class, $prefixedClass, $stringToScope);
 
@@ -120,12 +120,12 @@ final readonly class YamlScoper implements Scoper
 
             $prefixedClass = $prefix.$separator.$class;
 
-            $scopedContents .= $enrichedReflector->belongsToExcludedNamespace($class)
+            $scopedContents .= $symbolReflector->belongsToExcludedNamespace($class)
                 ? $stringToScope
                 : str_replace($class, $prefixedClass, $stringToScope);
 
-            if ($enrichedReflector->isExposedClass($class)) {
-                $symbolsRegistry->recordClass(
+            if ($symbolReflector->isExposedClass($class)) {
+                $symbolRecorder->recordClass(
                     new FullyQualified($class),
                     new FullyQualified($prefixedClass),
                 );

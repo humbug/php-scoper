@@ -17,7 +17,7 @@ namespace Humbug\PhpScoper\PhpParser\NodeVisitor\UseStmt;
 use Humbug\PhpScoper\PhpParser\NamePrefix;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
 use Humbug\PhpScoper\PhpParser\UnexpectedParsingScenario;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
 use PhpParser\Node;
 use PhpParser\Node\Name;
 use PhpParser\Node\Stmt\Use_;
@@ -33,7 +33,7 @@ final class UseStmtPrefixer extends NodeVisitorAbstract
 {
     public function __construct(
         private readonly string $prefix,
-        private readonly EnrichedReflector $enrichedReflector,
+        private readonly ConfigurationSymbolReflector $symbolReflector,
     ) {
     }
 
@@ -55,20 +55,20 @@ final class UseStmtPrefixer extends NodeVisitorAbstract
             return false;
         }
 
-        if ($this->enrichedReflector->belongsToExcludedNamespace($nameString)) {
+        if ($this->symbolReflector->belongsToExcludedNamespace($nameString)) {
             return false;
         }
 
         if (Use_::TYPE_FUNCTION === $useType) {
-            return !$this->enrichedReflector->isFunctionInternal($nameString);
+            return !$this->symbolReflector->isFunctionInternal($nameString);
         }
 
         if (Use_::TYPE_CONSTANT === $useType) {
-            return !$this->enrichedReflector->isExposedConstant($nameString);
+            return !$this->symbolReflector->isExposedConstant($nameString);
         }
 
         return Use_::TYPE_NORMAL !== $useType
-            || !$this->enrichedReflector->isClassInternal($nameString);
+            || !$this->symbolReflector->isClassInternal($nameString);
     }
 
     private static function prefixStmt(UseUse $use, string $prefix): void

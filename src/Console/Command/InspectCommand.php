@@ -22,10 +22,10 @@ use Fidry\Console\ExitCode;
 use Fidry\Console\IO;
 use Humbug\PhpScoper\Configuration\Configuration;
 use Humbug\PhpScoper\Configuration\ConfigurationFactory;
-use Humbug\PhpScoper\Console\ConfigLoader;
+use Humbug\PhpScoper\Console\ConfigurationLoader;
 use Humbug\PhpScoper\Console\InputOption\PhpVersionInputOption;
 use Humbug\PhpScoper\Scoper\Factory\ScoperFactory;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use InvalidArgumentException;
 use PhpParser\PhpVersion;
 use Symfony\Component\Console\Input\InputArgument;
@@ -122,19 +122,19 @@ final class InspectCommand implements Command, CommandAware
             return ExitCode::SUCCESS;
         }
 
-        $symbolsRegistry = new SymbolsRegistry();
+        $symbolRecorder = new SymbolRecorder();
         $filesWithContents = $config->getFilesWithContents();
         $fileContents = ($filesWithContents[$filePath] ?? $filesWithContents[realpath($filePath)])[1];
 
         $scopedContents = $this->scopeFile(
             $config,
-            $symbolsRegistry,
+            $symbolRecorder,
             $phpversion,
             $filePath,
             $fileContents,
         );
 
-        $this->printScopedContents($io, $scopedContents, $symbolsRegistry);
+        $this->printScopedContents($io, $scopedContents, $symbolRecorder);
 
         return ExitCode::SUCCESS;
     }
@@ -144,7 +144,7 @@ final class InspectCommand implements Command, CommandAware
      */
     private function retrieveConfig(IO $io, array $paths, string $cwd): Configuration
     {
-        $configLoader = new ConfigLoader(
+        $configLoader = new ConfigurationLoader(
             $this->getCommandRegistry(),
             $this->fileSystem,
             $this->configFactory,
@@ -203,14 +203,14 @@ final class InspectCommand implements Command, CommandAware
 
     private function scopeFile(
         Configuration $config,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
         ?PhpVersion $phpversion,
         string $filePath,
         string $fileContents,
     ): string {
         $scoper = $this->scoperFactory->createScoper(
             $config,
-            $symbolsRegistry,
+            $symbolRecorder,
             $phpversion,
         );
 
@@ -223,7 +223,7 @@ final class InspectCommand implements Command, CommandAware
     private function printScopedContents(
         IO $io,
         string $scopedContents,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
     ): void {
         if ($io->isQuiet()) {
             $io->writeln($scopedContents, OutputInterface::VERBOSITY_QUIET);
@@ -238,16 +238,16 @@ final class InspectCommand implements Command, CommandAware
 
             $io->writeln([
                 '',
-                'Symbols Registry:',
+                'Symbol Recorder:',
                 '',
                 '<comment>"""</comment>',
-                self::exportSymbolsRegistry($symbolsRegistry, $io),
+                self::exportSymbolRecorder($symbolRecorder, $io),
                 '<comment>"""</comment>',
             ]);
         }
     }
 
-    private static function exportSymbolsRegistry(SymbolsRegistry $symbolsRegistry, IO $io): string
+    private static function exportSymbolRecorder(SymbolRecorder $symbolRecorder, IO $io): string
     {
         $cloner = new VarCloner();
         $cloner->setMaxItems(-1);
@@ -259,7 +259,7 @@ final class InspectCommand implements Command, CommandAware
         }
 
         return (string) $cliDumper->dump(
-            $cloner->cloneVar($symbolsRegistry),
+            $cloner->cloneVar($symbolRecorder),
             true,
         );
     }

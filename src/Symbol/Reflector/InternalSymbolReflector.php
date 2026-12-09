@@ -14,8 +14,9 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\Symbol;
+namespace Humbug\PhpScoper\Symbol\Reflector;
 
+use Humbug\PhpScoper\Symbol\SymbolRegistry;
 use JetBrains\PHPStormStub\PhpStormStubsMap;
 use function array_keys;
 use function array_merge;
@@ -23,7 +24,7 @@ use function array_merge;
 /**
  * @private
  */
-final readonly class Reflector
+final readonly class InternalSymbolReflector
 {
     private const MISSING_CLASSES = [
         'Deprecated',

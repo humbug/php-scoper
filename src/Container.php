@@ -17,7 +17,7 @@ namespace Humbug\PhpScoper;
 use Humbug\PhpScoper\Configuration\ConfigurationFactory;
 use Humbug\PhpScoper\Configuration\RegexChecker;
 use Humbug\PhpScoper\Configuration\SymbolsConfigurationFactory;
-use Humbug\PhpScoper\Console\SwitchableLogger;
+use Humbug\PhpScoper\Logger\SwitchableLogger;
 use Humbug\PhpScoper\PhpParser\Parser\ParserFactory;
 use Humbug\PhpScoper\PhpParser\Parser\StandardParserFactory;
 use Humbug\PhpScoper\PhpParser\Printer\Printer;
@@ -26,8 +26,8 @@ use Humbug\PhpScoper\PhpParser\Printer\StandardPrinter;
 use Humbug\PhpScoper\PhpParser\Printer\StandardPrinterFactory;
 use Humbug\PhpScoper\Scoper\Factory\ScoperFactory;
 use Humbug\PhpScoper\Scoper\Factory\StandardScoperFactory;
-use Humbug\PhpScoper\Symbol\EnrichedReflectorFactory;
-use Humbug\PhpScoper\Symbol\Reflector;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflectorFactory;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
 use PhpParser\Parser;
 use PhpParser\PhpVersion;
 use PhpParser\PrettyPrinter\Standard;
@@ -42,9 +42,9 @@ final class Container
     private Parser $parser;
     private ?PhpVersion $parserPhpVersion = null;
     private ?PhpVersion $printerPhpVersion = null;
-    private Reflector $reflector;
+    private InternalSymbolReflector $reflector;
     private ScoperFactory $scoperFactory;
-    private EnrichedReflectorFactory $enrichedReflectorFactory;
+    private ConfigurationSymbolReflectorFactory $symbolReflectorFactory;
     private PrinterFactory $printerFactory;
     private Printer $printer;
     private SwitchableLogger $logger;
@@ -79,7 +79,7 @@ final class Container
     {
         if (!isset($this->scoperFactory)) {
             $this->scoperFactory = new StandardScoperFactory(
-                $this->getEnrichedReflectorFactory(),
+                $this->getConfigurationSymbolReflectorFactory(),
                 $this->getParserFactory(),
                 $this->getPrinterFactory(),
                 $this->getLogger(),
@@ -133,10 +133,10 @@ final class Container
     /**
      * @internal
      */
-    public function getReflector(): Reflector
+    public function getReflector(): InternalSymbolReflector
     {
         if (!isset($this->reflector)) {
-            $this->reflector = Reflector::createWithPhpStormStubs();
+            $this->reflector = InternalSymbolReflector::createWithPhpStormStubs();
         }
 
         return $this->reflector;
@@ -145,15 +145,15 @@ final class Container
     /**
      * @internal
      */
-    public function getEnrichedReflectorFactory(): EnrichedReflectorFactory
+    public function getConfigurationSymbolReflectorFactory(): ConfigurationSymbolReflectorFactory
     {
-        if (!isset($this->enrichedReflectorFactory)) {
-            $this->enrichedReflectorFactory = new EnrichedReflectorFactory(
+        if (!isset($this->symbolReflectorFactory)) {
+            $this->symbolReflectorFactory = new ConfigurationSymbolReflectorFactory(
                 $this->getReflector(),
             );
         }
 
-        return $this->enrichedReflectorFactory;
+        return $this->symbolReflectorFactory;
     }
 
     /**

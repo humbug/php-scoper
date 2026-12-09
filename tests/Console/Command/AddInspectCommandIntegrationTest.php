@@ -80,10 +80,10 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
 
                 """
 
-                Symbols Registry:
+                Symbol Recorder:
 
                 """
-                Humbug\PhpScoper\Symbol\SymbolsRegistry {#140
+                Humbug\PhpScoper\Symbol\SymbolRecorder {#140
                   -recordedFunctions: []
                   -recordedClasses: []
                   -recordedFunctionSignatures: []
@@ -94,7 +94,7 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
                 PHP,
             ExitCode::SUCCESS,
             $this->appTester,
-            self::normalizeSymbolsRegistryReference(...),
+            self::normalizeSymbolRecorderReference(...),
         );
     }
 
@@ -156,10 +156,10 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
 
                 """
 
-                Symbols Registry:
+                Symbol Recorder:
 
                 """
-                Humbug\PhpScoper\Symbol\SymbolsRegistry {#140
+                Humbug\PhpScoper\Symbol\SymbolRecorder {#140
                   -recordedFunctions: []
                   -recordedClasses: []
                   -recordedFunctionSignatures: []
@@ -171,7 +171,7 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
             "Loading without configuration file.\n",
             ExitCode::SUCCESS,
             $this->appTester,
-            self::normalizeSymbolsRegistryReference(...),
+            self::normalizeSymbolRecorderReference(...),
         );
     }
 
@@ -203,10 +203,10 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
 
                 """
 
-                Symbols Registry:
+                Symbol Recorder:
 
                 """
-                Humbug\PhpScoper\Symbol\SymbolsRegistry {#140
+                Humbug\PhpScoper\Symbol\SymbolRecorder {#140
                   -recordedFunctions: []
                   -recordedClasses: []
                   -recordedFunctionSignatures: []
@@ -218,7 +218,7 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
             '',
             ExitCode::SUCCESS,
             $this->appTester,
-            self::normalizeSymbolsRegistryReference(...),
+            self::normalizeSymbolRecorderReference(...),
         );
         self::assertFileDoesNotExist('scoper.inc.php');
     }
@@ -255,7 +255,7 @@ class AddInspectCommandIntegrationTest extends FileSystemTestCase
         );
     }
 
-    private static function normalizeSymbolsRegistryReference(string $output): string
+    private static function normalizeSymbolRecorderReference(string $output): string
     {
         return preg_replace(
             '/ \{#\d+/',

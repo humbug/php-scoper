@@ -12,12 +12,13 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\Scoper;
+namespace Humbug\PhpScoper\Scoper\Symfony;
 
+use Humbug\PhpScoper\Scoper\Scoper;
 use Humbug\PhpScoper\Scoper\Symfony\XmlScoper as SymfonyXmlScoper;
 use Humbug\PhpScoper\Scoper\Symfony\YamlScoper as SymfonyYamlScoper;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use function func_get_args;
 
 /**
@@ -32,19 +33,19 @@ final readonly class SymfonyScoper implements Scoper
     public function __construct(
         Scoper $decoratedScoper,
         string $prefix,
-        EnrichedReflector $enrichedReflector,
-        SymbolsRegistry $symbolsRegistry,
+        ConfigurationSymbolReflector $symbolReflector,
+        SymbolRecorder $symbolRecorder,
     ) {
         $this->decoratedScoper = new SymfonyXmlScoper(
             new SymfonyYamlScoper(
                 $decoratedScoper,
                 $prefix,
-                $enrichedReflector,
-                $symbolsRegistry,
+                $symbolReflector,
+                $symbolRecorder,
             ),
             $prefix,
-            $enrichedReflector,
-            $symbolsRegistry,
+            $symbolReflector,
+            $symbolRecorder,
         );
     }
 

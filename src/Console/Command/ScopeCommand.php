@@ -25,10 +25,10 @@ use Humbug\PhpScoper\Configuration\Configuration;
 use Humbug\PhpScoper\Configuration\ConfigurationFactory;
 use Humbug\PhpScoper\Configuration\Throwable\InvalidConfigurationValue;
 use Humbug\PhpScoper\Configuration\Throwable\UnknownConfigurationKey;
-use Humbug\PhpScoper\Console\ConfigLoader;
+use Humbug\PhpScoper\Console\ConfigurationLoader;
 use Humbug\PhpScoper\Console\ConsoleScoper;
 use Humbug\PhpScoper\Console\InputOption\PhpVersionInputOption;
-use Humbug\PhpScoper\Console\SwitchableLogger;
+use Humbug\PhpScoper\Logger\SwitchableLogger;
 use Humbug\PhpScoper\Scoper\Factory\ScoperFactory;
 use InvalidArgumentException;
 use Symfony\Component\Console\Exception\RuntimeException;
@@ -269,7 +269,7 @@ final class ScopeCommand implements Command, CommandAware
      */
     private function retrieveConfig(IO $io, array $paths, string $cwd): Configuration
     {
-        $configLoader = new ConfigLoader(
+        $configLoader = new ConfigurationLoader(
             $this->getCommandRegistry(),
             $this->fileSystem,
             $this->configFactory,

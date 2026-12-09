@@ -12,19 +12,20 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\Symbol;
+namespace Humbug\PhpScoper\Symbol\Reflector;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
+use Humbug\PhpScoper\Symbol\SymbolRegistry;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
  */
-#[CoversClass(EnrichedReflectorFactory::class)]
-final class EnrichedReflectorFactoryTest extends TestCase
+#[CoversClass(ConfigurationSymbolReflectorFactory::class)]
+final class ConfigurationSymbolReflectorFactoryTest extends TestCase
 {
-    public function test_it_can_create_an_enriched_reflector(): void
+    public function test_it_can_create_a_reflector(): void
     {
         $symbolsConfiguration = SymbolsConfiguration::create(
             excludedClasses: SymbolRegistry::create(['Acme\Foo']),
@@ -32,10 +33,10 @@ final class EnrichedReflectorFactoryTest extends TestCase
             excludedConstants: SymbolRegistry::createForConstants(['Acme\BAR']),
         );
 
-        $factory = new EnrichedReflectorFactory(Reflector::createEmpty());
+        $factory = new ConfigurationSymbolReflectorFactory(InternalSymbolReflector::createEmpty());
 
-        $expected = new EnrichedReflector(
-            Reflector::createEmpty()->withAdditionalSymbols(
+        $expected = new ConfigurationSymbolReflector(
+            InternalSymbolReflector::createEmpty()->withAdditionalSymbols(
                 SymbolRegistry::create(['Acme\Foo']),
                 SymbolRegistry::create(['Acme\main']),
                 SymbolRegistry::createForConstants(['Acme\BAR']),

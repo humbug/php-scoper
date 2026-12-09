@@ -21,7 +21,7 @@ use Humbug\PhpScoper\SpecFramework\SpecPrinter;
 use Humbug\PhpScoper\SpecFramework\SpecScenario;
 use Humbug\PhpScoper\Symbol\FunctionAliasParameter;
 use Humbug\PhpScoper\Symbol\FunctionAliasSignature;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -35,13 +35,13 @@ final class SpecPrinterTest extends TestCase
     #[DataProvider('scenarioProvider')]
     public function test_it_can_print_a_scenario(
         SpecScenario $scenario,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
         ?string $actualCode,
         string $expected,
     ): void {
         $actual = SpecPrinter::createSpecMessage(
             $scenario,
-            $symbolsRegistry,
+            $symbolRecorder,
             $actualCode,
         );
 
@@ -84,7 +84,7 @@ final class SpecPrinterTest extends TestCase
                 [],
                 [],
             ),
-            new SymbolsRegistry(),
+            new SymbolRecorder(),
             $actualCode,
             <<<'TEXT'
                 =============================================================
@@ -168,7 +168,7 @@ final class SpecPrinterTest extends TestCase
                 [['Acme\recorded_function', 'Humbug\Acme\recorded_function']],
                 [],
             ),
-            new SymbolsRegistry(),
+            new SymbolRecorder(),
             $actualCode,
             <<<'TEXT'
                 =============================================================
@@ -261,7 +261,7 @@ final class SpecPrinterTest extends TestCase
                     'function &Acme\another_recorded_function()',
                 ],
             ),
-            new SymbolsRegistry(),
+            new SymbolRecorder(),
             $actualCode,
             <<<'TEXT'
                 =============================================================
@@ -366,7 +366,7 @@ final class SpecPrinterTest extends TestCase
                 [],
                 [],
             ),
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     ['recorded_function', 'Humbug\recorded_function'],
                     ['another_recorded_function', 'Humbug\another_recorded_function'],

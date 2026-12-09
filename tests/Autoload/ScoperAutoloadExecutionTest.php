@@ -16,7 +16,7 @@ namespace Humbug\PhpScoper\Autoload;
 
 use Fidry\FileSystem\FS;
 use Humbug\PhpScoper\FileSystemTestCase;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Node\Name\FullyQualified;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -45,7 +45,7 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
         array $originalFiles,
         array $scopedFiles,
         array $excludedFileIdentifiers,
-        SymbolsRegistry $registry,
+        SymbolRecorder $symbolRecorder,
         array $loadOrder,
         string $check,
         string $expected,
@@ -54,7 +54,7 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
         self::dumpProject('scoped', $scopedFiles);
         FS::dumpFile(
             'scoped/vendor/scoper-autoload.php',
-            (new ScoperAutoloadGenerator($registry, $excludedFileIdentifiers))->dump(),
+            (new ScoperAutoloadGenerator($symbolRecorder, $excludedFileIdentifiers))->dump(),
         );
         self::dumpRunner($loadOrder, $check);
 
@@ -72,7 +72,7 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
                 'polyfill' => self::polyfillFile(),
             ],
             'excludedFileIdentifiers' => ['polyfill'],
-            'registry' => new SymbolsRegistry(),
+            'symbolRecorder' => new SymbolRecorder(),
             'loadOrder' => ['scoped'],
             'check' => <<<'PHP'
                 echo \Humbug\Acme\helper(), PHP_EOL;
@@ -97,7 +97,7 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
                 'polyfill' => self::polyfillFile(),
             ],
             'excludedFileIdentifiers' => ['polyfill'],
-            'registry' => new SymbolsRegistry(),
+            'symbolRecorder' => new SymbolRecorder(),
             'loadOrder' => ['original', 'scoped'],
             'check' => <<<'PHP'
                 echo \Acme\helper(), PHP_EOL;
@@ -125,7 +125,7 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
                 'polyfill' => self::polyfillFile(),
             ],
             'excludedFileIdentifiers' => ['polyfill'],
-            'registry' => new SymbolsRegistry(),
+            'symbolRecorder' => new SymbolRecorder(),
             'loadOrder' => ['original', 'scoped'],
             'check' => <<<'PHP'
                 echo \Acme\helper(), PHP_EOL;
@@ -156,7 +156,7 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
                 'polyfill' => self::polyfillFile(),
             ],
             'excludedFileIdentifiers' => ['polyfill'],
-            'registry' => new SymbolsRegistry(),
+            'symbolRecorder' => new SymbolRecorder(),
             'loadOrder' => ['scoped', 'original'],
             'check' => <<<'PHP'
                 echo \Acme\helper(), PHP_EOL;
@@ -182,7 +182,7 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
                 'functions' => self::functionsFile('functions.php', 'Humbug', 'scoped helper'),
             ],
             'excludedFileIdentifiers' => [],
-            'registry' => self::createRegistry(
+            'symbolRecorder' => self::createSymbolRecorder(
                 functions: [['helper', 'Humbug\helper']],
             ),
             'loadOrder' => ['original', 'scoped'],
@@ -207,7 +207,7 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
                 'functions' => self::functionsFile('functions.php', 'Excluded', 'excluded helper'),
             ],
             'excludedFileIdentifiers' => [],
-            'registry' => new SymbolsRegistry(),
+            'symbolRecorder' => new SymbolRecorder(),
             'loadOrder' => ['original', 'scoped'],
             'check' => <<<'PHP'
                 echo \Excluded\helper(), PHP_EOL;
@@ -227,7 +227,7 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
                 'functions' => self::functionsFile('functions.php', 'Excluded', 'excluded helper'),
             ],
             'excludedFileIdentifiers' => ['functions'],
-            'registry' => new SymbolsRegistry(),
+            'symbolRecorder' => new SymbolRecorder(),
             'loadOrder' => ['original', 'scoped'],
             'check' => <<<'PHP'
                 echo \Excluded\helper(), PHP_EOL;
@@ -261,7 +261,7 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
                 ],
             ],
             'excludedFileIdentifiers' => [],
-            'registry' => new SymbolsRegistry(),
+            'symbolRecorder' => new SymbolRecorder(),
             'loadOrder' => ['original', 'scoped'],
             'check' => <<<'PHP'
                 echo \Humbug\version(), PHP_EOL;
@@ -297,7 +297,7 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
                 ],
             ],
             'excludedFileIdentifiers' => [],
-            'registry' => new SymbolsRegistry(),
+            'symbolRecorder' => new SymbolRecorder(),
             'loadOrder' => ['original', 'scoped'],
             'check' => <<<'PHP'
                 echo \Humbug\version(), PHP_EOL;
@@ -332,7 +332,7 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
                 ],
             ],
             'excludedFileIdentifiers' => [],
-            'registry' => self::createRegistry(
+            'symbolRecorder' => self::createSymbolRecorder(
                 classes: [['Acme', 'Humbug\Acme']],
             ),
             'loadOrder' => ['original', 'scoped'],
@@ -372,7 +372,7 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
                 ],
             ],
             'excludedFileIdentifiers' => [],
-            'registry' => self::createRegistry(
+            'symbolRecorder' => self::createSymbolRecorder(
                 classes: [['Acme', 'Humbug\Acme']],
             ),
             'loadOrder' => ['original', 'scoped'],
@@ -428,21 +428,21 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
      * @param list<array{string, string}> $functions
      * @param list<array{string, string}> $classes
      */
-    private static function createRegistry(
+    private static function createSymbolRecorder(
         array $functions = [],
         array $classes = [],
-    ): SymbolsRegistry {
-        $registry = new SymbolsRegistry();
+    ): SymbolRecorder {
+        $symbolRecorder = new SymbolRecorder();
 
         foreach ($functions as [$original, $alias]) {
-            $registry->recordFunction(new FullyQualified($original), new FullyQualified($alias));
+            $symbolRecorder->recordFunction(new FullyQualified($original), new FullyQualified($alias));
         }
 
         foreach ($classes as [$original, $alias]) {
-            $registry->recordClass(new FullyQualified($original), new FullyQualified($alias));
+            $symbolRecorder->recordClass(new FullyQualified($original), new FullyQualified($alias));
         }
 
-        return $registry;
+        return $symbolRecorder;
     }
 
     /**

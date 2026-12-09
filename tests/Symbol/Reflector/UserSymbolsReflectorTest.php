@@ -14,7 +14,6 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Symbol\Reflector;
 
-use Humbug\PhpScoper\Symbol\Reflector;
 use Humbug\PhpScoper\Symbol\SymbolRegistry;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -23,7 +22,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * @internal
  */
-#[CoversClass(Reflector::class)]
+#[CoversClass(InternalSymbolReflector::class)]
 class UserSymbolsReflectorTest extends TestCase
 {
     #[DataProvider('symbolsProvider')]
@@ -32,7 +31,7 @@ class UserSymbolsReflectorTest extends TestCase
         SymbolRegistry $functions,
         SymbolRegistry $constants,
     ): void {
-        $reflector = Reflector::createEmpty()->withAdditionalSymbols(
+        $reflector = InternalSymbolReflector::createEmpty()->withAdditionalSymbols(
             $classes,
             $functions,
             $constants,
@@ -96,7 +95,7 @@ class UserSymbolsReflectorTest extends TestCase
         $classA = 'Acme\A';
         $classB = 'Acme\B';
 
-        $emptyReflector = Reflector::createEmpty();
+        $emptyReflector = InternalSymbolReflector::createEmpty();
 
         // Sanity check
         self::assertFalse($emptyReflector->isClassInternal($classA));

@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\SpecFramework;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\PhpVersion;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\SkippedWithMessageException;
@@ -105,18 +105,18 @@ final readonly class SpecScenario
 
     public function assertExpectedResult(
         Assert $assert,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
         ?string $actualCode,
     ): void {
         $specMessage = SpecPrinter::createSpecMessage(
             $this,
-            $symbolsRegistry,
+            $symbolRecorder,
             $actualCode,
         );
 
         $assert->assertSame($this->expectedCode, $actualCode, $specMessage);
 
-        $actualRecordedExposedClasses = $symbolsRegistry->getRecordedClasses();
+        $actualRecordedExposedClasses = $symbolRecorder->getRecordedClasses();
 
         self::assertSameRecordedSymbols(
             $assert,
@@ -125,7 +125,7 @@ final readonly class SpecScenario
             $specMessage,
         );
 
-        $actualRecordedExposedFunctions = $symbolsRegistry->getRecordedFunctions();
+        $actualRecordedExposedFunctions = $symbolRecorder->getRecordedFunctions();
 
         self::assertSameRecordedSymbols(
             $assert,
@@ -136,7 +136,7 @@ final readonly class SpecScenario
 
         $expectedRecordedFunctionSignatures = $this->expectedRecordedFunctionSignatures;
         $actualRecordedFunctionSignatures = SpecPrinter::formatFunctionSignatures(
-            $symbolsRegistry->getRecordedFunctionSignatures(),
+            $symbolRecorder->getRecordedFunctionSignatures(),
         );
 
         sort($expectedRecordedFunctionSignatures);

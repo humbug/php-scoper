@@ -35,7 +35,7 @@ use const DIRECTORY_SEPARATOR;
 /**
  * @private
  */
-final readonly class ConfigLoader
+final readonly class ConfigurationLoader
 {
     public function __construct(
         private CommandRegistry $commandRegistry,

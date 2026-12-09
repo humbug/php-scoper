@@ -21,10 +21,10 @@ use Humbug\PhpScoper\PhpParser\Printer\FormatPreservingPrinter;
 use Humbug\PhpScoper\PhpParser\Printer\Printer;
 use Humbug\PhpScoper\PhpParser\Printer\StandardPrinter;
 use Humbug\PhpScoper\PhpParser\TraverserFactory;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\Reflector;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
-use Humbug\PhpScoper\Throwable\Exception\ParsingException;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
+use Humbug\PhpScoper\Throwable\ParsingException;
 use LogicException;
 use PhpParser\Error as PhpParserError;
 use PhpParser\Node;
@@ -72,7 +72,7 @@ class PhpScoperTest extends TestCase
 
     private Parser $parser;
 
-    private SymbolsRegistry $symbolsRegistry;
+    private SymbolRecorder $symbolRecorder;
 
     private Printer $printer;
 
@@ -88,7 +88,7 @@ class PhpScoperTest extends TestCase
         $this->parserProphecy->getTokens()->willReturn([]);
         $this->parser = $this->parserProphecy->reveal();
 
-        $this->symbolsRegistry = new SymbolsRegistry();
+        $this->symbolRecorder = new SymbolRecorder();
         $this->printer = new FormatPreservingPrinter(new Standard());
 
         $this->scoper = $this->createScoper(true);
@@ -410,12 +410,12 @@ class PhpScoperTest extends TestCase
             create_parser(),
             new FakeScoper(),
             new TraverserFactory(
-                new EnrichedReflector(
-                    Reflector::createEmpty(),
+                new ConfigurationSymbolReflector(
+                    InternalSymbolReflector::createEmpty(),
                     SymbolsConfiguration::create(),
                 ),
                 self::PREFIX,
-                $this->symbolsRegistry,
+                $this->symbolRecorder,
             ),
             $preserveFormatting
                 ? $this->printer

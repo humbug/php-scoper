@@ -17,9 +17,9 @@ namespace Humbug\PhpScoper\PhpParser;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Scoper\FakeScoper;
 use Humbug\PhpScoper\Scoper\PhpScoper;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\Reflector;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
@@ -40,15 +40,15 @@ class TraverserFactoryTest extends TestCase
             new FakePrinter(),
             false,
         );
-        $symbolsRegistry = new SymbolsRegistry();
+        $symbolRecorder = new SymbolRecorder();
 
         $traverserFactory = new TraverserFactory(
-            new EnrichedReflector(
-                Reflector::createEmpty(),
+            new ConfigurationSymbolReflector(
+                InternalSymbolReflector::createEmpty(),
                 SymbolsConfiguration::create(),
             ),
             $prefix,
-            $symbolsRegistry,
+            $symbolRecorder,
         );
 
         $firstTraverser = $traverserFactory->create($phpScoper, 'file.php');

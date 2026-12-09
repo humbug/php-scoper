@@ -18,8 +18,8 @@ use Humbug\PhpScoper\NotInstantiable;
 use Humbug\PhpScoper\Symbol\FunctionAliasParameter;
 use Humbug\PhpScoper\Symbol\FunctionAliasSignature;
 use Humbug\PhpScoper\Symbol\NamespaceRegistry;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use Humbug\PhpScoper\Symbol\SymbolRegistry;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PHPUnit\Framework\TestCase;
 use function array_keys;
 use function array_map;
@@ -41,7 +41,7 @@ final class SpecPrinter extends TestCase
 
     public static function createSpecMessage(
         SpecScenario $scenario,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
         ?string $actualCode,
     ): string {
         $file = $scenario->file;
@@ -70,12 +70,12 @@ final class SpecPrinter extends TestCase
         $formattedExpectedRegisteredClasses = self::formatTupleList($expectedRegisteredClasses);
         $formattedExpectedRegisteredFunctions = self::formatTupleList($expectedRegisteredFunctions);
 
-        $formattedActualRegisteredClasses = self::formatTupleList($symbolsRegistry->getRecordedClasses());
-        $formattedActualRegisteredFunctions = self::formatTupleList($symbolsRegistry->getRecordedFunctions());
+        $formattedActualRegisteredClasses = self::formatTupleList($symbolRecorder->getRecordedClasses());
+        $formattedActualRegisteredFunctions = self::formatTupleList($symbolRecorder->getRecordedFunctions());
 
         $formattedExpectedFunctionSignatures = self::formatSimpleList($scenario->expectedRecordedFunctionSignatures);
         $formattedActualFunctionSignatures = self::formatSimpleList(
-            self::formatFunctionSignatures($symbolsRegistry->getRecordedFunctionSignatures()),
+            self::formatFunctionSignatures($symbolRecorder->getRecordedFunctionSignatures()),
         );
 
         $titleSeparator = str_repeat(

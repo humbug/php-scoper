@@ -16,7 +16,7 @@ namespace Humbug\PhpScoper\Autoload;
 
 use Humbug\PhpScoper\Symbol\FunctionAliasParameter;
 use Humbug\PhpScoper\Symbol\FunctionAliasSignature;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -25,23 +25,23 @@ use PHPUnit\Framework\TestCase;
  */
 class ScoperAutoloadGeneratorTest extends TestCase
 {
-    #[DataProvider('provideRegistry')]
+    #[DataProvider('provideSymbolRecorder')]
     public function test_generate_the_autoload(
-        SymbolsRegistry $registry,
+        SymbolRecorder $symbolRecorder,
         array $fileHashes,
         string $expected,
     ): void {
-        $generator = new ScoperAutoloadGenerator($registry, $fileHashes);
+        $generator = new ScoperAutoloadGenerator($symbolRecorder, $fileHashes);
 
         $actual = $generator->dump();
 
         self::assertSame($expected, $actual);
     }
 
-    public static function provideRegistry(): iterable
+    public static function provideSymbolRecorder(): iterable
     {
-        yield 'empty registry' => [
-            new SymbolsRegistry(),
+        yield 'empty symbol recorder' => [
+            new SymbolRecorder(),
             [],
             <<<'PHP'
                 <?php
@@ -79,8 +79,8 @@ class ScoperAutoloadGeneratorTest extends TestCase
                 PHP,
         ];
 
-        yield 'empty registry with file hashes' => [
-            new SymbolsRegistry(),
+        yield 'empty symbol recorder with file hashes' => [
+            new SymbolRecorder(),
             ['a610a8e036135f992c6edfb10ca9f4e9', 'e252736c6babb7c097ab6692dbcb2a5a'],
             <<<'PHP'
                 <?php
@@ -119,7 +119,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
         ];
 
         yield 'global functions recorded' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     ['bar', 'Humbug\bar'],
                     ['foo', 'Humbug\foo'],
@@ -168,7 +168,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
         ];
 
         yield 'global functions recorded unordered' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     ['foo', 'Humbug\foo'],
                     ['bar', 'Humbug\bar'],
@@ -217,7 +217,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
         ];
 
         yield 'namespaced functions recorded' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     ['Acme\bar', 'Humbug\Acme\bar'],
                     ['Acme\foo', 'Humbug\Acme\foo'],
@@ -282,7 +282,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
         ];
 
         yield 'namespaced functions recorded with hashes' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     ['Acme\bar', 'Humbug\Acme\bar'],
                     ['Acme\foo', 'Humbug\Acme\foo'],
@@ -342,7 +342,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
         ];
 
         yield 'namespaced functions recorded unordered' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     ['Acme\foo', 'Humbug\Acme\foo'],
                     ['Emca\baz', 'Humbug\Emca\baz'],
@@ -402,7 +402,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
         ];
 
         yield 'classes recorded' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 classes: [
                     ['A\Foo', 'Humbug\A\Foo'],
                 ],
@@ -476,7 +476,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
         ];
 
         yield 'global classes recorded' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 classes: [
                     ['Foo', 'Humbug\Foo'],
                     ['Bar', 'Humbug\Bar'],
@@ -552,7 +552,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
         ];
 
         yield 'nominal' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     ['bar', 'Humbug\bar'],
                     ['foo', 'Humbug\foo'],
@@ -656,7 +656,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
 
         // https://github.com/humbug/php-scoper/issues/267
         yield '__autoload global function with no namespaced functions' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     ['__autoload', 'Humbug\__autoload'],
                 ],
@@ -704,7 +704,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
 
         // https://github.com/humbug/php-scoper/issues/267
         yield '__autoload global function with namespaced functions' => [
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     ['__autoload', 'Humbug\__autoload'],
                     ['Acme\foo', 'Humbug\Acme\foo'],
@@ -769,11 +769,11 @@ class ScoperAutoloadGeneratorTest extends TestCase
     ): void {
         $expected = self::createAutoloadWithFunctionAlias($expectedFunctionAlias);
 
-        $registry = SymbolsRegistry::create(
+        $symbolRecorder = SymbolRecorder::create(
             functions: [['foo', 'Humbug\foo']],
             functionSignatures: null === $signature ? [] : ['foo' => $signature],
         );
-        $generator = new ScoperAutoloadGenerator($registry, []);
+        $generator = new ScoperAutoloadGenerator($symbolRecorder, []);
 
         $actual = $generator->dump();
 

@@ -23,9 +23,9 @@ use Humbug\PhpScoper\PhpParser\FakeParser;
 use Humbug\PhpScoper\PhpParser\FakePrinter;
 use Humbug\PhpScoper\PhpParser\Parser\DummyParserFactory;
 use Humbug\PhpScoper\PhpParser\Printer\DummyPrinterFactory;
-use Humbug\PhpScoper\Symbol\EnrichedReflectorFactory;
-use Humbug\PhpScoper\Symbol\Reflector;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflectorFactory;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -39,8 +39,8 @@ final class StandardScoperFactoryTest extends TestCase
     public function test_it_can_create_a_scoper(): void
     {
         $factory = new StandardScoperFactory(
-            new EnrichedReflectorFactory(
-                Reflector::createEmpty(),
+            new ConfigurationSymbolReflectorFactory(
+                InternalSymbolReflector::createEmpty(),
             ),
             new DummyParserFactory(new FakeParser()),
             new DummyPrinterFactory(new FakePrinter()),
@@ -57,7 +57,7 @@ final class StandardScoperFactoryTest extends TestCase
                 new FakePatcher(),
                 SymbolsConfiguration::create(),
             ),
-            new SymbolsRegistry(),
+            new SymbolRecorder(),
         );
 
         $this->addToAssertionCount(1);
@@ -71,8 +71,8 @@ final class StandardScoperFactoryTest extends TestCase
         $container = new Container();
 
         $factory = new StandardScoperFactory(
-            new EnrichedReflectorFactory(
-                Reflector::createEmpty(),
+            new ConfigurationSymbolReflectorFactory(
+                InternalSymbolReflector::createEmpty(),
             ),
             $container->getParserFactory(),
             $container->getPrinterFactory(),
@@ -90,7 +90,7 @@ final class StandardScoperFactoryTest extends TestCase
                 SymbolsConfiguration::create(),
                 $preserveFormatting,
             ),
-            new SymbolsRegistry(),
+            new SymbolRecorder(),
         );
 
         $actual = $scoper->scope(

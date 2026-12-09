@@ -24,14 +24,14 @@ use Humbug\PhpScoper\Configuration\Throwable\InvalidConfigurationValue;
 use Humbug\PhpScoper\Console\Application;
 use Humbug\PhpScoper\Console\AppTesterAbilities;
 use Humbug\PhpScoper\Console\AppTesterTestCase;
-use Humbug\PhpScoper\Console\ConfigLoader;
+use Humbug\PhpScoper\Console\ConfigurationLoader;
 use Humbug\PhpScoper\Console\ConsoleScoper;
-use Humbug\PhpScoper\Console\SwitchableLogger;
 use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\FileSystemTestCase;
+use Humbug\PhpScoper\Logger\SwitchableLogger;
 use Humbug\PhpScoper\Scoper\Factory\DummyScoperFactory;
 use Humbug\PhpScoper\Scoper\Scoper;
-use Humbug\PhpScoper\Throwable\Exception\ParsingException;
+use Humbug\PhpScoper\Throwable\ParsingException;
 use PhpParser\Error as PhpParserError;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Prophecy\Argument;
@@ -53,7 +53,7 @@ use const DIRECTORY_SEPARATOR;
  * @internal
  */
 #[CoversClass(ScopeCommand::class)]
-#[CoversClass(ConfigLoader::class)]
+#[CoversClass(ConfigurationLoader::class)]
 #[CoversClass(ConsoleScoper::class)]
 class ScopeCommandTest extends FileSystemTestCase implements AppTesterTestCase
 {
