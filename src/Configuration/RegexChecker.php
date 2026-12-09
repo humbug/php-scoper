@@ -18,9 +18,10 @@ use function array_pop;
 use function count;
 use function explode;
 use function in_array;
-use function preg_last_error;
 use function preg_last_error_msg;
 use function preg_match as native_preg_match;
+use function restore_error_handler;
+use function set_error_handler;
 use function sprintf;
 use function str_split;
 use function strlen;
@@ -88,14 +89,29 @@ final class RegexChecker
 
     public function validateRegex(string $regex): ?string
     {
-        if (@native_preg_match($regex, '') !== false) {
+        $error = null;
+
+        set_error_handler(
+            static function (int $errorNumber, string $errorMessage) use (&$error): bool {
+                $error = explode(': ', $errorMessage, 2)[1] ?? $errorMessage;
+
+                return true;
+            },
+        );
+
+        try {
+            $result = native_preg_match($regex, '');
+        } finally {
+            restore_error_handler();
+        }
+
+        if (false !== $result) {
             return null;
         }
 
         return sprintf(
-            'Invalid regex: %s (code %s)',
-            preg_last_error_msg(),
-            preg_last_error(),
+            'Invalid regex: %s',
+            $error ?? preg_last_error_msg(),
         );
     }
 

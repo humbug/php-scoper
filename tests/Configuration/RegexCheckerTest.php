@@ -17,6 +17,7 @@ namespace Humbug\PhpScoper\Configuration;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use const PHP_VERSION_ID;
 
 /**
  * @internal
@@ -136,12 +137,14 @@ final class RegexCheckerTest extends TestCase
     {
         yield 'empty string' => [
             '',
-            'Invalid regex: Internal error (code 1)',
+            'Invalid regex: Empty regular expression',
         ];
 
         yield 'regular string' => [
             'foo',
-            'Invalid regex: Internal error (code 1)',
+            PHP_VERSION_ID >= 80400
+                ? 'Invalid regex: Delimiter must not be alphanumeric, backslash, or NUL byte'
+                : 'Invalid regex: Delimiter must not be alphanumeric, backslash, or NUL',
         ];
 
         yield 'empty regex' => [
@@ -154,9 +157,14 @@ final class RegexCheckerTest extends TestCase
             null,
         ];
 
-        yield 'invalid regex' => [
+        yield 'invalid regex flag' => [
             '/foo/$',
-            'Invalid regex: Internal error (code 1)',
+            'Invalid regex: Unknown modifier \'$\'',
+        ];
+
+        yield 'invalid regex pattern' => [
+            '/foo(/',
+            'Invalid regex: Compilation failed: missing closing parenthesis at offset 4',
         ];
     }
 }
