@@ -12,7 +12,7 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\Console;
+namespace Humbug\PhpScoper\Logger;
 
 use Psr\Log\AbstractLogger;
 use Psr\Log\LoggerAwareInterface;

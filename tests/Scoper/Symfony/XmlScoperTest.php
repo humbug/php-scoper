@@ -16,11 +16,11 @@ namespace Humbug\PhpScoper\Scoper\Symfony;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Scoper\Scoper;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
 use Humbug\PhpScoper\Symbol\NamespaceRegistry;
-use Humbug\PhpScoper\Symbol\Reflector;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use Humbug\PhpScoper\Symbol\SymbolRegistry;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -68,11 +68,11 @@ class XmlScoperTest extends TestCase
         $scoper = new XmlScoper(
             $this->decoratedScoper,
             $prefix,
-            new EnrichedReflector(
-                Reflector::createEmpty(),
+            new ConfigurationSymbolReflector(
+                InternalSymbolReflector::createEmpty(),
                 SymbolsConfiguration::create(),
             ),
-            new SymbolsRegistry(),
+            new SymbolRecorder(),
         );
 
         $actual = $scoper->scope($file, $contents);
@@ -103,24 +103,24 @@ class XmlScoperTest extends TestCase
         $file = 'file.xml';
         $prefix = 'Humbug';
 
-        $symbolsRegistry = new SymbolsRegistry();
+        $symbolRecorder = new SymbolRecorder();
 
         $scoper = new XmlScoper(
             $this->decoratedScoper,
             $prefix,
-            new EnrichedReflector(
-                Reflector::createEmpty(),
+            new ConfigurationSymbolReflector(
+                InternalSymbolReflector::createEmpty(),
                 $symbolsConfiguration,
             ),
-            $symbolsRegistry,
+            $symbolRecorder,
         );
 
         $actual = $scoper->scope($file, $contents);
 
         self::assertSame($expected, $actual);
 
-        self::assertSame($expectedClasses, $symbolsRegistry->getRecordedClasses());
-        self::assertSame([], $symbolsRegistry->getRecordedFunctions());
+        self::assertSame($expectedClasses, $symbolRecorder->getRecordedClasses());
+        self::assertSame([], $symbolRecorder->getRecordedFunctions());
 
         $this->decoratedScoperProphecy
             ->scope(Argument::cetera())

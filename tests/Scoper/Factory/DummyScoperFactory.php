@@ -16,7 +16,7 @@ namespace Humbug\PhpScoper\Scoper\Factory;
 
 use Humbug\PhpScoper\Configuration\Configuration;
 use Humbug\PhpScoper\Scoper\Scoper;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\PhpVersion;
 
 final readonly class DummyScoperFactory implements ScoperFactory
@@ -28,7 +28,7 @@ final readonly class DummyScoperFactory implements ScoperFactory
 
     public function createScoper(
         Configuration $configuration,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
         ?PhpVersion $phpVersion = null,
     ): Scoper {
         return $this->scoper;

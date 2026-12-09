@@ -21,9 +21,9 @@ use Fidry\Console\ExitCode;
 use Fidry\Console\IO;
 use Humbug\PhpScoper\Configuration\Configuration;
 use Humbug\PhpScoper\Configuration\ConfigurationFactory;
-use Humbug\PhpScoper\Console\ConfigLoader;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\EnrichedReflectorFactory;
+use Humbug\PhpScoper\Console\ConfigurationLoader;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflectorFactory;
 use InvalidArgumentException;
 use Symfony\Component\Console\Application as DummyApplication;
 use Symfony\Component\Console\Input\InputArgument;
@@ -51,7 +51,7 @@ final readonly class InspectSymbolCommand implements Command
     public function __construct(
         private Filesystem $fileSystem,
         private ConfigurationFactory $configFactory,
-        private EnrichedReflectorFactory $enrichedReflectorFactory,
+        private ConfigurationSymbolReflectorFactory $symbolReflectorFactory,
     ) {
     }
 
@@ -112,7 +112,7 @@ final readonly class InspectSymbolCommand implements Command
         $symbolType = self::getSymbolType($io);
         $config = $this->retrieveConfig($io, $cwd);
 
-        $enrichedReflector = $this->enrichedReflectorFactory->create(
+        $symbolReflector = $this->symbolReflectorFactory->create(
             $config->getSymbolsConfiguration(),
         );
 
@@ -121,7 +121,7 @@ final readonly class InspectSymbolCommand implements Command
             $symbol,
             $symbolType,
             $config->getPath(),
-            $enrichedReflector,
+            $symbolReflector,
         );
 
         return ExitCode::SUCCESS;
@@ -137,7 +137,7 @@ final readonly class InspectSymbolCommand implements Command
 
     private function retrieveConfig(IO $io, string $cwd): Configuration
     {
-        $configLoader = new ConfigLoader(
+        $configLoader = new ConfigurationLoader(
             new CommandRegistry(new DummyApplication()),
             $this->fileSystem,
             $this->configFactory,
@@ -191,7 +191,7 @@ final readonly class InspectSymbolCommand implements Command
         string $symbol,
         SymbolType $type,
         ?string $configPath,
-        EnrichedReflector $reflector,
+        ConfigurationSymbolReflector $reflector,
     ): void {
         self::printDocBlock($io);
         self::printConfigLoaded($io, $configPath);
@@ -256,7 +256,7 @@ final readonly class InspectSymbolCommand implements Command
     private static function printAnyTypeSymbol(
         IO $io,
         string $symbol,
-        EnrichedReflector $reflector,
+        ConfigurationSymbolReflector $reflector,
     ): void {
         foreach (SymbolType::getAllSpecificTypes() as $specificType) {
             $io->writeln(
@@ -274,7 +274,7 @@ final readonly class InspectSymbolCommand implements Command
         IO $io,
         string $symbol,
         SymbolType $type,
-        EnrichedReflector $reflector,
+        ConfigurationSymbolReflector $reflector,
     ): void {
         [$internal, $exposed] = self::determineSymbolStatus(
             $symbol,
@@ -300,7 +300,7 @@ final readonly class InspectSymbolCommand implements Command
     private static function determineSymbolStatus(
         string $symbol,
         SymbolType $type,
-        EnrichedReflector $reflector,
+        ConfigurationSymbolReflector $reflector,
     ): array {
         return match ($type) {
             SymbolType::CLASS_TYPE => [

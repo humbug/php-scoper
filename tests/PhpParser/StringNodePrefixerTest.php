@@ -19,9 +19,9 @@ use Humbug\PhpScoper\PhpParser\Printer\StandardPrinter;
 use Humbug\PhpScoper\RecordingLogger;
 use Humbug\PhpScoper\Scoper\FakeScoper;
 use Humbug\PhpScoper\Scoper\PhpScoper;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\Reflector;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\PrettyPrinter\Standard;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -201,12 +201,12 @@ final class StringNodePrefixerTest extends TestCase
             create_parser(),
             new FakeScoper(),
             new TraverserFactory(
-                new EnrichedReflector(
-                    Reflector::createEmpty(),
+                new ConfigurationSymbolReflector(
+                    InternalSymbolReflector::createEmpty(),
                     SymbolsConfiguration::create(),
                 ),
                 'Humbug',
-                new SymbolsRegistry(),
+                new SymbolRecorder(),
                 $logger,
             ),
             new StandardPrinter(new Standard()),

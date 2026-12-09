@@ -109,7 +109,7 @@ final readonly class Application implements FidryApplication
             new InspectSymbolCommand(
                 $this->container->getFileSystem(),
                 $this->container->getConfigurationFactory(),
-                $this->container->getEnrichedReflectorFactory(),
+                $this->container->getConfigurationSymbolReflectorFactory(),
             ),
             new InitCommand(
                 $this->container->getFileSystem(),

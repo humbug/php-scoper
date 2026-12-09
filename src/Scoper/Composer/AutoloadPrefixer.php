@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Scoper\Composer;
 
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
 use stdClass;
 use function array_map;
 use function array_merge;
@@ -33,7 +33,7 @@ final readonly class AutoloadPrefixer
 {
     public function __construct(
         private string $prefix,
-        private EnrichedReflector $enrichedReflector,
+        private ConfigurationSymbolReflector $symbolReflector,
     ) {
     }
 
@@ -48,7 +48,7 @@ final readonly class AutoloadPrefixer
             $contents->autoload = self::prefixAutoloadStatements(
                 $contents->autoload,
                 $this->prefix,
-                $this->enrichedReflector,
+                $this->symbolReflector,
             );
         }
 
@@ -56,7 +56,7 @@ final readonly class AutoloadPrefixer
             $contents->{'autoload-dev'} = self::prefixAutoloadStatements(
                 $contents->{'autoload-dev'},
                 $this->prefix,
-                $this->enrichedReflector,
+                $this->symbolReflector,
             );
         }
 
@@ -64,7 +64,7 @@ final readonly class AutoloadPrefixer
             $contents->extra->laravel->providers = self::prefixLaravelProviders(
                 $contents->extra->laravel->providers,
                 $this->prefix,
-                $this->enrichedReflector,
+                $this->symbolReflector,
             );
         }
 
@@ -74,7 +74,7 @@ final readonly class AutoloadPrefixer
     private static function prefixAutoloadStatements(
         stdClass $autoload,
         string $prefix,
-        EnrichedReflector $enrichedReflector,
+        ConfigurationSymbolReflector $symbolReflector,
     ): stdClass {
         if (!isset($autoload->{'psr-4'}) && !isset($autoload->{'psr-0'})) {
             return $autoload;
@@ -105,7 +105,7 @@ final readonly class AutoloadPrefixer
             $autoload->{'psr-4'} = self::prefixAutoload(
                 (array) $autoload->{'psr-4'},
                 $prefix,
-                $enrichedReflector,
+                $symbolReflector,
             );
         }
 
@@ -115,12 +115,12 @@ final readonly class AutoloadPrefixer
     private static function prefixAutoload(
         array $autoload,
         string $prefix,
-        EnrichedReflector $enrichedReflector,
+        ConfigurationSymbolReflector $symbolReflector,
     ): array {
         $loader = [];
 
         foreach ($autoload as $namespace => $paths) {
-            $newNamespace = $enrichedReflector->isExcludedNamespace($namespace)
+            $newNamespace = $symbolReflector->isExcludedNamespace($namespace)
                 ? $namespace
                 : sprintf('%s\%s', $prefix, $namespace);
 
@@ -240,10 +240,10 @@ final readonly class AutoloadPrefixer
     private static function prefixLaravelProviders(
         array $providers,
         string $prefix,
-        EnrichedReflector $enrichedReflector,
+        ConfigurationSymbolReflector $symbolReflector,
     ): array {
         return array_map(
-            static fn (string $provider) => $enrichedReflector->isExcludedNamespace($provider)
+            static fn (string $provider) => $symbolReflector->isExcludedNamespace($provider)
                 ? $provider
                 : sprintf('%s\%s', $prefix, $provider),
             $providers,

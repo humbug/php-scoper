@@ -17,8 +17,8 @@ namespace Humbug\PhpScoper\PhpParser;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\NamespaceStmt\NamespaceStmtCollection;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\UseStmt\UseStmtCollection;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\Reflector;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
 use LogicException;
 use PhpParser\Node\Name;
 use PhpParser\Node\Stmt\Use_;
@@ -190,8 +190,8 @@ final class UseStmtNameTest extends TestCase
         $traverser->addVisitor(
             new NodeVisitor\NamespaceStmt\NamespaceStmtPrefixer(
                 'Humbug',
-                new EnrichedReflector(
-                    Reflector::createWithPhpStormStubs(),
+                new ConfigurationSymbolReflector(
+                    InternalSymbolReflector::createWithPhpStormStubs(),
                     SymbolsConfiguration::create(),
                 ),
                 $namespaceStatements,

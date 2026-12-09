@@ -26,9 +26,9 @@ use Humbug\PhpScoper\SpecFramework\SpecNormalizer;
 use Humbug\PhpScoper\SpecFramework\SpecParser;
 use Humbug\PhpScoper\SpecFramework\SpecScenario;
 use Humbug\PhpScoper\SpecFramework\Throwable\UnparsableSpec;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\Reflector;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Error as PhpParserError;
 use PhpParser\PhpVersion;
 use PhpParser\PrettyPrinter\Standard;
@@ -70,12 +70,12 @@ class PhpScoperSpecTest extends TestCase
         $scenario->checkPHPVersionRequirements($scenario->phpVersionUsed);
 
         $filePath = 'file.php';
-        $symbolsRegistry = new SymbolsRegistry();
+        $symbolRecorder = new SymbolRecorder();
 
         $scoper = self::createScoper(
             $scenario->prefix,
             $scenario->symbolsConfiguration,
-            $symbolsRegistry,
+            $symbolRecorder,
             $scenario->getPhpParserVersion(),
             $scenario->preserveFormatting,
         );
@@ -98,7 +98,7 @@ class PhpScoperSpecTest extends TestCase
 
         $scenario->assertExpectedResult(
             $this,
-            $symbolsRegistry,
+            $symbolRecorder,
             $actual,
         );
     }
@@ -137,20 +137,20 @@ class PhpScoperSpecTest extends TestCase
     private static function createScoper(
         string $prefix,
         SymbolsConfiguration $symbolsConfiguration,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
         ?PhpVersion $phpVersionUsed,
         bool $preserveFormatting,
     ): Scoper {
         $container = new Container();
 
-        $reflector = Reflector::createWithPhpStormStubs()
+        $reflector = InternalSymbolReflector::createWithPhpStormStubs()
             ->withAdditionalSymbols(
                 $symbolsConfiguration->getExcludedClasses(),
                 $symbolsConfiguration->getExcludedFunctions(),
                 $symbolsConfiguration->getExcludedConstants(),
             );
 
-        $enrichedReflector = new EnrichedReflector(
+        $symbolReflector = new ConfigurationSymbolReflector(
             $reflector,
             $symbolsConfiguration,
         );
@@ -159,9 +159,9 @@ class PhpScoperSpecTest extends TestCase
             $container->getParser($phpVersionUsed),
             new FakeScoper(),
             new TraverserFactory(
-                $enrichedReflector,
+                $symbolReflector,
                 $prefix,
-                $symbolsRegistry,
+                $symbolRecorder,
             ),
             self::createPrinter($phpVersionUsed, $preserveFormatting),
             $preserveFormatting,

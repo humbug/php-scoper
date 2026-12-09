@@ -12,7 +12,7 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\Symbol;
+namespace Humbug\PhpScoper\Symbol\Reflector;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use function ltrim;
@@ -31,10 +31,10 @@ use function str_contains;
  *
  * @internal
  */
-final readonly class EnrichedReflector
+final readonly class ConfigurationSymbolReflector
 {
     public function __construct(
-        private Reflector $reflector,
+        private InternalSymbolReflector $reflector,
         private SymbolsConfiguration $symbolsConfiguration,
     ) {
     }

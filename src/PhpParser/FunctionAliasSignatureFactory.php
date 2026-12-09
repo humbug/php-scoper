@@ -14,9 +14,9 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser;
 
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
 use Humbug\PhpScoper\Symbol\FunctionAliasParameter;
 use Humbug\PhpScoper\Symbol\FunctionAliasSignature;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
 use PhpParser\Node;
 use PhpParser\Node\ArrayItem;
 use PhpParser\Node\Expr;
@@ -50,7 +50,7 @@ use function strtolower;
 final readonly class FunctionAliasSignatureFactory
 {
     public function __construct(
-        private EnrichedReflector $reflector,
+        private ConfigurationSymbolReflector $reflector,
         private LoggerInterface $logger,
         private string $filePath,
     ) {
