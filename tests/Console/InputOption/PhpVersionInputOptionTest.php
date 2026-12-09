@@ -39,7 +39,7 @@ final class PhpVersionInputOptionTest extends TestCase
     public static function provideInput(): iterable
     {
         yield [
-            self::createIO(null),
+            self::createIO(value: null),
             null,
         ];
 

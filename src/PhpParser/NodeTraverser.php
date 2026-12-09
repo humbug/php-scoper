@@ -126,7 +126,7 @@ final readonly class NodeTraverser implements NodeTraverserInterface
         if (false !== $firstRealStatement
             && !($firstRealStatement instanceof Namespace_)
         ) {
-            $wrappedStatements = new Namespace_(null, $realStatements);
+            $wrappedStatements = new Namespace_(stmts: $realStatements);
 
             array_splice(
                 $nodes,
@@ -162,8 +162,8 @@ final readonly class NodeTraverser implements NodeTraverserInterface
                     array_splice(
                         $newStatements,
                         count($newStatements),
-                        0,
-                        $uses_,
+                        length: 0,
+                        replacement: $uses_,
                     );
                 } else {
                     $newStatements[] = $statement;

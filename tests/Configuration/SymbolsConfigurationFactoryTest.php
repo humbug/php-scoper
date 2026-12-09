@@ -66,7 +66,7 @@ final class SymbolsConfigurationFactoryTest extends TestCase
                 ConfigurationKeys::EXPOSE_GLOBAL_CONSTANTS_KEYWORD => false,
             ],
             SymbolsConfiguration::create(
-                false,
+                exposeGlobalConstants: false,
             ),
         ];
 
@@ -109,8 +109,7 @@ final class SymbolsConfigurationFactoryTest extends TestCase
             ],
             SymbolsConfiguration::create(
                 excludedNamespaces: NamespaceRegistry::create(
-                    [],
-                    ['~^PHPUnit\Runner(\.*)?$~i'],
+                    namespaceRegexes: ['~^PHPUnit\Runner(\.*)?$~i'],
                 ),
             ),
         ];
@@ -123,8 +122,7 @@ final class SymbolsConfigurationFactoryTest extends TestCase
             ],
             SymbolsConfiguration::create(
                 excludedNamespaces: NamespaceRegistry::create(
-                    [],
-                    ['~^PHPUnit\Runner(\.*)?$~ui'],
+                    namespaceRegexes: ['~^PHPUnit\Runner(\.*)?$~ui'],
                 ),
             ),
         ];
@@ -137,8 +135,7 @@ final class SymbolsConfigurationFactoryTest extends TestCase
             ],
             SymbolsConfiguration::create(
                 excludedNamespaces: NamespaceRegistry::create(
-                    [],
-                    ['~^PHPUnit\Runner(\.*)?$~i'],
+                    namespaceRegexes: ['~^PHPUnit\Runner(\.*)?$~i'],
                 ),
             ),
         ];
@@ -151,8 +148,7 @@ final class SymbolsConfigurationFactoryTest extends TestCase
             ],
             SymbolsConfiguration::create(
                 excludedNamespaces: NamespaceRegistry::create(
-                    [],
-                    ['~^PHPUnit\Runner(\.*)?$~uiA'],
+                    namespaceRegexes: ['~^PHPUnit\Runner(\.*)?$~uiA'],
                 ),
             ),
         ];
@@ -165,8 +161,7 @@ final class SymbolsConfigurationFactoryTest extends TestCase
             ],
             SymbolsConfiguration::create(
                 excludedNamespaces: NamespaceRegistry::create(
-                    [],
-                    ['/^PHPUnit\/Runner$/i'],
+                    namespaceRegexes: ['/^PHPUnit\/Runner$/i'],
                 ),
             ),
         ];
@@ -179,8 +174,7 @@ final class SymbolsConfigurationFactoryTest extends TestCase
             ],
             SymbolsConfiguration::create(
                 excludedNamespaces: NamespaceRegistry::create(
-                    [],
-                    ['{^PHPUnit\\\Runner$}ui'],
+                    namespaceRegexes: ['{^PHPUnit\\\Runner$}ui'],
                 ),
             ),
         ];
@@ -196,10 +190,10 @@ final class SymbolsConfigurationFactoryTest extends TestCase
                 ],
             ],
             SymbolsConfiguration::create(
-                false,
-                false,
-                false,
-                NamespaceRegistry::create(
+                exposeGlobalConstants: false,
+                exposeGlobalClasses: false,
+                exposeGlobalFunctions: false,
+                excludedNamespaces: NamespaceRegistry::create(
                     [
                         'PHPUnit\Internal',
                     ],
@@ -207,10 +201,9 @@ final class SymbolsConfigurationFactoryTest extends TestCase
                         '~^PHPUnit\Runner(\.*)?$~i',
                     ],
                 ),
-                null,
-                SymbolRegistry::create(),
-                SymbolRegistry::create(),
-                SymbolRegistry::createForConstants(),
+                exposedClasses: SymbolRegistry::create(),
+                exposedFunctions: SymbolRegistry::create(),
+                exposedConstants: SymbolRegistry::createForConstants(),
             ),
         ];
     }

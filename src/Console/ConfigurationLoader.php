@@ -93,9 +93,9 @@ final readonly class ConfigurationLoader
                     $noConfig,
                     $configFilePath,
                     $defaultConfigFilePath,
-                    true,
-                    $paths,
-                    $cwd,
+                    isInitCommandExecuted: true,
+                    paths: $paths,
+                    cwd: $cwd,
                 );
             }
         }
@@ -122,7 +122,12 @@ final readonly class ConfigurationLoader
             OutputInterface::VERBOSITY_DEBUG,
         );
 
-        return $this->loadConfiguration(null, $prefix, $paths, $cwd);
+        return $this->loadConfiguration(
+            configFilePath: null,
+            prefix: $prefix,
+            paths: $paths,
+            cwd: $cwd,
+        );
     }
 
     /**

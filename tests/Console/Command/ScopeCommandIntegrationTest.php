@@ -51,11 +51,11 @@ class ScopeCommandIntegrationTest extends FileSystemTestCase implements AppTeste
         parent::setUp();
 
         $application = new Application(
-            new Container(),
-            'TestVersion',
-            '28/01/2020',
-            false,
-            false,
+            container: new Container(),
+            version: 'TestVersion',
+            releaseDate: '28/01/2020',
+            isAutoExitEnabled: false,
+            areExceptionsCaught: false,
         );
 
         $this->appTester = AppTester::fromConsoleApp($application);
@@ -104,7 +104,7 @@ class ScopeCommandIntegrationTest extends FileSystemTestCase implements AppTeste
 
         $this->appTester->run($input);
 
-        $this->assertExpectedOutput('', 0);
+        $this->assertExpectedOutput(expectedOutput: '', expectedStatusCode: 0);
     }
 
     public function test_scope_in_normal_mode(): void

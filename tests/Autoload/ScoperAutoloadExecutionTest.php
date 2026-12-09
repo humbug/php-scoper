@@ -178,7 +178,7 @@ final class ScoperAutoloadExecutionTest extends FileSystemTestCase
 
         yield 'exposed function declared by the original code loaded first' => [
             'originalFiles' => [
-                'functions' => self::functionsFile('functions.php', '', 'original helper'),
+                'functions' => self::functionsFile('functions.php', namespace: '', returnedValue: 'original helper'),
             ],
             'scopedFiles' => [
                 'functions' => self::functionsFile('functions.php', 'Humbug', 'scoped helper'),

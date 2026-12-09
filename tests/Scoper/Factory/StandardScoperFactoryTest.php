@@ -48,14 +48,14 @@ final class StandardScoperFactoryTest extends TestCase
 
         $factory->createScoper(
             new Configuration(
-                null,
-                null,
-                '_Humbug',
-                null,
-                [],
-                [],
-                new FakePatcher(),
-                SymbolsConfiguration::create(),
+                path: null,
+                outputDir: null,
+                prefix: '_Humbug',
+                phpVersion: null,
+                filesWithContents: [],
+                excludedFilesWithContents: [],
+                patcher: new FakePatcher(),
+                symbolsConfiguration: SymbolsConfiguration::create(),
             ),
             new SymbolRecorder(),
         );
@@ -80,15 +80,15 @@ final class StandardScoperFactoryTest extends TestCase
 
         $scoper = $factory->createScoper(
             new Configuration(
-                null,
-                null,
-                '_Humbug',
-                null,
-                [],
-                [],
-                new PatcherChain([]),
-                SymbolsConfiguration::create(),
-                $preserveFormatting,
+                path: null,
+                outputDir: null,
+                prefix: '_Humbug',
+                phpVersion: null,
+                filesWithContents: [],
+                excludedFilesWithContents: [],
+                patcher: new PatcherChain(),
+                symbolsConfiguration: SymbolsConfiguration::create(),
+                preserveFormatting: $preserveFormatting,
             ),
             new SymbolRecorder(),
         );

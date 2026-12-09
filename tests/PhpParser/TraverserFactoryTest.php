@@ -34,11 +34,11 @@ class TraverserFactoryTest extends TestCase
     {
         $prefix = 'Humbug';
         $phpScoper = new PhpScoper(
-            new FakeParser(),
-            new FakeScoper(),
-            (new ReflectionClass(TraverserFactory::class))->newInstanceWithoutConstructor(),
-            new FakePrinter(),
-            false,
+            parser: new FakeParser(),
+            decoratedScoper: new FakeScoper(),
+            traverserFactory: (new ReflectionClass(TraverserFactory::class))->newInstanceWithoutConstructor(),
+            printer: new FakePrinter(),
+            preserveFormatting: false,
         );
         $symbolRecorder = new SymbolRecorder();
 

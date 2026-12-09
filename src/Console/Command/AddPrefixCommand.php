@@ -43,9 +43,9 @@ final readonly class AddPrefixCommand implements CommandAware
                 'Deprecated: use the "%s" command instead.',
                 $scopeConfiguration->getName(),
             ),
-            '',
-            $scopeConfiguration->getArguments(),
-            $scopeConfiguration->getOptions(),
+            help: '',
+            arguments: $scopeConfiguration->getArguments(),
+            options: $scopeConfiguration->getOptions(),
         );
     }
 

@@ -51,11 +51,11 @@ class InspectSymbolCommandIntegrationTest extends FileSystemTestCase
         parent::setUp();
 
         $application = new Application(
-            new Container(),
-            'TestVersion',
-            '28/01/2020',
-            false,
-            false,
+            container: new Container(),
+            version: 'TestVersion',
+            releaseDate: '28/01/2020',
+            isAutoExitEnabled: false,
+            areExceptionsCaught: false,
         );
 
         $this->appTester = new ApplicationTester(

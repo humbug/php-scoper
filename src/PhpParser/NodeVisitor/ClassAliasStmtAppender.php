@@ -112,7 +112,7 @@ final class ClassAliasStmtAppender extends NodeVisitorAbstract
         $statement->stmts = array_reduce(
             $statement->stmts,
             $this->appendClassAliasStmtIfApplicable(...),
-            [],
+            initial: [],
         );
     }
 

@@ -319,10 +319,7 @@ class XmlScoperTest extends TestCase
                 </container>
                 XML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                NamespaceRegistry::create(
+                excludedNamespaces: NamespaceRegistry::create(
                     ['Acme\Foo'],
                 ),
             ),
@@ -510,12 +507,7 @@ class XmlScoperTest extends TestCase
                 </container>
                 XML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                null,
-                null,
-                SymbolRegistry::create(['Acme\Foo']),
+                exposedClasses: SymbolRegistry::create(['Acme\Foo']),
             ),
             <<<'XML'
                 <!-- config/services.xml -->
@@ -594,10 +586,7 @@ class XmlScoperTest extends TestCase
                 </container>
                 XML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                NamespaceRegistry::create(
+                excludedNamespaces: NamespaceRegistry::create(
                     ['Acme'],
                 ),
             ),

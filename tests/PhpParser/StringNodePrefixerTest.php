@@ -198,9 +198,9 @@ final class StringNodePrefixerTest extends TestCase
     private static function createScoper(RecordingLogger $logger): PhpScoper
     {
         return new PhpScoper(
-            create_parser(),
-            new FakeScoper(),
-            new TraverserFactory(
+            parser: create_parser(),
+            decoratedScoper: new FakeScoper(),
+            traverserFactory: new TraverserFactory(
                 new ConfigurationSymbolReflector(
                     InternalSymbolReflector::createEmpty(),
                     SymbolsConfiguration::create(),
@@ -209,8 +209,8 @@ final class StringNodePrefixerTest extends TestCase
                 new SymbolRecorder(),
                 $logger,
             ),
-            new StandardPrinter(new Standard()),
-            false,
+            printer: new StandardPrinter(new Standard()),
+            preserveFormatting: false,
         );
     }
 }

@@ -65,22 +65,22 @@ final class InspectCommand implements Command, CommandAware
         return new CommandConfiguration(
             'inspect',
             'Outputs the processed file content based on the configuration.',
-            '',
-            [
+            help: '',
+            arguments: [
                 new InputArgument(
                     self::FILE_PATH_ARG,
                     InputArgument::REQUIRED,
                     'The file path to process.',
                 ),
             ],
-            [
+            options: [
                 ChangeableDirectory::createOption(),
                 new InputOption(
                     self::PREFIX_OPT,
                     'p',
                     InputOption::VALUE_REQUIRED,
                     'The namespace prefix to add.',
-                    '',
+                    default: '',
                 ),
                 new InputOption(
                     self::CONFIG_FILE_OPT,
@@ -93,9 +93,8 @@ final class InspectCommand implements Command, CommandAware
                 ),
                 new InputOption(
                     self::NO_CONFIG_OPT,
-                    null,
-                    InputOption::VALUE_NONE,
-                    'Do not look for a configuration file.',
+                    mode: InputOption::VALUE_NONE,
+                    description: 'Do not look for a configuration file.',
                 ),
                 PhpVersionInputOption::createInputOption(),
             ],
@@ -156,9 +155,9 @@ final class InspectCommand implements Command, CommandAware
             $io->getTypedOption(self::NO_CONFIG_OPT)->asBoolean(),
             $this->getConfigFilePath($io, $cwd),
             ConfigurationFactory::DEFAULT_FILE_NAME,
-            false,
-            $paths,
-            $cwd,
+            isInitCommandExecuted: false,
+            paths: $paths,
+            cwd: $cwd,
         );
     }
 
@@ -260,7 +259,7 @@ final class InspectCommand implements Command, CommandAware
 
         return (string) $cliDumper->dump(
             $cloner->cloneVar($symbolRecorder),
-            true,
+            output: true,
         );
     }
 }

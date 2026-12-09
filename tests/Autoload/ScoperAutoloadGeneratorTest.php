@@ -773,7 +773,7 @@ class ScoperAutoloadGeneratorTest extends TestCase
             functions: [['foo', 'Humbug\foo']],
             functionSignatures: null === $signature ? [] : ['foo' => $signature],
         );
-        $generator = new ScoperAutoloadGenerator($symbolRecorder, []);
+        $generator = new ScoperAutoloadGenerator($symbolRecorder, excludedComposerAutoloadFileHashes: []);
 
         $actual = $generator->dump();
 

@@ -42,7 +42,7 @@ final class SpecScenarioTest extends TestCase
     public static function phpVersionProvider(): iterable
     {
         yield 'no PHP version' => [
-            self::createScenario(null),
+            self::createScenario(phpVersionUsed: null),
             null,
         ];
 
