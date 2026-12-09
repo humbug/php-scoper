@@ -372,18 +372,16 @@ final class SymbolRecorderTest extends TestCase
 
         yield 'different signatures of the same function' => [
             SymbolRecorder::create(
-                [
+                functions: [
                     [$main, $scopedMain],
                 ],
-                [],
-                ['PHPUnit\main' => $byReferenceSignature],
+                functionSignatures: ['PHPUnit\main' => $byReferenceSignature],
             ),
             SymbolRecorder::create(
-                [
+                functions: [
                     [$main, $scopedMain],
                 ],
-                [],
-                ['PHPUnit\main' => $otherByReferenceSignature],
+                functionSignatures: ['PHPUnit\main' => $otherByReferenceSignature],
             ),
             [
                 ['PHPUnit\main', 'Scoped\PHPUnit\main'],

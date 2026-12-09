@@ -46,9 +46,8 @@ final readonly class InitCommand implements Command
         return new CommandConfiguration(
             'init',
             'Generates a configuration file.',
-            '',
-            [],
-            [
+            help: '',
+            options: [
                 ChangeableDirectory::createOption(),
                 new InputOption(
                     self::CONFIG_FILE_OPT,
@@ -58,7 +57,6 @@ final readonly class InitCommand implements Command
                         'Configuration file. Will use "%s" if found by default.',
                         self::CONFIG_FILE_DEFAULT,
                     ),
-                    null,
                 ),
             ],
         );
@@ -115,7 +113,7 @@ final readonly class InitCommand implements Command
                     .'replace it?',
                     $configFile,
                 ),
-                false,
+                default: false,
             );
 
             if (!$canDeleteFile) {

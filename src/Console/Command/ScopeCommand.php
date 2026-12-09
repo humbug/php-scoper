@@ -77,29 +77,29 @@ final class ScopeCommand implements Command, CommandAware
         return new CommandConfiguration(
             'scope',
             'Goes through all the PHP files found in the given paths to apply the given prefix to namespaces & FQNs.',
-            '',
-            [
+            help: '',
+            arguments: [
                 new InputArgument(
                     self::PATH_ARG,
                     InputArgument::IS_ARRAY,
                     'The path(s) to process.',
                 ),
             ],
-            [
+            options: [
                 ChangeableDirectory::createOption(),
                 new InputOption(
                     self::PREFIX_OPT,
                     'p',
                     InputOption::VALUE_REQUIRED,
                     'The namespace prefix to add.',
-                    '',
+                    default: '',
                 ),
                 new InputOption(
                     self::OUTPUT_DIR_OPT,
                     'o',
                     InputOption::VALUE_REQUIRED,
                     'The output directory in which the prefixed code will be dumped.',
-                    '',
+                    default: '',
                 ),
                 new InputOption(
                     self::FORCE_OPT,
@@ -115,9 +115,8 @@ final class ScopeCommand implements Command, CommandAware
                 ),
                 new InputOption(
                     self::CONTINUE_ON_FAILURE_OPT,
-                    null,
-                    InputOption::VALUE_NONE,
-                    'Continue on non PHP-Parser parsing failures.',
+                    mode: InputOption::VALUE_NONE,
+                    description: 'Continue on non PHP-Parser parsing failures.',
                 ),
                 new InputOption(
                     self::CONFIG_FILE_OPT,
@@ -130,9 +129,8 @@ final class ScopeCommand implements Command, CommandAware
                 ),
                 new InputOption(
                     self::NO_CONFIG_OPT,
-                    null,
-                    InputOption::VALUE_NONE,
-                    'Do not look for a configuration file.',
+                    mode: InputOption::VALUE_NONE,
+                    description: 'Do not look for a configuration file.',
                 ),
                 PhpVersionInputOption::createInputOption(),
             ],
@@ -258,7 +256,7 @@ final class ScopeCommand implements Command, CommandAware
             $outputDir,
         );
 
-        return $io->confirm($question, false);
+        return $io->confirm($question, default: false);
     }
 
     /**

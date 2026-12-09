@@ -91,7 +91,7 @@ class PhpScoperTest extends TestCase
         $this->symbolRecorder = new SymbolRecorder();
         $this->printer = new FormatPreservingPrinter(new Standard());
 
-        $this->scoper = $this->createScoper(true);
+        $this->scoper = $this->createScoper(preserveFormatting: true);
     }
 
     #[DataProvider('providePhpFiles')]
@@ -260,11 +260,11 @@ class PhpScoperTest extends TestCase
             ->willThrow(new LogicException('Unexpected call.'));
 
         $scoper = new PhpScoper(
-            new FakeParser(),
-            $this->decoratedScoper,
-            $this->traverserFactory,
-            new FakePrinter(),
-            false,
+            parser: new FakeParser(),
+            decoratedScoper: $this->decoratedScoper,
+            traverserFactory: $this->traverserFactory,
+            printer: new FakePrinter(),
+            preserveFormatting: false,
         );
 
         $actual = $scoper->scope($filePath, $contents);

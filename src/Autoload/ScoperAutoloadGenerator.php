@@ -253,7 +253,10 @@ final class ScoperAutoloadGenerator
         ];
 
         if ($wrapInNamespace) {
-            $statements = self::wrapStatementsInNamespaceBlock('', $statements);
+            $statements = self::wrapStatementsInNamespaceBlock(
+                namespace: '',
+                statements: $statements,
+            );
         }
 
         array_unshift($statements, self::CLASS_ALIASES_DOC);

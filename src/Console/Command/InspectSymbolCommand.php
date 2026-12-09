@@ -60,8 +60,8 @@ final readonly class InspectSymbolCommand implements Command
         return new CommandConfiguration(
             'inspect-symbol',
             'Checks the given symbol for a given configuration. Helpful to have an insight on how PHP-Scoper will interpret this symbol',
-            '',
-            [
+            help: '',
+            arguments: [
                 new InputArgument(
                     self::SYMBOL_ARG,
                     InputArgument::REQUIRED,
@@ -77,7 +77,7 @@ final readonly class InspectSymbolCommand implements Command
                     SymbolType::ANY_TYPE->value,
                 ),
             ],
-            [
+            options: [
                 ChangeableDirectory::createOption(),
                 new InputOption(
                     self::CONFIG_FILE_OPT,
@@ -90,9 +90,8 @@ final readonly class InspectSymbolCommand implements Command
                 ),
                 new InputOption(
                     self::NO_CONFIG_OPT,
-                    null,
-                    InputOption::VALUE_NONE,
-                    'Do not look for a configuration file.',
+                    mode: InputOption::VALUE_NONE,
+                    description: 'Do not look for a configuration file.',
                 ),
             ],
         );
@@ -158,15 +157,15 @@ final readonly class InspectSymbolCommand implements Command
                 $io->getInput(),
                 new NullOutput(),
             ),
-            '',
-            $noConfig,
-            $configFilePath,
-            ConfigurationFactory::DEFAULT_FILE_NAME,
+            prefix: '',
+            noConfig: $noConfig,
+            configFilePath: $configFilePath,
+            defaultConfigFilePath: ConfigurationFactory::DEFAULT_FILE_NAME,
             // We do not want the init command to be triggered if there is no
             // config file.
-            true,
-            [__FILE__],
-            getcwd(),
+            isInitCommandExecuted: true,
+            paths: [__FILE__],
+            cwd: getcwd(),
         );
     }
 

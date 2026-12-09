@@ -54,8 +54,8 @@ final readonly class Application implements FidryApplication
             !str_contains(self::RELEASE_DATE_PLACEHOLDER, '@')
               ? self::RELEASE_DATE_PLACEHOLDER
               : '',
-            true,
-            true,
+            isAutoExitEnabled: true,
+            areExceptionsCaught: true,
         );
     }
 

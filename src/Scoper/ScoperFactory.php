@@ -73,7 +73,7 @@ class ScoperFactory
                     $symbolRecorder,
                 ),
                 $this->printer,
-                false,
+                preserveFormatting: false,
             ),
             $prefix,
             $configuration->getPatcher(),

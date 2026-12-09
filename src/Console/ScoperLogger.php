@@ -167,12 +167,12 @@ class ScoperLogger extends AbstractLogger
 
     public function outputScopingEnd(): void
     {
-        $this->finish(false);
+        $this->finish(failed: false);
     }
 
     public function outputScopingEndWithFailure(): void
     {
-        $this->finish(true);
+        $this->finish(failed: true);
     }
 
     private function finish(bool $failed): void

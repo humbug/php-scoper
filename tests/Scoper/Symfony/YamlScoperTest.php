@@ -177,10 +177,7 @@ class YamlScoperTest extends TestCase
                     Symfony\Component\Finder\Output\OutputInterface: '@Symfony\Component\Console\Output\ConsoleOutput'
                 YAML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                NamespaceRegistry::create(
+                excludedNamespaces: NamespaceRegistry::create(
                     ['Symfony\Component\Console'],
                 ),
             ),
@@ -259,10 +256,7 @@ class YamlScoperTest extends TestCase
                         resource: "../src"
                 YAML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                NamespaceRegistry::create(
+                excludedNamespaces: NamespaceRegistry::create(
                     ['Acme\Controller'],
                 ),
             ),
@@ -299,10 +293,7 @@ class YamlScoperTest extends TestCase
                     Acme\Bar: '@Acme\Bar\Acme\Foo'
                 YAML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                NamespaceRegistry::create(
+                excludedNamespaces: NamespaceRegistry::create(
                     ['Acme\Foo'],
                 ),
             ),
@@ -339,10 +330,7 @@ class YamlScoperTest extends TestCase
                         - '@Acme\Bar\Y'
                 YAML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                NamespaceRegistry::create(
+                excludedNamespaces: NamespaceRegistry::create(
                     ['Acme\Foo'],
                 ),
             ),
@@ -398,10 +386,7 @@ class YamlScoperTest extends TestCase
                             - { name: my_tag, id: 'Acme\Bar\Z' }
                 YAML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                NamespaceRegistry::create(
+                excludedNamespaces: NamespaceRegistry::create(
                     ['Acme\Foo'],
                 ),
             ),
@@ -431,12 +416,7 @@ class YamlScoperTest extends TestCase
                         - '@Acme\Bar'
                 YAML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                null,
-                null,
-                SymbolRegistry::create(['Acme\Foo']),
+                exposedClasses: SymbolRegistry::create(['Acme\Foo']),
             ),
             <<<'YAML'
                 services:
@@ -477,10 +457,7 @@ class YamlScoperTest extends TestCase
                         - '@Emca\Bar'
                 YAML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                NamespaceRegistry::create(
+                excludedNamespaces: NamespaceRegistry::create(
                     ['Acme'],
                 ),
             ),

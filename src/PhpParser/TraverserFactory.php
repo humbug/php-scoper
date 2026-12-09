@@ -87,8 +87,7 @@ class TraverserFactory
         $useStatements = new UseStmtCollection();
 
         $nameResolver = new NameResolver(
-            null,
-            ['preserveOriginalNames' => true],
+            options: ['preserveOriginalNames' => true],
         );
         $identifierResolver = new IdentifierResolver($nameResolver);
         $stringNodePrefixer = new StringNodePrefixer(

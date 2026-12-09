@@ -49,7 +49,7 @@ final readonly class SymbolRegistry
         return new self(
             array_values(self::normalizeNames($names)),
             array_values(array_unique($regexes)),
-            false,
+            constants: false,
         );
     }
 
@@ -69,7 +69,7 @@ final readonly class SymbolRegistry
         return new self(
             array_values(self::normalizeConstantNames($names)),
             array_values(array_unique($regexes)),
-            true,
+            constants: true,
         );
     }
 
