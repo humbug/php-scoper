@@ -20,7 +20,7 @@ use Humbug\PhpScoper\PhpParser\NodeVisitor\NamespaceStmt\NamespaceStmtCollection
 use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\IdentifierResolver;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\UseStmt\UseStmtCollection;
 use Humbug\PhpScoper\Scoper\PhpScoper;
-use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\NodeTraverser as PhpParserNodeTraverser;
 use PhpParser\NodeTraverserInterface;
@@ -35,7 +35,7 @@ use Psr\Log\NullLogger;
 class TraverserFactory
 {
     public function __construct(
-        private readonly ConfigurationSymbolReflector $reflector,
+        private readonly SymbolReflector $reflector,
         private readonly string $prefix,
         private readonly SymbolRecorder $symbolRecorder,
         private readonly LoggerInterface $logger = new NullLogger(),
@@ -77,7 +77,7 @@ class TraverserFactory
      */
     private static function createNodeVisitors(
         string $prefix,
-        ConfigurationSymbolReflector $reflector,
+        SymbolReflector $reflector,
         PhpScoper $scoper,
         SymbolRecorder $symbolRecorder,
         LoggerInterface $logger,

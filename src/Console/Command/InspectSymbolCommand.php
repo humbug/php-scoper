@@ -22,8 +22,8 @@ use Fidry\Console\IO;
 use Humbug\PhpScoper\Configuration\Configuration;
 use Humbug\PhpScoper\Configuration\ConfigurationFactory;
 use Humbug\PhpScoper\Console\ConfigurationLoader;
-use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
 use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflectorFactory;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use InvalidArgumentException;
 use Symfony\Component\Console\Application as DummyApplication;
 use Symfony\Component\Console\Input\InputArgument;
@@ -191,7 +191,7 @@ final readonly class InspectSymbolCommand implements Command
         string $symbol,
         SymbolType $type,
         ?string $configPath,
-        ConfigurationSymbolReflector $reflector,
+        SymbolReflector $reflector,
     ): void {
         self::printDocBlock($io);
         self::printConfigLoaded($io, $configPath);
@@ -256,7 +256,7 @@ final readonly class InspectSymbolCommand implements Command
     private static function printAnyTypeSymbol(
         IO $io,
         string $symbol,
-        ConfigurationSymbolReflector $reflector,
+        SymbolReflector $reflector,
     ): void {
         foreach (SymbolType::getAllSpecificTypes() as $specificType) {
             $io->writeln(
@@ -274,7 +274,7 @@ final readonly class InspectSymbolCommand implements Command
         IO $io,
         string $symbol,
         SymbolType $type,
-        ConfigurationSymbolReflector $reflector,
+        SymbolReflector $reflector,
     ): void {
         [$internal, $exposed] = self::determineSymbolStatus(
             $symbol,
@@ -300,7 +300,7 @@ final readonly class InspectSymbolCommand implements Command
     private static function determineSymbolStatus(
         string $symbol,
         SymbolType $type,
-        ConfigurationSymbolReflector $reflector,
+        SymbolReflector $reflector,
     ): array {
         return match ($type) {
             SymbolType::CLASS_TYPE => [

@@ -25,7 +25,7 @@ use function str_contains;
  *
  * @internal
  */
-final readonly class ConfigurationSymbolReflector
+final readonly class ConfigurationSymbolReflector implements SymbolReflector
 {
     public function __construct(
         private InternalSymbolReflector $reflector,

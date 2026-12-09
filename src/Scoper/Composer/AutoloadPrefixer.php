@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Scoper\Composer;
 
-use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use stdClass;
 use function array_map;
 use function array_merge;
@@ -36,7 +36,7 @@ final readonly class AutoloadPrefixer
 {
     public function __construct(
         private string $prefix,
-        private ConfigurationSymbolReflector $symbolReflector,
+        private SymbolReflector $symbolReflector,
     ) {
     }
 
@@ -77,7 +77,7 @@ final readonly class AutoloadPrefixer
     private static function prefixAutoloadStatements(
         stdClass $autoload,
         string $prefix,
-        ConfigurationSymbolReflector $symbolReflector,
+        SymbolReflector $symbolReflector,
     ): stdClass {
         if (!isset($autoload->{'psr-4'}) && !isset($autoload->{'psr-0'})) {
             return $autoload;
@@ -118,7 +118,7 @@ final readonly class AutoloadPrefixer
     private static function prefixAutoload(
         array $autoload,
         string $prefix,
-        ConfigurationSymbolReflector $symbolReflector,
+        SymbolReflector $symbolReflector,
     ): array {
         $loader = [];
 
@@ -243,7 +243,7 @@ final readonly class AutoloadPrefixer
     private static function prefixLaravelProviders(
         array $providers,
         string $prefix,
-        ConfigurationSymbolReflector $symbolReflector,
+        SymbolReflector $symbolReflector,
     ): array {
         return array_map(
             static fn (string $provider) => $symbolReflector->isExcludedNamespace($provider)

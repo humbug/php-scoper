@@ -17,7 +17,7 @@ namespace Humbug\PhpScoper\PhpParser\NodeVisitor\UseStmt;
 use Humbug\PhpScoper\PhpParser\NamePrefix;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
 use Humbug\PhpScoper\PhpParser\UnexpectedParsingScenario;
-use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use PhpParser\Node;
 use PhpParser\Node\Name;
 use PhpParser\Node\Stmt\Use_;
@@ -33,7 +33,7 @@ final class UseStmtPrefixer extends NodeVisitorAbstract
 {
     public function __construct(
         private readonly string $prefix,
-        private readonly ConfigurationSymbolReflector $symbolReflector,
+        private readonly SymbolReflector $symbolReflector,
     ) {
     }
 

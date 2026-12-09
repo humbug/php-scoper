@@ -18,7 +18,7 @@ use Humbug\PhpScoper\PhpParser\Node\FullyQualifiedFactory;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\IdentifierResolver;
 use Humbug\PhpScoper\PhpParser\UnexpectedParsingScenario;
-use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Node;
 use PhpParser\Node\Identifier;
@@ -38,7 +38,7 @@ final class ClassIdentifierRecorder extends NodeVisitorAbstract
         private readonly string $prefix,
         private readonly IdentifierResolver $identifierResolver,
         private readonly SymbolRecorder $symbolRecorder,
-        private readonly ConfigurationSymbolReflector $symbolReflector,
+        private readonly SymbolReflector $symbolReflector,
     ) {
     }
 

@@ -21,7 +21,7 @@ use Humbug\PhpScoper\PhpParser\NodeVisitor\NamespaceStmt\NamespaceStmtCollection
 use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\OriginalNameResolver;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\UseStmt\UseStmtCollection;
 use Humbug\PhpScoper\PhpParser\UseStmtName;
-use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use PhpParser\Node;
 use PhpParser\Node\Attribute;
 use PhpParser\Node\Expr\ArrowFunction;
@@ -101,7 +101,7 @@ final class NameStmtPrefixer extends NodeVisitorAbstract
         private readonly string $prefix,
         private readonly NamespaceStmtCollection $namespaceStatements,
         private readonly UseStmtCollection $useStatements,
-        private readonly ConfigurationSymbolReflector $symbolReflector,
+        private readonly SymbolReflector $symbolReflector,
     ) {
     }
 
