@@ -236,7 +236,12 @@ final class SymbolsConfigurationFactoryTest extends TestCase
             'Expected "exclude-namespaces" to be an array of strings, found "bool" for the element with the index "foo".',
         ];
 
-        // TODO: need to find a case
-        // yield 'exclude namespace contains an invalid regex-like expression' => [];
+        yield 'exclude namespace contains an invalid regex-like expression' => [
+            [
+                ConfigurationKeys::EXCLUDE_NAMESPACES_KEYWORD => ['/^PHPUnit(/'],
+            ],
+            InvalidArgumentException::class,
+            'Expected "exclude-namespaces" to be an array of valid regexes. The element "/^PHPUnit(/" with the index "0" is not: Invalid regex: Compilation failed: missing closing parenthesis at offset 9.',
+        ];
     }
 }
