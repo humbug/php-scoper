@@ -124,6 +124,11 @@ final class RegexCheckerTest extends TestCase
             false,
         ];
 
+        yield 'regular regex with a single invalid flag' => [
+            '/foo/N',
+            false,
+        ];
+
         yield 'regular regex with the no auto-capture flag' => [
             '/foo/n',
             true,
