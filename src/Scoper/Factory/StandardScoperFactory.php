@@ -25,6 +25,7 @@ use Humbug\PhpScoper\Scoper\NullScoper;
 use Humbug\PhpScoper\Scoper\PatchScoper;
 use Humbug\PhpScoper\Scoper\PhpScoper;
 use Humbug\PhpScoper\Scoper\Scoper;
+use Humbug\PhpScoper\Scoper\ScopingContext;
 use Humbug\PhpScoper\Scoper\SymfonyScoper;
 use Humbug\PhpScoper\Symbol\EnrichedReflectorFactory;
 use Humbug\PhpScoper\Symbol\SymbolsRegistry;
@@ -90,6 +91,10 @@ final readonly class StandardScoperFactory implements ScoperFactory
             ),
             $prefix,
             $configuration->getPatcher(),
+            new ScopingContext(
+                $phpVersion ?? PhpVersion::getHostVersion(),
+                $enrichedReflector,
+            ),
         );
     }
 }

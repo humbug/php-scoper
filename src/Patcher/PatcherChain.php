@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Patcher;
 
+use Humbug\PhpScoper\Scoper\ScopingContext;
 use function array_reduce;
 
 /**
@@ -30,11 +31,11 @@ final readonly class PatcherChain implements Patcher
     {
     }
 
-    public function __invoke(string $filePath, string $prefix, string $contents): string
+    public function __invoke(string $filePath, string $prefix, string $contents, ?ScopingContext $context = null): string
     {
         return array_reduce(
             $this->patchers,
-            static fn (string $contents, callable $patcher) => $patcher($filePath, $prefix, $contents),
+            static fn (string $contents, callable $patcher) => $patcher($filePath, $prefix, $contents, $context),
             $contents,
         );
     }

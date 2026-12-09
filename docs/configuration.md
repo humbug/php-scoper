@@ -41,7 +41,7 @@ return [
     'preserve-formatting' => true, // bool
     'output-dir' => null,       // string|null
     'finders' => [],            // list<Finder>
-    'patchers' => [],           // list<callable(string $filePath, string $prefix, string $contents): string>
+    'patchers' => [],           // list<callable(string $filePath, string $prefix, string $contents, ScopingContext $context): string>
 
     'exclude-files' => [],      // list<string>
     'exclude-namespaces' => [], // list<string|regex>
@@ -232,6 +232,57 @@ file with the `inspect` command:
 ```shell
 php-scoper inspect /path/to/offending/file
 ```
+
+#### Scoping context
+
+A patcher often needs to know how PHP-Scoper treats a symbol, for example to
+prefix a class name in a docblock only if PHP-Scoper prefixes that class too.
+For this, PHP-Scoper passes a fourth argument to each patcher: a
+`Humbug\PhpScoper\Scoper\ScopingContext`. It gives you:
+
+- `getPhpVersion()`: the PHP version used to parse the code, as a
+  `PhpParser\PhpVersion`. It is the `--php-version` option if given, otherwise
+  the `php-version` setting, otherwise the PHP version running PHP-Scoper.
+- `getSymbolReflector()`: a `Humbug\PhpScoper\Symbol\SymbolReflector`, which
+  tells you whether a class, function or constant is internal, excluded or
+  exposed, according to your configuration.
+
+```php
+<?php declare(strict_types=1);
+
+// scoper.inc.php
+
+use Humbug\PhpScoper\Scoper\ScopingContext;
+
+return [
+    'patchers' => [
+        static function (string $filePath, string $prefix, string $content, ScopingContext $context): string {
+            $reflector = $context->getSymbolReflector();
+
+            return preg_replace_callback(
+                '/@var \\\\?(?<class>[A-Z][\w\\\\]*)/',
+                static function (array $match) use ($prefix, $reflector): string {
+                    $class = $match['class'];
+
+                    if ($reflector->isClassExcluded($class) || $reflector->isExposedClass($class)) {
+                        return $match[0];
+                    }
+
+                    return '@var \\'.$prefix.'\\'.$class;
+                },
+                $content,
+            );
+        },
+    ],
+];
+```
+
+Patchers declared with only three parameters keep working: PHP ignores the
+extra argument.
+
+The context only describes the configuration. It does not list the symbols
+PHP-Scoper recorded while scoping, as PHP-Scoper patches each file right after
+scoping it, before the other files are scoped.
 
 
 ### Excluded files

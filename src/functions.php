@@ -20,6 +20,8 @@ use function str_starts_with;
 use function substr;
 
 /**
+ * TODO: class
+ *
  * @internal
  */
 function get_php_scoper_version(): string
@@ -38,6 +40,8 @@ function get_php_scoper_version(): string
 }
 
 /**
+ * TODO: class
+ *
  * @template T
  *
  * @param  iterable<T> ...$iterables

@@ -31,7 +31,7 @@ use function str_contains;
  *
  * @internal
  */
-final readonly class EnrichedReflector
+final readonly class EnrichedReflector implements SymbolReflector
 {
     public function __construct(
         private Reflector $reflector,

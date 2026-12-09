@@ -26,6 +26,7 @@ final readonly class PatchScoper implements Scoper
         private Scoper $decoratedScoper,
         private string $prefix,
         private Patcher $patcher,
+        private ScopingContext $context,
     ) {
     }
 
@@ -35,6 +36,7 @@ final readonly class PatchScoper implements Scoper
             $filePath,
             $this->prefix,
             $this->decoratedScoper->scope(...func_get_args()),
+            $this->context,
         );
     }
 }
