@@ -22,7 +22,6 @@ use Humbug\PhpScoper\Console\Command\InspectSymbolCommand;
 use Humbug\PhpScoper\Console\Command\ScopeCommand;
 use Humbug\PhpScoper\Container;
 use Symfony\Component\Console\Helper\FormatterHelper;
-use function Humbug\PhpScoper\get_php_scoper_version;
 use function sprintf;
 use function str_contains;
 use function trim;
@@ -51,7 +50,7 @@ final readonly class Application implements FidryApplication
     {
         return new self(
             new Container(),
-            get_php_scoper_version(),
+            Version::get(),
             !str_contains(self::RELEASE_DATE_PLACEHOLDER, '@')
               ? self::RELEASE_DATE_PLACEHOLDER
               : '',
