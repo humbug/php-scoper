@@ -17,7 +17,7 @@ namespace Humbug\PhpScoper\Scoper\Symfony;
 use Humbug\PhpScoper\Scoper\Scoper;
 use Humbug\PhpScoper\Scoper\Symfony\XmlScoper as SymfonyXmlScoper;
 use Humbug\PhpScoper\Scoper\Symfony\YamlScoper as SymfonyYamlScoper;
-use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use function func_get_args;
 
@@ -33,7 +33,7 @@ final readonly class SymfonyScoper implements Scoper
     public function __construct(
         Scoper $decoratedScoper,
         string $prefix,
-        ConfigurationSymbolReflector $symbolReflector,
+        SymbolReflector $symbolReflector,
         SymbolRecorder $symbolRecorder,
     ) {
         $this->decoratedScoper = new SymfonyXmlScoper(

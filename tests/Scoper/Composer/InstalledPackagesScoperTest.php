@@ -20,6 +20,7 @@ use Humbug\PhpScoper\Scoper\ScoperStub;
 use Humbug\PhpScoper\Symbol\NamespaceRegistry;
 use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
 use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -76,7 +77,7 @@ class InstalledPackagesScoperTest extends TestCase
 
     #[DataProvider('provideInstalledPackagesFiles')]
     public function test_it_prefixes_the_composer_autoloaders(
-        ConfigurationSymbolReflector $symbolReflector,
+        SymbolReflector $symbolReflector,
         string $fileContents,
         string $expected,
     ): void {

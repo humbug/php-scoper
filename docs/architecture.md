@@ -85,7 +85,7 @@ flowchart TB
 | Console scoper | `Console\ConsoleScoper` | Runs the scoping: maps each input file to its output path, scopes it, writes it and finally writes the scoper autoload. |
 | Scopers | `Scoper\*` | Turn the contents of one file into its scoped contents. See [Scopers](#scopers). |
 | PHP-Parser integration | `PhpParser\*` | Parses PHP code, rewrites the syntax tree with node visitors and prints it back. See [Scoping PHP files](#scoping-php-files). |
-| Reflector | `Symbol\Reflector\InternalSymbolReflector`, `Symbol\Reflector\ConfigurationSymbolReflector` | Decides whether a symbol must be prefixed. See [Reflector](#reflector). |
+| Reflector | `Symbol\Reflector\InternalSymbolReflector`, `Symbol\Reflector\SymbolReflector`, `Symbol\Reflector\ConfigurationSymbolReflector` | Decides whether a symbol must be prefixed. See [Reflector](#reflector). |
 | Symbol recorder and autoload | `Symbol\SymbolRecorder`, `Autoload\*` | Collect the exposed symbols and generate `scoper-autoload.php`. See [Exposed symbols](#exposed-symbols-and-the-scoper-autoload). |
 
 #### A run of `scope`, step by step

@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Scoper\Symfony;
 
 use Humbug\PhpScoper\Scoper\Scoper;
-use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Node\Name\FullyQualified;
 use function array_filter;
@@ -42,7 +42,7 @@ final readonly class XmlScoper implements Scoper
     public function __construct(
         private Scoper $decoratedScoper,
         private string $prefix,
-        private ConfigurationSymbolReflector $symbolReflector,
+        private SymbolReflector $symbolReflector,
         private SymbolRecorder $symbolRecorder,
     ) {
     }
@@ -71,7 +71,7 @@ final readonly class XmlScoper implements Scoper
     private static function scopeClasses(
         string $contents,
         string $prefix,
-        ConfigurationSymbolReflector $symbolReflector,
+        SymbolReflector $symbolReflector,
         SymbolRecorder $symbolRecorder,
     ): string {
         if (1 > native_preg_match_all(self::SINGLE_CLASS_PATTERN, $contents, $matches)) {
@@ -100,7 +100,7 @@ final readonly class XmlScoper implements Scoper
     private static function scopeNamespaces(
         string $contents,
         string $prefix,
-        ConfigurationSymbolReflector $symbolReflector,
+        SymbolReflector $symbolReflector,
         SymbolRecorder $symbolRecorder,
     ): string {
         if (1 > native_preg_match_all(self::NAMESPACE_PATTERN, $contents, $matches)) {
@@ -126,7 +126,7 @@ final readonly class XmlScoper implements Scoper
         array $separators,
         string $prefix,
         string $contents,
-        ConfigurationSymbolReflector $symbolReflector,
+        SymbolReflector $symbolReflector,
         SymbolRecorder $symbolRecorder,
     ): string {
         if ([] === $classes) {

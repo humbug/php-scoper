@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor\NamespaceStmt;
 
 use Humbug\PhpScoper\PhpParser\NamePrefix;
-use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use PhpParser\Node;
 use PhpParser\Node\Name;
 use PhpParser\Node\Stmt\Namespace_;
@@ -40,7 +40,7 @@ final class NamespaceStmtPrefixer extends NodeVisitorAbstract
 {
     public function __construct(
         private readonly string $prefix,
-        private readonly ConfigurationSymbolReflector $symbolReflector,
+        private readonly SymbolReflector $symbolReflector,
         private readonly NamespaceStmtCollection $namespaceStatements,
     ) {
     }
