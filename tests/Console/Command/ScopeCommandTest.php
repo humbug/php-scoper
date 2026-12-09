@@ -29,6 +29,7 @@ use Humbug\PhpScoper\Console\ConsoleScoper;
 use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\FileSystemTestCase;
 use Humbug\PhpScoper\Logger\SwitchableLogger;
+use Humbug\PhpScoper\Patcher\StandardPatcherFactory;
 use Humbug\PhpScoper\Scoper\Factory\DummyScoperFactory;
 use Humbug\PhpScoper\Scoper\Scoper;
 use Humbug\PhpScoper\Throwable\ParsingException;
@@ -705,6 +706,7 @@ class ScopeCommandTest extends FileSystemTestCase implements AppTesterTestCase
                         new SymbolsConfigurationFactory(
                             new RegexChecker(),
                         ),
+                        new StandardPatcherFactory(),
                     ),
                     new SwitchableLogger(),
                 ),
