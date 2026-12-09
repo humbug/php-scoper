@@ -2,7 +2,7 @@
 
 1. [System architecture](#system-architecture)
     1. [Main components](#main-components)
-    1. [A run of `add-prefix`, step by step](#a-run-of-add-prefix-step-by-step)
+    1. [A run of `scope`, step by step](#a-run-of-scope-step-by-step)
 1. [Code transformation process](#code-transformation-process)
     1. [Scopers](#scopers)
     1. [Scoping PHP files](#scoping-php-files)
@@ -27,22 +27,22 @@ directory. For example, `Psr\Log\LoggerInterface` becomes
 `Scoped\Psr\Log\LoggerInterface`. Code that the configuration excludes (and
 PHP's own classes, functions and constants) is left untouched.
 
-The diagram shows how a run of the main command, `add-prefix`, goes through
+The diagram shows how a run of the main command, `scope`, goes through
 the system. It moves through three stages: load the configuration, scope each
 file, then write the files and the scoper autoload.
 
 ```mermaid
 flowchart TB
-    user(["User"]) -->|"php-scoper add-prefix"| cliApplication
+    user(["User"]) -->|"php-scoper scope"| cliApplication
 
     subgraph consoleLayer ["Console layer"]
         cliApplication["bin/php-scoper<br/>Console\Application"]
-        addPrefixCommand["AddPrefixCommand"]
+        scopeCommand["ScopeCommand"]
         configLoader["ConfigLoader"]
         consoleScoper["ConsoleScoper"]
-        cliApplication --> addPrefixCommand
-        addPrefixCommand --> configLoader
-        addPrefixCommand --> consoleScoper
+        cliApplication --> scopeCommand
+        scopeCommand --> configLoader
+        scopeCommand --> consoleScoper
     end
 
     subgraph configurationLayer ["Configuration"]
@@ -79,7 +79,7 @@ flowchart TB
 
 | Component | Where | Role |
 |---|---|---|
-| Console application | `Console\Application`, `Console\Command\*` | The CLI, built on [fidry/console][fidry-console]. Commands: `add-prefix` (the main one), `init`, `inspect` and `inspect-symbol`. |
+| Console application | `Console\Application`, `Console\Command\*` | The CLI, built on [fidry/console][fidry-console]. Commands: `scope` (the main one), `init`, `inspect` and `inspect-symbol`. |
 | Service container | `Container` | Wires the services by hand and creates them lazily. There is no dependency injection framework. |
 | Configuration | `Configuration\*` | `ConfigurationFactory` turns `scoper.inc.php` into a `Configuration`: the prefix, the files to scope, the patchers and the `SymbolsConfiguration` (exposed and excluded symbols). |
 | Console scoper | `Console\ConsoleScoper` | Runs the scoping: maps each input file to its output path, scopes it, writes it and finally writes the scoper autoload. |
@@ -88,23 +88,23 @@ flowchart TB
 | Reflector | `Symbol\Reflector`, `Symbol\EnrichedReflector` | Decides whether a symbol must be prefixed. See [Reflector](#reflector). |
 | Symbols registry and autoload | `Symbol\SymbolsRegistry`, `Autoload\*` | Collect the exposed symbols and generate `scoper-autoload.php`. See [Exposed symbols](#exposed-symbols-and-the-scoper-autoload). |
 
-#### A run of `add-prefix`, step by step
+#### A run of `scope`, step by step
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor User
-    participant AddPrefixCommand
+    participant ScopeCommand
     participant ConfigLoader
     participant ConsoleScoper
     participant ScoperChain as Scoper chain
     participant OutputDirectory as Output directory
 
-    User->>AddPrefixCommand: php-scoper add-prefix [paths] [options]
-    AddPrefixCommand->>ConfigLoader: load the configuration
-    ConfigLoader-->>AddPrefixCommand: Configuration
-    AddPrefixCommand->>OutputDirectory: delete the existing output directory (asks first, unless --force)
-    AddPrefixCommand->>ConsoleScoper: scope(configuration, output directory)
+    User->>ScopeCommand: php-scoper scope [paths] [options]
+    ScopeCommand->>ConfigLoader: load the configuration
+    ConfigLoader-->>ScopeCommand: Configuration
+    ScopeCommand->>OutputDirectory: delete the existing output directory (asks first, unless --force)
+    ScopeCommand->>ConsoleScoper: scope(configuration, output directory)
     ConsoleScoper->>ConsoleScoper: create the scoper chain and an empty SymbolsRegistry
     loop for each file to scope
         ConsoleScoper->>ScoperChain: scope(file path, contents)
@@ -223,7 +223,7 @@ name should be prefixed. The visitors delegate that decision to the
 
 ### Configuration decision flow
 
-Before scoping any file, `add-prefix` decides how the run is set up: which
+Before scoping any file, `scope` decides how the run is set up: which
 configuration file to read, which prefix to use and where to write the
 result. Each setting can come from a command-line option, the configuration
 file or a default value. A command-line option always wins over the
@@ -231,7 +231,7 @@ configuration file.
 
 ```mermaid
 flowchart TD
-    addPrefixCommand(["php-scoper add-prefix"]) --> hasNoConfigOption{"--no-config?"}
+    scopeCommand(["php-scoper scope"]) --> hasNoConfigOption{"--no-config?"}
     hasNoConfigOption -->|yes| noConfigFile["No configuration file"]
     hasNoConfigOption -->|no| hasConfigOption{"--config given?"}
     hasConfigOption -->|yes| useGivenConfigFile["Use that file"]

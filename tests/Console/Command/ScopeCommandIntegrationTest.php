@@ -40,7 +40,7 @@ use const DIRECTORY_SEPARATOR;
  */
 #[Group('integration')]
 #[CoversNothing]
-class AddPrefixCommandIntegrationTest extends FileSystemTestCase implements AppTesterTestCase
+class ScopeCommandIntegrationTest extends FileSystemTestCase implements AppTesterTestCase
 {
     use AppTesterAbilities;
 
@@ -68,7 +68,7 @@ class AddPrefixCommandIntegrationTest extends FileSystemTestCase implements AppT
         $outputDir = $this->tmp.DIRECTORY_SEPARATOR.'build';
 
         $input = [
-            'add-prefix',
+            'scope',
             '--prefix' => 'MyPrefix',
             'paths' => [
                 self::FIXTURE_PATH,
@@ -93,7 +93,7 @@ class AddPrefixCommandIntegrationTest extends FileSystemTestCase implements AppT
         $outputDir = $this->tmp.DIRECTORY_SEPARATOR.'build';
 
         $input = [
-            'add-prefix',
+            'scope',
             '--prefix' => 'MyPrefix',
             'paths' => [
                 self::FIXTURE_PATH,
@@ -112,7 +112,7 @@ class AddPrefixCommandIntegrationTest extends FileSystemTestCase implements AppT
         $outputDir = $this->tmp.DIRECTORY_SEPARATOR.'build';
 
         $input = [
-            'add-prefix',
+            'scope',
             '--prefix' => 'MyPrefix',
             'paths' => [
                 self::FIXTURE_PATH,
@@ -170,7 +170,7 @@ class AddPrefixCommandIntegrationTest extends FileSystemTestCase implements AppT
         $outputDir = $this->tmp.DIRECTORY_SEPARATOR.'build';
 
         $input = [
-            'add-prefix',
+            'scope',
             '--prefix' => 'MyPrefix',
             'paths' => [
                 self::FIXTURE_PATH,
@@ -228,7 +228,7 @@ class AddPrefixCommandIntegrationTest extends FileSystemTestCase implements AppT
         $outputDir = $this->tmp.DIRECTORY_SEPARATOR.'build';
 
         $input = [
-            'add-prefix',
+            'scope',
             '--prefix' => 'MyPrefix',
             'paths' => [
                 self::FIXTURE_PATH,
