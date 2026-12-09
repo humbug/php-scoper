@@ -17,6 +17,9 @@ namespace Humbug\PhpScoper\Configuration;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use function error_clear_last;
+use function error_get_last;
+use const PHP_VERSION_ID;
 
 /**
  * @internal
@@ -207,9 +210,12 @@ final class RegexCheckerTest extends TestCase
         string $regex,
         ?string $expected,
     ): void {
+        error_clear_last();
+
         $actual = $this->regexChecker->validateRegex($regex);
 
         self::assertSame($expected, $actual);
+        self::assertNull(error_get_last());
     }
 
     public static function regexProvider(): iterable
@@ -221,7 +227,9 @@ final class RegexCheckerTest extends TestCase
 
         yield 'regular string' => [
             'foo',
-            'Invalid regex: Delimiter must not be alphanumeric, backslash, or NUL byte',
+            PHP_VERSION_ID >= 80400
+                ? 'Invalid regex: Delimiter must not be alphanumeric, backslash, or NUL byte'
+                : 'Invalid regex: Delimiter must not be alphanumeric, backslash, or NUL',
         ];
 
         yield 'empty regex' => [

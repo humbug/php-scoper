@@ -18,6 +18,7 @@ use Humbug\PhpScoper\Configuration\ConfigurationFactory;
 use Humbug\PhpScoper\Configuration\RegexChecker;
 use Humbug\PhpScoper\Configuration\SymbolsConfigurationFactory;
 use Humbug\PhpScoper\Logger\SwitchableLogger;
+use Humbug\PhpScoper\Patcher\StandardPatcherFactory;
 use Humbug\PhpScoper\PhpParser\Parser\ParserFactory;
 use Humbug\PhpScoper\PhpParser\Parser\StandardParserFactory;
 use Humbug\PhpScoper\PhpParser\Printer\Printer;
@@ -73,6 +74,7 @@ final class Container
                 new SymbolsConfigurationFactory(
                     new RegexChecker(),
                 ),
+                new StandardPatcherFactory(),
             );
         }
 
