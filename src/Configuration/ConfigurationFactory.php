@@ -37,7 +37,6 @@ use function array_unshift;
 use function bin2hex;
 use function dirname;
 use function file_exists;
-use function Humbug\PhpScoper\chain;
 use function is_array;
 use function is_bool;
 use function is_callable;
@@ -102,7 +101,7 @@ final readonly class ConfigurationFactory
 
         $finders = self::retrieveFinders($config);
         $filesFromPaths = self::retrieveFilesFromPaths($paths);
-        $filesWithContents = self::retrieveFilesWithContents(chain($filesFromPaths, ...$finders));
+        $filesWithContents = self::retrieveFilesWithContents($filesFromPaths, ...$finders);
 
         return new Configuration(
             $path,
@@ -123,10 +122,8 @@ final readonly class ConfigurationFactory
     public function createWithPaths(Configuration $config, array $paths): Configuration
     {
         $filesWithContents = self::retrieveFilesWithContents(
-            chain(
-                self::retrieveFilesFromPaths(
-                    array_unique($paths),
-                ),
+            self::retrieveFilesFromPaths(
+                array_unique($paths),
             ),
         );
 
@@ -393,30 +390,32 @@ final readonly class ConfigurationFactory
     }
 
     /**
-     * @param iterable<SplFileInfo|string> $files
+     * @param iterable<SplFileInfo|string> ...$fileIterables
      *
      * @throws InvalidConfigurationValue
      *
      * @return array<string, array{string, string}> Array of tuple with the first argument being the file path and the second its contents
      */
-    private static function retrieveFilesWithContents(iterable $files): array
+    private static function retrieveFilesWithContents(iterable ...$fileIterables): array
     {
         $filesWithContents = [];
 
-        foreach ($files as $filePathOrFileInfo) {
-            $filePath = $filePathOrFileInfo instanceof SplFileInfo
-                ? $filePathOrFileInfo->getRealPath()
-                : realpath($filePathOrFileInfo);
+        foreach ($fileIterables as $files) {
+            foreach ($files as $filePathOrFileInfo) {
+                $filePath = $filePathOrFileInfo instanceof SplFileInfo
+                    ? $filePathOrFileInfo->getRealPath()
+                    : realpath($filePathOrFileInfo);
 
-            if (!$filePath) {
-                throw InvalidConfigurationValue::forFileNotFound((string) $filePathOrFileInfo);
+                if (!$filePath) {
+                    throw InvalidConfigurationValue::forFileNotFound((string) $filePathOrFileInfo);
+                }
+
+                if (!is_readable($filePath)) {
+                    throw InvalidConfigurationValue::forUnreadableFile($filePath);
+                }
+
+                $filesWithContents[$filePath] = [$filePath, file_get_contents($filePath)];
             }
-
-            if (!is_readable($filePath)) {
-                throw InvalidConfigurationValue::forUnreadableFile($filePath);
-            }
-
-            $filesWithContents[$filePath] = [$filePath, file_get_contents($filePath)];
         }
 
         return $filesWithContents;

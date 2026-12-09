@@ -49,9 +49,6 @@
         },
         "classmap": [
             "vendor-hotfix/"
-        ],
-        "files": [
-            "src/functions.php"
         ]
     },
     "autoload-dev": {
