@@ -16,6 +16,7 @@ namespace Humbug\PhpScoper\Patcher;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use function array_pop;
 
 /**
  * @internal
@@ -40,18 +41,23 @@ final class StandardPatcherFactoryTest extends TestCase
         $configuredPatcher = new FakePatcher();
         $configuredCallable = static fn (string $filePath, string $prefix, string $contents): string => $contents;
 
-        $expected = new PatcherChain([
-            new SymfonyParentTraitPatcher(),
-            new SymfonyPatcher(),
-            $configuredPatcher,
-            $configuredCallable,
-        ]);
-
         $actual = (new StandardPatcherFactory())->createPatcher([
             $configuredPatcher,
             $configuredCallable,
         ]);
 
-        self::assertEquals($expected, $actual);
+        self::assertInstanceOf(PatcherChain::class, $actual);
+
+        $actualPatchers = $actual->getPatchers();
+
+        self::assertSame($configuredCallable, array_pop($actualPatchers));
+        self::assertEquals(
+            [
+                new SymfonyParentTraitPatcher(),
+                new SymfonyPatcher(),
+                $configuredPatcher,
+            ],
+            $actualPatchers,
+        );
     }
 }

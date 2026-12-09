@@ -20,7 +20,6 @@ use Humbug\PhpScoper\Symbol\FunctionAliasSignature;
 use Humbug\PhpScoper\Symbol\NamespaceRegistry;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use Humbug\PhpScoper\Symbol\SymbolRegistry;
-use PHPUnit\Framework\TestCase;
 use function array_keys;
 use function array_map;
 use function count;
@@ -35,7 +34,7 @@ use const PHP_EOL;
 /**
  * @internal
  */
-final class SpecPrinter extends TestCase
+final class SpecPrinter
 {
     use NotInstantiable;
 

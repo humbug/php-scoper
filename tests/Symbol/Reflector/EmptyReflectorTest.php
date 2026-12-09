@@ -32,7 +32,7 @@ class EmptyReflectorTest extends TestCase
     }
 
     #[DataProviderExternal(PhpStormStubsReflectorTest::class, 'provideClasses')]
-    public function test_it_can_identify_internal_classes(string $class): void
+    public function test_it_can_identify_internal_classes(string $class, bool $expected): void
     {
         $actual = $this->reflector->isClassInternal($class);
 

@@ -23,20 +23,19 @@ use LogicException;
 use PhpParser\Node\Name;
 use PhpParser\Node\Stmt\Use_;
 use PhpParser\NodeTraverser as PhpParserNodeTraverser;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use function Humbug\PhpScoper\create_parser;
 use function sprintf;
 
 /**
- * @covers \Humbug\PhpScoper\PhpParser\UseStmtName
- *
  * @internal
  */
+#[CoversClass(UseStmtName::class)]
 final class UseStmtNameTest extends TestCase
 {
-    /**
-     * @dataProvider provideUseStmtName
-     */
+    #[DataProvider('provideUseStmtName')]
     public function test_it_can_tell_whether_it_contains_a_name(
         Name $useStmt,
         Name $name,
@@ -76,9 +75,7 @@ final class UseStmtNameTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider provideUseStmtAliasType
-     */
+    #[DataProvider('provideUseStmtAliasType')]
     public function test_it_can_retrieve_its_use_stmt_alias_and_type(
         Name $name,
         ?string $expectedAlias,
