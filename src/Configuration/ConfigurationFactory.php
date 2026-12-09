@@ -19,9 +19,7 @@ use Humbug\PhpScoper\Configuration\Throwable\InvalidConfiguration;
 use Humbug\PhpScoper\Configuration\Throwable\InvalidConfigurationFile;
 use Humbug\PhpScoper\Configuration\Throwable\InvalidConfigurationValue;
 use Humbug\PhpScoper\Patcher\Patcher;
-use Humbug\PhpScoper\Patcher\PatcherChain;
-use Humbug\PhpScoper\Patcher\SymfonyParentTraitPatcher;
-use Humbug\PhpScoper\Patcher\SymfonyPatcher;
+use Humbug\PhpScoper\Patcher\PatcherFactory;
 use InvalidArgumentException;
 use PhpParser\PhpVersion;
 use SplFileInfo;
@@ -33,7 +31,6 @@ use function array_key_exists;
 use function array_keys;
 use function array_map;
 use function array_unique;
-use function array_unshift;
 use function bin2hex;
 use function dirname;
 use function file_exists;
@@ -65,6 +62,7 @@ final readonly class ConfigurationFactory
     public function __construct(
         private Filesystem $fileSystem,
         private SymbolsConfigurationFactory $symbolsConfigurationFactory,
+        private PatcherFactory $patcherFactory,
     ) {
     }
 
@@ -92,10 +90,9 @@ final readonly class ConfigurationFactory
                 $config,
             );
 
-        $patchers = self::retrievePatchers($config);
-
-        array_unshift($patchers, new SymfonyPatcher());
-        array_unshift($patchers, new SymfonyParentTraitPatcher());
+        $patcher = $this->patcherFactory->createPatcher(
+            self::retrievePatchers($config),
+        );
 
         $symbolsConfiguration = $this->symbolsConfigurationFactory->createSymbolsConfiguration($config);
 
@@ -110,7 +107,7 @@ final readonly class ConfigurationFactory
             self::retrievePhpVersion($config),
             $filesWithContents,
             self::retrieveFilesWithContents($excludedFiles),
-            new PatcherChain($patchers),
+            $patcher,
             $symbolsConfiguration,
             self::retrievePreserveFormatting($config),
         );

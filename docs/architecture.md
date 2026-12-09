@@ -160,8 +160,8 @@ flowchart TD
 ```
 
 `PatchScoper` wraps the whole chain, so the patchers run on every file, after
-the other scopers. The patchers are the built-in ones (`ComposerPatcher`,
-`SymfonyParentTraitPatcher` and `SymfonyPatcher`), followed by the
+the other scopers. The patchers are the built-in ones
+(`SymfonyParentTraitPatcher` and `SymfonyPatcher`), followed by the
 [patchers][patchers] from the configuration. They fix the cases that
 PHP-Scoper cannot detect on its own, such as a class name built from a string
 at runtime.
