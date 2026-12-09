@@ -140,7 +140,12 @@ final class RegexChecker
     private static function isValidDelimiter(string $delimiter): bool
     {
         return !in_array($delimiter, self::INVALID_REGEX_DELIMITERS, true)
-            && native_preg_match('/^[[:punct:]]$/', $delimiter) === 1;
+            && self::isAsciiPunctuation($delimiter);
+    }
+
+    private static function isAsciiPunctuation(string $character): bool
+    {
+        return native_preg_match('/^[[:punct:]]$/', $character) === 1;
     }
 
     private static function findClosingDelimiterPosition(
