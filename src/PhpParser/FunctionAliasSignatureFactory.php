@@ -45,6 +45,9 @@ use function sprintf;
 use function strtolower;
 
 /**
+ * Creates the signature the alias of an exposed function needs to pass
+ * references through.
+ *
  * @private
  */
 final readonly class FunctionAliasSignatureFactory

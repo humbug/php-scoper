@@ -19,15 +19,9 @@ use function ltrim;
 use function str_contains;
 
 /**
- * Combines the API or the "traditional" reflector which is about to tell
- * if a symbol is internal or not with the more PHP-Scoper specific exposed
- * API.
- *
- * To recap, the configurations to take into account:
- * - excluded & exposed namespaces (exclusion takes priority)
- * - internal symbols
- * - exposed symbols
- * - whether symbols from the global namespace should be exposed or not
+ * Tells whether a symbol is internal, excluded or exposed, from PHP's own
+ * symbols and the symbols configuration. Excluding a namespace takes precedence
+ * over exposing it.
  *
  * @internal
  */

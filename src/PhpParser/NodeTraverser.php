@@ -34,6 +34,11 @@ use function count;
 use function current;
 
 /**
+ * Normalises the statements of a file before traversing them: wraps them in a
+ * namespace when they have none and splits the group use statements. The node
+ * visitors therefore only deal with namespaced statements and single use
+ * statements.
+ *
  * @private
  */
 final readonly class NodeTraverser implements NodeTraverserInterface

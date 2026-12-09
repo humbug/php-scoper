@@ -22,6 +22,9 @@ use function sprintf;
 use function substr;
 
 /**
+ * Scopes the PHP code held in a string, e.g. a nowdoc or the code given to
+ * `eval()`. Code that cannot be parsed is left as is, with a warning.
+ *
  * @private
  */
 final readonly class StringNodePrefixer

@@ -34,6 +34,10 @@ use PhpParser\PrettyPrinter\Standard;
 use Symfony\Component\Filesystem\Filesystem;
 use Webmozart\Assert\Assert;
 
+/**
+ * Creates the services of the application on first use. They are wired by hand,
+ * there is no dependency injection framework.
+ */
 final class Container
 {
     private Filesystem $filesystem;

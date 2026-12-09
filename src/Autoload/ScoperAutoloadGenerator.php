@@ -31,6 +31,12 @@ use function str_repeat;
 use function str_replace;
 use function usort;
 
+/**
+ * Generates `scoper-autoload.php`, the file to load instead of Composer's
+ * `autoload.php`. On top of the Composer autoload, it declares the aliases of
+ * the exposed classes and functions, and ensures the scoped Composer files are
+ * loaded even if their non-scoped counterpart already was.
+ */
 final class ScoperAutoloadGenerator
 {
     private const FUNCTION_ALIASES_DOC = <<<'EOF'

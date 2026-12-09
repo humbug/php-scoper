@@ -21,9 +21,9 @@ use Psr\Log\NullLogger;
 use Stringable;
 
 /**
- * The scoper factory is created before a command runs, but the console output
- * is only known once it runs. The factory therefore gets this logger, and the
- * command points it to the console output.
+ * A logger whose output can be set later. It lets the services created before a
+ * command runs, such as the scoper factory, log to the console output the
+ * command only gets once it runs.
  *
  * @private
  */

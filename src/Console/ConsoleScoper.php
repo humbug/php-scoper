@@ -42,6 +42,9 @@ use function usort;
 use const DIRECTORY_SEPARATOR;
 
 /**
+ * Scopes the files of a configuration into the output directory and writes the
+ * scoper autoload. The output directory is removed if the scoping fails.
+ *
  * @private
  */
 final readonly class ConsoleScoper

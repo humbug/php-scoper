@@ -22,6 +22,9 @@ use function count;
 use function sprintf;
 
 /**
+ * The name imported by a use statement, e.g. `Acme\Foo` in `use Acme\Foo as
+ * Bar;`.
+ *
  * @internal
  */
 final readonly class UseStmtName

@@ -26,6 +26,9 @@ use function str_split;
 use function strlen;
 
 /**
+ * Tells whether a symbol given in the configuration is a regex rather than a
+ * name, and whether that regex is valid.
+ *
  * @internal
  */
 final class RegexChecker

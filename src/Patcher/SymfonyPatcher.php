@@ -19,6 +19,9 @@ use function sprintf;
 use function str_contains;
 
 /**
+ * Prefixes the Symfony `use` statements the `PhpDumper` of the Symfony
+ * DependencyInjection component writes in the containers it dumps.
+ *
  * @internal
  */
 final class SymfonyPatcher implements Patcher

@@ -33,6 +33,10 @@ use function trim;
 use const DIRECTORY_SEPARATOR;
 
 /**
+ * Loads the configuration of a command from the configuration file and the
+ * command-line input. When no configuration file is found, it offers to create
+ * one.
+ *
  * @private
  */
 final readonly class ConfigurationLoader

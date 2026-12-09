@@ -27,8 +27,8 @@ use function count;
 use function end;
 
 /**
- * Utility class collecting all the namespaces for the scoped files allowing to easily find the namespace to which
- * belongs a node.
+ * The namespace statements of the scoped file, to find the namespace a node
+ * belongs to.
  *
  * @private
  *
