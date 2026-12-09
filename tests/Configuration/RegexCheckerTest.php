@@ -120,6 +120,86 @@ final class RegexCheckerTest extends TestCase
             '/foo/NOPE',
             false,
         ];
+
+        yield 'regular regex with the no auto-capture flag' => [
+            '/foo/n',
+            true,
+        ];
+
+        yield 'regular regex with the caseless restrict flag' => [
+            '/foo/r',
+            true,
+        ];
+
+        yield 'regex with an escaped delimiter' => [
+            '/Foo\/Bar/',
+            true,
+        ];
+
+        yield 'regex with an escaped backslash before the closing delimiter' => [
+            '/Foo\\\/',
+            true,
+        ];
+
+        yield 'fake regex with an escaped closing delimiter' => [
+            '/Foo\/',
+            false,
+        ];
+
+        yield 'regex with parentheses delimiters' => [
+            '(Foo)i',
+            true,
+        ];
+
+        yield 'regex with square bracket delimiters' => [
+            '[Foo]',
+            true,
+        ];
+
+        yield 'regex with curly brace delimiters' => [
+            '{Foo}',
+            true,
+        ];
+
+        yield 'regex with angle bracket delimiters' => [
+            '<Foo>',
+            true,
+        ];
+
+        yield 'regex with nested bracket delimiters' => [
+            '{^a{2}$}',
+            true,
+        ];
+
+        yield 'fake regex with an unclosed bracket delimiter' => [
+            '{Foo{',
+            false,
+        ];
+
+        yield 'fake regex with a closing bracket as the opening delimiter' => [
+            '}Foo{',
+            false,
+        ];
+
+        yield 'fake regex with a digit delimiter' => [
+            '1Foo1',
+            false,
+        ];
+
+        yield 'fake regex with a space delimiter' => [
+            ' Foo ',
+            false,
+        ];
+
+        yield 'fake regex with a tab delimiter' => [
+            "\tFoo\t",
+            false,
+        ];
+
+        yield 'fake regex with a multibyte delimiter' => [
+            'éFooé',
+            false,
+        ];
     }
 
     #[DataProvider('regexProvider')]
@@ -136,12 +216,12 @@ final class RegexCheckerTest extends TestCase
     {
         yield 'empty string' => [
             '',
-            'Invalid regex: Internal error (code 1)',
+            'Invalid regex: Empty regular expression',
         ];
 
         yield 'regular string' => [
             'foo',
-            'Invalid regex: Internal error (code 1)',
+            'Invalid regex: Delimiter must not be alphanumeric, backslash, or NUL byte',
         ];
 
         yield 'empty regex' => [
@@ -154,9 +234,14 @@ final class RegexCheckerTest extends TestCase
             null,
         ];
 
-        yield 'invalid regex' => [
+        yield 'invalid regex flag' => [
             '/foo/$',
-            'Invalid regex: Internal error (code 1)',
+            'Invalid regex: Unknown modifier \'$\'',
+        ];
+
+        yield 'invalid regex pattern' => [
+            '/foo(/',
+            'Invalid regex: Compilation failed: missing closing parenthesis at offset 4',
         ];
     }
 }

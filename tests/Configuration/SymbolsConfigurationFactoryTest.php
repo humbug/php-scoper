@@ -157,6 +157,34 @@ final class SymbolsConfigurationFactoryTest extends TestCase
             ),
         ];
 
+        yield 'exclude namespace regex with an escaped delimiter' => [
+            [
+                ConfigurationKeys::EXCLUDE_NAMESPACES_KEYWORD => [
+                    '/^PHPUnit\/Runner$/',
+                ],
+            ],
+            SymbolsConfiguration::create(
+                excludedNamespaces: NamespaceRegistry::create(
+                    [],
+                    ['/^PHPUnit\/Runner$/i'],
+                ),
+            ),
+        ];
+
+        yield 'exclude namespace regex with bracket delimiters' => [
+            [
+                ConfigurationKeys::EXCLUDE_NAMESPACES_KEYWORD => [
+                    '{^PHPUnit\\\Runner$}u',
+                ],
+            ],
+            SymbolsConfiguration::create(
+                excludedNamespaces: NamespaceRegistry::create(
+                    [],
+                    ['{^PHPUnit\\\Runner$}ui'],
+                ),
+            ),
+        ];
+
         yield 'nominal' => [
             [
                 ConfigurationKeys::EXPOSE_GLOBAL_CONSTANTS_KEYWORD => false,
@@ -236,7 +264,12 @@ final class SymbolsConfigurationFactoryTest extends TestCase
             'Expected "exclude-namespaces" to be an array of strings, found "bool" for the element with the index "foo".',
         ];
 
-        // TODO: need to find a case
-        // yield 'exclude namespace contains an invalid regex-like expression' => [];
+        yield 'exclude namespace contains an invalid regex-like expression' => [
+            [
+                ConfigurationKeys::EXCLUDE_NAMESPACES_KEYWORD => ['/^PHPUnit(/'],
+            ],
+            InvalidArgumentException::class,
+            'Expected "exclude-namespaces" to be an array of valid regexes. The element "/^PHPUnit(/" with the index "0" is not: Invalid regex: Compilation failed: missing closing parenthesis at offset 9.',
+        ];
     }
 }
