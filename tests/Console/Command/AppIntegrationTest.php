@@ -16,7 +16,8 @@ namespace Humbug\PhpScoper\Console\Command;
 
 use Composer\InstalledVersions;
 use Fidry\Console\Bridge\Application\SymfonyApplication;
-use Fidry\Console\Bridge\Command\SymfonyCommand;
+use Fidry\Console\Bridge\Command\BasicSymfonyCommandFactory;
+use Fidry\Console\Bridge\CommandLoader\SymfonyFactoryCommandLoaderFactory;
 use Humbug\PhpScoper\Configuration\ConfigurationFactory;
 use Humbug\PhpScoper\Configuration\RegexChecker;
 use Humbug\PhpScoper\Configuration\SymbolsConfigurationFactory;
@@ -191,22 +192,30 @@ class AppIntegrationTest extends FileSystemTestCase implements AppTesterTestCase
                 areExceptionsCaught: false,
             ),
         );
-        $application->add(
-            new SymfonyCommand(
-                new ScopeCommand(
-                    $fileSystem,
-                    new DummyScoperFactory($scoper),
-                    $innerApp,
-                    new ConfigurationFactory(
-                        $fileSystem,
-                        new SymbolsConfigurationFactory(
-                            new RegexChecker(),
-                        ),
-                        new StandardPatcherFactory(),
-                    ),
-                    new SwitchableLogger(),
+
+        $scopeCommand = new ScopeCommand(
+            $fileSystem,
+            new DummyScoperFactory($scoper),
+            $innerApp,
+            new ConfigurationFactory(
+                $fileSystem,
+                new SymbolsConfigurationFactory(
+                    new RegexChecker(),
                 ),
+                new StandardPatcherFactory(),
             ),
+            new SwitchableLogger(),
+        );
+
+        $commandLoaderFactory = new SymfonyFactoryCommandLoaderFactory(
+            new BasicSymfonyCommandFactory(),
+        );
+
+        $application->setCommandLoader(
+            $commandLoaderFactory->createCommandLoader([
+                ...$innerApp->getCommands(),
+                $scopeCommand,
+            ]),
         );
 
         return new ApplicationTester($application);
