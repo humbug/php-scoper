@@ -93,7 +93,10 @@ final readonly class StandardScoperFactory implements ScoperFactory
             $configuration->getPatcher(),
             new ScopingContext(
                 $phpVersion ?? PhpVersion::getHostVersion(),
+                $preserveFormatting,
+                $symbolsConfiguration,
                 $enrichedReflector,
+                $this->logger,
             ),
         );
     }

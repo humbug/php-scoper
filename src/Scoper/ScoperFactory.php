@@ -24,6 +24,7 @@ use Humbug\PhpScoper\Symbol\EnrichedReflectorFactory;
 use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PhpParser\Parser;
 use PhpParser\PhpVersion;
+use Psr\Log\NullLogger;
 
 /**
  * @final
@@ -73,13 +74,17 @@ class ScoperFactory
                     $symbolsRegistry,
                 ),
                 $this->printer,
-                false,
+                preserveFormatting: false,
             ),
             $prefix,
             $configuration->getPatcher(),
             new ScopingContext(
+                // TODO: is this correct?
                 PhpVersion::getHostVersion(),
+                false,
+                $symbolsConfiguration,
                 $enrichedReflector,
+                new NullLogger(),
             ),
         );
     }

@@ -18,14 +18,14 @@ use Humbug\PhpScoper\NotInstantiable;
 use Humbug\PhpScoper\Symbol\NamespaceRegistry;
 use Humbug\PhpScoper\Symbol\SymbolRegistry;
 
-/**
- * @internal
- */
 final readonly class SymbolsConfiguration
 {
     use NotInstantiable;
 
     // To keep in sync with the default configuration set in src/scoper.inc.php.tpl
+    /**
+     * @internal
+     */
     public static function create(
         bool $exposeGlobalConstants = true,
         bool $exposeGlobalClasses = true,

@@ -14,8 +14,10 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Scoper;
 
+use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Symbol\SymbolReflector;
 use PhpParser\PhpVersion;
+use Psr\Log\LoggerInterface;
 
 final readonly class ScopingContext
 {
@@ -24,7 +26,10 @@ final readonly class ScopingContext
      */
     public function __construct(
         private PhpVersion $phpVersion,
+        private bool $preserveFormatting,
+        private SymbolsConfiguration $symbolsConfiguration,
         private SymbolReflector $symbolReflector,
+        private LoggerInterface $logger,
     ) {
     }
 
@@ -33,8 +38,23 @@ final readonly class ScopingContext
         return $this->phpVersion;
     }
 
+    public function shouldPreserveFormatting(): bool
+    {
+        return $this->preserveFormatting;
+    }
+
+    public function getSymbolsConfiguration(): SymbolsConfiguration
+    {
+        return $this->symbolsConfiguration;
+    }
+
     public function getSymbolReflector(): SymbolReflector
     {
         return $this->symbolReflector;
+    }
+
+    public function getLogger(): LoggerInterface
+    {
+        return $this->logger;
     }
 }

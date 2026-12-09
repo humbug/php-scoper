@@ -44,6 +44,7 @@ use function sprintf;
 use const DIRECTORY_SEPARATOR;
 
 /**
+ * TODO: scope alias?
  * @private
  */
 final class AddPrefixCommand implements Command, CommandAware

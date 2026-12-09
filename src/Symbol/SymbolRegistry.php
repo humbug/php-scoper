@@ -29,9 +29,6 @@ use function Safe\preg_match;
 use function strtolower;
 use function trim;
 
-/**
- * @internal
- */
 final readonly class SymbolRegistry
 {
     /**
@@ -42,6 +39,8 @@ final readonly class SymbolRegistry
     /**
      * @param string[] $names
      * @param string[] $regexes
+     *
+     * @internal
      */
     public static function create(
         array $names = [],
@@ -60,6 +59,8 @@ final readonly class SymbolRegistry
      *
      * @param string[] $names
      * @param string[] $regexes
+     *
+     * @internal
      */
     public static function createForConstants(
         array $names = [],
@@ -119,6 +120,9 @@ final readonly class SymbolRegistry
         return array_key_exists($symbol, $this->names);
     }
 
+    /**
+     * @internal
+     */
     public function merge(self $registry): self
     {
         if ($this->constants !== $registry->constants) {

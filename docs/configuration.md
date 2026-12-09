@@ -243,9 +243,18 @@ For this, PHP-Scoper passes a fourth argument to each patcher: a
 - `getPhpVersion()`: the PHP version used to parse the code, as a
   `PhpParser\PhpVersion`. It is the `--php-version` option if given, otherwise
   the `php-version` setting, otherwise the PHP version running PHP-Scoper.
+- `shouldPreserveFormatting()`: whether the scoped code was printed keeping
+  the formatting of the original code, as set by the `preserve-formatting`
+  setting.
+- `getSymbolsConfiguration()`: the symbols configuration, as a
+  `Humbug\PhpScoper\Configuration\SymbolsConfiguration`: the namespaces and
+  symbols you excluded or exposed.
 - `getSymbolReflector()`: a `Humbug\PhpScoper\Symbol\SymbolReflector`, which
   tells you whether a class, function or constant is internal, excluded or
   exposed, according to your configuration.
+- `getLogger()`: a PSR-3 `Psr\Log\LoggerInterface`. PHP-Scoper shows the
+  messages you log there with its own diagnostic messages, for example to
+  warn about code your patcher could not patch.
 
 ```php
 <?php declare(strict_types=1);

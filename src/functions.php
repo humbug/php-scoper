@@ -20,7 +20,7 @@ use function str_starts_with;
 use function substr;
 
 /**
- * TODO: class
+ * TODO: class.
  *
  * @internal
  */
@@ -40,7 +40,7 @@ function get_php_scoper_version(): string
 }
 
 /**
- * TODO: class
+ * TODO: class.
  *
  * @template T
  *
