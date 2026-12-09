@@ -35,8 +35,8 @@ use function implode;
 use function strtolower;
 
 /**
- * Utility class collecting all the use statements for the scoped files allowing to easily find the use which a node
- * may use.
+ * The use statements of the scoped file, to find the use statement a name
+ * refers to.
  *
  * @private
  *

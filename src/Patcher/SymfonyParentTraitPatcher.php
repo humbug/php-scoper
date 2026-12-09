@@ -20,6 +20,9 @@ use function str_replace;
 use function strlen;
 
 /**
+ * Fixes the class name lengths and offsets hardcoded in the `ParentTrait` of
+ * the Symfony DependencyInjection component, which the prefix makes wrong.
+ *
  * @internal
  */
 final class SymfonyParentTraitPatcher implements Patcher

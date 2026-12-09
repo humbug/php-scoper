@@ -54,6 +54,9 @@ use function trim;
 use const DIRECTORY_SEPARATOR;
 
 /**
+ * Creates the configuration from a configuration file or from the defaults
+ * when there is none.
+ *
  * @phpstan-import-type PatcherCallable from Patcher
  */
 final readonly class ConfigurationFactory

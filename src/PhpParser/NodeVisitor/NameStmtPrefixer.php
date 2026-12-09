@@ -59,7 +59,7 @@ use function strtolower;
  *
  * ```
  * new Foo\Bar();
- * ```.
+ * ```
  *
  * =>
  *

@@ -22,6 +22,9 @@ use function count;
 use function serialize;
 use function unserialize;
 
+/**
+ * Records the exposed symbols found while scoping for the scoper autoload.
+ */
 final class SymbolRecorder implements Countable
 {
     /**

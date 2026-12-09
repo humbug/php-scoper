@@ -25,6 +25,10 @@ use const T_INLINE_HTML;
 use const T_OPEN_TAG_WITH_ECHO;
 
 /**
+ * Prints only the changed code, leaving the rest of the file as it was. Falls
+ * back to printing the whole file for files containing inline HTML or a closing
+ * tag, which it does not handle well.
+ *
  * @internal
  */
 final readonly class FormatPreservingPrinter implements Printer

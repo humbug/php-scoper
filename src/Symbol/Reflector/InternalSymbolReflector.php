@@ -22,6 +22,10 @@ use function array_keys;
 use function array_merge;
 
 /**
+ * Tells whether a class, function or constant is internal, i.e. provided by PHP
+ * or one of its extensions. This is to complement information that may not be
+ * available in the PhpStorm stubs.
+ *
  * @private
  */
 final readonly class InternalSymbolReflector

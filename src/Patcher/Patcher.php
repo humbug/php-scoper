@@ -15,6 +15,10 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Patcher;
 
 /**
+ * Changes the scoped contents of a file, for the cases the scopers cannot
+ * handle. Patchers are given the file path, the prefix and the scoped contents,
+ * and return the patched contents.
+ *
  * @phpstan-type PatcherCallable callable(string $filePath, string $prefix, string $contents): string
  */
 interface Patcher

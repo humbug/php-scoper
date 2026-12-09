@@ -27,6 +27,9 @@ use function str_ends_with;
 use function str_replace;
 
 /**
+ * Prefixes the namespaces of the `autoload` and `autoload-dev` configuration of
+ * a Composer package.
+ *
  * @private
  */
 final readonly class AutoloadPrefixer
