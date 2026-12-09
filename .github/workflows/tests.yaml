@@ -82,7 +82,14 @@ jobs:
                 symfony:
                     - 'unchanged'
                     - '6.4.*'
-                    - '7.*.*'
+                    - '7.4.*'
+                # TODO: to enable once fidry/console supports Symfony8.
+                #    - '8.*.*'
+                #exclude:
+                #    - php: '8.2'
+                #      symfony: '8.*.*'
+                #    - php: '8.3'
+                #      symfony: '8.*.*'
         steps:
             -   name: Checkout
                 uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
