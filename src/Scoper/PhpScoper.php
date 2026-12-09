@@ -27,6 +27,9 @@ use function func_get_args;
 use function ltrim;
 use function preg_match as native_preg_match;
 
+/**
+ * @internal
+ */
 final readonly class PhpScoper implements Scoper
 {
     private const FILE_PATH_PATTERN = '/\.php$/';

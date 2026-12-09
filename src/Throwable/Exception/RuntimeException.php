@@ -16,6 +16,9 @@ namespace Humbug\PhpScoper\Throwable\Exception;
 
 use RuntimeException as RootRuntimeException;
 
+/**
+ * @internal
+ */
 class RuntimeException extends RootRuntimeException
 {
 }

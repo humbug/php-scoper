@@ -17,6 +17,9 @@ namespace Humbug\PhpScoper\Configuration;
 use Humbug\PhpScoper\Configuration\Throwable\UnknownConfigurationKey;
 use Humbug\PhpScoper\NotInstantiable;
 
+/**
+ * @internal
+ */
 final class ConfigurationKeys
 {
     use NotInstantiable;

@@ -21,6 +21,9 @@ use function count;
 use function explode;
 use function trim;
 
+/**
+ * @internal
+ */
 final class NamePrefix
 {
     use NotInstantiable;

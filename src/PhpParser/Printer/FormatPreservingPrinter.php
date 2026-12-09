@@ -24,6 +24,9 @@ use const T_CLOSE_TAG;
 use const T_INLINE_HTML;
 use const T_OPEN_TAG_WITH_ECHO;
 
+/**
+ * @internal
+ */
 final readonly class FormatPreservingPrinter implements Printer
 {
     public function __construct(private PrettyPrinter $decoratedPrinter)

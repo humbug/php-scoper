@@ -25,6 +25,9 @@ use function sprintf;
 use const JSON_PRETTY_PRINT;
 use const JSON_THROW_ON_ERROR;
 
+/**
+ * @internal
+ */
 final readonly class JsonFileScoper implements Scoper
 {
     public function __construct(

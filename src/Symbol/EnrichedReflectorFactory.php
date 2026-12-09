@@ -16,6 +16,9 @@ namespace Humbug\PhpScoper\Symbol;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 
+/**
+ * @internal
+ */
 final readonly class EnrichedReflectorFactory
 {
     public function __construct(private Reflector $reflector)

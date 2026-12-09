@@ -25,6 +25,9 @@ use function sprintf;
 use function str_split;
 use function strlen;
 
+/**
+ * @internal
+ */
 final class RegexChecker
 {
     // Some characters are best to not be allowed as regex delimiters in order

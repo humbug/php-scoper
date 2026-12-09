@@ -49,6 +49,9 @@ final class Container
     private Printer $printer;
     private SwitchableLogger $logger;
 
+    /**
+     * @internal
+     */
     public function getFileSystem(): Filesystem
     {
         if (!isset($this->filesystem)) {
@@ -86,6 +89,9 @@ final class Container
         return $this->scoperFactory;
     }
 
+    /**
+     * @internal
+     */
     public function getLogger(): SwitchableLogger
     {
         if (!isset($this->logger)) {
@@ -97,6 +103,8 @@ final class Container
 
     /**
      * @deprecated Use ::getParserFactory() instead.
+     *
+     * @internal
      */
     public function getParser(?PhpVersion $phpVersion = null): Parser
     {
@@ -110,6 +118,9 @@ final class Container
         return $this->parser;
     }
 
+    /**
+     * @internal
+     */
     public function getParserFactory(): ParserFactory
     {
         if (!isset($this->parserFactory)) {
@@ -119,6 +130,9 @@ final class Container
         return $this->parserFactory;
     }
 
+    /**
+     * @internal
+     */
     public function getReflector(): Reflector
     {
         if (!isset($this->reflector)) {
@@ -128,6 +142,9 @@ final class Container
         return $this->reflector;
     }
 
+    /**
+     * @internal
+     */
     public function getEnrichedReflectorFactory(): EnrichedReflectorFactory
     {
         if (!isset($this->enrichedReflectorFactory)) {
@@ -141,6 +158,8 @@ final class Container
 
     /**
      * @deprecated use ::getPrinterFactory() instead.
+     *
+     * @internal
      */
     public function getPrinter(?PhpVersion $phpVersion = null): Printer
     {
@@ -158,6 +177,9 @@ final class Container
         return $this->printer;
     }
 
+    /**
+     * @internal
+     */
     public function getPrinterFactory(): PrinterFactory
     {
         if (!isset($this->printerFactory)) {

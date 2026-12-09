@@ -16,6 +16,9 @@ namespace Humbug\PhpScoper\Throwable\Exception;
 
 use Throwable;
 
+/**
+ * @internal
+ */
 final class ParsingException extends RuntimeException
 {
     public static function forFile(string $filePath, Throwable $previous): self
