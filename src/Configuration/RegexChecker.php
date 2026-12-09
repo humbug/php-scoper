@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Configuration;
 
+use Throwable;
 use function array_pop;
 use function count;
 use function explode;
@@ -89,6 +90,18 @@ final class RegexChecker
 
     public function validateRegex(string $regex): ?string
     {
+        $error = self::safePregMatch($regex);
+
+        return null === $error
+            ? null
+            : sprintf('Invalid regex: %s', $error);
+    }
+
+    /**
+     * @return string|null The error message if the regex is invalid.
+     */
+    private static function safePregMatch(string $regex): ?string
+    {
         $error = null;
 
         set_error_handler(
@@ -99,8 +112,13 @@ final class RegexChecker
             },
         );
 
+        // Defensive: preg_match() is not expected to throw.
+        // @infection-ignore UnwrapFinally
         try {
             $result = native_preg_match($regex, '');
+        } catch (Throwable $throwable) {
+            $result = false;
+            $error = $throwable->getMessage();
         } finally {
             restore_error_handler();
         }
@@ -109,10 +127,7 @@ final class RegexChecker
             return null;
         }
 
-        return sprintf(
-            'Invalid regex: %s',
-            $error ?? preg_last_error_msg(),
-        );
+        return $error ?? preg_last_error_msg();
     }
 
     private static function isValidDelimiter(string $delimiter): bool

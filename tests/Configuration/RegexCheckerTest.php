@@ -17,6 +17,8 @@ namespace Humbug\PhpScoper\Configuration;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use function error_clear_last;
+use function error_get_last;
 use const PHP_VERSION_ID;
 
 /**
@@ -128,9 +130,12 @@ final class RegexCheckerTest extends TestCase
         string $regex,
         ?string $expected,
     ): void {
+        error_clear_last();
+
         $actual = $this->regexChecker->validateRegex($regex);
 
         self::assertSame($expected, $actual);
+        self::assertNull(error_get_last());
     }
 
     public static function regexProvider(): iterable
