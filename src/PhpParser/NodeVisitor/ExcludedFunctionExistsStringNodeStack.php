@@ -38,10 +38,6 @@ final class ExcludedFunctionExistsStringNodeStack extends NodeVisitorAbstract
      */
     private array $stack = [];
 
-    // TODO: cases to handle
-    // - what if is a variable instead?
-    // - multiple function_exists already
-
     public function push(String_ $string): void
     {
         $this->stack[] = $string;
