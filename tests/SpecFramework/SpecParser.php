@@ -129,6 +129,7 @@ class SpecParser
             $specWithConfigOrSimpleSpec->expectedRecordedFunctions ?? $meta->expectedRecordedFunctions,
             $specWithConfigOrSimpleSpec->expectedRecordedFunctionSignatures ?? $meta->expectedRecordedFunctionSignatures,
             $specWithConfig->preserveFormatting ?? $meta->preserveFormatting,
+            $specWithConfig->allowNonPhpCode ?? $meta->allowNonPhpCode,
         );
     }
 

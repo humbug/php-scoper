@@ -44,6 +44,8 @@ return [
         PHP,
 
     'FQ static method call statement of a namespaced class' => <<<'PHP'
+        <?php
+
         namespace Foo {
             class Bar {}
         }
@@ -52,12 +54,14 @@ return [
             \Foo\Bar::main();
         }
         ----
-        namespace Foo {
+        <?php
+
+        namespace Humbug\Foo {
             class Bar {}
         }
 
-        namespace {
-            \Foo\Bar::main();
+        namespace Humbug {
+            \Humbug\Foo\Bar::main();
         }
 
         PHP,

@@ -133,6 +133,9 @@ A few more rules apply:
 - `preserveFormatting` prints the scoped code keeping the original formatting.
   It is enabled by default, like the [`preserve-formatting`][preserve-formatting]
   setting.
+- A specification fails if its input has no PHP opening tag (`<?php` or `<?=`),
+  since PHP then reads the whole input as inline HTML and nothing is scoped.
+  Set `allowNonPhpCode: true` when the specification is about such an input.
 - `expectedRecordedFunctionSignatures` lists the signatures recorded for the
   [function aliases][function-aliases] of functions with by-reference
   parameters. Each one is written like the declaration its alias copies, e.g.
