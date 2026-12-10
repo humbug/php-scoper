@@ -278,4 +278,26 @@ return [
 
             PHP,
     ),
+
+    'File without a PHP opening tag' => SpecWithConfig::create(
+        allowNonPhpCode: true,
+        spec: <<<'PHP'
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                \Foo\Bar::main();
+            }
+            ----
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                \Foo\Bar::main();
+            }
+
+            PHP,
+    ),
 ];

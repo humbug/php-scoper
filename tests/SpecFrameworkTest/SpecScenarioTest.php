@@ -17,6 +17,7 @@ namespace Humbug\PhpScoper\SpecFrameworkTest;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\SpecFramework\SpecScenario;
 use PhpParser\PhpVersion;
+use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -52,21 +53,79 @@ final class SpecScenarioTest extends TestCase
         ];
     }
 
-    private static function createScenario(?int $phpVersionUsed): SpecScenario
+    #[DataProvider('inputCodeProvider')]
+    public function test_it_checks_that_the_input_is_php_code(
+        string $inputCode,
+        bool $allowNonPhpCode,
+        bool $expectedToFail,
+    ): void {
+        $scenario = self::createScenario(
+            inputCode: $inputCode,
+            allowNonPhpCode: $allowNonPhpCode,
+        );
+
+        if ($expectedToFail) {
+            $this->expectException(AssertionFailedError::class);
+            $this->expectExceptionMessage('The input of the spec "[Meta title] Scenario title" has no PHP opening tag, so it is parsed as inline HTML.');
+        }
+
+        $scenario->checkInputIsPhpCode();
+
+        $this->addToAssertionCount(1);
+    }
+
+    public static function inputCodeProvider(): iterable
     {
+        yield 'PHP opening tag' => [
+            '<?php echo "Hello";',
+            false,
+            false,
+        ];
+
+        yield 'short echo tag' => [
+            '<?= "Hello" ?>',
+            false,
+            false,
+        ];
+
+        yield 'inline HTML before the PHP opening tag' => [
+            "<p>Hello</p>\n<?php echo \"Hello\";",
+            false,
+            false,
+        ];
+
+        yield 'no PHP opening tag' => [
+            'echo "Hello";',
+            false,
+            true,
+        ];
+
+        yield 'no PHP opening tag with non-PHP code allowed' => [
+            'echo "Hello";',
+            true,
+            false,
+        ];
+    }
+
+    private static function createScenario(
+        ?int $phpVersionUsed = null,
+        string $inputCode = '',
+        bool $allowNonPhpCode = false,
+    ): SpecScenario {
         return new SpecScenario(
             minPhpVersion: null,
             maxPhpVersion: null,
             phpVersionUsed: $phpVersionUsed,
             file: '',
-            title: '',
-            inputCode: '',
+            title: '[Meta title] Scenario title',
+            inputCode: $inputCode,
             prefix: '',
             symbolsConfiguration: SymbolsConfiguration::create(),
             expectedCode: '',
             expectedRegisteredClasses: [],
             expectedRegisteredFunctions: [],
             expectedRecordedFunctionSignatures: [],
+            allowNonPhpCode: $allowNonPhpCode,
         );
     }
 }

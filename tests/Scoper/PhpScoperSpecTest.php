@@ -69,6 +69,7 @@ class PhpScoperSpecTest extends TestCase
     public function test_can_scope_valid_files(SpecScenario $scenario): void
     {
         $scenario->checkPHPVersionRequirements($scenario->phpVersionUsed);
+        $scenario->checkInputIsPhpCode();
 
         $filePath = 'file.php';
         $symbolRecorder = new SymbolRecorder();

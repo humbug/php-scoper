@@ -28,6 +28,7 @@ final readonly class Meta implements DeclaresSymbolsConfiguration
         public ?int $maxPhpVersion = null,
         public ?int $phpVersionUsed = null,
         public bool $preserveFormatting = true,
+        public bool $allowNonPhpCode = false,
         public bool $exposeGlobalConstants = false,
         public bool $exposeGlobalClasses = false,
         public bool $exposeGlobalFunctions = false,
