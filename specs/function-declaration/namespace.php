@@ -309,7 +309,7 @@ return [
             PHP,
     ),
 
-    'Function declarations with return types in a namespace with use statements' => SpecWithConfig::create(
+    'Declaration of functions with return types in a namespace with use statements and an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['X\Y'],
         expectedRecordedClasses: [
             ['X\Y', 'Humbug\X\Y'],

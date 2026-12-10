@@ -176,7 +176,7 @@ return [
 
         PHP,
 
-    'Different kind of class constant calls in a namespace' => SpecWithConfig::create(
+    'Different kind of exposed class constant calls in a namespace' => SpecWithConfig::create(
         exposeClasses: [
             'Foo\Bar',
             'Foo\Bar\Poz',

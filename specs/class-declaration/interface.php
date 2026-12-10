@@ -42,7 +42,7 @@ return [
 
         PHP,
 
-    'Declaration of an internal interface' => SpecWithConfig::create(
+    'Declaration of an excluded global interface' => SpecWithConfig::create(
         excludeClasses: ['NewPhp20Interface'],
         expectedRecordedClasses: [
             ['NewPhp20Interface', 'Humbug\NewPhp20Interface'],
@@ -62,7 +62,7 @@ return [
             PHP,
     ),
 
-    'Declaration of an internal interface within an if statement' => SpecWithConfig::create(
+    'Declaration of an excluded global interface in an if statement' => SpecWithConfig::create(
         excludeClasses: ['NewPhp20Interface'],
         expectedRecordedClasses: [
             ['NewPhp20Interface', 'Humbug\NewPhp20Interface'],

@@ -19,7 +19,7 @@ return [
         title: 'Scalar literal assigned as key or value in an array',
     ),
 
-    'String argument' => <<<'PHP'
+    'Class-like and global strings as keys and values of an array assigned to a variable and of an array passed to a dynamic call' => <<<'PHP'
         <?php
 
         $x = [
@@ -88,7 +88,7 @@ return [
 
         PHP,
 
-    'String argument referencing a namespaced internal class' => <<<'PHP'
+    'Namespaced internal classes as array keys and values' => <<<'PHP'
         <?php
 
         $subclasses['PDO\\Mysql'] = 'PDO\\Mysql';

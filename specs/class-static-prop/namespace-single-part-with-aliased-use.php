@@ -47,7 +47,7 @@ return [
 
         PHP,
 
-    'FQ constant call on a aliased class which is imported via an aliased use statement and which belongs to the global namespace' => <<<'PHP'
+    'FQ static property fetch of a global class whose name is the same as the alias of a global class imported with an aliased use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -76,7 +76,7 @@ return [
 
         PHP,
 
-    'Constant call on an exposed class which is imported via an aliased use statement and which belongs to the global namespace' => <<<'PHP'
+    'Static property fetch of an internal class imported with an aliased use statement' => <<<'PHP'
         <?php
 
         namespace A;
@@ -95,7 +95,7 @@ return [
 
         PHP,
 
-    'FQ constant call on an internal class which is imported via an aliased use statement and which belongs to the global namespace' => <<<'PHP'
+    'FQ static property fetch of a global class whose name is the same as the alias of an internal class imported with an aliased use statement' => <<<'PHP'
         <?php
 
         namespace {

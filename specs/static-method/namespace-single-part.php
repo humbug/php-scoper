@@ -61,7 +61,7 @@ return [
 
         PHP,
 
-    'FQ static method call statement of a class belonging to the global namespace which has been exposed' => <<<'PHP'
+    'FQ static method call of an internal class' => <<<'PHP'
         <?php
 
         namespace A;

@@ -19,7 +19,7 @@ return [
         title: 'String value assigned as a private property initial value',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Namespaced classes, FQ and already prefixed, as property default values in the global scope' => <<<'PHP'
         <?php
 
         class Foo {

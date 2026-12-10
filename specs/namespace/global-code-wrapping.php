@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Namespace declaration creation for exposed classes which belong to the global namespace.',
+        title: 'Wrapping of global code in the prefix namespace',
     ),
 
     'Single class should receive namespace' => <<<'PHP'
@@ -119,7 +119,7 @@ return [
 
         PHP,
 
-    'Multiple interfaces should all receive namespace in the same file.' => <<<'PHP'
+    'Multiple interfaces and a class in the same file' => <<<'PHP'
         <?php
 
         interface AppKernel

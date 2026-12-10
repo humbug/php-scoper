@@ -81,7 +81,7 @@ return [
 
         PHP,
 
-    'FQCN string argument on exposed class' => SpecWithConfig::create(
+    'Classes of the namespace of an exposed class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Yaml'],
         spec: <<<'PHP'
             <?php

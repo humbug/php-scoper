@@ -110,7 +110,7 @@ return [
 
         PHP,
 
-    'FQCN string argument on exposed class' => SpecWithConfig::create(
+    'Exposed global class as closure parameter default value' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Yaml', 'Swift'],
         spec: <<<'PHP'
             <?php
@@ -142,7 +142,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on class from global namespace with classes from global namespace exposed' => SpecWithConfig::create(
+    'Global and internal classes as closure parameter default values with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         spec: <<<'PHP'
             <?php

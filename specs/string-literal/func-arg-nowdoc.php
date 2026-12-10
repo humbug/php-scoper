@@ -16,10 +16,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'String literal assigned to a variable',
+        title: 'Nowdoc and heredoc used as a function argument',
     ),
 
-    'PHP heredoc as argument' => <<<'PHP'
+    'PHP code in a nowdoc as a function argument in a namespace' => <<<'PHP'
         <?php
 
         declare(strict_types=1);

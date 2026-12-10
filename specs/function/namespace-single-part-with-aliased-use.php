@@ -19,7 +19,7 @@ return [
         title: 'Global function call imported with an aliased use statement in a namespace',
     ),
 
-    'Global function call imported with a use statement in a namespace' => <<<'PHP'
+    'Function call of a global function imported with an aliased use statement' => <<<'PHP'
         <?php
 
         namespace X;
@@ -38,7 +38,7 @@ return [
 
         PHP,
 
-    'Global FQ function call imported with a use statement in a namespace' => <<<'PHP'
+    'FQ function call of a global function with the same name as an alias' => <<<'PHP'
         <?php
 
         namespace X;

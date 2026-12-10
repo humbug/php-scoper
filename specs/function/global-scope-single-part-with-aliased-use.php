@@ -20,7 +20,7 @@ return [
         title: 'Global function call imported with an aliased use statement in the global scope',
     ),
 
-    'Global function call imported with a use statement in the global scope' => <<<'PHP'
+    'Function call of a global function imported with an aliased use statement' => <<<'PHP'
         <?php
 
         use function main as foo;
@@ -36,7 +36,7 @@ return [
 
         PHP,
 
-    'Global function call imported with a use statement in the global scope with global functions exposed' => SpecWithConfig::create(
+    'Function call of a global function imported with an aliased use statement with the global functions exposed' => SpecWithConfig::create(
         exposeGlobalFunctions: true,
         expectedRecordedFunctions: [
             ['main', 'Humbug\main'],
@@ -58,7 +58,7 @@ return [
             PHP,
     ),
 
-    'Global FQ function call imported with a use statement in the global scope' => <<<'PHP'
+    'FQ function call of a global function with the same name as an alias' => <<<'PHP'
         <?php
 
         use function main as foo;
@@ -74,7 +74,7 @@ return [
 
         PHP,
 
-    'Global FQ function call imported with a use statement in the global scope with global functions exposed' => SpecWithConfig::create(
+    'FQ function call of a global function with the same name as an alias with the global functions exposed' => SpecWithConfig::create(
         exposeGlobalFunctions: true,
         expectedRecordedFunctions: [
             ['foo', 'Humbug\foo'],

@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Exposing symbols case sensitiveness',
+        title: 'Case sensitivity of excluded and exposed symbols and of names imported with a use statement',
     ),
 
     'Classes marked as exposed are case insensitive' => SpecWithConfig::create(

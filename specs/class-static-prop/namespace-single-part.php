@@ -20,7 +20,7 @@ return [
         title: 'Class static property call in a namespace',
     ),
 
-    'Constant call on a class belonging to the global namespace or the current namespace' => <<<'PHP'
+    'Static property fetch of a class of the current namespace' => <<<'PHP'
         <?php
 
         namespace X;
@@ -62,7 +62,7 @@ return [
 
         PHP,
 
-    'Constant call on an internal class belonging to the global namespace' => <<<'PHP'
+    'Static property fetch of a class of the current namespace with the same short name as an internal class' => <<<'PHP'
         <?php
 
         namespace X;
@@ -92,7 +92,7 @@ return [
 
         PHP,
 
-    'Constant call on an exposed class belonging to the global namespace' => SpecWithConfig::create(
+    'Static property fetch of a class of the current namespace with the same short name as an exposed global class' => SpecWithConfig::create(
         exposeClasses: ['Foo'],
         spec: <<<'PHP'
             <?php

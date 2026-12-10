@@ -16,7 +16,7 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'New statement call of a class belonging to the global namespace which has been imported with a use statement in a namespace',
+        title: 'New expression of a single-part class name imported with a use statement in a namespace',
     ),
 
     'New statement call of a class' => <<<'PHP'

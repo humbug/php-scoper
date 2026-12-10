@@ -269,7 +269,7 @@ return [
             PHP,
     ),
 
-    'Declaration of an exposed namespaced class belonging to an excluded namespace' => SpecWithConfig::create(
+    'Declaration of abstract classes of an excluded namespace and of its sub-namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Foo'],
         spec: <<<'PHP'
             <?php

@@ -19,7 +19,7 @@ return [
         title: 'String literal assigned as a class constant',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Namespaced classes, FQ and already prefixed, and a non-class string as class constant values' => <<<'PHP'
         <?php
 
         class Foo {

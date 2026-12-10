@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Static method call statement of a namespaced class imported with an aliased use statement in the global scope',
+        title: 'Static method call of a two-part class name partially imported with an aliased use statement in the global scope',
     ),
 
     'Static method call statement of a namespaced class partially imported with an aliased use statement' => <<<'PHP'
@@ -55,7 +55,7 @@ return [
 
         PHP,
 
-    'FQ static method call statement of a namespaced class partially imported with an aliased use statement' => <<<'PHP'
+    'FQ static method call of a namespaced class whose first part is the same as an alias' => <<<'PHP'
         <?php
 
         namespace {
@@ -132,7 +132,7 @@ return [
             PHP,
     ),
 
-    'FQ static method call statement of an exposed namespaced class partially imported with an aliased use statement' => SpecWithConfig::create(
+    'FQ static method call of a non-exposed namespaced class whose first part is the same as an alias' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         spec: <<<'PHP'
             <?php

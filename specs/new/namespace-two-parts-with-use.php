@@ -55,7 +55,7 @@ return [
 
         PHP,
 
-    'FQ new statement call of a class via a use statement' => <<<'PHP'
+    'FQ new expression of a namespaced class whose first part is the same as an imported class name' => <<<'PHP'
         <?php
 
         namespace X {
@@ -132,7 +132,7 @@ return [
             PHP,
     ),
 
-    'FQ new statement call of a non-exposed class via a use statement' => SpecWithConfig::create(
+    'FQ new expression of a non-exposed namespaced class whose first part is the same as an imported class name' => SpecWithConfig::create(
         exposeClasses: ['X\Foo\Bar'],
         spec: <<<'PHP'
             <?php

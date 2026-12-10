@@ -74,7 +74,7 @@ return [
 
         PHP,
 
-    'FQ new statement call of a class belonging to the global namespace imported via an aliased use statement' => <<<'PHP'
+    'FQ new expression of a global class with the same name as the alias of a global class' => <<<'PHP'
         <?php
 
         namespace {

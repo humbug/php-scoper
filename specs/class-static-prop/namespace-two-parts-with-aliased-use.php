@@ -55,7 +55,7 @@ return [
 
         PHP,
 
-    'FQ constant call on a namespaced class imported with an aliased use statement' => <<<'PHP'
+    'FQ static property fetch of a namespaced class whose first part is the same as the alias of a class imported with an aliased use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -90,7 +90,7 @@ return [
 
         PHP,
 
-    'FQ Constant call on an exposed namespaced class partially imported with an aliased use statement' => SpecWithConfig::create(
+    'Static property fetch of an exposed namespaced class partially imported with an aliased use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

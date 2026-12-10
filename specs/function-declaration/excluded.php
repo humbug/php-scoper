@@ -16,7 +16,7 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Function declarations in the global scope',
+        title: 'Conditional declaration of an excluded global function in the global scope',
         excludeFunctions: ['new_php20_function'],
         expectedRecordedFunctions: [
             ['new_php20_function', 'Humbug\new_php20_function'],

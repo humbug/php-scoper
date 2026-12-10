@@ -19,7 +19,7 @@ return [
         title: 'First-class callables',
     ),
 
-    'PHP native symbols' => <<<'PHP'
+    'First-class callables in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;

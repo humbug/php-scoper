@@ -20,7 +20,7 @@ return [
         title: 'Closure in a namespace',
     ),
 
-    'Global function call in the global scope' => <<<'PHP'
+    'Declaration of closures with typed parameters and return types in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -55,7 +55,7 @@ return [
 
         PHP,
 
-    'Global function call in the global scope with global symbols exposed' => SpecWithConfig::create(
+    'Declaration of closures with typed parameters and return types in a namespace with the global classes and functions exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         exposeGlobalFunctions: true,
         spec: <<<'PHP'
@@ -94,7 +94,7 @@ return [
             PHP,
     ),
 
-    'Global function call in the global scope with exposed symbols' => SpecWithConfig::create(
+    'Declaration of closures with parameters and return types typed with exposed namespaced classes in a namespace' => SpecWithConfig::create(
         exposeClasses: [
             'Acme\Foo',
             'Acme\Bar',
