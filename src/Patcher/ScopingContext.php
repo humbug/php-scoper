@@ -17,6 +17,7 @@ namespace Humbug\PhpScoper\Patcher;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use PhpParser\PhpVersion;
+use Psr\Log\LoggerInterface;
 
 /**
  * What a patcher can know about the scoping in progress. It describes the
@@ -32,6 +33,7 @@ final readonly class ScopingContext
         private bool $preserveFormatting,
         private SymbolsConfiguration $symbolsConfiguration,
         private SymbolReflector $symbolReflector,
+        private LoggerInterface $logger,
     ) {
     }
 
@@ -53,5 +55,10 @@ final readonly class ScopingContext
     public function getSymbolReflector(): SymbolReflector
     {
         return $this->symbolReflector;
+    }
+
+    public function getLogger(): LoggerInterface
+    {
+        return $this->logger;
     }
 }

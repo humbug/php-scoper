@@ -206,21 +206,29 @@ Such a change can be applied by defining a suitable patcher in
 
 // scoper.inc.php
 
+use Humbug\PhpScoper\Patcher\ScopingContext;
+
 return [
     'patchers' => [
-        static function (string $filePath, string $prefix, string $content): string {
-            //
-            // PHP-Parser patch conditions for file targets
-            //
-            if ($filePath === '/path/to/offending/file') {
-                return preg_replace(
-                    "%\$class = 'Humbug\\\\Format\\\\Type\\\\' . \$type;%",
-                    '$class = \'' . $prefix . '\\\\Humbug\\\\Format\\\\Type\\\\\' . $type;',
-                    $content
+        static function (string $filePath, string $prefix, string $contents, ScopingContext $context): string {
+            if ($filePath !== '/path/to/offending/file') {
+                return $contents;
+            }
+
+            $patchedContents = str_replace(
+                '$class = \'Humbug\\\\Format\\\\Type\\\\\' . $type;',
+                '$class = \'' . $prefix . '\\\\Humbug\\\\Format\\\\Type\\\\\' . $type;',
+                $contents,
+                count: $count,
+            );
+
+            if (0 === $count) {
+                $context->getLogger()->warning(
+                    sprintf('The patcher found nothing to patch in "%s".', $filePath),
                 );
             }
 
-            return $content;
+            return $patchedContents;
         },
     ],
 ];
@@ -238,7 +246,8 @@ php-scoper inspect /path/to/offending/file
 A patcher often needs to know how PHP-Scoper treats a symbol, for example to
 prefix a class name in a docblock only if PHP-Scoper prefixes that class too.
 For this, PHP-Scoper passes a fourth argument to each patcher: a
-`Humbug\PhpScoper\Patcher\ScopingContext`. It gives you:
+`Humbug\PhpScoper\Patcher\ScopingContext`, as in the example above. It gives
+you:
 
 - `getPhpVersion()`: the PHP version used to parse the code, as a
   `PhpParser\PhpVersion`. It is the `--php-version` option if given, otherwise
@@ -252,6 +261,14 @@ For this, PHP-Scoper passes a fourth argument to each patcher: a
 - `getSymbolReflector()`: a `Humbug\PhpScoper\Symbol\Reflector\SymbolReflector`, which
   tells you whether a class, function or constant is internal, excluded or
   exposed, according to your configuration.
+- `getLogger()`: a PSR-3 `Psr\Log\LoggerInterface`, for example to warn about
+  code your patcher could not patch. Once the scoping is done, the `scope`
+  command lists the messages logged there under "Patchers produced N
+  messages", each with its level. Which messages it lists depends on the
+  verbosity: the levels `emergency` to `warning` by default, `notice` with
+  `-v`, `info` with `-vv` and `debug` with `-vvv`. With `--quiet`, it lists
+  none. Logging a message, even an error, does not make the command fail: to
+  stop the scoping, throw an exception instead.
 
 A closure declared with only three parameters keeps working: PHP ignores the
 extra argument. A class implementing `Humbug\PhpScoper\Patcher\Patcher` must
@@ -260,6 +277,24 @@ declare the fourth parameter, as the interface requires it.
 The context only describes the configuration. It does not list the symbols
 PHP-Scoper recorded while scoping, as PHP-Scoper patches each file right after
 scoping it, before the other files are scoped.
+
+#### When a patcher fails
+
+A patcher fails when it throws an exception or an error. Patching is part of
+scoping a file, so the file then counts as a file that could not be scoped:
+
+- By default, the `scope` command stops, removes the output directory and exits
+  with an error that shows the exception of the patcher.
+- With `--continue-on-failure`, the `scope` command copies the file unchanged,
+  that is neither scoped nor patched, and goes on with the other files. It
+  still exits successfully, so check its warnings, for example: `Prefixed 1 of
+  2 files. 1 file could not be scoped and was copied unchanged.`
+
+To see the full error for a given file, run the `inspect` command on it.
+
+To report a problem without failing, for example code your patcher expected but
+did not find, log a warning with the logger of the scoping context instead, as
+the example above does.
 
 
 ### Excluded files

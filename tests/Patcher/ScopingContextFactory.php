@@ -18,6 +18,7 @@ use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
 use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
 use PhpParser\PhpVersion;
+use Psr\Log\NullLogger;
 
 final class ScopingContextFactory
 {
@@ -33,6 +34,7 @@ final class ScopingContextFactory
                 InternalSymbolReflector::createEmpty(),
                 $symbolsConfiguration,
             ),
+            logger: new NullLogger(),
         );
     }
 }

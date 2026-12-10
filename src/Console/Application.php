@@ -140,6 +140,7 @@ final readonly class Application implements FidryApplication
             $this,
             $this->container->getConfigurationFactory(),
             $this->container->getLogger(),
+            $this->container->getPatcherLogger(),
         );
     }
 }

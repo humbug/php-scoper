@@ -26,6 +26,7 @@ use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflectorFactory;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Parser;
 use PhpParser\PhpVersion;
+use Psr\Log\NullLogger;
 
 /**
  * @final
@@ -84,6 +85,7 @@ class ScoperFactory
                 false,
                 $symbolsConfiguration,
                 $symbolReflector,
+                new NullLogger(),
             ),
         );
     }
