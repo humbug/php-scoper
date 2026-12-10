@@ -27,6 +27,7 @@ use Throwable;
 use function array_merge;
 use function is_int;
 use function is_string;
+use function preg_quote;
 use function Safe\preg_match;
 use function sprintf;
 use function substr;
@@ -142,7 +143,7 @@ class SpecParser
 
         $titleRegex = sprintf(
             '/ *\'%s\' => (?:SpecWithConfig|<<<\'PHP\')/',
-            $title,
+            preg_quote($title, '/'),
         );
 
         if (1 !== preg_match($titleRegex, $fileContents, $matches, PREG_OFFSET_CAPTURE)) {
