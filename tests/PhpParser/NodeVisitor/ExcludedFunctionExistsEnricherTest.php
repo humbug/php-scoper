@@ -122,6 +122,16 @@ final class ExcludedFunctionExistsEnricherTest extends TestCase
             'expected' => "!\\function_exists('new_php20_function') && !\\function_exists('Humbug\\new_php20_function') && \\PHP_VERSION_ID < 80000 && \\PHP_OS_FAMILY === 'Linux'",
         ];
 
+        yield 'negated check on the left of an and condition' => [
+            'condition' => "!function_exists('new_php20_function') and PHP_VERSION_ID < 80000",
+            'expected' => "!\\function_exists('new_php20_function') && !\\function_exists('Humbug\\new_php20_function') and \\PHP_VERSION_ID < 80000",
+        ];
+
+        yield 'negated check on the right of an or condition' => [
+            'condition' => "PHP_VERSION_ID < 80000 or !function_exists('new_php20_function')",
+            'expected' => "\\PHP_VERSION_ID < 80000 or !\\function_exists('new_php20_function') && !\\function_exists('Humbug\\new_php20_function')",
+        ];
+
         yield 'negated checks of two excluded functions' => [
             'condition' => "!function_exists('new_php20_function') && !function_exists('other_php20_function')",
             'expected' => "!\\function_exists('new_php20_function') && !\\function_exists('Humbug\\new_php20_function') && (!\\function_exists('other_php20_function') && !\\function_exists('Humbug\\other_php20_function'))",

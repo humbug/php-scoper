@@ -360,6 +360,40 @@ return [
 
         PHP,
 
+    'Declaration of an excluded global function in an if statement on the left of an and condition' => <<<'PHP'
+        <?php
+
+        if (!function_exists('new_php20_function') and PHP_VERSION_ID <= 80000) {
+           function new_php20_function() {}
+        }
+        ----
+        <?php
+
+        namespace Humbug;
+
+        if (!\function_exists('new_php20_function') && !\function_exists('Humbug\new_php20_function') and \PHP_VERSION_ID <= 80000) {
+           function new_php20_function() {}
+        }
+
+        PHP,
+
+    'Declaration of an excluded global function in an if statement on the right of an or condition' => <<<'PHP'
+        <?php
+
+        if (PHP_VERSION_ID <= 80000 or !function_exists('new_php20_function')) {
+           function new_php20_function() {}
+        }
+        ----
+        <?php
+
+        namespace Humbug;
+
+        if (\PHP_VERSION_ID <= 80000 or !\function_exists('new_php20_function') && !\function_exists('Humbug\new_php20_function')) {
+           function new_php20_function() {}
+        }
+
+        PHP,
+
     'Declaration of an excluded global function in an elseif statement' => <<<'PHP'
         <?php
 
@@ -498,6 +532,25 @@ return [
             return;
         }
         function new_php20_function() {}
+
+        PHP,
+
+    'Declaration of an excluded global function in the else branch of an if statement checking it exists' => <<<'PHP'
+        <?php
+
+        if (function_exists('new_php20_function')) {
+        } else {
+           function new_php20_function() {}
+        }
+        ----
+        <?php
+
+        namespace Humbug;
+
+        if (\function_exists('new_php20_function')) {
+        } else {
+           function new_php20_function() {}
+        }
 
         PHP,
 

@@ -25,6 +25,8 @@ use PhpParser\Node\Expr\BinaryOp\BooleanAnd;
 use PhpParser\Node\Expr\BinaryOp\BooleanOr;
 use PhpParser\Node\Expr\BinaryOp\Equal;
 use PhpParser\Node\Expr\BinaryOp\Identical;
+use PhpParser\Node\Expr\BinaryOp\LogicalAnd;
+use PhpParser\Node\Expr\BinaryOp\LogicalOr;
 use PhpParser\Node\Expr\BinaryOp\NotEqual;
 use PhpParser\Node\Expr\BinaryOp\NotIdentical;
 use PhpParser\Node\Expr\BooleanNot;
@@ -193,12 +195,23 @@ final class ExcludedFunctionExistsEnricher extends NodeVisitorAbstract
                 return $parent;
             }
 
-            if (!($parent instanceof BooleanAnd) && !($parent instanceof BooleanOr)) {
+            if (!self::isLogicalOperation($parent)) {
                 return null;
             }
 
             $node = $parent;
         }
+    }
+
+    /**
+     * @phpstan-assert-if-true BooleanAnd|BooleanOr|LogicalAnd|LogicalOr $node
+     */
+    private static function isLogicalOperation(?Node $node): bool
+    {
+        return $node instanceof BooleanAnd
+            || $node instanceof BooleanOr
+            || $node instanceof LogicalAnd
+            || $node instanceof LogicalOr;
     }
 
     private static function containsFunctionExistsCall(Expr $condition, string $functionName): bool
@@ -224,7 +237,7 @@ final class ExcludedFunctionExistsEnricher extends NodeVisitorAbstract
             return;
         }
 
-        if (!($parent instanceof BooleanAnd) && !($parent instanceof BooleanOr)) {
+        if (!self::isLogicalOperation($parent)) {
             throw UnexpectedParsingScenario::create();
         }
 
