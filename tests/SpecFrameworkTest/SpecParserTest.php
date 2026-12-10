@@ -105,6 +105,24 @@ final class SpecParserTest extends TestCase
                     expectedRegisteredFunctions: [],
                     expectedRecordedFunctionSignatures: [],
                 ),
+                'Fixtures/simple-spec-file.php: A spec with regex characters in its title: a/b (c) [d] e.f?' => new SpecScenario(
+                    null,
+                    null,
+                    null,
+                    'Fixtures/simple-spec-file.php:43',
+                    '[Example of simple spec file] A spec with regex characters in its title: a/b (c) [d] e.f?',
+                    $specCode,
+                    'Humbug',
+                    SymbolsConfiguration::create(
+                        exposeGlobalConstants: false,
+                        exposeGlobalFunctions: false,
+                        exposeGlobalClasses: false,
+                    ),
+                    $expectedCode,
+                    [],
+                    [],
+                    [],
+                ),
             ],
         ];
 
