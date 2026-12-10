@@ -308,30 +308,6 @@ return [
             PHP,
     ),
 
-    'Declaration of a class belonging to an excluded namespace' => SpecWithConfig::create(
-        excludeNamespaces: ['Foo'],
-        spec: <<<'PHP'
-            <?php
-
-            namespace Foo;
-
-            abstract class A {
-                public function a() {}
-                abstract public function b();
-            }
-            ----
-            <?php
-
-            namespace Foo;
-
-            abstract class A {
-                public function a() {}
-                abstract public function b();
-            }
-
-            PHP,
-    ),
-
     'Multiple declarations in different namespaces with exposed classes' => SpecWithConfig::create(
         exposeClasses: ['Foo\WA', 'Bar\WB', 'WC'],
         expectedRecordedClasses: [

@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -110,4 +111,48 @@ return [
         \Closure::bind();
 
         PHP,
+
+    'Static method call statement of a class belonging to the global namespace which has been exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        spec: <<<'PHP'
+            <?php
+
+            namespace A;
+
+            use Closure;
+
+            Closure::bind();
+            ----
+            <?php
+
+            namespace Humbug\A;
+
+            use Closure;
+
+            Closure::bind();
+
+            PHP,
+    ),
+
+    'FQ static method call statement of a class belonging to the global namespace which has been exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        spec: <<<'PHP'
+            <?php
+
+            namespace A;
+
+            use Closure;
+
+            \Closure::bind();
+            ----
+            <?php
+
+            namespace Humbug\A;
+
+            use Closure;
+
+            \Closure::bind();
+
+            PHP,
+    ),
 ];
