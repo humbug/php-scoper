@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -48,4 +49,23 @@ return [
         \Humbug\main();
 
         PHP,
+
+    'Exposed namespaced function call' => SpecWithConfig::create(
+        exposeFunctions: ['Acme\main'],
+        expectedRecordedFunctions: [],   // Nothing registered here since the FQ could not be resolved
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            main();
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            main();
+
+            PHP,
+    ),
 ];

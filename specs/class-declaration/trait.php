@@ -376,4 +376,115 @@ return [
         }
 
         PHP,
+
+    // https://github.com/humbug/php-scoper/issues/455
+    'Use statement of a FQCN trait' => SpecWithConfig::create(
+        exposeGlobalConstants: true,
+        exposeGlobalFunctions: true,
+        spec: <<<'PHP'
+            <?php
+
+            namespace IvoPetkov;
+
+            class HTML5DOMDocument {
+                use \IvoPetkov\Internal\QuerySelector;
+            }
+
+            ----
+            <?php
+
+            namespace Humbug\IvoPetkov;
+
+            class HTML5DOMDocument {
+                use \Humbug\IvoPetkov\Internal\QuerySelector;
+            }
+
+            PHP,
+    ),
+
+    'Use statement of an imported trait' => SpecWithConfig::create(
+        exposeGlobalConstants: true,
+        exposeGlobalFunctions: true,
+        spec: <<<'PHP'
+            <?php
+
+            namespace IvoPetkov;
+
+            use IvoPetkov\Internal\QuerySelector;
+
+            class HTML5DOMDocument {
+                use QuerySelector;
+            }
+
+            ----
+            <?php
+
+            namespace Humbug\IvoPetkov;
+
+            use Humbug\IvoPetkov\Internal\QuerySelector;
+
+            class HTML5DOMDocument {
+                use QuerySelector;
+            }
+
+            PHP,
+    ),
+
+    'Use statement of an exposed trait' => SpecWithConfig::create(
+        exposeGlobalConstants: true,
+        exposeGlobalFunctions: true,
+        exposeClasses: ['IvoPetkov\Internal\QuerySelector'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace IvoPetkov;
+
+            use IvoPetkov\Internal\QuerySelector;
+
+            class HTML5DOMDocument {
+                use QuerySelector;
+            }
+
+            ----
+            <?php
+
+            namespace Humbug\IvoPetkov;
+
+            use Humbug\IvoPetkov\Internal\QuerySelector;
+
+            class HTML5DOMDocument {
+                use QuerySelector;
+            }
+
+            PHP,
+    ),
+
+    'Use statement of an excluded trait' => SpecWithConfig::create(
+        exposeGlobalConstants: true,
+        exposeGlobalFunctions: true,
+        excludeClasses: ['IvoPetkov\Internal\QuerySelector'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace IvoPetkov;
+
+            use IvoPetkov\Internal\QuerySelector;
+
+            class HTML5DOMDocument {
+                use QuerySelector;
+            }
+
+            ----
+            <?php
+
+            namespace Humbug\IvoPetkov;
+
+            use IvoPetkov\Internal\QuerySelector;
+
+            class HTML5DOMDocument {
+                use QuerySelector;
+            }
+
+            PHP,
+    ),
 ];

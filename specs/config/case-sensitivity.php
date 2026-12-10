@@ -165,4 +165,41 @@ return [
 
             PHP,
     ),
+
+    'Account for PHP case insentitiveness when resolving FQCNs' => SpecWithConfig::create(
+        exposeGlobalConstants: true,
+        exposeGlobalFunctions: true,
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class X {}
+                class StdClasS {}
+            }
+
+            namespace {
+                use FOO\x as Y;
+                use Foo\stdClass;
+
+                var_dump(new y());
+                var_dump(new STDCLASS());
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class X {}
+                class StdClasS {}
+            }
+
+            namespace Humbug {
+                use Humbug\FOO\x as Y;
+                use Humbug\Foo\stdClass;
+
+                \var_dump(new y());
+                \var_dump(new STDCLASS());
+            }
+
+            PHP,
+    ),
 ];

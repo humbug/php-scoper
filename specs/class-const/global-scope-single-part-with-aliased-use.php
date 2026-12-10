@@ -135,4 +135,31 @@ return [
 
             PHP,
     ),
+
+    'Constant call on a namespaced class imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace {
+            use Foo\Bar as X;
+
+            X::MAIN_CONST;
+        }
+        ----
+        <?php
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug {
+            use Humbug\Foo\Bar as X;
+
+            X::MAIN_CONST;
+        }
+
+        PHP,
 ];
