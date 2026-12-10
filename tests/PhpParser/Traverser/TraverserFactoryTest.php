@@ -12,9 +12,11 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\PhpParser;
+namespace Humbug\PhpScoper\PhpParser\Traverser;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
+use Humbug\PhpScoper\PhpParser\FakeParser;
+use Humbug\PhpScoper\PhpParser\FakePrinter;
 use Humbug\PhpScoper\Scoper\FakeScoper;
 use Humbug\PhpScoper\Scoper\PhpScoper;
 use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;

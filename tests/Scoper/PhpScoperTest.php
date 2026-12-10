@@ -20,7 +20,7 @@ use Humbug\PhpScoper\PhpParser\FakePrinter;
 use Humbug\PhpScoper\PhpParser\Printer\FormatPreservingPrinter;
 use Humbug\PhpScoper\PhpParser\Printer\Printer;
 use Humbug\PhpScoper\PhpParser\Printer\StandardPrinter;
-use Humbug\PhpScoper\PhpParser\TraverserFactory;
+use Humbug\PhpScoper\PhpParser\Traverser\TraverserFactory;
 use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
 use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
