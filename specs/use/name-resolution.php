@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Name resolution',
+        title: 'Use statements of an internal function and an internal constant with the same name as a namespaced class',
         exposeGlobalConstants: true,
         exposeGlobalFunctions: true,
     ),

@@ -16,10 +16,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Global function call imported with a use statement in a namespace',
+        title: 'Function call of a global function imported with a use statement in a namespace',
     ),
 
-    'Global function call imported with a use statement in a namespace' => <<<'PHP'
+    'Function call of a global function imported with a use statement' => <<<'PHP'
         <?php
 
         namespace A;
@@ -38,7 +38,7 @@ return [
 
         PHP,
 
-    'Global FQ function call imported with a use statement in a namespace' => <<<'PHP'
+    'FQ function call of a global function imported with a use statement' => <<<'PHP'
         <?php
 
         namespace A;

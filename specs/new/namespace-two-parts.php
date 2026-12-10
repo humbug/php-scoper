@@ -16,12 +16,12 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'New statement call of a namespaced class in a namespace',
+        title: 'New expression of a two-part class name in a namespace',
         exposeGlobalConstants: true,
         exposeGlobalFunctions: true,
     ),
 
-    'New statement call of a class' => <<<'PHP'
+    'New expression of a namespaced class relative to the current namespace' => <<<'PHP'
         <?php
 
         namespace X\Foo {
@@ -44,7 +44,7 @@ return [
 
         PHP,
 
-    'FQ new statement call of a class' => <<<'PHP'
+    'FQ new expression of a namespaced class' => <<<'PHP'
         <?php
 
         namespace Foo {

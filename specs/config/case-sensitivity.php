@@ -20,7 +20,7 @@ return [
         title: 'Case sensitivity of excluded and exposed symbols and of names imported with a use statement',
     ),
 
-    'Classes marked as exposed are case insensitive' => SpecWithConfig::create(
+    'Exposed class matched case-insensitively' => SpecWithConfig::create(
         exposeClasses: ['acme\foo'],
         expectedRecordedClasses: [
             ['Acme\Foo', 'Humbug\Acme\Foo'],
@@ -46,7 +46,7 @@ return [
             PHP,
     ),
 
-    'Constants marked as exposed are case sensitive' => SpecWithConfig::create(
+    'Exposed constant matched case-sensitively' => SpecWithConfig::create(
         exposeConstants: ['Acme\Foo', 'Acme\Bar'],
         spec: <<<'PHP'
             <?php
@@ -68,7 +68,7 @@ return [
             PHP,
     ),
 
-    'The namespace of constant exposed are case insensitive' => SpecWithConfig::create(
+    'Namespace part of an exposed constant matched case-insensitively' => SpecWithConfig::create(
         exposeConstants: ['acme\FOO', 'acme\BAR'],
         spec: <<<'PHP'
             <?php
@@ -88,7 +88,7 @@ return [
             PHP,
     ),
 
-    'Namespaces excluded are case insensitive' => SpecWithConfig::create(
+    'Excluded namespace matched case-insensitively' => SpecWithConfig::create(
         excludeNamespaces: ['acme'],
         spec: <<<'PHP'
             <?php
@@ -146,7 +146,7 @@ return [
             PHP,
     ),
 
-    'Use statements of excluded namespaces are case insensitive' => SpecWithConfig::create(
+    'Use statements of an excluded namespace matched case-insensitively in the global scope' => SpecWithConfig::create(
         excludeNamespaces: ['acme'],
         spec: <<<'PHP'
             <?php

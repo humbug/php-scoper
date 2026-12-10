@@ -20,7 +20,7 @@ return [
         title: 'Constant fetch of a constant imported with a use statement in a namespace',
     ),
 
-    'Constant call imported with a use statement' => <<<'PHP'
+    'Constant fetch of a global constant imported with a use statement' => <<<'PHP'
         <?php
 
         namespace A;
@@ -39,7 +39,7 @@ return [
 
         PHP,
 
-    'FQ constant call imported with a use statement' => <<<'PHP'
+    'FQ constant fetch of a global constant imported with a use statement' => <<<'PHP'
         <?php
 
         namespace A;
@@ -58,7 +58,7 @@ return [
 
         PHP,
 
-    'Exposed FQ constant call imported with a use statement' => SpecWithConfig::create(
+    'FQ constant fetch of an exposed global constant imported with a use statement' => SpecWithConfig::create(
         exposeConstants: ['DUMMY_CONST'],
         spec: <<<'PHP'
             <?php

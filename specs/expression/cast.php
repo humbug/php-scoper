@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Miscellaneous',
+        title: 'Cast expressions',
     ),
 
-    'Cast variable' => <<<'PHP'
+    'Cast of a variable in the global scope' => <<<'PHP'
         <?php
 
         $x = new stdClass();

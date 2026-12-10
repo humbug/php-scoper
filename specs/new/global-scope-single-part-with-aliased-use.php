@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'New statement call of a class imported via an aliased use statement in the global scope',
+        title: 'New expression of a single-part class name imported with an aliased use statement in the global scope',
     ),
 
-    'New statement call of a class belonging to the global namespace imported via an aliased use statement' => <<<'PHP'
+    'New expression of a global class imported with an aliased use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -47,7 +47,7 @@ return [
 
         PHP,
 
-    'New statement call of a class belonging to the global namespace imported via an aliased use statement; the call is made using the original class instead of the alias' => <<<'PHP'
+    'New expression of a global class imported with an aliased use statement using its original name' => <<<'PHP'
         <?php
 
         namespace {
@@ -103,7 +103,7 @@ return [
 
         PHP,
 
-    'FQ new statement call of a class belonging to the global namespace imported via an aliased use statement; the new statement uses the class directly instead of the alias' => <<<'PHP'
+    'FQ new expression of a global class imported with an aliased use statement using its original name' => <<<'PHP'
         <?php
 
         namespace {
@@ -132,7 +132,7 @@ return [
 
         PHP,
 
-    'New statement call of an internal class imported with an aliased use statement' => <<<'PHP'
+    'New expression of an internal class imported with an aliased use statement' => <<<'PHP'
         <?php
 
         use ArrayIterator as X;
@@ -148,7 +148,7 @@ return [
 
         PHP,
 
-    'New statement call of a namespaced class imported with an aliased use statement' => <<<'PHP'
+    'New expression of a namespaced class imported with an aliased use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -183,7 +183,7 @@ return [
 
         PHP,
 
-    'New statement call of an exposed namespaced class imported with an aliased use statement' => SpecWithConfig::create(
+    'New expression of an exposed namespaced class imported with an aliased use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],
@@ -217,7 +217,7 @@ return [
             PHP,
     ),
 
-    'FQ new statement call of a class with an aliased use statement' => <<<'PHP'
+    'FQ new expression of a global class with the same name as the alias of a namespaced class' => <<<'PHP'
         <?php
 
         namespace {

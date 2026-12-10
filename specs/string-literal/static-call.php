@@ -16,10 +16,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Static call with string literal',
+        title: 'String literal used as a static call argument',
     ),
 
-    'On expression' => <<<'PHP'
+    'Namespaced class on a variable class' => <<<'PHP'
         <?php
 
         $fooFactory::create('Acme\Foo');
@@ -33,7 +33,7 @@ return [
 
         PHP,
 
-    'On expression with a symbol belonging to the global scope' => <<<'PHP'
+    'Global class on a variable class' => <<<'PHP'
         <?php
 
         $fooFactory::create('Foo');
@@ -47,7 +47,7 @@ return [
 
         PHP,
 
-    'On DateTime object' => <<<'PHP'
+    'Namespaced class on DateTime' => <<<'PHP'
         <?php
 
         DateTime::create('Acme\Foo');
@@ -61,7 +61,7 @@ return [
 
         PHP,
 
-    'On DateTime object with a symbol belonging to the global scope' => <<<'PHP'
+    'Global class on DateTime' => <<<'PHP'
         <?php
 
         DateTime::create('Foo');

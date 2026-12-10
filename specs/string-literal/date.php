@@ -16,10 +16,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Date related functions/calls',
+        title: 'Date format strings',
     ),
 
-    'date values' => <<<'PHP'
+    'Date format strings in the global scope' => <<<'PHP'
         <?php
 
         const ISO8601_BASIC = 'Ymd\THis\Z';
@@ -58,7 +58,7 @@ return [
 
         PHP,
 
-    'date values in a namespace' => <<<'PHP'
+    'Date format strings in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;

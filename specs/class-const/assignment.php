@@ -16,10 +16,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Constant assignment',
+        title: 'Class constant fetch assigned to a variable',
     ),
 
-    'Constant assignment in the global namespace' => <<<'PHP'
+    'Class constant fetch assigned to a variable in the global scope' => <<<'PHP'
         <?php
 
         $x = DIRECTORY_SEPARATOR;
@@ -49,7 +49,7 @@ return [
 
         PHP,
 
-    'Constant assignment in a namespace' => <<<'PHP'
+    'Class constant fetch assigned to a variable in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;

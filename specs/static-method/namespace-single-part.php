@@ -16,10 +16,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Static method call statement in a namespace',
+        title: 'Static method call of a single-part class name in a namespace',
     ),
 
-    'Static method call statement of a class' => <<<'PHP'
+    'Static method call of a class of the current namespace' => <<<'PHP'
         <?php
 
         namespace A;
@@ -38,7 +38,7 @@ return [
 
         PHP,
 
-    'FQ static method call statement of a class belonging to the global namespace' => <<<'PHP'
+    'FQ static method call of a global class' => <<<'PHP'
         <?php
 
         namespace {

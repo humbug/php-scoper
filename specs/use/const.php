@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Use statements for constants',
+        title: 'Use statements of constants',
     ),
 
-    'Constant use statement for a constant belonging to the global namespace' => <<<'PHP'
+    'Use statement of a global constant' => <<<'PHP'
         <?php
 
         use const FOO;
@@ -34,7 +34,7 @@ return [
 
         PHP,
 
-    'Constant use statement for a constant belonging to the global namespace with global exposed enabled' => SpecWithConfig::create(
+    'Use statement of a global constant with the global constants exposed' => SpecWithConfig::create(
         exposeGlobalConstants: true,
         spec: <<<'PHP'
             <?php
@@ -51,7 +51,7 @@ return [
             PHP,
     ),
 
-    'Constant use statement for an internal constant belonging to the global namespace' => <<<'PHP'
+    'Use statement of an internal constant' => <<<'PHP'
         <?php
 
         use const DIRECTORY_SEPARATOR;
@@ -65,7 +65,7 @@ return [
 
         PHP,
 
-    'Constant use statement for a constant belonging to the global namespace and which has already been prefixed' => <<<'PHP'
+    'Use statement of an already prefixed global constant' => <<<'PHP'
         <?php
 
         use const Humbug\FOO;
@@ -79,7 +79,7 @@ return [
 
         PHP,
 
-    'Constant use statement for a namespaced constant' => <<<'PHP'
+    'Use statement of a namespaced constant' => <<<'PHP'
         <?php
 
         use const Foo\BAR;
@@ -93,7 +93,7 @@ return [
 
         PHP,
 
-    'Constant use statement for a namespaced constant which has already been prefixed' => <<<'PHP'
+    'Use statement of an already prefixed namespaced constant' => <<<'PHP'
         <?php
 
         use const Humbug\Foo\BAR;
@@ -107,7 +107,7 @@ return [
 
         PHP,
 
-    'Constant use statement for a namespaced constant which has been exposed' => SpecWithConfig::create(
+    'Use statement of an exposed namespaced constant' => SpecWithConfig::create(
         exposeConstants: ['Foo\BAR'],
         spec: <<<'PHP'
             <?php
@@ -124,7 +124,7 @@ return [
             PHP,
     ),
 
-    'Constant use statement for a namespaced constant which has NOT been exposed' => SpecWithConfig::create(
+    'Use statement of a namespaced constant not matched by an exposing regex' => SpecWithConfig::create(
         exposeConstants: ['/^Foo\\\Baru.*$/'],
         spec: <<<'PHP'
             <?php

@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Class declaration with property hooks',
+        title: 'Declaration of property hooks (PHP 8.4)',
     ),
 
-    'Declaration in the global namespace' => <<<'PHP'
+    'Declaration of property hooks in the global scope' => <<<'PHP'
         <?php
 
         // https://stitcher.io/blog/new-in-php-84#property-hooks-rfc
@@ -82,7 +82,7 @@ return [
 
         PHP,
 
-    'Declaration in the global namespace with global classes exposed' => SpecWithConfig::create(
+    'Declaration of property hooks in the global scope with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         expectedRecordedClasses: [
             ['BookViewModel', 'Humbug\BookViewModel'],
@@ -148,7 +148,7 @@ return [
             PHP,
     ),
 
-    'Declaration in a namespace' => <<<'PHP'
+    'Declaration of property hooks in a namespace' => <<<'PHP'
         <?php
 
         namespace Foo;
@@ -209,7 +209,7 @@ return [
 
         PHP,
 
-    'Declaration in a namespace with global classes exposed' => SpecWithConfig::create(
+    'Declaration of property hooks in a namespace with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         spec: <<<'PHP'
             <?php
@@ -273,7 +273,7 @@ return [
             PHP,
     ),
 
-    'Declaration of a namespaced exposed class' => SpecWithConfig::create(
+    'Declaration of property hooks in an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: [
             'Foo\BookViewModel',
             'Foo\Author',
@@ -344,7 +344,7 @@ return [
             PHP,
     ),
 
-    'Declaration in a namespace with use statements' => <<<'PHP'
+    'Declaration of property hooks with classes imported with use statements in a namespace' => <<<'PHP'
         <?php
 
         namespace Foo;
@@ -447,7 +447,7 @@ return [
 
         PHP,
 
-    'Hooks declared in an interface and on an abstract property' => <<<'PHP'
+    'Declaration of hooks in an interface and on an abstract property' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -491,7 +491,7 @@ return [
 
         PHP,
 
-    'Hooks on promoted constructor properties' => <<<'PHP'
+    'Declaration of hooks on promoted constructor properties' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -539,7 +539,7 @@ return [
 
         PHP,
 
-    'Symbols used in hook bodies' => <<<'PHP'
+    'Declaration of hooks using symbols in their bodies in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -617,7 +617,7 @@ return [
 
         PHP,
 
-    'Symbols used in hook bodies in the global namespace' => <<<'PHP'
+    'Declaration of hooks using symbols in their bodies in the global scope' => <<<'PHP'
         <?php
 
         final class User extends Base

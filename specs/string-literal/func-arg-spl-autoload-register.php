@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'String literal used as a function argument of an spl_auto_register call',
+        title: 'String literal used as a spl_autoload_register() argument',
     ),
 
     'Global and namespaced functions and array callables of global, already prefixed and internal classes' => <<<'PHP'
@@ -50,7 +50,7 @@ return [
 
         PHP,
 
-    'FQCN string argument on exposed class' => SpecWithConfig::create(
+    'Array callable of an exposed global class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Yaml', 'Swift'],
         spec: <<<'PHP'
             <?php
@@ -116,7 +116,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on function from an excluded namespace' => SpecWithConfig::create(
+    'Function of an excluded namespace with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [
             'Sodium',
             '/^$/',
@@ -159,7 +159,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument formed by concatenated strings' => <<<'PHP'
+    'Class name formed by concatenated strings' => <<<'PHP'
         <?php
 
         spl_autoload_register(['Swift'.'', 'autoload']);
@@ -173,7 +173,7 @@ return [
 
         PHP,
 
-    'FQC constant call' => <<<'PHP'
+    'Array callables of FQ global, already prefixed and internal classes resolved with ::class' => <<<'PHP'
         <?php
 
         namespace Symfony\Component\Yaml {
@@ -200,7 +200,7 @@ return [
 
         PHP,
 
-    'FQC constant call on exposed class' => SpecWithConfig::create(
+    'Array callables of an exposed namespaced class resolved with ::class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Ya_1'],
         expectedRecordedClasses: [
             ['Symfony\Component\Yaml\Ya_1', 'Humbug\Symfony\Component\Yaml\Ya_1'],

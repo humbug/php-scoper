@@ -52,7 +52,7 @@ return [
 
         PHP,
 
-    'FQCN string argument on exposed class' => SpecWithConfig::create(
+    'Array callable of an exposed global class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Yaml', 'Swift'],
         spec: <<<'PHP'
             <?php
@@ -118,7 +118,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on function from an excluded namespace' => SpecWithConfig::create(
+    'Function of an excluded namespace with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [
             'Sodium',
             '/^$/',
@@ -161,7 +161,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument formed by concatenated strings' => <<<'PHP'
+    'Class name formed by concatenated strings' => <<<'PHP'
         <?php
 
         call_user_func_array(['Swift'.'', 'autoload'], []);
@@ -175,7 +175,7 @@ return [
 
         PHP,
 
-    'FQC constant call' => <<<'PHP'
+    'Array callables of FQ global, already prefixed and internal classes resolved with ::class' => <<<'PHP'
         <?php
 
         namespace Symfony\Component\Yaml {
@@ -202,7 +202,7 @@ return [
 
         PHP,
 
-    'FQC constant call on exposed class' => SpecWithConfig::create(
+    'Array callables of an exposed namespaced class resolved with ::class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Ya_1'],
         expectedRecordedClasses: [
             ['Symfony\Component\Yaml\Ya_1', 'Humbug\Symfony\Component\Yaml\Ya_1'],
@@ -238,7 +238,7 @@ return [
             PHP,
     ),
 
-    'String argument referencing a namespaced internal function or static method' => <<<'PHP'
+    'Namespaced internal function and static method' => <<<'PHP'
         <?php
 
         call_user_func('Dom\\import_simplexml', $x);

@@ -19,7 +19,7 @@ return [
         title: 'New expression of a single-part class name imported with a use statement in a namespace',
     ),
 
-    'New statement call of a class' => <<<'PHP'
+    'New expression of a global class imported with a use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -46,7 +46,7 @@ return [
 
         PHP,
 
-    'FQ new statement call of a class' => <<<'PHP'
+    'FQ new expression of a global class imported with a use statement' => <<<'PHP'
         <?php
 
         namespace {

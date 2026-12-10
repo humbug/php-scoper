@@ -16,7 +16,7 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'String value assigned as a private property initial value',
+        title: 'String literal assigned as a property default value',
     ),
 
     'Namespaced classes, FQ and already prefixed, as property default values in the global scope' => <<<'PHP'

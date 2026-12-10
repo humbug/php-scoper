@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Internal symbols defined by the user',
+        title: 'Excluded symbols',
     ),
 
-    'Known non-internal symbols (sanity test)' => <<<'PHP'
+    'Use statements of global symbols that are not excluded' => <<<'PHP'
         <?php
 
         use Foo;
@@ -38,7 +38,7 @@ return [
 
         PHP,
 
-    'Known non-internal symbols with global symbols exposed (sanity check)' => SpecWithConfig::create(
+    'Use statements of global symbols that are not excluded with the global classes, functions and constants exposed' => SpecWithConfig::create(
         exposeGlobalConstants: true,
         exposeGlobalClasses: true,
         exposeGlobalFunctions: true,
@@ -61,7 +61,7 @@ return [
             PHP,
     ),
 
-    'Declared internal symbols' => SpecWithConfig::create(
+    'Use statements of excluded global symbols' => SpecWithConfig::create(
         excludeClasses: ['Foo'],
         excludeFunctions: ['baz'],
         excludeConstants: ['BAR'],
@@ -84,7 +84,7 @@ return [
             PHP,
     ),
 
-    'Excluded constant used in a namespace' => SpecWithConfig::create(
+    'Excluded global constant fetched in a namespace' => SpecWithConfig::create(
         excludeConstants: ['WP_DEBUG'],
         spec: <<<'PHP'
             <?php

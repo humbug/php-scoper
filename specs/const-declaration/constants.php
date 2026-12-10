@@ -20,7 +20,7 @@ return [
         title: 'Constant declaration and usages of the declared constants',
     ),
 
-    'Constants declaration in the global namespace' => <<<'PHP'
+    'Declaration of constants in the global scope' => <<<'PHP'
         <?php
 
         const FOO_CONST = foo();
@@ -68,7 +68,7 @@ return [
 
         PHP,
 
-    'Constant declarations in the global namespace which is excluded' => SpecWithConfig::create(
+    'Declaration of constants in the global scope with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [''],
         spec: <<<'PHP'
             <?php
@@ -117,7 +117,7 @@ return [
             PHP,
     ),
 
-    'Exposed constant declarations in the global namespace' => SpecWithConfig::create(
+    'Declaration of exposed constants in the global scope' => SpecWithConfig::create(
         exposeConstants: [
             'FOO_CONST',
             'BAR_CONST',
@@ -185,7 +185,7 @@ return [
             PHP,
     ),
 
-    'Exposed grouped constants declaration in the global namespace' => SpecWithConfig::create(
+    'Declaration of grouped constants in the global scope with one of them exposed' => SpecWithConfig::create(
         exposeConstants: ['X'],
         spec: <<<'PHP'
             <?php
@@ -202,7 +202,7 @@ return [
             PHP,
     ),
 
-    'Grouped constants declaration in the global namespace with the global constants exposed' => SpecWithConfig::create(
+    'Declaration of grouped constants in the global scope with the global constants exposed' => SpecWithConfig::create(
         exposeGlobalConstants: true,
         spec: <<<'PHP'
             <?php
@@ -269,7 +269,7 @@ return [
 
         PHP,
 
-    'Constants declaration in an excluded namespace' => SpecWithConfig::create(
+    'Declaration of constants in an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Acme'],
         spec: <<<'PHP'
             <?php
@@ -449,7 +449,7 @@ return [
             PHP,
     ),
 
-    'Constant matched by an exposed constant regex used unqualified in its namespace' => SpecWithConfig::create(
+    'Namespaced constant exposed with a regex used unqualified in its namespace' => SpecWithConfig::create(
         exposeConstants: ['/^Acme\\\VER.*$/'],
         spec: <<<'PHP'
             <?php
@@ -506,7 +506,7 @@ return [
             PHP,
     ),
 
-    'Internal constants used unqualified in a namespace matched by an exposed constant regex' => SpecWithConfig::create(
+    'Internal constants used unqualified in a namespace whose constants are exposed with a regex' => SpecWithConfig::create(
         exposeConstants: ['/^Acme\\\.*$/'],
         spec: <<<'PHP'
             <?php
@@ -544,7 +544,7 @@ return [
             PHP,
     ),
 
-    'Token compatibility regression test' => SpecWithConfig::create(
+    'Declaration of excluded global constants and their fetches in namespaces (token compatibility regression)' => SpecWithConfig::create(
         excludeConstants: [
             'NEW_TOKEN',
             'ANOTHER_NEW_TOKEN',

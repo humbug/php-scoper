@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Aliased use statements for constants',
+        title: 'Aliased use statements of constants',
     ),
 
-    'Constant use statement for a constant belonging to the global namespace' => <<<'PHP'
+    'Aliased use statement of a global constant' => <<<'PHP'
         <?php
 
         use const FOO as A;
@@ -34,7 +34,7 @@ return [
 
         PHP,
 
-    'Constant use statement for a constant belonging to the global namespace with global constant exposed' => SpecWithConfig::create(
+    'Aliased use statement of a global constant with the global constants exposed' => SpecWithConfig::create(
         exposeGlobalConstants: true,
         spec: <<<'PHP'
             <?php
@@ -51,7 +51,7 @@ return [
             PHP,
     ),
 
-    'Constant use statement for a constant belonging to the global namespace and which has already been prefixed' => <<<'PHP'
+    'Aliased use statement of an already prefixed global constant' => <<<'PHP'
         <?php
 
         use const Humbug\FOO as A;
@@ -65,7 +65,7 @@ return [
 
         PHP,
 
-    'Constant use statement for a namespaced constant' => <<<'PHP'
+    'Aliased use statement of a namespaced constant' => <<<'PHP'
         <?php
 
         use const Foo\BAR as A;
@@ -79,7 +79,7 @@ return [
 
         PHP,
 
-    'Constant use statement for a namespaced constant which has already been prefixed' => <<<'PHP'
+    'Aliased use statement of an already prefixed namespaced constant' => <<<'PHP'
         <?php
 
         use const Humbug\Foo\BAR as A;
@@ -93,7 +93,7 @@ return [
 
         PHP,
 
-    'Constant use statement for a namespaced constant which has been exposed' => SpecWithConfig::create(
+    'Aliased use statement of an exposed namespaced constant' => SpecWithConfig::create(
         exposeConstants: ['Foo\BAR'],
         spec: <<<'PHP'
             <?php

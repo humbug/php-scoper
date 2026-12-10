@@ -85,7 +85,7 @@ return [
 
         PHP,
 
-    'Name made fully qualified: the name is printed anew' => <<<'PHP'
+    'Name made FQ: the name is printed anew' => <<<'PHP'
         <?php
 
         Reflector::MAIN_CONST;

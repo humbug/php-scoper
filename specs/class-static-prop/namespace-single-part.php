@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Class static property call in a namespace',
+        title: 'Static property fetch of a single-part class name in a namespace',
     ),
 
     'Static property fetch of a class of the current namespace' => <<<'PHP'
@@ -39,7 +39,7 @@ return [
 
         PHP,
 
-    'FQ constant call on a class belonging to the global namespace or the current namespace' => <<<'PHP'
+    'FQ static property fetch of a global class' => <<<'PHP'
         <?php
 
         namespace {
@@ -77,7 +77,7 @@ return [
 
         PHP,
 
-    'FQ constant call on an internal class belonging to the global namespace' => <<<'PHP'
+    'FQ static property fetch of an internal global class' => <<<'PHP'
         <?php
 
         namespace X;
@@ -110,7 +110,7 @@ return [
             PHP,
     ),
 
-    'FQ constant call on an exposed class belonging to the global namespace' => SpecWithConfig::create(
+    'FQ static property fetch of an exposed global class' => SpecWithConfig::create(
         exposeClasses: ['Foo'],
         spec: <<<'PHP'
             <?php

@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Global constant imported with an aliased use statement used in the global scope',
+        title: 'Constant fetch of a global constant imported with an aliased use statement in the global scope',
     ),
 
-    'Constant call imported with an aliased use statement' => <<<'PHP'
+    'Constant fetch of a global constant imported with an aliased use statement' => <<<'PHP'
         <?php
 
         use const DUMMY_CONST as FOO;
@@ -36,7 +36,7 @@ return [
 
         PHP,
 
-    'Exposed constant call imported with an aliased use statement' => SpecWithConfig::create(
+    'Constant fetch of an exposed global constant imported with an aliased use statement' => SpecWithConfig::create(
         exposeConstants: ['DUMMY_CONST'],
         spec: <<<'PHP'
             <?php

@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Two-parts namespaced constant call in the global scope with a single-level use statement',
+        title: 'Constant fetch of a namespaced constant with a three-part name partially imported with a use statement in the global scope',
     ),
 
-    'Namespaced constant call with namespace partially imported' => <<<'PHP'
+    'Constant fetch of a namespaced constant partially imported with a use statement' => <<<'PHP'
         <?php
 
         class Foo {}
@@ -58,7 +58,7 @@ return [
 
         PHP,
 
-    'Exposed namespaced constant call with namespace partially imported' => SpecWithConfig::create(
+    'Constant fetch of an exposed namespaced constant partially imported with a use statement' => SpecWithConfig::create(
         exposeConstants: ['Foo\Bar\DUMMY_CONST'],
         spec: <<<'PHP'
             <?php

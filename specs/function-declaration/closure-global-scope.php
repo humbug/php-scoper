@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Closure in the global namespace',
+        title: 'Closure in the global scope',
     ),
 
     'Declaration of closures with typed parameters and return types in the global scope' => <<<'PHP'

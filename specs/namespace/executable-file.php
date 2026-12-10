@@ -16,10 +16,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Excerpts of code used for executable PHP files (e.g. for PHPUnit)',
+        title: 'Statements in the global scope of executable files, e.g. of PHPUnit',
     ),
 
-    'Some statements made directly in the global namespace' => <<<'PHP'
+    'Statements after declare(strict_types=1) in the global scope' => <<<'PHP'
         <?php declare(strict_types=1);
 
         if (\true) {
@@ -43,7 +43,7 @@ return [
 
         PHP,
 
-    'Some statements made directly in the global namespace with a shebang' => <<<'PHP'
+    'Statements after a hashbang and declare(strict_types=1) in the global scope' => <<<'PHP'
         #!/usr/bin/env php
         <?php declare(strict_types=1);
 

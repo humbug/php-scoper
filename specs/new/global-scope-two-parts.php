@@ -17,12 +17,12 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'New statement call of a namespaced class in the global scope',
+        title: 'New expression of a two-part class name in the global scope',
         exposeGlobalConstants: true,
         exposeGlobalFunctions: true,
     ),
 
-    'New statement call of a namespaced class' => <<<'PHP'
+    'New expression of a namespaced class' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -45,7 +45,7 @@ return [
 
         PHP,
 
-    'FQ new statement call of a namespaced class' => <<<'PHP'
+    'FQ new expression of a namespaced class' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -68,7 +68,7 @@ return [
 
         PHP,
 
-    'New statement call of an exposed namespaced class' => SpecWithConfig::create(
+    'New expression of an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],
@@ -98,7 +98,7 @@ return [
             PHP,
     ),
 
-    'FQ new statement call of an exposed namespaced class' => SpecWithConfig::create(
+    'FQ new expression of an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

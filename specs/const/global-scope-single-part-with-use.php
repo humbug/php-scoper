@@ -17,11 +17,11 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Global constant imported with a use statement used in the global scope',
+        title: 'Constant fetch of a global constant imported with a use statement in the global scope',
         exposeGlobalFunctions: true,
     ),
 
-    'Constant call imported with a use statement' => <<<'PHP'
+    'Constant fetch of a global constant imported with a use statement' => <<<'PHP'
         <?php
 
         use const DUMMY_CONST;
@@ -37,7 +37,7 @@ return [
 
         PHP,
 
-    'Exposed constant call imported with a use statement' => SpecWithConfig::create(
+    'Constant fetch of an exposed global constant imported with a use statement' => SpecWithConfig::create(
         exposeConstants: ['DUMMY_CONST'],
         spec: <<<'PHP'
             <?php
@@ -56,7 +56,7 @@ return [
             PHP,
     ),
 
-    'FQ constant call imported with a use statement' => <<<'PHP'
+    'FQ constant fetch of a global constant imported with a use statement' => <<<'PHP'
         <?php
 
         use const DUMMY_CONST;

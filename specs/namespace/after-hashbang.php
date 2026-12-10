@@ -19,7 +19,7 @@ return [
         title: 'Namespace declarations after a hashbang',
     ),
 
-    <<<'PHP'
+    'Namespace after a hashbang' => <<<'PHP'
         #!/usr/bin/env php
         <?php
 

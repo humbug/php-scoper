@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Use statements for classes with group use statements',
+        title: 'Group use statements of classes',
     ),
 
-    'Multiple group use statement' => <<<'PHP'
+    'Group use statements of namespaced classes' => <<<'PHP'
         <?php
 
         use A\{B};
@@ -51,7 +51,7 @@ return [
 
         PHP,
 
-    'Multiple group use statement which are already prefixed' => <<<'PHP'
+    'Group use statements of already prefixed namespaced classes' => <<<'PHP'
         <?php
 
         use Humbug\A\{B};
@@ -71,7 +71,7 @@ return [
 
         PHP,
 
-    'Multiple group use statement with exposed classes' => SpecWithConfig::create(
+    'Group use statements of exposed and non-exposed namespaced classes' => SpecWithConfig::create(
         exposeClasses: [
             'A\B',
             'A\B\C',

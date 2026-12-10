@@ -20,7 +20,7 @@ return [
         title: 'Static method call of a single-part class name imported with a use statement in a namespace',
     ),
 
-    'Static method call statement of a class' => <<<'PHP'
+    'Static method call of a global class imported with a use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -47,7 +47,7 @@ return [
 
         PHP,
 
-    'FQ static method call statement of a class' => <<<'PHP'
+    'FQ static method call of a global class imported with a use statement' => <<<'PHP'
         <?php
 
         namespace {

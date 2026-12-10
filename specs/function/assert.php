@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Ensures the function `assert()` cannot be exposed in any way (it is a reserved symbol).',
+        title: 'Function call of assert(), which cannot be exposed or excluded',
     ),
 
-    'usage in the global namespace' => <<<'PHP'
+    'Function call in the global scope' => <<<'PHP'
         <?php
 
         assert();
@@ -36,7 +36,7 @@ return [
 
         PHP,
 
-    'usage in the global namespace whilst exposed' => SpecWithConfig::create(
+    'Function call in the global scope with the function exposed, which has no effect' => SpecWithConfig::create(
         exposeFunctions: ['assert'],
         spec: <<<'PHP'
             <?php
@@ -55,7 +55,7 @@ return [
             PHP,
     ),
 
-    'usage in the global namespace whilst excluded' => SpecWithConfig::create(
+    'Function call in the global scope with the function excluded, which has no effect' => SpecWithConfig::create(
         excludeFunctions: ['assert'],
         spec: <<<'PHP'
             <?php
@@ -74,7 +74,7 @@ return [
             PHP,
     ),
 
-    'usage in a namespace' => <<<'PHP'
+    'Function call in a namespace' => <<<'PHP'
         <?php
 
         namespace Box;
@@ -106,7 +106,7 @@ return [
 
         PHP,
 
-    'usage in a namespace whilst exposed' => SpecWithConfig::create(
+    'Function call in a namespace with the function exposed, which has no effect' => SpecWithConfig::create(
         exposeFunctions: ['assert'],
         spec: <<<'PHP'
             <?php
@@ -141,7 +141,7 @@ return [
             PHP,
     ),
 
-    'usage in a namespace whilst excluded' => SpecWithConfig::create(
+    'Function call in a namespace with the function excluded, which has no effect' => SpecWithConfig::create(
         excludeFunctions: ['assert'],
         spec: <<<'PHP'
             <?php

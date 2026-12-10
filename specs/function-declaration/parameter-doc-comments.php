@@ -22,7 +22,7 @@ return [
         title: 'Parameter doc comments (PHP 8.6)',
     ),
 
-    'Doc comments on function and promoted constructor parameters' => <<<'PHP'
+    'Doc comments on parameters of a function, a promoted constructor, a closure and an arrow function in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;

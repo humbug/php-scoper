@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'String literal used as a function argument of function-related functions',
+        title: 'String literal used as a function_exists() argument',
     ),
 
-    'FQFN string argument' => <<<'PHP'
+    'Namespaced, global and internal functions' => <<<'PHP'
         <?php
 
         function_exists('Acme\foo');
@@ -58,7 +58,7 @@ return [
 
         PHP,
 
-    'FQFN string argument on exposed function' => SpecWithConfig::create(
+    'Exposed functions' => SpecWithConfig::create(
         exposeFunctions: ['Acme\foo', 'dump'],
         expectedRecordedFunctions: [
             ['Acme\foo', 'Humbug\Acme\foo'],
@@ -103,7 +103,7 @@ return [
             PHP,
     ),
 
-    'FQFN string argument on function from an excluded namespace' => SpecWithConfig::create(
+    'Function of an excluded namespace with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [
             'Acme',
             '/^$/',
@@ -147,7 +147,7 @@ return [
             PHP,
     ),
 
-    'FQFN string argument with global functions exposed' => SpecWithConfig::create(
+    'With the global functions exposed' => SpecWithConfig::create(
         exposeGlobalFunctions: true,
         expectedRecordedFunctions: [
             ['dump', 'Humbug\dump'],
@@ -229,7 +229,7 @@ return [
 
         PHP,
 
-    'Non exposed global function call' => <<<'PHP'
+    'Existence check of a global function' => <<<'PHP'
         <?php
 
         function_exists('main');
@@ -242,7 +242,7 @@ return [
 
         PHP,
 
-    'Exposed global function call' => SpecWithConfig::create(
+    'Existence check of an exposed global function' => SpecWithConfig::create(
         exposeFunctions: ['main'],
         expectedRecordedFunctions: [
             ['main', 'Humbug\main'],
@@ -261,7 +261,7 @@ return [
             PHP,
     ),
 
-    'Global function call with exposed global functions' => SpecWithConfig::create(
+    'Existence check of a global function with the global functions exposed' => SpecWithConfig::create(
         exposeGlobalFunctions: true,
         expectedRecordedFunctions: [
             ['main', 'Humbug\main'],
@@ -280,7 +280,7 @@ return [
             PHP,
     ),
 
-    'Exposed namespaced function call' => SpecWithConfig::create(
+    'Existence check of an exposed namespaced function in a namespace' => SpecWithConfig::create(
         exposeFunctions: ['Acme\main'],
         expectedRecordedFunctions: [
             ['Acme\main', 'Humbug\Acme\main'],
@@ -301,7 +301,7 @@ return [
             PHP,
     ),
 
-    'Namespaced function call from excluded namespace' => SpecWithConfig::create(
+    'Existence check of a function of an excluded namespace in that namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Acme'],
         spec: <<<'PHP'
             <?php

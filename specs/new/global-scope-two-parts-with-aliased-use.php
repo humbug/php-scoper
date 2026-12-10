@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'New statement call of a namespaced class imported with an aliased use statement in the global scope',
+        title: 'New expression of a two-part class name partially imported with an aliased use statement in the global scope',
     ),
 
-    'New statement call of a namespaced class partially imported with an aliased use statement' => <<<'PHP'
+    'New expression of a namespaced class partially imported with an aliased use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -55,7 +55,7 @@ return [
 
         PHP,
 
-    'FQ new statement call of a namespaced class with an aliased use statement' => <<<'PHP'
+    'FQ new expression of a namespaced class whose first part is the same as an alias' => <<<'PHP'
         <?php
 
         namespace {
@@ -90,7 +90,7 @@ return [
 
         PHP,
 
-    'New statement call of an exposed namespaced class partially imported with an aliased use statement' => SpecWithConfig::create(
+    'New expression of an exposed namespaced class partially imported with an aliased use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

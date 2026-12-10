@@ -22,7 +22,7 @@ return [
         phpVersionUsed: 80_500,
     ),
 
-    'Constant expressions in the global namespace' => <<<'PHP'
+    'Declaration of constants with closures, first-class callables and casts in the global scope' => <<<'PHP'
         <?php
 
         const CHECK = static function (string $v): bool { return Validator::check($v) && \X\other($v); };
@@ -46,7 +46,7 @@ return [
 
         PHP,
 
-    'Constant expressions in a namespace' => <<<'PHP'
+    'Closures, first-class callables and casts in constant expressions in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;

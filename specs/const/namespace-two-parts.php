@@ -17,11 +17,11 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Single-level namespaced constant call in a namespace',
+        title: 'Constant fetch of a namespaced constant with a two-part name in a namespace',
         exposeGlobalFunctions: true,
     ),
 
-    'Namespaced constant call' => <<<'PHP'
+    'Constant fetch of a namespaced constant' => <<<'PHP'
         <?php
 
         namespace A;
@@ -36,7 +36,7 @@ return [
 
         PHP,
 
-    'FQ namespaced constant call' => <<<'PHP'
+    'FQ constant fetch of a namespaced constant' => <<<'PHP'
         <?php
 
         namespace A;
@@ -51,7 +51,7 @@ return [
 
         PHP,
 
-    'Exposed namespaced constant call on an exposed constant' => SpecWithConfig::create(
+    'Constant fetch of a namespaced constant with another namespaced constant exposed' => SpecWithConfig::create(
         exposeConstants: ['PHPUnit\DUMMY_CONST'],
         spec: <<<'PHP'
             <?php
@@ -69,7 +69,7 @@ return [
             PHP,
     ),
 
-    'Exposed FQ namespaced constant call on an exposed constant' => SpecWithConfig::create(
+    'FQ constant fetch of an exposed namespaced constant' => SpecWithConfig::create(
         exposeConstants: ['PHPUnit\DUMMY_CONST'],
         spec: <<<'PHP'
             <?php

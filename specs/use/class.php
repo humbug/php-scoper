@@ -17,12 +17,12 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Use statements',
+        title: 'Use statements of classes',
         exposeGlobalConstants: true,
         exposeGlobalFunctions: true,
     ),
 
-    'Use statement of a class belonging to the global scope' => <<<'PHP'
+    'Use statement of a global class' => <<<'PHP'
         <?php
 
         class Foo {}
@@ -39,7 +39,7 @@ return [
 
         PHP,
 
-    'FQ use statement of a class belonging to the global scope' => <<<'PHP'
+    'FQ use statement of a global class' => <<<'PHP'
         <?php
 
         class Foo {}
@@ -56,7 +56,7 @@ return [
 
         PHP,
 
-    'Use statement of an internal class belonging to the global scope' => <<<'PHP'
+    'Use statement of an internal class' => <<<'PHP'
         <?php
 
         use ArrayIterator;
@@ -70,7 +70,7 @@ return [
 
         PHP,
 
-    'FQ use statement of an internal class belonging to the global scope with a fully qualified name' => <<<'PHP'
+    'FQ use statement of an internal class' => <<<'PHP'
         <?php
 
         use \ArrayIterator;
@@ -84,7 +84,7 @@ return [
 
         PHP,
 
-    'Use statement of a non existent class belonging to the global scope' => <<<'PHP'
+    'Use statement of an undeclared global class' => <<<'PHP'
         <?php
 
         use Unknown;
@@ -98,7 +98,7 @@ return [
 
         PHP,
 
-    'Use statement of an exposed class belonging to the global scope' => SpecWithConfig::create(
+    'Use statement of an exposed global class' => SpecWithConfig::create(
         exposeClasses: ['Foo'],
         expectedRecordedClasses: [
             ['Foo', 'Humbug\Foo'],
@@ -122,7 +122,7 @@ return [
             PHP,
     ),
 
-    'Use statement of a class belonging to the global scope which has been excluded' => SpecWithConfig::create(
+    'Use statement of a global class with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [''],
         expectedRecordedClasses: [
             ['Foo', 'Humbug\Foo'],
@@ -146,7 +146,7 @@ return [
             PHP,
     ),
 
-    'Use statement of an exposed class belonging to the global scope which has been excluded' => SpecWithConfig::create(
+    'Use statement of an exposed global class with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [''],
         exposeClasses: ['Foo'],
         expectedRecordedClasses: [
@@ -171,7 +171,7 @@ return [
             PHP,
     ),
 
-    'Use statement of two-level class' => <<<'PHP'
+    'Use statement of a namespaced class' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -195,7 +195,7 @@ return [
 
         PHP,
 
-    'Already prefixed use statement of two-level class' => <<<'PHP'
+    'Use statement of an already prefixed namespaced class' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -219,7 +219,7 @@ return [
 
         PHP,
 
-    'Use statement of two-level class which has been exposed' => SpecWithConfig::create(
+    'Use statement of an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],
@@ -250,7 +250,7 @@ return [
             PHP,
     ),
 
-    'Use statement of two-level class belonging to a excluded namespace' => SpecWithConfig::create(
+    'Use statement of a class of an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Foo'],
         spec: <<<'PHP'
             <?php

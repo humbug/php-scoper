@@ -20,7 +20,7 @@ return [
         title: 'Catch expressions',
     ),
 
-    'Catch an internal class' => <<<'PHP'
+    'Catch an internal class in the global scope' => <<<'PHP'
         <?php
 
         try {
@@ -39,7 +39,7 @@ return [
 
         PHP,
 
-    'Catch an internal class in a namespace' => <<<'PHP'
+    'Catch a FQ internal class in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -60,7 +60,7 @@ return [
 
         PHP,
 
-    'Catch a custom exception class' => <<<'PHP'
+    'Catch a global class in the global scope' => <<<'PHP'
         <?php
 
         try {
@@ -79,7 +79,7 @@ return [
 
         PHP,
 
-    'Catch an exposed custom exception class' => SpecWithConfig::create(
+    'Catch an exposed global class in the global scope' => SpecWithConfig::create(
         exposeClasses: ['FooException'],
         spec: <<<'PHP'
             <?php
@@ -101,7 +101,7 @@ return [
             PHP,
     ),
 
-    'Catch a custom exception class which belongs to the excluded root namespace' => SpecWithConfig::create(
+    'Catch a global class with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: ['/^$/'],
         spec: <<<'PHP'
             <?php
@@ -123,7 +123,7 @@ return [
             PHP,
     ),
 
-    'Catch a custom exception class in a namespace' => <<<'PHP'
+    'Catch a namespaced class in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -144,7 +144,7 @@ return [
 
         PHP,
 
-    'Catch an exposed custom exception class in a namespace' => SpecWithConfig::create(
+    'Catch an exposed namespaced class in a namespace' => SpecWithConfig::create(
         exposeClasses: ['Acme\FooException'],
         spec: <<<'PHP'
             <?php
@@ -169,7 +169,7 @@ return [
     ),
 
     // TODO: should not be made into FQ here
-    'Catch a custom exception class in an excluded namespace' => SpecWithConfig::create(
+    'Catch a class of an excluded namespace in a namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Acme'],
         spec: <<<'PHP'
             <?php
@@ -193,7 +193,7 @@ return [
             PHP,
     ),
 
-    'Catch an custom exception class in a namespace imported with a use statement' => <<<'PHP'
+    'Catch a namespaced class imported with a use statement in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -218,7 +218,7 @@ return [
 
         PHP,
 
-    'Multiple catch statement' => <<<'PHP'
+    'Catch several classes' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -243,7 +243,7 @@ return [
 
         PHP,
 
-    'catch with special keywords' => <<<'PHP'
+    'Catch special keywords' => <<<'PHP'
         <?php
 
         namespace Acme;

@@ -16,10 +16,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Attributes',
+        title: 'Declaration with attributes',
     ),
 
-    'FQCN attribute' => <<<'PHP'
+    'Declaration of a class with a FQ attribute in a namespace' => <<<'PHP'
         <?php
 
         namespace PhpScoper\Command;
@@ -37,7 +37,7 @@ return [
 
         PHP,
 
-    'imported attribute' => <<<'PHP'
+    'Declaration of a class with an attribute imported with a use statement in a namespace' => <<<'PHP'
         <?php
 
         namespace PhpScoper\Command;
@@ -59,7 +59,7 @@ return [
 
         PHP,
 
-    'native Deprecated attribute' => <<<'PHP'
+    'Declaration of a method with the internal Deprecated attribute' => <<<'PHP'
         <?php
 
         namespace PhpScoper\Command;
@@ -108,7 +108,7 @@ return [
     // https://wiki.php.net/rfc/marking_return_value_as_important
     // https://wiki.php.net/rfc/override_properties
     // https://wiki.php.net/rfc/delayedtargetvalidation_attribute
-    'native attributes added in PHP 8.5' => <<<'PHP'
+    'Declaration with internal attributes added in PHP 8.5' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -163,7 +163,7 @@ return [
         PHP,
 
     // https://wiki.php.net/rfc/override_constants
-    'native Override attribute on class constants and enum cases (PHP 8.6)' => <<<'PHP'
+    'Declaration of class constants and enum cases with the internal Override attribute (PHP 8.6)' => <<<'PHP'
         <?php
 
         namespace Acme;

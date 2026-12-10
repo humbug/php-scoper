@@ -20,7 +20,7 @@ return [
         title: 'Enum declaration',
     ),
 
-    'minimal enum declaration' => <<<'PHP'
+    'Declaration of an enum in the global scope' => <<<'PHP'
         <?php
 
         enum Status {
@@ -42,7 +42,7 @@ return [
 
         PHP,
 
-    'enum with methods' => <<<'PHP'
+    'Declaration of an enum with methods in the global scope' => <<<'PHP'
         <?php
 
         enum Status {
@@ -80,7 +80,7 @@ return [
 
         PHP,
 
-    'enum with interface' => <<<'PHP'
+    'Declaration of an enum implementing a global interface in the global scope' => <<<'PHP'
         <?php
 
         enum Status implements HasColor {
@@ -102,7 +102,7 @@ return [
 
         PHP,
 
-    'enum implementing an interface imported via a use statement' => <<<'PHP'
+    'Declaration of an enum implementing an interface imported with a use statement in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -130,7 +130,7 @@ return [
 
         PHP,
 
-    'enum implementing an interface referenced via a FQ name' => <<<'PHP'
+    'Declaration of an enum implementing a FQ interface in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -154,7 +154,7 @@ return [
 
         PHP,
 
-    'class with Enum name' => <<<'PHP'
+    'Declaration of a class named Enum' => <<<'PHP'
         <?php
 
         class Enum {}
@@ -168,7 +168,7 @@ return [
 
         PHP,
 
-    'backed enum' => <<<'PHP'
+    'Declaration of a backed enum in the global scope' => <<<'PHP'
         <?php
 
         enum Status: string {
@@ -190,7 +190,7 @@ return [
 
         PHP,
 
-    'excluded enum' => SpecWithConfig::create(
+    'Declaration of an excluded global enum' => SpecWithConfig::create(
         excludeClasses: ['Status'],
         expectedRecordedClasses: [
             ['Status', 'Humbug\Status'],
@@ -219,7 +219,7 @@ return [
             PHP,
     ),
 
-    'exposed enum' => SpecWithConfig::create(
+    'Declaration of an exposed global enum' => SpecWithConfig::create(
         exposeClasses: ['Status'],
         expectedRecordedClasses: [
             ['Status', 'Humbug\Status'],
@@ -248,7 +248,7 @@ return [
             PHP,
     ),
 
-    'typehint and create an enum' => <<<'PHP'
+    'Global enum imported with a use statement used as a promoted property type and in a class constant fetch passed to a new expression in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -280,7 +280,7 @@ return [
 
         PHP,
 
-    'use an enum method' => <<<'PHP'
+    'Class constant fetch of a global enum imported with a use statement followed by a method call in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -302,7 +302,7 @@ return [
 
         PHP,
 
-    'use instance of enum' => <<<'PHP'
+    'Instanceof with a FQ namespaced enum in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -318,7 +318,7 @@ return [
 
         PHP,
 
-    'use an exposed enum' => SpecWithConfig::create(
+    'Static method call of an exposed namespaced enum imported with a use statement and instanceof with its FQ name in a namespace' => SpecWithConfig::create(
         exposeClasses: ['Post\Status'],
         spec: <<<'PHP'
             <?php
@@ -343,7 +343,7 @@ return [
             PHP,
     ),
 
-    'use an excluded enum' => SpecWithConfig::create(
+    'Static method call of an excluded namespaced enum imported with a use statement and instanceof with its FQ name in a namespace' => SpecWithConfig::create(
         excludeClasses: ['Post\Status'],
         spec: <<<'PHP'
             <?php

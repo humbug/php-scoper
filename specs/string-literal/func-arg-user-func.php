@@ -20,7 +20,7 @@ return [
         title: 'String literal used as a function argument of a user-defined function',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Class-like and global strings' => <<<'PHP'
         <?php
 
         foo('Symfony\\Component\\Yaml\\Ya_1');
@@ -58,7 +58,7 @@ return [
 
         PHP,
 
-    'FQCN string argument on exposed class' => SpecWithConfig::create(
+    'Exposed global class among namespaced and internal classes' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Yaml', 'Swift'],
         spec: <<<'PHP'
             <?php
@@ -90,7 +90,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on class from global namespace with classes from global namespace exposed' => SpecWithConfig::create(
+    'Global and internal classes with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         spec: <<<'PHP'
             <?php
@@ -113,7 +113,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on class from an excluded namespace' => SpecWithConfig::create(
+    'Classes of an excluded namespace with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [
             'Symfony\Component\Yaml',
             '/^$/',
@@ -148,7 +148,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument formed by concatenated strings' => <<<'PHP'
+    'Class name formed by concatenated strings' => <<<'PHP'
         <?php
 
         foo('Symfony\\Component' . '\\Yaml\\Ya_1');
@@ -167,7 +167,7 @@ return [
 
         PHP,
 
-    'FQC class constant call' => <<<'PHP'
+    'Class names resolved with ::class and array callables' => <<<'PHP'
         <?php
 
         namespace Symfony\Component\Yaml {
@@ -206,7 +206,7 @@ return [
 
         PHP,
 
-    'FQC constant call on exposed class' => SpecWithConfig::create(
+    'Exposed namespaced class name resolved with ::class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Ya_1'],
         expectedRecordedClasses: [
             ['Symfony\Component\Yaml\Ya_1', 'Humbug\Symfony\Component\Yaml\Ya_1'],
@@ -242,7 +242,7 @@ return [
             PHP,
     ),
 
-    'String argument referencing a namespaced internal symbol' => <<<'PHP'
+    'Namespaced internal classes, functions, constants and enum cases as arguments of a user function, constant() and defined()' => <<<'PHP'
         <?php
 
         foo('PDO\\Mysql');

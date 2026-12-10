@@ -114,7 +114,7 @@ return [
 
         PHP,
 
-    'FQC constant call' => <<<'PHP'
+    'Namespaced class name resolved with ::class as constant value' => <<<'PHP'
         <?php
 
         namespace Symfony\Component\Yaml {
@@ -143,7 +143,7 @@ return [
 
         PHP,
 
-    'FQC constant call on exposed class' => SpecWithConfig::create(
+    'Exposed namespaced class name resolved with ::class as constant value' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Ya_1'],
         expectedRecordedClasses: [
             ['Symfony\Component\Yaml\Ya_1', 'Humbug\Symfony\Component\Yaml\Ya_1'],

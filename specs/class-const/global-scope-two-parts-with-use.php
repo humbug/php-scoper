@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Class constant call of a namespaced class imported with a use statement in the global scope',
+        title: 'Class constant fetch of a two-part class name partially imported with a use statement in the global scope',
     ),
 
-    'Constant call on a namespaced class partially imported with a use statement' => <<<'PHP'
+    'Class constant fetch of a namespaced class partially imported with a single-part use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -90,7 +90,7 @@ return [
 
         PHP,
 
-    'FQ constant call on a namespaced class imported with a use statement' => <<<'PHP'
+    'FQ class constant fetch of a namespaced class whose first part is imported with a use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -167,7 +167,7 @@ return [
             PHP,
     ),
 
-    'FQ constant call on an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
+    'FQ class constant fetch of an exposed namespaced class whose first part is imported with a use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

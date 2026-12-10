@@ -17,12 +17,12 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'New statement call in a namespace',
+        title: 'New expression of a single-part class name in a namespace',
         exposeGlobalConstants: true,
         exposeGlobalFunctions: true,
     ),
 
-    'New statement call of a class' => SpecWithConfig::create(
+    'New expression of a class of the current namespace' => SpecWithConfig::create(
         spec: <<<'PHP'
             <?php
 
@@ -43,7 +43,7 @@ return [
             PHP,
     ),
 
-    'FQ new statement call of a class belonging to the global namespace' => SpecWithConfig::create(
+    'FQ new expression of a global class' => SpecWithConfig::create(
         spec: <<<'PHP'
             <?php
 

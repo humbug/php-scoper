@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Class declaration with typed properties',
+        title: 'Declaration of typed properties',
     ),
 
-    'Declaration in the global namespace' => <<<'PHP'
+    'Declaration of typed properties in the global scope' => <<<'PHP'
         <?php
 
         class A {
@@ -53,7 +53,7 @@ return [
 
         PHP,
 
-    'Declaration in the global namespace with global classes exposed' => SpecWithConfig::create(
+    'Declaration of typed properties in the global scope with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -85,7 +85,7 @@ return [
             PHP,
     ),
 
-    'Declaration in a namespace' => <<<'PHP'
+    'Declaration of typed properties in a namespace' => <<<'PHP'
         <?php
 
         namespace Foo;
@@ -118,7 +118,7 @@ return [
 
         PHP,
 
-    'Declaration in a namespace with global classes exposed' => SpecWithConfig::create(
+    'Declaration of typed properties in a namespace with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         spec: <<<'PHP'
             <?php
@@ -144,7 +144,7 @@ return [
             PHP,
     ),
 
-    'Declaration of a namespaced exposed class' => SpecWithConfig::create(
+    'Declaration of typed properties in an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: [
             'Foo\A',
             'Foo\B',
@@ -177,7 +177,7 @@ return [
             PHP,
     ),
 
-    'Declaration in a namespace with use statements' => <<<'PHP'
+    'Declaration of properties typed with classes imported with use statements in a namespace' => <<<'PHP'
         <?php
 
         namespace Foo;

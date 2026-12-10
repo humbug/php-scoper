@@ -16,10 +16,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'New statement call in the global scope',
+        title: 'New expression of a single-part class name in the global scope',
     ),
 
-    'New statement call of a class belonging to the global namespace' => <<<'PHP'
+    'New expression of a global class' => <<<'PHP'
         <?php
 
         new Foo();
@@ -32,7 +32,7 @@ return [
 
         PHP,
 
-    'New statement call of an internal class belonging to the global namespace' => <<<'PHP'
+    'New expression of an internal class' => <<<'PHP'
         <?php
 
         new ArrayIterator([]);
@@ -45,7 +45,7 @@ return [
 
         PHP,
 
-    'FQ new statement call of a class belonging to the global namespace' => <<<'PHP'
+    'FQ new expression of a global class' => <<<'PHP'
         <?php
 
         new \Foo();
@@ -58,7 +58,7 @@ return [
 
         PHP,
 
-    'New statement call of an unknown class belonging to the global namespace' => <<<'PHP'
+    'New expression of an unknown global class' => <<<'PHP'
         <?php
 
         new Unknown();

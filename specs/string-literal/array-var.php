@@ -16,7 +16,7 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Scalar literal assigned as key or value in an array',
+        title: 'String literal used as a key or value in an array',
     ),
 
     'Class-like and global strings as keys and values of an array assigned to a variable and of an array passed to a dynamic call' => <<<'PHP'
@@ -72,7 +72,7 @@ return [
 
         PHP,
 
-    'Array item of a list' => <<<'PHP'
+    'Global strings as keys of a list() destructuring' => <<<'PHP'
         <?php
 
         $array = ['locality' => 'Tunis', 'postal_code' => '1110'];
@@ -117,7 +117,7 @@ return [
 
         PHP,
 
-    'Array item of a list with class-like symbols' => <<<'PHP'
+    'Class-like strings as keys of a list() destructuring' => <<<'PHP'
         <?php
 
         $array = ['Acme\locality' => 'Acme\Foo', 'Acme\postal_code' => 'Acme\Bar'];

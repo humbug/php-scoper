@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 return [
     'meta' => new Meta(
         maxPhpVersion: 70_499,
-        title: 'Match',
+        title: 'Match as a class name before PHP 8.0',
     ),
 
-    'match' => <<<'PHP'
+    'Interface named Match imported with a use statement' => <<<'PHP'
         <?php declare(strict_types=1);
 
         namespace Acme {

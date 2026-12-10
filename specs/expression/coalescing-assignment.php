@@ -20,7 +20,7 @@ return [
         title: 'Null coalescing assignment operator',
     ),
 
-    'Instance of an internal class' => <<<'PHP'
+    'Assignment of a new internal class instance in the global scope' => <<<'PHP'
         <?php
 
         $x ??= new stdClass();
@@ -33,7 +33,7 @@ return [
 
         PHP,
 
-    'Instance of an internal class in a namespace' => <<<'PHP'
+    'Assignment of a new internal class instance imported with a use statement in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -53,7 +53,7 @@ return [
 
         PHP,
 
-    'Instance of a custom exception class' => <<<'PHP'
+    'Assignment of a new global class instance in the global scope' => <<<'PHP'
         <?php
 
         $x ??= new Foo();
@@ -67,7 +67,7 @@ return [
 
         PHP,
 
-    'Instance of a custom exception class in a namespace' => <<<'PHP'
+    'Assignment of a new namespaced class instance in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;

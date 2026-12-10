@@ -20,7 +20,7 @@ return [
         title: 'New expression of a two-part class name partially imported with a use statement in the global scope',
     ),
 
-    'New statement call of a namespaced class partially imported with a use statement' => <<<'PHP'
+    'New expression of a namespaced class partially imported with a single-part use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -55,7 +55,7 @@ return [
 
         PHP,
 
-    'New statement call of an exposed namespaced class partially imported with a use statement' => SpecWithConfig::create(
+    'New expression of an exposed namespaced class partially imported with a single-part use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],
@@ -97,7 +97,7 @@ return [
             PHP,
     ),
 
-    'FQ new statement call of a namespaced class partially imported with a use statement' => <<<'PHP'
+    'FQ new expression of a namespaced class whose first part is imported with a use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -132,7 +132,7 @@ return [
 
         PHP,
 
-    'FQ new statement call of an exposed namespaced class partially imported with a use statement' => SpecWithConfig::create(
+    'FQ new expression of an exposed namespaced class whose first part is imported with a use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

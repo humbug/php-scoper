@@ -23,7 +23,7 @@ return [
         ],
     ),
 
-    'simple declaration' => <<<'PHP'
+    'Declaration of an excluded global function in an if statement' => <<<'PHP'
         <?php
 
         if (!function_exists('new_php20_function')) {
@@ -40,7 +40,7 @@ return [
 
         PHP,
 
-    'simple declaration with explicit equal comparison check' => <<<'PHP'
+    'Declaration of an excluded global function in an if statement with an equal comparison to false' => <<<'PHP'
         <?php
 
         if (false == function_exists('new_php20_function')) {
@@ -57,7 +57,7 @@ return [
 
         PHP,
 
-    'simple inversed declaration with explicit equal comparison check' => <<<'PHP'
+    'Declaration of an excluded global function in an if statement with a reversed equal comparison to false' => <<<'PHP'
         <?php
 
         if (function_exists('new_php20_function') == false) {
@@ -74,7 +74,7 @@ return [
 
         PHP,
 
-    'simple declaration with explicit identical comparison check' => <<<'PHP'
+    'Declaration of an excluded global function in an if statement with an identical comparison to false' => <<<'PHP'
         <?php
 
         if (false === function_exists('new_php20_function')) {
@@ -91,7 +91,7 @@ return [
 
         PHP,
 
-    'simple inversed declaration with explicit identical comparison check' => <<<'PHP'
+    'Declaration of an excluded global function in an if statement with a reversed identical comparison to false' => <<<'PHP'
         <?php
 
         if (function_exists('new_php20_function') === false) {
@@ -108,7 +108,7 @@ return [
 
         PHP,
 
-    'Already handled declaration' => <<<'PHP'
+    'Declaration of an excluded global function in an if statement already checking the prefixed function' => <<<'PHP'
         <?php
 
         if (!function_exists('new_php20_function') && !function_exists('Humbug\new_php20_function')) {
@@ -125,7 +125,7 @@ return [
 
         PHP,
 
-    'Non boolean not condition' => <<<'PHP'
+    'Declaration of an excluded global function in an if statement without a negation' => <<<'PHP'
         <?php
 
         if (function_exists('new_php20_function')) {
@@ -142,7 +142,7 @@ return [
 
         PHP,
 
-    'If condition is a BinaryOp_BooleanAnd; function exists is the left operand' => <<<'PHP'
+    'Declaration of an excluded global function in an if statement on the left of an && condition' => <<<'PHP'
         <?php
 
         if (!function_exists('new_php20_function') && PHP_VERSION_ID <= 80000) {
@@ -159,7 +159,7 @@ return [
 
         PHP,
 
-    'If condition is a BinaryOp_BooleanAnd; function exists is the right operand' => <<<'PHP'
+    'Declaration of an excluded global function in an if statement on the right of an && condition' => <<<'PHP'
         <?php
 
         if (PHP_VERSION_ID <= 80000 && !function_exists('new_php20_function')) {
@@ -176,7 +176,7 @@ return [
 
         PHP,
 
-    'If condition is a BinaryOp_BooleanOr' => <<<'PHP'
+    'Declaration of an excluded global function in an if statement on the left of an || condition' => <<<'PHP'
         <?php
 
         if (!function_exists('new_php20_function') || PHP_VERSION_ID <= 80000) {

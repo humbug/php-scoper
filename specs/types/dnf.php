@@ -19,7 +19,7 @@ return [
         title: 'Disjoint Normal Form (DNF) types',
     ),
 
-    'Property' => <<<'PHP'
+    'Property types' => <<<'PHP'
         <?php
 
         class X
@@ -41,7 +41,7 @@ return [
 
         PHP,
 
-    'Function' => <<<'PHP'
+    'Function parameter and return types' => <<<'PHP'
         <?php
 
         function test((A&B)|(X&Y) $a): (A&B)|(X&Y) {}

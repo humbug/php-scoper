@@ -121,7 +121,7 @@ return [
             PHP,
     ),
 
-    'User constant default value' => <<<'PHP'
+    'Global constant default value' => <<<'PHP'
         <?php
 
         function foo($a = FOO, &$b = null) {}

@@ -16,12 +16,12 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Native function calls',
+        title: 'Function call of internal functions and of functions named like them',
         exposeGlobalConstants: true,
         exposeGlobalFunctions: true,
     ),
 
-    'Internal function in a namespace' => <<<'PHP'
+    'Function call of an internal function in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -37,7 +37,7 @@ return [
 
         PHP,
 
-    'Namespaced function having the same name as an internal function' => <<<'PHP'
+    'Function call of a namespaced function named like an internal function imported with a use statement' => <<<'PHP'
         <?php
 
         namespace Acme;

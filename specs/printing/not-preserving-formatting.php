@@ -88,7 +88,7 @@ return [
 
         PHP,
 
-    'Name made fully qualified' => <<<'PHP'
+    'Name made FQ' => <<<'PHP'
         <?php
 
         Reflector::MAIN_CONST;

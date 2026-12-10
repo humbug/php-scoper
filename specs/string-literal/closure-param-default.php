@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'String literal used as a function argument of an anonymous function',
+        title: 'String literal used as a closure or arrow function parameter default value',
     ),
 
     'FQCN string argument' => <<<'PHP'
@@ -165,7 +165,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on class from an excluded namespace' => SpecWithConfig::create(
+    'Classes of an excluded namespace with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [
             'Symfony\Component\Yaml',
             '/^$/',
@@ -200,7 +200,7 @@ return [
             PHP,
     ),
 
-    'FQC constant call' => <<<'PHP'
+    'Class names resolved with ::class and array callables as closure parameter default values' => <<<'PHP'
         <?php
 
         namespace Symfony\Component\Yaml {
@@ -239,7 +239,7 @@ return [
 
         PHP,
 
-    'FQC constant call on exposed class' => SpecWithConfig::create(
+    'Exposed namespaced class name resolved with ::class as closure parameter default value' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Ya_1'],
         expectedRecordedClasses: [
             ['Symfony\Component\Yaml\Ya_1', 'Humbug\Symfony\Component\Yaml\Ya_1'],

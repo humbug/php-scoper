@@ -17,11 +17,11 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Ensures the exposed symbols follow the required hierarchy.',
+        title: 'Class aliases of classes exposed with a regex declared in any order',
         exposeClasses: ['/.h*/'],
     ),
 
-    'PHP 8.1 Polyfill (right order)' => SpecWithConfig::create(
+    'Declaration of a global class implementing a global interface declared before it (PHP 8.1 polyfill)' => SpecWithConfig::create(
         spec: <<<'PHP'
             <?php
 
@@ -45,7 +45,7 @@ return [
         ],
     ),
 
-    'PHP 8.1 Polyfill (wrong order)' => SpecWithConfig::create(
+    'Declaration of a global class implementing a global interface declared after it (PHP 8.1 polyfill)' => SpecWithConfig::create(
         spec: <<<'PHP'
             <?php
 
@@ -69,7 +69,7 @@ return [
         ],
     ),
 
-    'simple case with extend' => SpecWithConfig::create(
+    'Declaration of classes and interfaces extending or implementing ones declared after them' => SpecWithConfig::create(
         spec: <<<'PHP'
             <?php
 

@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Static method call statement of a class imported via an aliased use statement in the global scope',
+        title: 'Static method call of a single-part class name imported with an aliased use statement in the global scope',
     ),
 
-    'Static method call statement of a class belonging to the global namespace imported via an aliased use statement' => <<<'PHP'
+    'Static method call of a global class imported with an aliased use statement' => <<<'PHP'
         <?php
 
         class Foo {}
@@ -79,7 +79,7 @@ return [
             PHP,
     ),
 
-    'FQ static method call statement of a class belonging to the global namespace which has been exposed' => SpecWithConfig::create(
+    'FQ static method call of a global class with the same name as the alias of an internal class with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         expectedRecordedClasses: [
             ['X', 'Humbug\X'],
@@ -105,7 +105,7 @@ return [
             PHP,
     ),
 
-    'Static method call statement of a namespaced class imported with an aliased use statement' => <<<'PHP'
+    'Static method call of a namespaced class imported with an aliased use statement' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -132,7 +132,7 @@ return [
 
         PHP,
 
-    'Static method call statement of an exposed namespaced class imported with an aliased use statement' => SpecWithConfig::create(
+    'Static method call of an exposed namespaced class imported with an aliased use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

@@ -16,10 +16,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Use statements for functions with group statements',
+        title: 'Group use statements of functions',
     ),
 
-    <<<'PHP'
+    'Group use statements of namespaced functions' => <<<'PHP'
         <?php
 
         use function A\{b};

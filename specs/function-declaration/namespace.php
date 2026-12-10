@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Function declarations in a namespace',
+        title: 'Function declaration in a namespace',
     ),
 
-    'Simple function declaration' => <<<'PHP'
+    'Declaration of a function in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -58,7 +58,7 @@ return [
             PHP,
     ),
 
-    'Function declaration in a namespace' => SpecWithConfig::create(
+    'Declaration of a function with typed parameters in a namespace with an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['X\Y'],
         expectedRecordedClasses: [
             ['X\Y', 'Humbug\X\Y'],
@@ -144,7 +144,7 @@ return [
             PHP,
     ),
 
-    'Function declaration in a namespace with use statements' => SpecWithConfig::create(
+    'Declaration of a function with parameters typed with classes imported with use statements in a namespace with an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['X\Y'],
         expectedRecordedClasses: [
             ['X\Y', 'Humbug\X\Y'],
@@ -227,7 +227,7 @@ return [
             PHP,
     ),
 
-    'Function declaration in an excluded namespace' => SpecWithConfig::create(
+    'Declaration of a function of an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['/^Pi.*$/'],
         spec: <<<'PHP'
             <?php
@@ -447,7 +447,7 @@ return [
             PHP,
     ),
 
-    'Function declaration in an exposed namespace' => SpecWithConfig::create(
+    'Declaration of a function of an exposed namespace' => SpecWithConfig::create(
         exposeNamespaces: ['Acme'],
         expectedRecordedFunctions: [
             ['Acme\foo', 'Humbug\Acme\foo'],

@@ -20,7 +20,7 @@ return [
         title: 'Class declaration',
     ),
 
-    'Declaration in the global namespace' => <<<'PHP'
+    'Declaration of a class in the global scope' => <<<'PHP'
         <?php
 
         class A {
@@ -37,7 +37,7 @@ return [
 
         PHP,
 
-    'Declaration in the global namespace with global classes exposed' => SpecWithConfig::create(
+    'Declaration of a class in the global scope with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -61,7 +61,7 @@ return [
             PHP,
     ),
 
-    'Declaration in the global namespace with global classes exposed within a condition' => SpecWithConfig::create(
+    'Declaration of a class in an if statement in the global scope with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -89,7 +89,7 @@ return [
             PHP,
     ),
 
-    'Declaration of an internal class' => SpecWithConfig::create(
+    'Declaration of an internal class in the global scope' => SpecWithConfig::create(
         expectedRecordedClasses: [
             ['Normalizer', 'Humbug\Normalizer'],
         ],
@@ -108,7 +108,7 @@ return [
             PHP,
     ),
 
-    'Declaration in a namespace' => <<<'PHP'
+    'Declaration of a class in a namespace' => <<<'PHP'
         <?php
 
         namespace Foo;
@@ -127,7 +127,7 @@ return [
 
         PHP,
 
-    'Declaration in a namespace with global classes exposed' => SpecWithConfig::create(
+    'Declaration of a class in a namespace with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         spec: <<<'PHP'
             <?php
@@ -149,7 +149,7 @@ return [
             PHP,
     ),
 
-    'Declaration of an exposed class' => SpecWithConfig::create(
+    'Declaration of an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['Foo\A'],
         expectedRecordedClasses: [
             ['Foo\A', 'Humbug\Foo\A'],
@@ -177,7 +177,7 @@ return [
 
     // This is a pure anti-regression test – no need to excessively test this
     // in the other spec files
-    'Declaration of an exposed class exposed via a pattern' => SpecWithConfig::create(
+    'Declaration of a namespaced class exposed with a regex' => SpecWithConfig::create(
         exposeClasses: ['/^Foo\\\A$/'],
         expectedRecordedClasses: [
             ['Foo\A', 'Humbug\Foo\A'],
@@ -203,7 +203,7 @@ return [
             PHP,
     ),
 
-    'Multiple declarations in different namespaces' => <<<'PHP'
+    'Declaration of classes in different namespaces' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -252,7 +252,7 @@ return [
 
         PHP,
 
-    'Multiple declarations in different namespaces with exposed classes' => SpecWithConfig::create(
+    'Declaration of exposed classes in different namespaces' => SpecWithConfig::create(
         exposeClasses: [
             'Foo\A',
             'Bar\B',

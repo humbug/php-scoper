@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'New statement call of a class imported via a use statement in the global scope',
+        title: 'New expression of a single-part class name imported with a use statement in the global scope',
     ),
 
-    'New statement call of a class belonging to the global namespace imported via a use statement' => <<<'PHP'
+    'New expression of a global class imported with a use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -47,7 +47,7 @@ return [
 
         PHP,
 
-    'FQ new statement call of a class belonging to the global namespace imported via a use statement' => <<<'PHP'
+    'FQ new expression of a global class imported with a use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -74,7 +74,7 @@ return [
 
         PHP,
 
-    'New statement call of an internal class' => <<<'PHP'
+    'New expression of an internal class imported with a use statement' => <<<'PHP'
         <?php
 
         use ArrayIterator;
@@ -90,7 +90,7 @@ return [
 
         PHP,
 
-    'New statement call of a namespaced class imported with a use statement' => <<<'PHP'
+    'New expression of a namespaced class imported with a use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -125,7 +125,7 @@ return [
 
         PHP,
 
-    'New statement call of an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
+    'New expression of an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

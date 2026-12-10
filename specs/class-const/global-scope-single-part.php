@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Class constant call in the global scope',
+        title: 'Class constant fetch of a single-part class name in the global scope',
     ),
 
-    'Constant call on a class belonging to the global namespace' => <<<'PHP'
+    'Class constant fetch of a global class' => <<<'PHP'
         <?php
 
         class Command {}
@@ -36,7 +36,7 @@ return [
 
         PHP,
 
-    'Constant call on a class belonging to the global namespace which is excluded' => SpecWithConfig::create(
+    'Class constant fetch of a global class declared in the same file with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: ['/^$/'],
         expectedRecordedClasses: [
             ['Command', 'Humbug\Command'],
@@ -59,7 +59,7 @@ return [
             PHP,
     ),
 
-    'FQ constant call on a class belonging to the global namespace' => <<<'PHP'
+    'FQ class constant fetch of a global class' => <<<'PHP'
         <?php
 
         class Command {}
@@ -75,7 +75,7 @@ return [
 
         PHP,
 
-    'Constant call on an internal class belonging to the global namespace' => <<<'PHP'
+    'Class constant fetch of an internal global class' => <<<'PHP'
         <?php
 
         Reflector::MAIN_CONST;
@@ -88,7 +88,7 @@ return [
 
         PHP,
 
-    'FQ constant call on an internal class belonging to the global namespace' => <<<'PHP'
+    'FQ class constant fetch of an internal global class' => <<<'PHP'
         <?php
 
         \Reflector::MAIN_CONST;
@@ -101,7 +101,7 @@ return [
 
         PHP,
 
-    'Constant call on an exposed class belonging to the global namespace' => SpecWithConfig::create(
+    'Class constant fetch of an exposed global class' => SpecWithConfig::create(
         exposeClasses: ['Foo'],
         spec: <<<'PHP'
             <?php
@@ -117,7 +117,7 @@ return [
             PHP,
     ),
 
-    'FQ constant call on an exposed class belonging to the global namespace' => SpecWithConfig::create(
+    'FQ class constant fetch of an exposed global class' => SpecWithConfig::create(
         exposeClasses: ['Foo'],
         spec: <<<'PHP'
             <?php

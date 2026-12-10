@@ -21,7 +21,7 @@ return [
         exposeGlobalConstants: true,
     ),
 
-    'Constants declaration in the global namespace' => <<<'PHP'
+    'Declaration of constants in the global scope' => <<<'PHP'
         <?php
 
         const FOO_CONST = foo();
@@ -44,7 +44,7 @@ return [
 
         PHP,
 
-    'Constants declaration in the global namespace which is excluded' => SpecWithConfig::create(
+    'Declaration of constants in the global scope with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [''],
         spec: <<<'PHP'
             <?php
@@ -70,7 +70,7 @@ return [
             PHP,
     ),
 
-    'Exposed constants declaration in the global namespace' => SpecWithConfig::create(
+    'Declaration of exposed constants in the global scope' => SpecWithConfig::create(
         exposeConstants: [
             'FOO_CONST',
             'BAR_CONST',
@@ -100,7 +100,7 @@ return [
             PHP,
     ),
 
-    'Excluded constants declaration in the global namespace' => SpecWithConfig::create(
+    'Declaration of excluded constants in the global scope' => SpecWithConfig::create(
         excludeConstants: [
             'FOO_CONST',
             'BAR_CONST',
@@ -155,7 +155,7 @@ return [
 
         PHP,
 
-    'Constants declaration in an excluded namespace' => SpecWithConfig::create(
+    'Declaration of constants in an excluded namespace with the global constants exposed' => SpecWithConfig::create(
         excludeNamespaces: ['Acme'],
         spec: <<<'PHP'
             <?php
@@ -211,7 +211,7 @@ return [
             PHP,
     ),
 
-    'Exposed constants declaration in an exposed namespace' => SpecWithConfig::create(
+    'Declaration of constants of an exposed namespace with the global constants exposed' => SpecWithConfig::create(
         exposeNamespaces: ['Acme'],
         spec: <<<'PHP'
             <?php

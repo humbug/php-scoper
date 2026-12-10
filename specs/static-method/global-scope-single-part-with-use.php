@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Static method call statement of a class imported via a use statement in the global scope',
+        title: 'Static method call of a single-part class name imported with a use statement in the global scope',
     ),
 
-    'Static method call statement of a class belonging to the global namespace imported via a use statement' => <<<'PHP'
+    'Static method call of a global class imported with a use statement' => <<<'PHP'
         <?php
 
         class Foo {}
@@ -39,7 +39,7 @@ return [
 
         PHP,
 
-    'FQ static method call statement of a class belonging to the global namespace imported via a use statement' => <<<'PHP'
+    'FQ static method call of a global class imported with a use statement' => <<<'PHP'
         <?php
 
         class Foo {}
@@ -96,7 +96,7 @@ return [
             PHP,
     ),
 
-    'Static method call statement of a namespaced class imported with a use statement' => <<<'PHP'
+    'Static method call of a namespaced class imported with a use statement' => <<<'PHP'
         <?php
 
         namespace Foo {

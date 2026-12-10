@@ -20,7 +20,7 @@ return [
         title: 'Constant fetch of a constant imported with an aliased use statement in a namespace',
     ),
 
-    'Constant call imported with an aliased use statement' => <<<'PHP'
+    'Constant fetch of a global constant imported with an aliased use statement' => <<<'PHP'
         <?php
 
         namespace A;

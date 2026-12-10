@@ -16,10 +16,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Use statements for constants with group statements',
+        title: 'Group use statements of constants',
     ),
 
-    <<<'PHP'
+    'Group use statements of namespaced constants' => <<<'PHP'
         <?php
 
         use const A\{B};

@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Namespaced function call imported with an aliased use statement in the global scope',
+        title: 'Function call of a namespaced function with a two-part name partially imported with an aliased use statement in the global scope',
     ),
 
-    'Namespaced function call imported with a partial use statement in the global scope' => <<<'PHP'
+    'Function call of a namespaced function partially imported with an aliased use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -90,7 +90,7 @@ return [
 
         PHP,
 
-    'Exposed namespaced function call imported with a partial use statement in the global scope' => SpecWithConfig::create(
+    'Function call of an exposed namespaced function partially imported with an aliased use statement' => SpecWithConfig::create(
         exposeFunctions: ['Foo\main'],
         expectedRecordedFunctions: [
             ['Foo\main', 'Humbug\Foo\main'],
