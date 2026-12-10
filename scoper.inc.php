@@ -18,6 +18,14 @@ $jetBrainStubsPatcher = (require __DIR__.'/res/create-scoper-phpstorm-stubs-map-
 return [
     'expose-global-functions' => true,
     'expose-global-classes' => true,
+    'expose-classes' => [
+        'Humbug\PhpScoper\Configuration\SymbolsConfiguration',
+        'Humbug\PhpScoper\Patcher\Patcher',
+        'Humbug\PhpScoper\Patcher\ScopingContext',
+        'Humbug\PhpScoper\Symbol\NamespaceRegistry',
+        'Humbug\PhpScoper\Symbol\Reflector\SymbolReflector',
+        'Humbug\PhpScoper\Symbol\SymbolRegistry',
+    ],
     'exclude-classes' => [
         'Isolated\Symfony\Component\Finder\Finder',
     ],

@@ -43,6 +43,7 @@ final readonly class StandardScoperFactory implements ScoperFactory
         private ParserFactory $parserFactory,
         private PrinterFactory $printerFactory,
         private LoggerInterface $logger = new NullLogger(),
+        private LoggerInterface $patcherLogger = new NullLogger(),
     ) {
     }
 
@@ -96,7 +97,7 @@ final readonly class StandardScoperFactory implements ScoperFactory
                 $preserveFormatting,
                 $symbolsConfiguration,
                 $symbolReflector,
-                $this->logger,
+                $this->patcherLogger,
             ),
         );
     }

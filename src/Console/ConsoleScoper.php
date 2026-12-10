@@ -56,6 +56,7 @@ final readonly class ConsoleScoper
         private Application $application,
         private ScoperFactory $scoperFactory,
         private SwitchableLogger $switchableLogger,
+        private SwitchableLogger $switchablePatcherLogger,
     ) {
     }
 
@@ -84,6 +85,7 @@ final readonly class ConsoleScoper
         );
 
         $this->switchableLogger->setLogger($logger);
+        $this->switchablePatcherLogger->setLogger($logger->getPatcherLogger());
 
         try {
             $this->doScope(
@@ -102,6 +104,7 @@ final readonly class ConsoleScoper
             throw $throwable;
         } finally {
             $this->switchableLogger->setLogger(new NullLogger());
+            $this->switchablePatcherLogger->setLogger(new NullLogger());
         }
 
         $logger->outputScopingEnd();

@@ -199,7 +199,8 @@ e2e: e2e_004 \
 		e2e_046 \
 		e2e_047 \
 		e2e_048 \
-		e2e_049
+		e2e_049 \
+		e2e_050
 
 .PHONY: blackfire
 blackfire: ## Runs Blackfire profiling

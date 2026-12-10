@@ -14,15 +14,13 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Scoper;
 
-use Humbug\PhpScoper\Patcher\Patcher;
-use Humbug\PhpScoper\Patcher\ScopingContext;
+use Humbug\PhpScoper\Patcher\DummyPatcher;
 use Humbug\PhpScoper\Patcher\ScopingContextFactory;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Argument;
 use Prophecy\PhpUnit\ProphecyTrait;
 use Prophecy\Prophecy\ObjectProphecy;
-use function sprintf;
 
 /**
  * @internal
@@ -51,22 +49,13 @@ class PatchScoperTest extends TestCase
         $contents = 'Original file content';
         $prefix = 'Humbug';
         $context = ScopingContextFactory::create();
-        $patcher = new class implements Patcher {
-            public ?ScopingContext $context = null;
-
-            public function __invoke(string $filePath, string $prefix, string $contents, ScopingContext $context): string
-            {
-                $this->context = $context;
-
-                return sprintf('patchedContent<%s,%s,%s>', $filePath, $prefix, $contents);
-            }
-        };
+        $patcher = new DummyPatcher();
 
         $this->decoratedScoperProphecy
             ->scope($filePath, $contents)
             ->willReturn('Decorated scoper contents');
 
-        $expected = 'patchedContent</path/to/file.php,Humbug,Decorated scoper contents>';
+        $expected = 'patchedContent<Decorated scoper contents>';
 
         $scoper = new PatchScoper(
             $this->decoratedScoper,

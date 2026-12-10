@@ -709,6 +709,7 @@ class ScopeCommandTest extends FileSystemTestCase implements AppTesterTestCase
                 new StandardPatcherFactory(),
             ),
             new SwitchableLogger(),
+            new SwitchableLogger(),
         );
 
         $commandLoaderFactory = new SymfonyFactoryCommandLoaderFactory(

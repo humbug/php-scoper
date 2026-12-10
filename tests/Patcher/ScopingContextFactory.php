@@ -27,14 +27,14 @@ final class ScopingContextFactory
         $symbolsConfiguration = SymbolsConfiguration::create();
 
         return new ScopingContext(
-            PhpVersion::getHostVersion(),
-            false,
-            $symbolsConfiguration,
-            new ConfigurationSymbolReflector(
+            phpVersion: PhpVersion::getHostVersion(),
+            preserveFormatting: false,
+            symbolsConfiguration: $symbolsConfiguration,
+            symbolReflector: new ConfigurationSymbolReflector(
                 InternalSymbolReflector::createEmpty(),
                 $symbolsConfiguration,
             ),
-            new NullLogger(),
+            logger: new NullLogger(),
         );
     }
 }

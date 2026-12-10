@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Patcher;
 
+use Closure;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use function implode;
@@ -67,7 +68,7 @@ class PatcherChainTest extends TestCase
     {
         $context = ScopingContextFactory::create();
         $receivedContexts = [];
-        $createPatcher = static function (int $id) use (&$receivedContexts): callable {
+        $createPatcher = static function (int $id) use (&$receivedContexts): Closure {
             return static function (string $filePath, string $prefix, string $contents, ScopingContext $context) use ($id, &$receivedContexts): string {
                 $receivedContexts[$id] = $context;
 
@@ -80,9 +81,11 @@ class PatcherChainTest extends TestCase
             $createPatcher(1),
         ]);
 
+        $expected = [0 => $context, 1 => $context];
+
         $patcher('/path/to/file.php', 'Humbug', 'OriginalContent', $context);
 
-        self::assertSame([0 => $context, 1 => $context], $receivedContexts);
+        self::assertSame($expected, $receivedContexts);
     }
 
     public function test_it_exposes_its_inner_patchers(): void
