@@ -87,6 +87,10 @@ final readonly class ConsoleScoper
         $this->switchableLogger->setLogger($logger);
         $this->switchablePatcherLogger->setLogger($logger->getPatcherLogger());
 
+        // False positive: resetting the loggers after the run changes nothing
+        // visible. The loggers of a finished run never print again, and the
+        // next run sets new ones before scoping.
+        // @infection-ignore UnwrapFinally,Finally_
         try {
             $this->doScope(
                 $config,
@@ -103,7 +107,11 @@ final readonly class ConsoleScoper
 
             throw $throwable;
         } finally {
+            // False positive, see the try statement above.
+            // @infection-ignore MethodCallRemoval
             $this->switchableLogger->setLogger(new NullLogger());
+            // False positive, see the try statement above.
+            // @infection-ignore MethodCallRemoval
             $this->switchablePatcherLogger->setLogger(new NullLogger());
         }
 

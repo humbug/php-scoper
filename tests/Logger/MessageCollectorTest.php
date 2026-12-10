@@ -19,6 +19,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\InvalidArgumentException;
 use Psr\Log\LogLevel;
+use Stringable;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**
@@ -106,6 +107,25 @@ final class MessageCollectorTest extends TestCase
                 [LogLevel::CRITICAL, 'critical message'],
             ],
         ];
+    }
+
+    public function test_it_keeps_a_stringable_message_as_a_string(): void
+    {
+        $collector = new MessageCollector(OutputInterface::VERBOSITY_NORMAL);
+
+        $collector->warning(
+            new class implements Stringable {
+                public function __toString(): string
+                {
+                    return 'stringable message';
+                }
+            },
+        );
+
+        self::assertSame(
+            [[LogLevel::WARNING, 'stringable message']],
+            $collector->getMessages(),
+        );
     }
 
     #[DataProvider('invalidLevelProvider')]

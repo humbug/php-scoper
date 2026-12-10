@@ -74,6 +74,8 @@ class ScopeCommandTest extends FileSystemTestCase implements AppTesterTestCase
      */
     private ObjectProphecy $scoperProphecy;
 
+    private SwitchableLogger $patcherLogger;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -235,6 +237,60 @@ class ScopeCommandTest extends FileSystemTestCase implements AppTesterTestCase
         $this->scoperProphecy
             ->scope(Argument::cetera())
             ->shouldHaveBeenCalledTimes(count($expectedFiles));
+    }
+
+    public function test_it_outputs_the_messages_logged_by_the_patchers(): void
+    {
+        $input = [
+            'scope',
+            '--prefix' => 'MyPrefix',
+            'paths' => [
+                $file = self::FIXTURE_PATH.'/set002/original/file.php',
+            ],
+            '--output-dir' => $this->tmp,
+            '--no-interaction',
+            '--no-config' => null,
+        ];
+
+        $this->fileSystemProphecy
+            ->isAbsolutePath($file)
+            ->willReturn(true);
+        $this->fileSystemProphecy
+            ->isAbsolutePath($this->tmp)
+            ->willReturn(true);
+
+        $this->fileSystemProphecy
+            ->mkdir($this->tmp)
+            ->shouldBeCalled();
+        $this->fileSystemProphecy
+            ->exists(Argument::cetera())
+            ->willReturn(false);
+        $this->fileSystemProphecy
+            ->dumpFile(Argument::cetera())
+            ->shouldBeCalled();
+
+        $patcherLogger = $this->patcherLogger;
+
+        $this->scoperProphecy
+            ->scope(Argument::cetera())
+            ->will(
+                static function () use ($patcherLogger): string {
+                    $patcherLogger->warning('The patcher found nothing to patch.');
+
+                    return 'scoped contents';
+                },
+            );
+
+        $this->appTester->run($input);
+
+        self::assertSame(0, $this->appTester->getStatusCode());
+
+        $display = preg_replace('/\s+/', ' ', $this->appTester->getDisplay(true));
+
+        self::assertStringContainsString(
+            '[WARNING] Patchers produced 1 message: * [warning] The patcher found nothing to patch.',
+            $display,
+        );
     }
 
     public function test_do_not_scope_duplicated_given_paths(): void
@@ -709,7 +765,7 @@ class ScopeCommandTest extends FileSystemTestCase implements AppTesterTestCase
                 new StandardPatcherFactory(),
             ),
             new SwitchableLogger(),
-            new SwitchableLogger(),
+            $this->patcherLogger = new SwitchableLogger(),
         );
 
         $commandLoaderFactory = new SymfonyFactoryCommandLoaderFactory(
