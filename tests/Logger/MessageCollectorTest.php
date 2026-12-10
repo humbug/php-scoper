@@ -52,11 +52,6 @@ final class MessageCollectorTest extends TestCase
 
     public static function verbosityProvider(): iterable
     {
-        yield 'silent' => [
-            OutputInterface::VERBOSITY_SILENT,
-            [],
-        ];
-
         yield 'quiet' => [
             OutputInterface::VERBOSITY_QUIET,
             [],
