@@ -67,6 +67,7 @@ require $autoload;
 // configuration file.
 $isolatedClasses = [
     Finder::class => IsolatedFinder::class,
+    LoggerInterface::class => IsolatedLoggerInterface::class,
     NamespaceRegistry::class => IsolatedNamespaceRegistry::class,
     Patcher::class => IsolatedPatcher::class,
     PhpVersion::class => IsolatedPhpVersion::class,
