@@ -19,7 +19,7 @@ namespace Humbug\PhpScoper\Patcher;
  */
 final class NullPatcher implements Patcher
 {
-    public function __invoke(string $filePath, string $prefix, string $contents): string
+    public function __invoke(string $filePath, string $prefix, string $contents, ScopingContext $context): string
     {
         return $contents;
     }

@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Scoper\Factory;
 
 use Humbug\PhpScoper\Configuration\Configuration;
+use Humbug\PhpScoper\Patcher\ScopingContext;
 use Humbug\PhpScoper\PhpParser\Parser\ParserFactory;
 use Humbug\PhpScoper\PhpParser\Printer\PrinterFactory;
 use Humbug\PhpScoper\PhpParser\Traverser\TraverserFactory;
@@ -90,6 +91,12 @@ final readonly class StandardScoperFactory implements ScoperFactory
             ),
             $prefix,
             $configuration->getPatcher(),
+            new ScopingContext(
+                $phpVersion ?? PhpVersion::getHostVersion(),
+                $preserveFormatting,
+                $symbolsConfiguration,
+                $symbolReflector,
+            ),
         );
     }
 }

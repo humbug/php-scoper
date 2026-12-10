@@ -27,7 +27,7 @@ class SymfonyParentTraitPatcherTest extends TestCase
     #[DataProvider('provideFiles')]
     public function test_patch_the_symfony_parent_trait(string $filePath, string $contents, string $expected): void
     {
-        $actual = (new SymfonyParentTraitPatcher())->__invoke($filePath, 'Humbug', $contents);
+        $actual = (new SymfonyParentTraitPatcher())->__invoke($filePath, 'Humbug', $contents, ScopingContextFactory::create());
 
         self::assertSame($expected, $actual);
     }

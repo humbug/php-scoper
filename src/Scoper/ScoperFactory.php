@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Scoper;
 
 use Humbug\PhpScoper\Configuration\Configuration;
+use Humbug\PhpScoper\Patcher\ScopingContext;
 use Humbug\PhpScoper\PhpParser\Printer\Printer;
 use Humbug\PhpScoper\PhpParser\Traverser\TraverserFactory;
 use Humbug\PhpScoper\Scoper\Composer\AutoloadPrefixer;
@@ -24,6 +25,7 @@ use Humbug\PhpScoper\Scoper\Symfony\SymfonyScoper;
 use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflectorFactory;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Parser;
+use PhpParser\PhpVersion;
 
 /**
  * @final
@@ -77,6 +79,12 @@ class ScoperFactory
             ),
             $prefix,
             $configuration->getPatcher(),
+            new ScopingContext(
+                PhpVersion::getHostVersion(),
+                false,
+                $symbolsConfiguration,
+                $symbolReflector,
+            ),
         );
     }
 }
