@@ -92,4 +92,35 @@ return [
         $this->foo(...);
 
         PHP,
+
+    'First-class callables of internal symbols in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        use function strlen;
+        use DateTimeImmutable;
+
+        strlen(...);
+        \strlen(...);
+        is_array(...);
+
+        DateTimeImmutable::createFromFormat(...);
+        \DateTimeImmutable::createFromFormat(...);
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        use function strlen;
+        use DateTimeImmutable;
+
+        strlen(...);
+        \strlen(...);
+        is_array(...);
+
+        DateTimeImmutable::createFromFormat(...);
+        \DateTimeImmutable::createFromFormat(...);
+
+        PHP,
 ];

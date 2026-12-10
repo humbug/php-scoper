@@ -36,7 +36,7 @@ return [
 
         PHP,
 
-    'Simple exposed function' => SpecWithConfig::create(
+    'Declaration of an exposed namespaced function' => SpecWithConfig::create(
         exposeFunctions: ['Acme\foo'],
         expectedRecordedFunctions: [
             ['Acme\foo', 'Humbug\Acme\foo'],
@@ -493,4 +493,290 @@ return [
 
             PHP,
     ),
+
+    'Declaration of functions with return types in a namespace with use statements' => <<<'PHP'
+        <?php
+
+        namespace {
+            class Foo {}
+        }
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace X {
+            class Y {}
+        }
+
+        namespace Pi {
+            use Foo;
+            use ArrayIterator;
+
+            function foo(): void {}
+            function foo(): self {}
+            function foo(): static {}
+            function foo(): never {}
+
+            function foo(): false {}
+            function foo(): true {}
+            function foo(): null {}
+
+            function foo(): bool {}
+            function foo(): ?bool {}
+
+            function foo(): int {}
+            function foo(): ?int {}
+
+            function foo(): float {}
+            function foo(): ?float {}
+
+            function foo(): string {}
+            function foo(): ?string {}
+
+            function foo(): array {}
+            function foo(): ?array {}
+
+            function foo(): iterable {}
+            function foo(): ?iterable {}
+
+            function foo(): callable {}
+            function foo(): ?callable {}
+
+            function foo(): Foo {}
+            function foo(): \Foo {}
+            function foo(): ?Foo {}
+            function foo(): ?\Foo {}
+
+            function foo(): ArrayIterator {}
+            function foo(): \ArrayIterator {}
+            function foo(): ?ArrayIterator {}
+            function foo(): ?\ArrayIterator {}
+
+            function foo(): X\Y {}
+            function foo(): \X\Y {}
+            function foo(): ?X\Y {}
+            function foo(): ?\X\Y {}
+        }
+        ----
+        <?php
+
+        namespace Humbug {
+            class Foo {}
+        }
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\X {
+            class Y {}
+        }
+
+        namespace Humbug\Pi {
+            use Humbug\Foo;
+            use ArrayIterator;
+
+            function foo(): void {}
+            function foo(): self {}
+            function foo(): static {}
+            function foo(): never {}
+
+            function foo(): false {}
+            function foo(): true {}
+            function foo(): null {}
+
+            function foo(): bool {}
+            function foo(): ?bool {}
+
+            function foo(): int {}
+            function foo(): ?int {}
+
+            function foo(): float {}
+            function foo(): ?float {}
+
+            function foo(): string {}
+            function foo(): ?string {}
+
+            function foo(): array {}
+            function foo(): ?array {}
+
+            function foo(): iterable {}
+            function foo(): ?iterable {}
+
+            function foo(): callable {}
+            function foo(): ?callable {}
+
+            function foo(): Foo {}
+            function foo(): \Humbug\Foo {}
+            function foo(): ?Foo {}
+            function foo(): ?\Humbug\Foo {}
+
+            function foo(): ArrayIterator {}
+            function foo(): \ArrayIterator {}
+            function foo(): ?ArrayIterator {}
+            function foo(): ?\ArrayIterator {}
+
+            function foo(): X\Y {}
+            function foo(): \Humbug\X\Y {}
+            function foo(): ?X\Y {}
+            function foo(): ?\Humbug\X\Y {}
+        }
+
+        PHP,
+
+    'Declaration of a function with typed parameters in a namespace' => <<<'PHP'
+        <?php
+
+        namespace {
+            class Foo {}
+        }
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace X {
+            class Y {}
+        }
+
+        namespace Pi\Foo {
+            class Bar {}
+        }
+
+        namespace Pi\X {
+            class Y {}
+        }
+
+        namespace Pi {
+            class Foo {}
+            class ArrayIterator {}
+
+            function foo(
+                Foo $arg0 = null,
+                \Foo $arg1,
+                Foo\Bar $arg2,
+                \Foo\Bar $arg3,
+                ArrayIterator $arg4,
+                \ArrayIterator $arg5,
+                X\Y $arg6,
+                \X\Y $arg7
+            ) {}
+        }
+        ----
+        <?php
+
+        namespace Humbug {
+            class Foo {}
+        }
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\X {
+            class Y {}
+        }
+
+        namespace Humbug\Pi\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\Pi\X {
+            class Y {}
+        }
+
+        namespace Humbug\Pi {
+            class Foo {}
+            class ArrayIterator {}
+
+            function foo(
+                Foo $arg0 = null,
+                \Humbug\Foo $arg1,
+                Foo\Bar $arg2,
+                \Humbug\Foo\Bar $arg3,
+                ArrayIterator $arg4,
+                \ArrayIterator $arg5,
+                X\Y $arg6,
+                \Humbug\X\Y $arg7
+            ) {}
+        }
+
+        PHP,
+
+    'Declaration of a function with parameters typed with classes imported with use statements in a namespace' => <<<'PHP'
+        <?php
+
+        namespace {
+            class Foo {}
+        }
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace X {
+            class Y {}
+        }
+
+        namespace Pi\X {
+            class Y {}
+        }
+
+        namespace Pi {
+            use Foo;
+            use Foo\Bar;
+            use ArrayIterator;
+            use X\Y;
+
+            function foo(
+                Foo $arg0,
+                \Foo $arg1,
+                Foo\Bar $arg2,
+                \Foo\Bar $arg3,
+                ArrayIterator $arg4,
+                \ArrayIterator $arg5,
+                X\Y $arg6,
+                \X\Y $arg7
+            ) {}
+        }
+
+        ----
+        <?php
+
+        namespace Humbug {
+            class Foo {}
+        }
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\X {
+            class Y {}
+        }
+
+        namespace Humbug\Pi\X {
+            class Y {}
+        }
+
+        namespace Humbug\Pi {
+            use Humbug\Foo;
+            use Humbug\Foo\Bar;
+            use ArrayIterator;
+            use Humbug\X\Y;
+
+            function foo(
+                Foo $arg0,
+                \Humbug\Foo $arg1,
+                Foo\Bar $arg2,
+                \Humbug\Foo\Bar $arg3,
+                ArrayIterator $arg4,
+                \ArrayIterator $arg5,
+                X\Y $arg6,
+                \Humbug\X\Y $arg7
+            ) {}
+        }
+
+        PHP,
 ];

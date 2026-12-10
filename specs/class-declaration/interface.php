@@ -288,4 +288,58 @@ return [
         }
 
         PHP,
+
+    'Declaration of an internal interface' => SpecWithConfig::create(
+        expectedRecordedClasses: [
+            ['Stringable', 'Humbug\Stringable'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            interface Stringable
+            {
+                public function __toString(): string;
+            }
+            ----
+            <?php
+
+            namespace Humbug;
+
+            interface Stringable
+            {
+                public function __toString(): string;
+            }
+            \class_alias('Humbug\Stringable', 'Stringable', \false);
+
+            PHP,
+    ),
+
+    'Declaration of an internal interface in an if statement' => SpecWithConfig::create(
+        expectedRecordedClasses: [
+            ['Stringable', 'Humbug\Stringable'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            if (\PHP_VERSION_ID < 80000) {
+                interface Stringable
+                {
+                    public function __toString(): string;
+                }
+            }
+            ----
+            <?php
+
+            namespace Humbug;
+
+            if (\PHP_VERSION_ID < 80000) {
+                interface Stringable
+                {
+                    public function __toString(): string;
+                }
+                \class_alias('Humbug\Stringable', 'Stringable', \false);
+            }
+
+            PHP,
+    ),
 ];

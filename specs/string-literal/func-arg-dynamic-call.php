@@ -36,4 +36,22 @@ return [
         $callback('Humbug\Acme\Foo');
 
         PHP,
+
+    'Global strings and array callables in the global scope' => <<<'PHP'
+        <?php
+
+        ($this->colorize)('fg-green', '✔');
+        ($this->colorize)(['Soft', 'autoload']);
+        ($this->colorize)(['\\Soft', 'autoload']);
+
+        ----
+        <?php
+
+        namespace Humbug;
+
+        ($this->colorize)('fg-green', '✔');
+        ($this->colorize)(['Soft', 'autoload']);
+        ($this->colorize)(['\\Soft', 'autoload']);
+
+        PHP,
 ];

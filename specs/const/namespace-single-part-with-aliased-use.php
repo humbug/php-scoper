@@ -145,4 +145,23 @@ return [
 
             PHP,
     ),
+
+    'FQ constant fetch of a global constant imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        namespace A;
+
+        use const DUMMY_CONST as FOO;
+
+        \DUMMY_CONST;
+        ----
+        <?php
+
+        namespace Humbug\A;
+
+        use const Humbug\DUMMY_CONST as FOO;
+
+        \Humbug\DUMMY_CONST;
+
+        PHP,
 ];

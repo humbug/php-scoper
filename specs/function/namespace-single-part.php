@@ -149,4 +149,22 @@ return [
 
             PHP,
     ),
+
+    'Function call of an internal function with the global functions exposed' => SpecWithConfig::create(
+        exposeGlobalFunctions: true,
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            $x = is_array([]);
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            $x = is_array([]);
+
+            PHP,
+    ),
 ];

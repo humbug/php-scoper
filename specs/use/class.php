@@ -335,4 +335,31 @@ return [
 
             PHP,
     ),
+
+    'Use statement of an exposed class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        exposeClasses: ['Foo\Bar'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                use Foo\Bar;
+            }
+            ----
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace Humbug {
+                use Foo\Bar;
+            }
+
+            PHP,
+    ),
 ];

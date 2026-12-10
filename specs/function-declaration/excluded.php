@@ -214,7 +214,7 @@ return [
 
         PHP,
 
-    'Declaration of an excluded global function in an if statement also checking a user function' => <<<'PHP'
+    'Declaration of an excluded global function in an if statement also checking a global function' => <<<'PHP'
         <?php
 
         if (!function_exists('new_php20_function') && !function_exists('bar')) {

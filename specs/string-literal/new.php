@@ -288,7 +288,7 @@ return [
 
         PHP,
 
-    'new parent is an expression (concatenation)' => <<<'PHP'
+    'Partial FQ class name concatenated into the class of a new expression in a namespace' => <<<'PHP'
         <?php
         namespace Acme;
 
@@ -306,4 +306,26 @@ return [
         new ($prefix . 'Yai')('abc');
 
         PHP,
+
+    'Exposed class' => SpecWithConfig::create(
+        exposeClasses: ['Symfony\Component\Yaml\Yaml'],
+        spec: <<<'PHP'
+            <?php
+
+            new X('Symfony\\Component\\Yaml\\Yaml', ['Symfony\\Component\\Yaml\\Yaml']);
+            new X('\\Symfony\\Component\\Yaml\\Yaml', ['\\Symfony\\Component\\Yaml\\Yaml']);
+            new X('Humbug\\Symfony\\Component\\Yaml\\Yaml', ['Humbug\\Symfony\\Component\\Yaml\\Yaml']);
+            new X('\\Humbug\\Symfony\\Component\\Yaml\\Yaml', ['\\Humbug\\Symfony\\Component\\Yaml\\Yaml']);
+            ----
+            <?php
+
+            namespace Humbug;
+
+            new X('Humbug\Symfony\Component\Yaml\Yaml', ['Humbug\Symfony\Component\Yaml\Yaml']);
+            new X('Humbug\Symfony\Component\Yaml\Yaml', ['Humbug\Symfony\Component\Yaml\Yaml']);
+            new X('Humbug\\Symfony\\Component\\Yaml\\Yaml', ['Humbug\\Symfony\\Component\\Yaml\\Yaml']);
+            new X('Humbug\Symfony\Component\Yaml\Yaml', ['Humbug\Symfony\Component\Yaml\Yaml']);
+
+            PHP,
+    ),
 ];

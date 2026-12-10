@@ -58,4 +58,43 @@ return [
         );
 
         PHP,
+
+    'PHP code in a heredoc as a function argument in a namespace' => <<<'PHP'
+        <?php
+
+        declare(strict_types=1);
+
+        namespace Acme;
+
+        sprintf( <<<_PHP
+        if (!function_exists('%1\$s')) {
+            function %1\$s() {
+                return \\%2\$s(func_get_args());
+            }
+        }
+        _PHP
+                ,
+                'foo',
+                'bar'
+        );
+        ----
+        <?php
+
+        declare(strict_types=1);
+
+        namespace Humbug\Acme;
+
+        sprintf( <<<_PHP
+        if (!function_exists('%1\$s')) {
+            function %1\$s() {
+                return \\%2\$s(func_get_args());
+            }
+        }
+        _PHP
+                ,
+                'foo',
+                'bar'
+        );
+
+        PHP,
 ];

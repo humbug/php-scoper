@@ -339,4 +339,135 @@ return [
 
             PHP,
     ),
+
+    'Different kind of class constant calls in a namespace' => <<<'PHP'
+        <?php
+
+        namespace {
+
+            class Foo {}
+        }
+
+        namespace Foo {
+
+            class Bar {}
+        }
+
+        namespace Foo\Bar {
+
+            class Poz {}
+        }
+
+        namespace A {
+
+            class Aoo {}
+            class Foo {}
+        }
+
+        namespace A\Foo {
+
+            class Bar {}
+        }
+
+        namespace A\Foo\Bar {
+
+            class Poz {}
+        }
+
+        namespace A\Aoo {
+            class Aoz {}
+        }
+
+        namespace A\Aoo\Aoz {
+            class Poz {}
+        }
+
+        namespace A {
+
+            use Foo as X;
+            use Foo\Bar as Y;
+            use Foo\Bar\Poz as Z;
+
+            Aoo::MAIN_CONST;
+            Aoo\Aoz::MAIN_CONST;
+            Aoo\Aoz\Poz::MAIN_CONST;
+
+            Foo::MAIN_CONST;
+            X::MAIN_CONST;
+
+            Y::MAIN_CONST;
+            X\Bar::MAIN_CONST;
+            Foo\Bar::MAIN_CONST;
+
+            Z::MAIN_CONST;
+            Y\Poz::MAIN_CONST;
+            X\Bar\Poz::MAIN_CONST;
+            Foo\Bar\Poz::MAIN_CONST;
+        }
+        ----
+        <?php
+
+        namespace Humbug {
+
+            class Foo {}
+        }
+
+        namespace Humbug\Foo {
+
+            class Bar {}
+        }
+
+        namespace Humbug\Foo\Bar {
+
+            class Poz {}
+        }
+
+        namespace Humbug\A {
+
+            class Aoo {}
+            class Foo {}
+        }
+
+        namespace Humbug\A\Foo {
+
+            class Bar {}
+        }
+
+        namespace Humbug\A\Foo\Bar {
+
+            class Poz {}
+        }
+
+        namespace Humbug\A\Aoo {
+            class Aoz {}
+        }
+
+        namespace Humbug\A\Aoo\Aoz {
+            class Poz {}
+        }
+
+        namespace Humbug\A {
+
+            use Humbug\Foo as X;
+            use Humbug\Foo\Bar as Y;
+            use Humbug\Foo\Bar\Poz as Z;
+
+            Aoo::MAIN_CONST;
+            Aoo\Aoz::MAIN_CONST;
+            Aoo\Aoz\Poz::MAIN_CONST;
+
+            Foo::MAIN_CONST;
+            X::MAIN_CONST;
+
+            Y::MAIN_CONST;
+            X\Bar::MAIN_CONST;
+            Foo\Bar::MAIN_CONST;
+
+            Z::MAIN_CONST;
+            Y\Poz::MAIN_CONST;
+            X\Bar\Poz::MAIN_CONST;
+            Foo\Bar\Poz::MAIN_CONST;
+        }
+
+        PHP,
 ];

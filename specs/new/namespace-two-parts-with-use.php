@@ -288,4 +288,39 @@ return [
 
             PHP,
     ),
+
+    'FQ new expression of a namespaced class whose first part is imported with a use statement' => <<<'PHP'
+        <?php
+
+        namespace {
+            class Foo {}
+        }
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace A {
+            use Foo;
+
+            new \Foo\Bar();
+        }
+        ----
+        <?php
+
+        namespace Humbug {
+            class Foo {}
+        }
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\A {
+            use Humbug\Foo;
+
+            new \Humbug\Foo\Bar();
+        }
+
+        PHP,
 ];

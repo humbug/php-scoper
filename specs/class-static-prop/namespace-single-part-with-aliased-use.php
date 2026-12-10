@@ -273,4 +273,50 @@ return [
         }
 
         PHP,
+
+    'FQ static property fetch of a global class imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        namespace {
+            class Foo {}
+        }
+
+        namespace A {
+            use Foo as X;
+
+            \Foo::$mainStaticProp;
+        }
+        ----
+        <?php
+
+        namespace Humbug {
+            class Foo {}
+        }
+
+        namespace Humbug\A {
+            use Humbug\Foo as X;
+
+            \Humbug\Foo::$mainStaticProp;
+        }
+
+        PHP,
+
+    'FQ static property fetch of an internal class imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        namespace A;
+
+        use Reflector as X;
+
+        \Reflector::$mainStaticProp;
+        ----
+        <?php
+
+        namespace Humbug\A;
+
+        use Reflector as X;
+
+        \Reflector::$mainStaticProp;
+
+        PHP,
 ];

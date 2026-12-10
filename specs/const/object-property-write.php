@@ -103,7 +103,7 @@ return [
             PHP,
     ),
 
-    'Property write on an exposed constant in the global scope' => SpecWithConfig::create(
+    'Constant fetch of an exposed global constant with a property write in the global scope' => SpecWithConfig::create(
         exposeConstants: ['DEFAULTS'],
         spec: <<<'PHP'
             <?php

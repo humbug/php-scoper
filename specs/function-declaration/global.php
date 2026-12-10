@@ -651,4 +651,135 @@ return [
 
             PHP,
     ),
+
+    'Declaration of functions with return types in the global scope with use statements' => <<<'PHP'
+        <?php
+
+        namespace {
+            class Foo {}
+        }
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace X {
+            class Y {}
+        }
+
+        namespace {
+            use Foo;
+            use ArrayIterator;
+
+            function foo(): void {}
+            function foo(): self {}
+            function foo(): static {}
+            function foo(): never {}
+
+            function foo(): false {}
+            function foo(): true {}
+            function foo(): null {}
+
+            function foo(): bool {}
+            function foo(): ?bool {}
+
+            function foo(): int {}
+            function foo(): ?int {}
+
+            function foo(): float {}
+            function foo(): ?float {}
+
+            function foo(): string {}
+            function foo(): ?string {}
+
+            function foo(): array {}
+            function foo(): ?array {}
+
+            function foo(): iterable {}
+            function foo(): ?iterable {}
+
+            function foo(): callable {}
+            function foo(): ?callable {}
+
+            function foo(): Foo {}
+            function foo(): \Foo {}
+            function foo(): ?Foo {}
+            function foo(): ?\Foo {}
+
+            function foo(): ArrayIterator {}
+            function foo(): \ArrayIterator {}
+            function foo(): ?ArrayIterator {}
+            function foo(): ?\ArrayIterator {}
+
+            function foo(): X\Y {}
+            function foo(): \X\Y {}
+            function foo(): ?X\Y {}
+            function foo(): ?\X\Y {}
+        }
+        ----
+        <?php
+
+        namespace Humbug {
+            class Foo {}
+        }
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\X {
+            class Y {}
+        }
+
+        namespace Humbug {
+            use Humbug\Foo;
+            use ArrayIterator;
+
+            function foo(): void {}
+            function foo(): self {}
+            function foo(): static {}
+            function foo(): never {}
+
+            function foo(): false {}
+            function foo(): true {}
+            function foo(): null {}
+
+            function foo(): bool {}
+            function foo(): ?bool {}
+
+            function foo(): int {}
+            function foo(): ?int {}
+
+            function foo(): float {}
+            function foo(): ?float {}
+
+            function foo(): string {}
+            function foo(): ?string {}
+
+            function foo(): array {}
+            function foo(): ?array {}
+
+            function foo(): iterable {}
+            function foo(): ?iterable {}
+
+            function foo(): callable {}
+            function foo(): ?callable {}
+
+            function foo(): Foo {}
+            function foo(): \Humbug\Foo {}
+            function foo(): ?Foo {}
+            function foo(): ?\Humbug\Foo {}
+
+            function foo(): ArrayIterator {}
+            function foo(): \ArrayIterator {}
+            function foo(): ?ArrayIterator {}
+            function foo(): ?\ArrayIterator {}
+
+            function foo(): X\Y {}
+            function foo(): \Humbug\X\Y {}
+            function foo(): ?X\Y {}
+            function foo(): ?\Humbug\X\Y {}
+        }
+
+        PHP,
 ];

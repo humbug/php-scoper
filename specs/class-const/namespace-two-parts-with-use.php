@@ -285,4 +285,65 @@ return [
         }
 
         PHP,
+
+    'FQ class constant fetch of a namespaced class imported with a use statement' => <<<'PHP'
+        <?php
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace X {
+            use Foo\Bar;
+
+            \Foo\Bar::MAIN_CONST;
+        }
+        ----
+        <?php
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\X {
+            use Humbug\Foo\Bar;
+
+            \Humbug\Foo\Bar::MAIN_CONST;
+        }
+
+        PHP,
+
+    'FQ class constant fetch of an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace X {
+                use Foo\Bar;
+
+                \Foo\Bar::MAIN_CONST;
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug\X {
+                use Humbug\Foo\Bar;
+
+                \Humbug\Foo\Bar::MAIN_CONST;
+            }
+
+            PHP,
+    ),
 ];

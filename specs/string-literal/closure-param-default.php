@@ -20,7 +20,7 @@ return [
         title: 'String literal used as a closure or arrow function parameter default value',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Class-like strings and array callables as closure and arrow function parameter default values' => <<<'PHP'
         <?php
 
         (function($x = 'Symfony\\Component\\Yaml\\Ya_1') {})();
@@ -63,9 +63,6 @@ return [
         (static fn($x = ['DateTime', 'autoload']) => null)();
         (static fn($x = ['Swift', 'autoload']) => null)();
 
-        ($this->colorize)('fg-green', '✔');
-        ($this->colorize)(['Soft', 'autoload']);
-        ($this->colorize)(['\\Soft', 'autoload']);
 
         ----
         <?php
@@ -104,9 +101,6 @@ return [
         (static fn($x = 'Swift') => null)();
         (static fn($x = ['DateTime', 'autoload']) => null)();
         (static fn($x = ['Swift', 'autoload']) => null)();
-        ($this->colorize)('fg-green', '✔');
-        ($this->colorize)(['Soft', 'autoload']);
-        ($this->colorize)(['\\Soft', 'autoload']);
 
         PHP,
 

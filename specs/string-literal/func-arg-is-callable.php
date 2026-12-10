@@ -272,6 +272,26 @@ return [
 
         PHP,
 
+    'Array callable of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Symfony\Component\Yaml'],
+        spec: <<<'PHP'
+            <?php
+
+            is_callable(['Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            is_callable(['\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            is_callable(['Humbug\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \is_callable(['Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            \is_callable(['\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            \is_callable(['Humbug\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+
+            PHP,
+    ),
+
     'Namespaced internal function and static method' => <<<'PHP'
         <?php
 

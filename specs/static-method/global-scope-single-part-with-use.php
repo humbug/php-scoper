@@ -257,6 +257,74 @@ return [
             PHP,
     ),
 
+    'Static method call of a global class imported with a use statement with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace {
+                use Foo;
+
+                Foo::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug {
+                use Humbug\Foo;
+
+                Foo::main();
+            }
+
+            PHP,
+    ),
+
+    'FQ static method call of a global class imported with a use statement with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace {
+                use Foo;
+
+                \Foo::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug {
+                use Humbug\Foo;
+
+                \Humbug\Foo::main();
+            }
+
+            PHP,
+    ),
+
     'FQ static method call of a global class with the same name as a namespaced class imported with a use statement' => <<<'PHP'
         <?php
 

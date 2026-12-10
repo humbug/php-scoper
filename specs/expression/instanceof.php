@@ -165,7 +165,7 @@ return [
             PHP,
     ),
 
-    'Instanceof a class of an excluded namespace in a namespace' => SpecWithConfig::create(
+    'Instanceof a FQ class of an excluded namespace in a namespace' => SpecWithConfig::create(
         excludeNamespaces: ['X'],
         spec: <<<'PHP'
             <?php
@@ -236,4 +236,23 @@ return [
         $x instanceof Foo;
 
         PHP,
+
+    // TODO: should not be made into FQ here
+    'Instanceof a class of an excluded namespace in a namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            $x instanceof Foo;
+            ----
+            <?php
+
+            namespace Acme;
+
+            $x instanceof \Acme\Foo;
+
+            PHP,
+    ),
 ];

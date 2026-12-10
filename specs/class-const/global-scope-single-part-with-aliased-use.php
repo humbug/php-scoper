@@ -162,4 +162,58 @@ return [
         }
 
         PHP,
+
+    'FQ class constant fetch of a global class imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        class Foo {}
+
+        use Foo as X;
+
+        \Foo::MAIN_CONST;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        class Foo {}
+        use Humbug\Foo as X;
+        \Humbug\Foo::MAIN_CONST;
+
+        PHP,
+
+    'FQ class constant fetch of an internal class imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        use Reflector as X;
+
+        \Reflector::MAIN_CONST;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use Reflector as X;
+        \Reflector::MAIN_CONST;
+
+        PHP,
+
+    'FQ class constant fetch of an excluded class imported with an aliased use statement' => SpecWithConfig::create(
+        excludeClasses: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            use Foo as X;
+
+            \Foo::MAIN_CONST;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use Foo as X;
+            \Foo::MAIN_CONST;
+
+            PHP,
+    ),
 ];

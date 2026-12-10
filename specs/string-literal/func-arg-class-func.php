@@ -709,4 +709,36 @@ return [
         \Class_Exists('Swift');
 
         PHP,
+
+    'Class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Symfony\Component\Yaml'],
+        spec: <<<'PHP'
+            <?php
+
+            is_a($x, 'Symfony\\Component\\Yaml\\Yaml');
+            is_subclass_of($x, '\\Symfony\\Component\\Yaml\\Yaml');
+            interface_exists('Symfony\\Component\\Yaml\\Yaml');
+            class_exists('Symfony\\Component\\Yaml\\Yaml');
+            class_exists('\\Symfony\\Component\\Yaml\\Yaml');
+            class_exists('Humbug\\Symfony\\Component\\Yaml\\Yaml');
+            trait_exists('Symfony\\Component\\Yaml\\Yaml');
+            class_alias('Symfony\\Component\\Yaml\\Yaml', 'Symfony\\Component\\Yaml\\Alias');
+            method_exists('Symfony\\Component\\Yaml\\Yaml', 'parse');
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \is_a($x, 'Symfony\\Component\\Yaml\\Yaml');
+            \is_subclass_of($x, '\\Symfony\\Component\\Yaml\\Yaml');
+            \interface_exists('Symfony\\Component\\Yaml\\Yaml');
+            \class_exists('Symfony\\Component\\Yaml\\Yaml');
+            \class_exists('\\Symfony\\Component\\Yaml\\Yaml');
+            \class_exists('Humbug\\Symfony\\Component\\Yaml\\Yaml');
+            \trait_exists('Symfony\\Component\\Yaml\\Yaml');
+            \class_alias('Symfony\\Component\\Yaml\\Yaml', 'Symfony\\Component\\Yaml\\Alias');
+            \method_exists('Symfony\\Component\\Yaml\\Yaml', 'parse');
+
+            PHP,
+    ),
 ];

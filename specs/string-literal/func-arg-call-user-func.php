@@ -291,4 +291,24 @@ return [
         \call_user_func_array('Humbug\foo', ['Humbug\Bar']);
 
         PHP,
+
+    'Array callable of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Symfony\Component\Yaml'],
+        spec: <<<'PHP'
+            <?php
+
+            call_user_func_array(['Symfony\\Component\\Yaml\\Yaml', 'autoload'], []);
+            call_user_func_array(['\\Symfony\\Component\\Yaml\\Yaml', 'autoload'], []);
+            call_user_func_array(['Humbug\\Symfony\\Component\\Yaml\\Yaml', 'autoload'], []);
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \call_user_func_array(['Symfony\\Component\\Yaml\\Yaml', 'autoload'], []);
+            \call_user_func_array(['\\Symfony\\Component\\Yaml\\Yaml', 'autoload'], []);
+            \call_user_func_array(['Humbug\\Symfony\\Component\\Yaml\\Yaml', 'autoload'], []);
+
+            PHP,
+    ),
 ];

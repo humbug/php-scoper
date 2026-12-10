@@ -333,4 +333,72 @@ return [
         Randomizer::main();
 
         PHP,
+
+    'Static method call of a global class imported with a use statement with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace A {
+                use Foo;
+
+                Foo::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug\A {
+                use Humbug\Foo;
+
+                Foo::main();
+            }
+
+            PHP,
+    ),
+
+    'FQ static method call of a global class imported with a use statement with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace A {
+                use Foo;
+
+                \Foo::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug\A {
+                use Humbug\Foo;
+
+                \Humbug\Foo::main();
+            }
+
+            PHP,
+    ),
 ];

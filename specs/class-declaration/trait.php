@@ -488,7 +488,7 @@ return [
             PHP,
     ),
 
-    'Constants in a trait and an enum referencing enum cases in a namespace' => <<<'PHP'
+    'Declaration of constants in a trait, an enum and a namespace referencing class constants of a class imported with a use statement and of FQ namespaced classes' => <<<'PHP'
         <?php
 
         namespace Acme;

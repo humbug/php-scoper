@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Constant fetch of a namespaced constant partially imported with an aliased use statement in a namespace',
+        title: 'Constant fetch of a namespaced constant with a two-part name partially imported with an aliased use statement in a namespace',
     ),
 
     'Constant fetch of a namespaced constant partially imported with an aliased use statement' => <<<'PHP'

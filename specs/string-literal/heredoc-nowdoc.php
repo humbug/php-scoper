@@ -213,4 +213,43 @@ return [
 
             PHP,
     ),
+
+    'Nowdoc closing marker indentation' => SpecWithConfig::create(
+        phpVersionUsed: 70_200,
+        spec: <<<'PHP'
+            <?php
+
+            // no indentation
+            echo <<<'END'
+                  a
+                 b
+                c
+            END;
+
+            // 4 spaces of indentation
+            echo <<<'END'
+                  a
+                 b
+                c
+                END;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            // no indentation
+            echo <<<'END'
+                  a
+                 b
+                c
+            END;
+            // 4 spaces of indentation
+            echo <<<'END'
+                  a
+                 b
+                c
+                END;
+
+            PHP,
+    ),
 ];

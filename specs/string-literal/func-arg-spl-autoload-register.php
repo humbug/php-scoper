@@ -257,4 +257,24 @@ return [
         spl_autoload_register(['DateTime', 'autoload']);
 
         PHP,
+
+    'Array callable of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Symfony\Component\Yaml'],
+        spec: <<<'PHP'
+            <?php
+
+            spl_autoload_register(['Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            spl_autoload_register(['\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            spl_autoload_register(['Humbug\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \spl_autoload_register(['Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            \spl_autoload_register(['\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            \spl_autoload_register(['Humbug\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+
+            PHP,
+    ),
 ];

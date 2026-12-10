@@ -393,4 +393,29 @@ return [
 
             PHP,
     ),
+
+    'Declaration of an exposed abstract namespaced class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        exposeClasses: ['Foo\A'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo;
+
+            abstract class A {
+                public function a() {}
+                abstract public function b();
+            }
+            ----
+            <?php
+
+            namespace Foo;
+
+            abstract class A {
+                public function a() {}
+                abstract public function b();
+            }
+
+            PHP,
+    ),
 ];

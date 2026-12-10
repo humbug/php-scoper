@@ -56,4 +56,37 @@ return [
 
             PHP,
     ),
+
+    'Classes imported with a use statement and an aliased use statement and used with a different case in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Foo {
+            class X {}
+            class StdClasS {}
+        }
+
+        namespace Bar {
+            use FOO\x as Y;
+            use Foo\stdClass;
+
+            var_dump(new y());
+            var_dump(new STDCLASS());
+        }
+        ----
+        <?php
+
+        namespace Humbug\Foo {
+            class X {}
+            class StdClasS {}
+        }
+
+        namespace Humbug\Bar {
+            use Humbug\FOO\x as Y;
+            use Humbug\Foo\stdClass;
+
+            var_dump(new y());
+            var_dump(new STDCLASS());
+        }
+
+        PHP,
 ];
