@@ -114,7 +114,7 @@ return [
         namespace {
             use Foo as X;
 
-            new \X();
+            new \Foo();
         }
         ----
         <?php
@@ -127,7 +127,7 @@ return [
         namespace Humbug {
             use Humbug\Foo as X;
 
-            new \Humbug\X();
+            new \Humbug\Foo();
         }
 
         PHP,

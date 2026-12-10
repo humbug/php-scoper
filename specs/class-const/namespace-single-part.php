@@ -67,17 +67,28 @@ return [
 
         namespace X;
 
-        use Reflector;
-
         Reflector::MAIN_CONST;
         ----
         <?php
 
         namespace Humbug\X;
 
-        use Reflector;
-
         Reflector::MAIN_CONST;
+
+        PHP,
+
+    'FQ constant call on an internal class belonging to the global namespace' => <<<'PHP'
+        <?php
+
+        namespace X;
+
+        \Reflector::MAIN_CONST;
+        ----
+        <?php
+
+        namespace Humbug\X;
+
+        \Reflector::MAIN_CONST;
 
         PHP,
 
@@ -88,17 +99,31 @@ return [
 
             namespace X;
 
-            use Foo;
-
             Foo::MAIN_CONST;
             ----
             <?php
 
             namespace Humbug\X;
 
-            use Humbug\Foo;
-
             Foo::MAIN_CONST;
+
+            PHP,
+    ),
+
+    'FQ constant call on an exposed class belonging to the global namespace' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace X;
+
+            \Foo::MAIN_CONST;
+            ----
+            <?php
+
+            namespace Humbug\X;
+
+            \Humbug\Foo::MAIN_CONST;
 
             PHP,
     ),
