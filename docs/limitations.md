@@ -41,7 +41,7 @@ const ISO8601_BASIC = 'Ymd\THis\Z';
 In this case, PHP-Scoper cannot tell that the string `'Ymd\THis\Z'` is a date
 format rather than a symbol, so you will need to rely on patchers. Note,
 however, that PHP-Scoper is able to handle some cases; see the
-[date-spec](../specs/misc/date.php).
+[date-spec](../specs/string-literal/date.php).
 
 
 ### Heredoc values
