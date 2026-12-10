@@ -74,10 +74,8 @@ final class ExcludedFunctionExistsEnricher extends NodeVisitorAbstract
 
     /**
      * @param Node[] $nodes
-     *
-     * @return Node[]
      */
-    public function afterTraverse(array $nodes): array
+    public function afterTraverse(array $nodes): null
     {
         $strings = $this->excludedFunctionExistsStringNodeStack->fetch();
 
@@ -85,7 +83,7 @@ final class ExcludedFunctionExistsEnricher extends NodeVisitorAbstract
             $this->addScopedFunctionExistsCondition($string);
         }
 
-        return $nodes;
+        return null;
     }
 
     private function addScopedFunctionExistsCondition(String_ $string): void
