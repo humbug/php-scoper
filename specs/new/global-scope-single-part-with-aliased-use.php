@@ -216,4 +216,39 @@ return [
 
             PHP,
     ),
+
+    'FQ new statement call of a class with an aliased use statement' => <<<'PHP'
+        <?php
+
+        namespace {
+            class A {}
+        }
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace {
+            use Foo\Bar as A;
+
+            new \A();
+        }
+        ----
+        <?php
+
+        namespace Humbug {
+            class A {}
+        }
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug {
+            use Humbug\Foo\Bar as A;
+
+            new \Humbug\A();
+        }
+
+        PHP,
 ];

@@ -165,4 +165,77 @@ return [
 
             PHP,
     ),
+
+    'FQ static method call statement of a namespaced class imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace {
+            class A {}
+
+            use Foo\Bar as A;
+
+            \A::main();
+        }
+        ----
+        <?php
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug {
+            class A {}
+
+            use Humbug\Foo\Bar as A;
+
+            \Humbug\A::main();
+        }
+
+        PHP,
+
+    'FQ static method call statement of an exposed namespaced class imported with an aliased use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class A {}
+            }
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                use Foo\Bar as A;
+
+                \A::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class A {}
+            }
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug {
+                use Humbug\Foo\Bar as A;
+
+                \Humbug\A::main();
+            }
+
+            PHP,
+    ),
 ];
