@@ -264,7 +264,6 @@ class PhpScoperTest extends TestCase
             decoratedScoper: $this->decoratedScoper,
             traverserFactory: $this->traverserFactory,
             printer: new FakePrinter(),
-            preserveFormatting: false,
         );
 
         $actual = $scoper->scope($filePath, $contents);
@@ -383,7 +382,6 @@ class PhpScoperTest extends TestCase
             new FakeScoper(),
             $this->traverserFactory,
             new StandardPrinter(new Standard()),
-            preserveFormatting: false,
         );
 
         foreach ($files as $file => $contents) {
@@ -416,11 +414,11 @@ class PhpScoperTest extends TestCase
                 ),
                 self::PREFIX,
                 $this->symbolRecorder,
+                cloneStatements: $preserveFormatting,
             ),
             $preserveFormatting
                 ? $this->printer
                 : new StandardPrinter(new Standard()),
-            $preserveFormatting,
         );
     }
 
