@@ -570,6 +570,32 @@ e2e_049: $(PHP_SCOPER_PHAR_BIN)
 
 	diff fixtures/set049-by-reference-functions/expected-output build/set049/output
 
+.PHONY: e2e_050
+e2e_050: # Runs end-to-end tests for the fixture set 050 — Messages logged by a patcher at each verbosity
+e2e_050: $(PHP_SCOPER_PHAR_BIN)
+	rm -rf build/set050 || true
+	mkdir -p build/set050
+	for verbosity_option in --quiet "" -v -vv -vvv; do \
+		echo "=== Verbosity option: $${verbosity_option:-none} ===" >> build/set050/raw-stdout; \
+		echo "=== Verbosity option: $${verbosity_option:-none} ===" >> build/set050/raw-stderr; \
+		BOX_REQUIREMENT_CHECKER=0 COLUMNS=200 $(PHP_SCOPER_PHAR) scope src \
+			--working-dir=fixtures/set050-patcher-logging \
+			--output-dir=../../build/set050/scoped \
+			--force \
+			--no-interaction \
+			--no-ansi \
+			$$verbosity_option \
+			>> build/set050/raw-stdout \
+			2>> build/set050/raw-stderr \
+			|| exit 1; \
+	done
+	sed "s|$(CURDIR)/||; s| *$$||; /^PhpScoper version /d; /Memory usage: /d" build/set050/raw-stdout \
+		> build/set050/stdout
+	sed "s|$(CURDIR)/||; s| *$$||; /^PhpScoper version /d; /Memory usage: /d" build/set050/raw-stderr \
+		> build/set050/stderr
+	diff fixtures/set050-patcher-logging/expected-stdout build/set050/stdout
+	diff fixtures/set050-patcher-logging/expected-stderr build/set050/stderr
+
 
 #
 # Rules from files

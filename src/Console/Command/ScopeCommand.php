@@ -69,6 +69,7 @@ final class ScopeCommand implements Command, CommandAware
         private readonly Application $application,
         private readonly ConfigurationFactory $configFactory,
         private readonly SwitchableLogger $logger,
+        private readonly SwitchableLogger $patcherLogger,
     ) {
     }
 
@@ -331,6 +332,7 @@ final class ScopeCommand implements Command, CommandAware
             $this->application,
             $this->scoperFactory,
             $this->logger,
+            $this->patcherLogger,
         );
     }
 }

@@ -1,0 +1,118 @@
+=== Verbosity option: --quiet ===
+=== Verbosity option: none ===
+
+
+    ____  __  ______     _____
+   / __ \/ / / / __ \   / ___/_________  ____  ___  _____
+  / /_/ / /_/ / /_/ /   \__ \/ ___/ __ \/ __ \/ _ \/ ___/
+ / ____/ __  / ____/   ___/ / /__/ /_/ / /_/ /  __/ /
+/_/   /_/ /_/_/       /____/\___/\____/ .___/\___/_/
+                                     /_/
+
+
+ 0/1 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0%
+ 1/1 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
+
+ [ERROR] Patchers produced 5 messages:
+
+ * [emergency] Message logged at the level "emergency".
+ * [alert] Message logged at the level "alert".
+ * [critical] Message logged at the level "critical".
+ * [error] Message logged at the level "error".
+ * [warning] Message logged at the level "warning".
+
+ [OK] Successfully prefixed 1 files.
+
+
+=== Verbosity option: -v ===
+
+
+    ____  __  ______     _____
+   / __ \/ / / / __ \   / ___/_________  ____  ___  _____
+  / /_/ / /_/ / /_/ /   \__ \/ ___/ __ \/ __ \/ _ \/ ___/
+ / ____/ __  / ____/   ___/ / /__/ /_/ / /_/ /  __/ /
+/_/   /_/ /_/_/       /____/\___/\____/ .___/\___/_/
+                                     /_/
+
+
+ * [OK] fixtures/set050-patcher-logging/src/Greeter.php
+
+
+ [ERROR] Patchers produced 6 messages:
+
+ * [emergency] Message logged at the level "emergency".
+ * [alert] Message logged at the level "alert".
+ * [critical] Message logged at the level "critical".
+ * [error] Message logged at the level "error".
+ * [warning] Message logged at the level "warning".
+ * [notice] Message logged at the level "notice".
+
+ [OK] Successfully prefixed 1 files.
+
+
+=== Verbosity option: -vv ===
+
+
+    ____  __  ______     _____
+   / __ \/ / / / __ \   / ___/_________  ____  ___  _____
+  / /_/ / /_/ / /_/ /   \__ \/ ___/ __ \/ __ \/ _ \/ ___/
+ / ____/ __  / ____/   ___/ / /__/ /_/ / /_/ /  __/ /
+/_/   /_/ /_/_/       /____/\___/\____/ .___/\___/_/
+                                     /_/
+
+
+ * [OK] fixtures/set050-patcher-logging/src/Greeter.php
+
+
+ [ERROR] Patchers produced 7 messages:
+
+ * [emergency] Message logged at the level "emergency".
+ * [alert] Message logged at the level "alert".
+ * [critical] Message logged at the level "critical".
+ * [error] Message logged at the level "error".
+ * [warning] Message logged at the level "warning".
+ * [notice] Message logged at the level "notice".
+ * [info] Message logged at the level "info".
+
+ [OK] Successfully prefixed 1 files.
+
+
+=== Verbosity option: -vvv ===
+
+Using the configuration file "fixtures/set050-patcher-logging/scoper.inc.php".
+
+    ____  __  ______     _____
+   / __ \/ / / / __ \   / ___/_________  ____  ___  _____
+  / /_/ / /_/ / /_/ /   \__ \/ ___/ __ \/ __ \/ _ \/ ___/
+ / ____/ __  / ____/   ___/ / /__/ /_/ / /_/ /  __/ /
+/_/   /_/ /_/_/       /____/\___/\____/ .___/\___/_/
+                                     /_/
+
+
+Input
+-----
+
+Prefix: Prefix
+Paths:
+ * fixtures/set050-patcher-logging/src
+
+Processing
+----------
+
+ * [OK] fixtures/set050-patcher-logging/src/Greeter.php
+
+
+ [ERROR] Patchers produced 8 messages:
+
+ * [emergency] Message logged at the level "emergency".
+ * [alert] Message logged at the level "alert".
+ * [critical] Message logged at the level "critical".
+ * [error] Message logged at the level "error".
+ * [warning] Message logged at the level "warning".
+ * [notice] Message logged at the level "notice".
+ * [info] Message logged at the level "info".
+ * [debug] Message logged at the level "debug".
+
+ [OK] Successfully prefixed 1 files.
+
+

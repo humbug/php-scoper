@@ -53,6 +53,7 @@ final class Container
     private PrinterFactory $printerFactory;
     private Printer $printer;
     private SwitchableLogger $logger;
+    private SwitchableLogger $patcherLogger;
 
     /**
      * @internal
@@ -89,6 +90,7 @@ final class Container
                 $this->getParserFactory(),
                 $this->getPrinterFactory(),
                 $this->getLogger(),
+                $this->getPatcherLogger(),
             );
         }
 
@@ -105,6 +107,18 @@ final class Container
         }
 
         return $this->logger;
+    }
+
+    /**
+     * @internal
+     */
+    public function getPatcherLogger(): SwitchableLogger
+    {
+        if (!isset($this->patcherLogger)) {
+            $this->patcherLogger = new SwitchableLogger();
+        }
+
+        return $this->patcherLogger;
     }
 
     /**
