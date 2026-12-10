@@ -408,6 +408,25 @@ To run Infection on the whole source code, use `make infection_all`. This takes
 much longer.
 
 
+### Releasing
+
+Immutable releases are enabled: once a release is published, its tag and assets
+can no longer change. The PHAR is therefore attached to a draft release before
+it is published. Releases are always made from `main`.
+
+1. Actions → Release → Run workflow, on `main`, with the version to release
+   (e.g. `0.18.21`, or `1.0.0-rc.1`).
+2. The workflow builds and signs the PHAR, then creates a draft release with
+   generated notes and the PHAR and its signature attached. The tag does not
+   exist yet.
+3. Review the draft, edit the release notes and click **Publish release**. This
+   creates the tag on the commit the PHAR was built from, and triggers the
+   publication of the Docker image.
+
+If the draft is wrong (e.g. a fix landed in the meantime), delete it and run the
+workflow again: nothing is final until the draft is published.
+
+
 <br />
 <hr />
 
