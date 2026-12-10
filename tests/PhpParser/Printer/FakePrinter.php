@@ -12,9 +12,8 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\PhpParser;
+namespace Humbug\PhpScoper\PhpParser\Printer;
 
-use Humbug\PhpScoper\PhpParser\Printer\Printer;
 use LogicException;
 
 final class FakePrinter implements Printer

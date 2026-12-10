@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Scoper;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
-use Humbug\PhpScoper\PhpParser\FakeParser;
-use Humbug\PhpScoper\PhpParser\FakePrinter;
+use Humbug\PhpScoper\PhpParser\Parser\FakeParser;
+use Humbug\PhpScoper\PhpParser\Printer\FakePrinter;
 use Humbug\PhpScoper\PhpParser\Printer\FormatPreservingPrinter;
 use Humbug\PhpScoper\PhpParser\Printer\Printer;
 use Humbug\PhpScoper\PhpParser\Printer\StandardPrinter;
-use Humbug\PhpScoper\PhpParser\TraverserFactory;
+use Humbug\PhpScoper\PhpParser\Traverser\TraverserFactory;
 use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
 use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;

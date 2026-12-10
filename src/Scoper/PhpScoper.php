@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Scoper;
 
 use Humbug\PhpScoper\PhpParser\Printer\Printer;
-use Humbug\PhpScoper\PhpParser\TraverserFactory;
+use Humbug\PhpScoper\PhpParser\Traverser\TraverserFactory;
 use Humbug\PhpScoper\Throwable\ParsingException;
 use PhpParser\Error as PhpParserError;
 use PhpParser\Parser;

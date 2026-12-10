@@ -12,7 +12,7 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\PhpParser;
+namespace Humbug\PhpScoper\PhpParser\Parser;
 
 use LogicException;
 use PhpParser\ErrorHandler;

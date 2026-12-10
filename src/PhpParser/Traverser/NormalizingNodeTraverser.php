@@ -12,7 +12,7 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\PhpParser;
+namespace Humbug\PhpScoper\PhpParser\Traverser;
 
 use Humbug\PhpScoper\PhpParser\Node\NameFactory;
 use Humbug\PhpScoper\PhpParser\Node\NodeAttributes;
@@ -41,7 +41,7 @@ use function current;
  *
  * @private
  */
-final readonly class NodeTraverser implements NodeTraverserInterface
+final readonly class NormalizingNodeTraverser implements NodeTraverserInterface
 {
     public function __construct(private NodeTraverserInterface $decoratedTraverser)
     {

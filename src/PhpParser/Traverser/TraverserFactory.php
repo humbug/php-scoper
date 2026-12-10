@@ -12,13 +12,30 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\PhpParser;
+namespace Humbug\PhpScoper\PhpParser\Traverser;
 
+use Humbug\PhpScoper\PhpParser\FunctionAliasSignatureFactory;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\IdentifierNameAppender;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\ClassAliasStmtAppender;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\ClassIdentifierRecorder;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\ConstStmtReplacer;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\EvalPrefixer;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\ExcludedFunctionExistsEnricher;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\ExcludedFunctionExistsStringNodeStack;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\FunctionIdentifierRecorder;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\MismatchingOriginalNodeRemover;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\MultiConstStmtReplacer;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\NamespaceStmt\NamespaceStmtCollection;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\NamespaceStmt\NamespaceStmtPrefixer;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\NameStmtPrefixer;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\NewdocPrefixer;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\IdentifierResolver;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\StringScalarPrefixer;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\UseStmt\UseStmtCollection;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\UseStmt\UseStmtCollector;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\UseStmt\UseStmtPrefixer;
+use Humbug\PhpScoper\PhpParser\StringNodePrefixer;
 use Humbug\PhpScoper\Scoper\PhpScoper;
 use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
@@ -65,7 +82,7 @@ class TraverserFactory
         bool $cloneStatements,
         array $nodeVisitors,
     ): NodeTraverserInterface {
-        $traverser = new NodeTraverser(
+        $traverser = new NormalizingNodeTraverser(
             new PhpParserNodeTraverser(),
         );
 
@@ -108,25 +125,25 @@ class TraverserFactory
 
         return [
             $nameResolver,
-            new NodeVisitor\AttributeAppender\ParentNodeAppender(),
-            new NodeVisitor\AttributeAppender\IdentifierNameAppender($identifierResolver),
+            new ParentNodeAppender(),
+            new IdentifierNameAppender($identifierResolver),
 
-            new NodeVisitor\NamespaceStmt\NamespaceStmtPrefixer(
+            new NamespaceStmtPrefixer(
                 $prefix,
                 $reflector,
                 $namespaceStatements,
             ),
 
-            new NodeVisitor\UseStmt\UseStmtCollector(
+            new UseStmtCollector(
                 $namespaceStatements,
                 $useStatements,
             ),
-            new NodeVisitor\UseStmt\UseStmtPrefixer(
+            new UseStmtPrefixer(
                 $prefix,
                 $reflector,
             ),
 
-            new NodeVisitor\FunctionIdentifierRecorder(
+            new FunctionIdentifierRecorder(
                 $prefix,
                 $identifierResolver,
                 $symbolRecorder,
@@ -137,27 +154,27 @@ class TraverserFactory
                     $filePath,
                 ),
             ),
-            new NodeVisitor\ClassIdentifierRecorder(
+            new ClassIdentifierRecorder(
                 $prefix,
                 $identifierResolver,
                 $symbolRecorder,
                 $reflector,
             ),
-            new NodeVisitor\NameStmtPrefixer(
+            new NameStmtPrefixer(
                 $prefix,
                 $namespaceStatements,
                 $useStatements,
                 $reflector,
             ),
-            new NodeVisitor\StringScalarPrefixer(
+            new StringScalarPrefixer(
                 $prefix,
                 $reflector,
                 $excludedFunctionExistsStringNodeStack,
             ),
-            new NodeVisitor\NewdocPrefixer($stringNodePrefixer),
-            new NodeVisitor\EvalPrefixer($stringNodePrefixer),
+            new NewdocPrefixer($stringNodePrefixer),
+            new EvalPrefixer($stringNodePrefixer),
 
-            new NodeVisitor\ClassAliasStmtAppender(
+            new ClassAliasStmtAppender(
                 $identifierResolver,
                 $symbolRecorder,
             ),
@@ -165,14 +182,14 @@ class TraverserFactory
                 $prefix,
                 $excludedFunctionExistsStringNodeStack,
             ),
-            new NodeVisitor\MultiConstStmtReplacer(),
-            new NodeVisitor\ConstStmtReplacer(
+            new MultiConstStmtReplacer(),
+            new ConstStmtReplacer(
                 $identifierResolver,
                 $reflector,
                 $logger,
                 $filePath,
             ),
-            new NodeVisitor\MismatchingOriginalNodeRemover(),
+            new MismatchingOriginalNodeRemover(),
         ];
     }
 }

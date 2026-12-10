@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser;
 
+use Humbug\PhpScoper\PhpParser\Throwable\UnexpectedParsingScenario;
 use Humbug\PhpScoper\Symbol\FunctionAliasParameter;
 use Humbug\PhpScoper\Symbol\FunctionAliasSignature;
 use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;

@@ -39,9 +39,9 @@ use function array_merge;
  * const BAR = 'bar';
  * ```
  *
- * Split the statements of the namespace (NodeTraverser wraps every file in
- * one): do not return the new statements from enterNode() or leaveNode(),
- * as the visitors after this one would then not traverse them.
+ * Split the statements of the namespace (NormalizingNodeTraverser wraps every
+ * file in one): do not return the new statements from enterNode() or
+ * leaveNode(), as the visitors after this one would then not traverse them.
  *
  * @private
  */
