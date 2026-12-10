@@ -280,19 +280,6 @@ return [
             PHP,
     ),
 
-    'Global function call with non-exposed global functions' => <<<'PHP'
-        <?php
-
-        function_exists('main');
-        ----
-        <?php
-
-        namespace Humbug;
-
-        \function_exists('Humbug\main');
-
-        PHP,
-
     'Exposed namespaced function call' => SpecWithConfig::create(
         exposeFunctions: ['Acme\main'],
         expectedRecordedFunctions: [

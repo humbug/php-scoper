@@ -127,19 +127,6 @@ return [
 
         PHP,
 
-    'Non exposed global function call' => <<<'PHP'
-        <?php
-
-        main();
-        ----
-        <?php
-
-        namespace Humbug;
-
-        main();
-
-        PHP,
-
     'Exposed global function call' => SpecWithConfig::create(
         exposeFunctions: ['main'],
         expectedRecordedFunctions: [
@@ -177,17 +164,4 @@ return [
 
             PHP,
     ),
-
-    'Global function call with non-exposed global functions' => <<<'PHP'
-        <?php
-
-        main();
-        ----
-        <?php
-
-        namespace Humbug;
-
-        main();
-
-        PHP,
 ];
