@@ -125,4 +125,56 @@ return [
 
             PHP,
     ),
+
+    'Static property fetch of a class of an excluded namespace relative to the current namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['A\Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                Foo\Bar::$mainStaticProp;
+            }
+            ----
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace Humbug\A {
+                \A\Foo\Bar::$mainStaticProp;
+            }
+
+            PHP,
+    ),
+
+    'Static property fetch of a namespaced class with all namespaces excluded' => SpecWithConfig::create(
+        excludeNamespaces: ['/^.*$/'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                Foo\Bar::$mainStaticProp;
+            }
+            ----
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                \A\Foo\Bar::$mainStaticProp;
+            }
+
+            PHP,
+    ),
 ];

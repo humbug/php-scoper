@@ -263,4 +263,71 @@ return [
         }
 
         PHP,
+
+    'Catch a FQ namespaced class in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        try {
+            echo "foo";
+        } catch (\X\FooException $t) {
+        }
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        try {
+            echo "foo";
+        } catch (\Humbug\X\FooException $t) {
+        }
+
+        PHP,
+
+    'Catch an internal class imported with a use statement in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        use Throwable;
+
+        try {
+            echo "foo";
+        } catch (Throwable $t) {
+        }
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        use Throwable;
+
+        try {
+            echo "foo";
+        } catch (Throwable $t) {
+        }
+
+        PHP,
+
+    'Catch without a variable' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        try {
+            echo "foo";
+        } catch (FooException) {
+        }
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        try {
+            echo "foo";
+        } catch (FooException) {
+        }
+
+        PHP,
 ];

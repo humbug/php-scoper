@@ -92,4 +92,71 @@ return [
 
             PHP,
     ),
+
+    'Aliased use statement of an internal function' => <<<'PHP'
+        <?php
+
+        use function is_array as isArray;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use function is_array as isArray;
+
+        PHP,
+
+    'Aliased use statement of an excluded function' => SpecWithConfig::create(
+        excludeFunctions: ['foo'],
+        spec: <<<'PHP'
+            <?php
+
+            use function foo as greet;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use function foo as greet;
+
+            PHP,
+    ),
+
+    'Aliased use statement of an exposed namespaced function' => SpecWithConfig::create(
+        exposeFunctions: ['Foo\bar'],
+        expectedRecordedFunctions: [
+            ['Foo\bar', 'Humbug\Foo\bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            use function Foo\bar as greet;
+
+            greet();
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use function Humbug\Foo\bar as greet;
+            greet();
+
+            PHP,
+    ),
+
+    'Aliased use statement of a function of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            use function Acme\foo as greet;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use function Acme\foo as greet;
+
+            PHP,
+    ),
 ];

@@ -140,4 +140,69 @@ return [
 
             PHP,
     ),
+
+    'Use statement of a namespaced constant exposed with a regex' => SpecWithConfig::create(
+        exposeConstants: ['/^Foo\\\BA.*$/'],
+        spec: <<<'PHP'
+            <?php
+
+            use const Foo\BAR;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use const Foo\BAR;
+
+            PHP,
+    ),
+
+    'Use statement of a constant of an exposed namespace' => SpecWithConfig::create(
+        exposeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            use const Acme\FOO;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use const Acme\FOO;
+
+            PHP,
+    ),
+
+    'Use statement in a namespace' => <<<'PHP'
+        <?php
+
+        namespace A;
+
+        use const Foo\QUX;
+        use const PHP_EOL;
+        ----
+        <?php
+
+        namespace Humbug\A;
+
+        use const Humbug\Foo\QUX;
+        use const PHP_EOL;
+
+        PHP,
+
+    'Use statement of a constant of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            use const Acme\FOO;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use const Acme\FOO;
+
+            PHP,
+    ),
 ];

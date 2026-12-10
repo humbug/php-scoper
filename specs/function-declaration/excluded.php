@@ -192,4 +192,77 @@ return [
         }
 
         PHP,
+
+    'Declaration of an excluded global function in an if statement nested in another if statement' => <<<'PHP'
+        <?php
+
+        if (PHP_VERSION_ID < 80000) {
+            if (!function_exists('new_php20_function')) {
+                function new_php20_function() {}
+            }
+        }
+        ----
+        <?php
+
+        namespace Humbug;
+
+        if (\PHP_VERSION_ID < 80000) {
+            if (!\function_exists('new_php20_function') && !\function_exists('Humbug\new_php20_function')) {
+                function new_php20_function() {}
+            }
+        }
+
+        PHP,
+
+    'Declaration of an excluded global function in an if statement also checking a user function' => <<<'PHP'
+        <?php
+
+        if (!function_exists('new_php20_function') && !function_exists('bar')) {
+            function new_php20_function() {}
+        }
+        ----
+        <?php
+
+        namespace Humbug;
+
+        if (!\function_exists('new_php20_function') && !\function_exists('Humbug\new_php20_function') && !\function_exists('Humbug\bar')) {
+            function new_php20_function() {}
+        }
+
+        PHP,
+
+    // TODO: the added check should look up `Humbug\new_php20_function`: the doubled backslash makes it look up a function that never exists.
+    'Declaration of an excluded global function in an if statement with a leading backslash in the function_exists() argument' => <<<'PHP'
+        <?php
+
+        if (!function_exists('\new_php20_function')) {
+            function new_php20_function() {}
+        }
+        ----
+        <?php
+
+        namespace Humbug;
+
+        if (!\function_exists('\new_php20_function') && !\function_exists('Humbug\\\\new_php20_function')) {
+            function new_php20_function() {}
+        }
+
+        PHP,
+
+    'Declaration of an excluded global function in an if statement on the right of an || condition' => <<<'PHP'
+        <?php
+
+        if (PHP_VERSION_ID <= 80000 || !function_exists('new_php20_function')) {
+           function new_php20_function() {}
+        }
+        ----
+        <?php
+
+        namespace Humbug;
+
+        if (\PHP_VERSION_ID <= 80000 || !\function_exists('new_php20_function') && !\function_exists('Humbug\new_php20_function')) {
+           function new_php20_function() {}
+        }
+
+        PHP,
 ];

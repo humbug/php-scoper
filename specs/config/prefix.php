@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -147,4 +148,67 @@ return [
         }
 
         PHP,
+
+    'Exposed and excluded symbols' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        exposeConstants: ['Acme\BAZ'],
+        exposeClasses: ['Acme\Foo'],
+        exposeFunctions: ['Acme\bar'],
+        excludeFunctions: ['poly'],
+        expectedRecordedClasses: [
+            ['Acme\Foo', 'Humbug\Scoped\Acme\Foo'],
+            ['G', 'Humbug\Scoped\G'],
+        ],
+        expectedRecordedFunctions: [
+            ['Acme\bar', 'Humbug\Scoped\Acme\bar'],
+            ['poly', 'Humbug\Scoped\poly'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme {
+                class Foo {}
+                function bar() {}
+                const BAZ = 1;
+            }
+
+            namespace {
+                class G {}
+
+                if (!function_exists('poly')) {
+                    function poly() {}
+                }
+
+                new \Acme\Foo();
+                \Acme\bar();
+                echo \Acme\BAZ;
+                $x = 'Acme\Foo';
+            }
+
+            ----
+            <?php
+
+            namespace Humbug\Scoped\Acme {
+                class Foo {}
+                \class_alias('Humbug\Scoped\Acme\Foo', 'Acme\Foo', \false);
+                function bar() {}
+                \define('Acme\BAZ', 1);
+            }
+
+            namespace Humbug\Scoped {
+                class G {}
+                \class_alias('Humbug\Scoped\G', 'G', \false);
+
+                if (!\function_exists('poly') && !\function_exists('Humbug\Scoped\poly')) {
+                    function poly() {}
+                }
+
+                new \Humbug\Scoped\Acme\Foo();
+                \Humbug\Scoped\Acme\bar();
+                echo \Acme\BAZ;
+                $x = 'Humbug\Scoped\Acme\Foo';
+            }
+
+            PHP,
+    ),
 ];

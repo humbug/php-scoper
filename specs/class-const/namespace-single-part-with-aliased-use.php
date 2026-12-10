@@ -178,4 +178,65 @@ return [
         }
 
         PHP,
+
+    'Class constant fetch of an exposed class imported with an aliased use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace A {
+                use Foo as X;
+
+                X::MAIN_CONST;
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug\A {
+                use Humbug\Foo as X;
+
+                X::MAIN_CONST;
+            }
+
+            PHP,
+    ),
+
+    'Class constant fetch of a namespaced class imported with an aliased use statement written in a different case' => <<<'PHP'
+        <?php
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace A {
+            use Foo\Bar as X;
+
+            x::MAIN_CONST;
+        }
+        ----
+        <?php
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\A {
+            use Humbug\Foo\Bar as X;
+
+            x::MAIN_CONST;
+        }
+
+        PHP,
 ];

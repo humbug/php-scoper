@@ -169,4 +169,123 @@ return [
 
             PHP,
     ),
+
+    'New expression of a namespaced class partially imported with a single-part use statement' => <<<'PHP'
+        <?php
+
+        namespace {
+            class Foo {}
+        }
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace A {
+            use Foo;
+
+            new Foo\Bar();
+        }
+        ----
+        <?php
+
+        namespace Humbug {
+            class Foo {}
+        }
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\A {
+            use Humbug\Foo;
+
+            new Foo\Bar();
+        }
+
+        PHP,
+
+    'New expression of an exposed namespaced class partially imported with a single-part use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                use Foo;
+
+                new Foo\Bar();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+            }
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug\A {
+                use Humbug\Foo;
+
+                new Foo\Bar();
+            }
+
+            PHP,
+    ),
+
+    'FQ new expression of an exposed namespaced class whose first part is imported with a use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                use Foo;
+
+                new \Foo\Bar();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+            }
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug\A {
+                use Humbug\Foo;
+
+                new \Humbug\Foo\Bar();
+            }
+
+            PHP,
+    ),
 ];

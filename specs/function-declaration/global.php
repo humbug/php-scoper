@@ -586,4 +586,69 @@ return [
 
             PHP,
     ),
+
+    'Declaration of an internal function in an if statement' => SpecWithConfig::create(
+        excludeFunctions: ['new_php20_function'],
+        expectedRecordedFunctions: [
+            ['array_is_list', 'Humbug\array_is_list'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            if (!function_exists('array_is_list')) {
+                function array_is_list(array $array): bool {}
+            }
+            ----
+            <?php
+
+            namespace Humbug;
+
+            if (!\function_exists('array_is_list') && !\function_exists('Humbug\array_is_list')) {
+                function array_is_list(array $array): bool {}
+            }
+
+            PHP,
+    ),
+
+    'Declaration of an exposed global function in an if statement' => SpecWithConfig::create(
+        exposeFunctions: ['foo'],
+        expectedRecordedFunctions: [
+            ['foo', 'Humbug\foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            if (!function_exists('foo')) {
+                function foo() {}
+            }
+            ----
+            <?php
+
+            namespace Humbug;
+
+            if (!\function_exists('Humbug\foo')) {
+                function foo() {}
+            }
+
+            PHP,
+    ),
+
+    'Declaration of an excluded global function' => SpecWithConfig::create(
+        excludeFunctions: ['foo'],
+        expectedRecordedFunctions: [
+            ['foo', 'Humbug\foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            function foo() {}
+            ----
+            <?php
+
+            namespace Humbug;
+
+            function foo() {}
+
+            PHP,
+    ),
 ];

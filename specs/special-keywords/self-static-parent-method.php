@@ -222,4 +222,37 @@ return [
         }
 
         PHP,
+
+    'Usage of the keywords written in another case' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        class A extends B {
+            public function f(SELF $a, ?Self $b, PARENT $c): STATIC {
+                new SELF();
+                new Parent();
+                Static::foo();
+                $a instanceof STATIC;
+
+                return Parent::class;
+            }
+        }
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        class A extends B {
+            public function f(SELF $a, ?Self $b, PARENT $c): STATIC {
+                new SELF();
+                new Parent();
+                Static::foo();
+                $a instanceof STATIC;
+
+                return Parent::class;
+            }
+        }
+
+        PHP,
 ];

@@ -95,4 +95,26 @@ return [
 
             PHP,
     ),
+
+    'Function call of an exposed global function imported with an aliased use statement' => SpecWithConfig::create(
+        exposeFunctions: ['main'],
+        expectedRecordedFunctions: [
+            ['main', 'Humbug\main'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            use function main as foo;
+
+            foo();
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use function Humbug\main as foo;
+            foo();
+
+            PHP,
+    ),
 ];

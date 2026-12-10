@@ -155,4 +155,182 @@ return [
 
             PHP,
     ),
+
+    'Static method call of an exposed class imported with a use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace A {
+                use Foo;
+
+                Foo::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug\A {
+                use Humbug\Foo;
+
+                Foo::main();
+            }
+
+            PHP,
+    ),
+
+    'FQ static method call of an exposed class imported with a use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace A {
+                use Foo;
+
+                \Foo::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug\A {
+                use Humbug\Foo;
+
+                \Humbug\Foo::main();
+            }
+
+            PHP,
+    ),
+
+    'Static method call of a namespaced class imported with a use statement' => <<<'PHP'
+        <?php
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace A {
+            use Foo\Bar;
+
+            Bar::main();
+        }
+        ----
+        <?php
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\A {
+            use Humbug\Foo\Bar;
+
+            Bar::main();
+        }
+
+        PHP,
+
+    'Static method call of an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                use Foo\Bar;
+
+                Bar::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug\A {
+                use Humbug\Foo\Bar;
+
+                Bar::main();
+            }
+
+            PHP,
+    ),
+
+    'Static method call of a class of an excluded namespace imported with a use statement' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                use Foo\Bar;
+
+                Bar::main();
+            }
+            ----
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace Humbug\A {
+                use Foo\Bar;
+
+                Bar::main();
+            }
+
+            PHP,
+    ),
+
+    'Static method call of an internal namespaced class imported with a use statement' => <<<'PHP'
+        <?php
+
+        namespace A;
+
+        use Random\Randomizer;
+
+        Randomizer::main();
+        ----
+        <?php
+
+        namespace Humbug\A;
+
+        use Random\Randomizer;
+
+        Randomizer::main();
+
+        PHP,
 ];

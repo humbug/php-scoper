@@ -32,4 +32,26 @@ return [
         namespace Humbug\Foo;
 
         PHP,
+
+    'Namespace after a hashbang and declare(strict_types=1)' => <<<'PHP'
+        #!/usr/bin/env php
+        <?php
+
+        declare(strict_types=1);
+
+        namespace Acme;
+
+        foo();
+
+        ----
+        #!/usr/bin/env php
+        <?php
+
+        declare(strict_types=1);
+
+        namespace Humbug\Acme;
+
+        foo();
+
+        PHP,
 ];

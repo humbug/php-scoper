@@ -131,4 +131,39 @@ return [
 
             PHP,
     ),
+
+    'Class constant fetch of a namespaced class partially imported with an aliased use statement written in a different case' => <<<'PHP'
+        <?php
+
+        namespace {
+            class Foo {}
+        }
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace A {
+            use Foo as X;
+
+            x\Bar::MAIN_CONST;
+        }
+        ----
+        <?php
+
+        namespace Humbug {
+            class Foo {}
+        }
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\A {
+            use Humbug\Foo as X;
+
+            x\Bar::MAIN_CONST;
+        }
+
+        PHP,
 ];

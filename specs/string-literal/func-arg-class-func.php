@@ -555,6 +555,7 @@ return [
 
         PHP,
 
+    // TODO: `ChannelCredentials` is the internal class `Grpc\ChannelCredentials` referenced relative to its namespace: it should be made FQ as `\Grpc\ChannelCredentials`, since `Humbug\Grpc\ChannelCredentials` does not exist.
     'Class of the current namespace as a method_exists() argument in a namespace (regression)' => <<<'PHP'
         <?php
 
@@ -591,6 +592,121 @@ return [
                 }
             }
         }
+
+        PHP,
+
+    'Global, namespaced and internal classes in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        class_exists('Swift');
+        class_exists('\\Swift');
+        \class_exists('Swift');
+        class_exists('Acme\\Swift');
+        class_exists('Humbug\\Acme\\Swift');
+        class_exists('DateTime');
+        is_a($x, 'Swift');
+        method_exists('Swift', 'foo');
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        class_exists('Humbug\Swift');
+        class_exists('Humbug\Swift');
+        \class_exists('Humbug\Swift');
+        class_exists('Humbug\Acme\Swift');
+        class_exists('Humbug\\Acme\\Swift');
+        class_exists('DateTime');
+        is_a($x, 'Humbug\Swift');
+        method_exists('Humbug\Swift', 'foo');
+
+        PHP,
+
+    'Excluded classes' => SpecWithConfig::create(
+        excludeClasses: ['Acme\ExcludedClass', 'GlobalExcluded'],
+        spec: <<<'PHP'
+            <?php
+
+            is_a($x, 'Acme\\ExcludedClass');
+            is_subclass_of('GlobalExcluded', 'Acme\\ExcludedClass');
+            interface_exists('GlobalExcluded');
+            class_exists('Acme\\ExcludedClass');
+            class_exists('GlobalExcluded');
+            trait_exists('GlobalExcluded');
+            class_alias('Acme\\ExcludedClass', 'Acme\\Alias');
+            method_exists('Acme\\ExcludedClass', 'foo');
+            method_exists('GlobalExcluded', 'foo');
+
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \is_a($x, 'Acme\\ExcludedClass');
+            \is_subclass_of('GlobalExcluded', 'Acme\\ExcludedClass');
+            \interface_exists('GlobalExcluded');
+            \class_exists('Acme\\ExcludedClass');
+            \class_exists('GlobalExcluded');
+            \trait_exists('GlobalExcluded');
+            \class_alias('Acme\\ExcludedClass', 'Humbug\Acme\Alias');
+            \method_exists('Acme\\ExcludedClass', 'foo');
+            \method_exists('GlobalExcluded', 'foo');
+
+            PHP,
+    ),
+
+    'Namespaced internal classes' => <<<'PHP'
+        <?php
+
+        class_exists('Random\\Randomizer');
+        class_exists('\\Random\\Randomizer');
+        is_a($x, 'Random\\Randomizer');
+        method_exists('Random\\Randomizer', 'getInt');
+
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \class_exists('Random\\Randomizer');
+        \class_exists('\\Random\\Randomizer');
+        \is_a($x, 'Random\\Randomizer');
+        \method_exists('Random\\Randomizer', 'getInt');
+
+        PHP,
+
+    // TODO: the `enum_exists()` argument should be prefixed like the `class_exists()` one.
+    'Class name as an argument of enum_exists()' => <<<'PHP'
+        <?php
+
+        class_exists('Swift');
+        enum_exists('Swift');
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \class_exists('Humbug\Swift');
+        \enum_exists('Swift');
+
+        PHP,
+
+    // TODO: function names are case-insensitive: the `Class_Exists()` argument should be prefixed like the `class_exists()` one.
+    'Class name as an argument of a function called with a different case' => <<<'PHP'
+        <?php
+
+        class_exists('Swift');
+        Class_Exists('Swift');
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \class_exists('Humbug\Swift');
+        \Class_Exists('Swift');
 
         PHP,
 ];

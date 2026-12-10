@@ -54,4 +54,16 @@ return [
         namespace Humbug\Foo\Bar;
 
         PHP,
+
+    'Already prefixed single-level namespace' => <<<'PHP'
+        <?php
+
+        namespace Humbug\Foo;
+
+        ----
+        <?php
+
+        namespace Humbug\Foo;
+
+        PHP,
 ];

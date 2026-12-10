@@ -164,4 +164,27 @@ return [
 
             PHP,
     ),
+
+    'Declaration of closures using symbols in their body in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        use X\Foo;
+        use function X\helper;
+        use const X\LIMIT;
+
+        $a = function (Foo $x) use ($y, &$z): Foo { return helper(strlen(LIMIT), new Bar(), \X\baz(), PHP_EOL); };
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        use Humbug\X\Foo;
+        use function Humbug\X\helper;
+        use const Humbug\X\LIMIT;
+
+        $a = function (Foo $x) use ($y, &$z): Foo { return helper(strlen(LIMIT), new Bar(), \Humbug\X\baz(), PHP_EOL); };
+
+        PHP,
 ];

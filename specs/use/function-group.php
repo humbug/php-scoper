@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -49,4 +50,38 @@ return [
         e();
 
         PHP,
+
+    'Group use statement of an excluded function' => SpecWithConfig::create(
+        excludeFunctions: ['Foo\bar'],
+        spec: <<<'PHP'
+            <?php
+
+            use function Foo\{bar, baz};
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use function Foo\bar;
+            use function Humbug\Foo\baz;
+
+            PHP,
+    ),
+
+    'Group use statement of functions of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            use function Acme\{a, b as c};
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use function Acme\a;
+            use function Acme\b as c;
+
+            PHP,
+    ),
 ];

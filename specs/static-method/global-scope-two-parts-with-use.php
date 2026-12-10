@@ -173,4 +173,39 @@ return [
 
             PHP,
     ),
+
+    'Static method call of a namespaced class partially imported with a two-part use statement' => <<<'PHP'
+        <?php
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace Foo\Bar {
+            class X {}
+        }
+
+        namespace {
+            use Foo\Bar;
+
+            Bar\X::main();
+        }
+        ----
+        <?php
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\Foo\Bar {
+            class X {}
+        }
+
+        namespace Humbug {
+            use Humbug\Foo\Bar;
+
+            Bar\X::main();
+        }
+
+        PHP,
 ];

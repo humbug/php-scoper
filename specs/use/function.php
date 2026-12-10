@@ -106,4 +106,72 @@ return [
 
             PHP,
     ),
+
+    'Use statement of an internal function with a different case' => <<<'PHP'
+        <?php
+
+        use function IS_ARRAY;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use function IS_ARRAY;
+
+        PHP,
+
+    'Use statement of an exposed namespaced function' => SpecWithConfig::create(
+        exposeFunctions: ['Foo\bar'],
+        expectedRecordedFunctions: [
+            ['Foo\bar', 'Humbug\Foo\bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            use function Foo\bar;
+
+            bar();
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use function Humbug\Foo\bar;
+            bar();
+
+            PHP,
+    ),
+
+    'Use statement of a function of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            use function Acme\foo;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use function Acme\foo;
+
+            PHP,
+    ),
+
+    'Use statement in a namespace' => <<<'PHP'
+        <?php
+
+        namespace A;
+
+        use function Foo\baz;
+        use function is_array;
+        ----
+        <?php
+
+        namespace Humbug\A;
+
+        use function Humbug\Foo\baz;
+        use function is_array;
+
+        PHP,
 ];

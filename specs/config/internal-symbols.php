@@ -557,4 +557,58 @@ return [
         }
 
         PHP,
+
+    'Internal symbols written with a different case in the global scope' => <<<'PHP'
+        <?php
+
+        echo PHP_EOL;
+        echo php_eol;
+        STRLEN('a');
+        new datetime();
+        new \DATETIME();
+
+        ----
+        <?php
+
+        namespace Humbug;
+
+        echo \PHP_EOL;
+        echo \Humbug\php_eol;
+        \STRLEN('a');
+        new \datetime();
+        new \DATETIME();
+
+        PHP,
+
+    'Internal symbols written with a different case in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        use DATETIME;
+        use function STRLEN;
+        use const php_eol;
+
+        echo php_eol;
+        echo \php_eol;
+        \STRLEN('a');
+        new \datetime();
+        new DateTime();
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        use DATETIME;
+        use function STRLEN;
+        use const Humbug\php_eol;
+
+        echo php_eol;
+        echo \Humbug\php_eol;
+        \STRLEN('a');
+        new \datetime();
+        new DateTime();
+
+        PHP,
 ];

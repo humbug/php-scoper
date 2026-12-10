@@ -373,4 +373,125 @@ return [
 
             PHP,
     ),
+
+    'Usages of symbols of an exposed namespace' => SpecWithConfig::create(
+        exposeNamespaces: ['Acme'],
+        expectedRecordedFunctions: [
+            ['Acme\bar', 'Humbug\Acme\bar'],
+            ['Acme\Sub\baz', 'Humbug\Acme\Sub\baz'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace App;
+
+            use Acme\Foo;
+            use function Acme\bar;
+            use const Acme\BAZ;
+
+            new Foo();
+            bar();
+            echo BAZ;
+
+            new \Acme\Sub\X();
+            \Acme\Sub\baz();
+            echo \Acme\Sub\QUX;
+
+            ----
+            <?php
+
+            namespace Humbug\App;
+
+            use Humbug\Acme\Foo;
+            use function Humbug\Acme\bar;
+            use const Acme\BAZ;
+
+            new Foo();
+            bar();
+            echo BAZ;
+
+            new \Humbug\Acme\Sub\X();
+            \Humbug\Acme\Sub\baz();
+            echo \Acme\Sub\QUX;
+
+            PHP,
+    ),
+
+    'Namespace excluded with a regex matching the namespace only' => SpecWithConfig::create(
+        excludeNamespaces: ['/^Acme$/'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme {
+                class X {}
+            }
+
+            namespace Acme\Sub {
+                class X {}
+            }
+
+            namespace {
+                new \Acme\X();
+                new \Acme\Sub\X();
+            }
+
+            ----
+            <?php
+
+            namespace Acme {
+                class X {}
+            }
+
+            namespace Humbug\Acme\Sub {
+                class X {}
+            }
+
+            namespace Humbug {
+                new \Acme\X();
+                new \Humbug\Acme\Sub\X();
+            }
+
+            PHP,
+    ),
+
+    'Namespace exposed with a regex matching the namespace only' => SpecWithConfig::create(
+        exposeNamespaces: ['/^Acme$/'],
+        expectedRecordedClasses: [
+            ['Acme\X', 'Humbug\Acme\X'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme {
+                class X {}
+            }
+
+            namespace Acme\Sub {
+                class X {}
+            }
+
+            namespace {
+                new \Acme\X();
+                new \Acme\Sub\X();
+            }
+
+            ----
+            <?php
+
+            namespace Humbug\Acme {
+                class X {}
+                \class_alias('Humbug\Acme\X', 'Acme\X', \false);
+            }
+
+            namespace Humbug\Acme\Sub {
+                class X {}
+            }
+
+            namespace Humbug {
+                new \Humbug\Acme\X();
+                new \Humbug\Acme\Sub\X();
+            }
+
+            PHP,
+    ),
 ];

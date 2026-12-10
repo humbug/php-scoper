@@ -107,4 +107,35 @@ return [
 
             PHP,
     ),
+
+    'Group use statement of internal and user classes' => <<<'PHP'
+        <?php
+
+        use Dom\{HTMLDocument, Foo};
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use Dom\HTMLDocument;
+        use Humbug\Dom\Foo;
+
+        PHP,
+
+    'Group use statement of an excluded class' => SpecWithConfig::create(
+        excludeClasses: ['Foo\Bar'],
+        spec: <<<'PHP'
+            <?php
+
+            use Foo\{Bar, Baz as C};
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use Foo\Bar;
+            use Humbug\Foo\Baz as C;
+
+            PHP,
+    ),
 ];

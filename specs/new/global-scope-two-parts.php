@@ -127,4 +127,112 @@ return [
 
             PHP,
     ),
+
+    'New expression of a class of an exposed namespace' => SpecWithConfig::create(
+        exposeNamespaces: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                new Foo\Bar();
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug {
+                new \Humbug\Foo\Bar();
+            }
+
+            PHP,
+    ),
+
+    'New expression of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                new Foo\Bar();
+            }
+            ----
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace Humbug {
+                new \Foo\Bar();
+            }
+
+            PHP,
+    ),
+
+    'New expression of an internal namespaced class' => <<<'PHP'
+        <?php
+
+        new Random\Randomizer();
+        ----
+        <?php
+
+        namespace Humbug;
+
+        new \Random\Randomizer();
+
+        PHP,
+
+    'FQ new expression of an internal namespaced class' => <<<'PHP'
+        <?php
+
+        new \Random\Randomizer();
+        ----
+        <?php
+
+        namespace Humbug;
+
+        new \Random\Randomizer();
+
+        PHP,
+
+    'FQ new expression of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                new \Foo\Bar();
+            }
+            ----
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace Humbug {
+                new \Foo\Bar();
+            }
+
+            PHP,
+    ),
 ];

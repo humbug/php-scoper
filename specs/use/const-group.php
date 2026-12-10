@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -49,4 +50,30 @@ return [
         E;
 
         PHP,
+
+    'Group use statement of excluded and exposed constants' => SpecWithConfig::create(
+        excludeConstants: ['Foo\BAR'],
+        exposeConstants: ['Foo\BAZ'],
+        spec: <<<'PHP'
+            <?php
+
+            use const Foo\{BAR, BAZ, QUX};
+
+            BAR;
+            BAZ;
+            QUX;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use const Foo\BAR;
+            use const Foo\BAZ;
+            use const Humbug\Foo\QUX;
+            BAR;
+            BAZ;
+            QUX;
+
+            PHP,
+    ),
 ];

@@ -217,4 +217,27 @@ return [
         }
 
         PHP,
+
+    'Declaration of properties typed with internal and FQ classes in the global scope' => <<<'PHP'
+        <?php
+
+        class A {
+            public ?Closure $a;
+            public \DateTimeImmutable $b;
+            public \Foo\Bar $c;
+            public Foo\Bar $d;
+        }
+        ----
+        <?php
+
+        namespace Humbug;
+
+        class A {
+            public ?\Closure $a;
+            public \DateTimeImmutable $b;
+            public \Humbug\Foo\Bar $c;
+            public Foo\Bar $d;
+        }
+
+        PHP,
 ];

@@ -304,4 +304,35 @@ return [
 
             PHP,
     ),
+
+    'Use statement of an internal class with a different case' => <<<'PHP'
+        <?php
+
+        use arrayiterator;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use arrayiterator;
+
+        PHP,
+
+    'Use statement of an excluded class' => SpecWithConfig::create(
+        excludeClasses: ['Foo\Bar', 'Baz'],
+        spec: <<<'PHP'
+            <?php
+
+            use Foo\Bar;
+            use Baz;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use Foo\Bar;
+            use Baz;
+
+            PHP,
+    ),
 ];

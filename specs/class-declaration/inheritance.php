@@ -164,4 +164,49 @@ return [
         }
 
         PHP,
+
+    'Declaration of a class extending an exposed namespaced class in the global scope' => SpecWithConfig::create(
+        exposeClasses: ['Lib\Exposed'],
+        spec: <<<'PHP'
+            <?php
+
+            class A extends Lib\Exposed implements Countable, JsonSerializable {}
+            ----
+            <?php
+
+            namespace Humbug;
+
+            class A extends \Humbug\Lib\Exposed implements \Countable, \JsonSerializable {}
+
+            PHP,
+    ),
+
+    'Declaration of classes extending exposed, excluded and internal classes in a namespace' => SpecWithConfig::create(
+        exposeClasses: ['Lib\Exposed'],
+        excludeClasses: ['Lib\Excluded', 'Lib\ExcludedInterface'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            use Lib\Exposed;
+
+            class A extends Exposed {}
+            class B extends \Lib\Excluded implements \Countable, Countable {}
+            class C extends \Lib\Exposed {}
+            interface I extends \Lib\ExcludedInterface, \Traversable {}
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            use Humbug\Lib\Exposed;
+
+            class A extends Exposed {}
+            class B extends \Lib\Excluded implements \Countable, Countable {}
+            class C extends \Humbug\Lib\Exposed {}
+            interface I extends \Lib\ExcludedInterface, \Traversable {}
+
+            PHP,
+    ),
 ];

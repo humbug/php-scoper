@@ -83,4 +83,70 @@ return [
 
             PHP,
     ),
+
+    'Function both excluded and exposed' => SpecWithConfig::create(
+        exposeFunctions: ['Acme\f'],
+        excludeFunctions: ['Acme\f'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme {
+                function f() {}
+            }
+
+            namespace {
+                \Acme\f();
+            }
+
+            ----
+            <?php
+
+            namespace Humbug\Acme {
+                function f() {}
+            }
+
+            namespace Humbug {
+                \Acme\f();
+            }
+
+            PHP,
+    ),
+
+    'Symbols exposed in an excluded namespace' => SpecWithConfig::create(
+        exposeConstants: ['Acme\C'],
+        exposeClasses: ['Acme\X'],
+        exposeFunctions: ['Acme\f'],
+        excludeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme {
+                class X {}
+                function f() {}
+                const C = 1;
+            }
+
+            namespace {
+                new \Acme\X();
+                \Acme\f();
+                echo \Acme\C;
+            }
+
+            ----
+            <?php
+
+            namespace Acme {
+                class X {}
+                function f() {}
+                const C = 1;
+            }
+
+            namespace Humbug {
+                new \Acme\X();
+                \Acme\f();
+                echo \Acme\C;
+            }
+
+            PHP,
+    ),
 ];

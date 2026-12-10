@@ -287,4 +287,23 @@ return [
         new class('abc') {};
 
         PHP,
+
+    'new parent is an expression (concatenation)' => <<<'PHP'
+        <?php
+        namespace Acme;
+
+        class BplaaYai {}
+
+        $prefix = '\Acme\Bplaa';
+        new ($prefix . 'Yai')('abc');
+        ----
+        <?php
+        namespace Humbug\Acme;
+
+        class BplaaYai {}
+
+        $prefix = 'Humbug\Acme\Bplaa';
+        new ($prefix . 'Yai')('abc');
+
+        PHP,
 ];

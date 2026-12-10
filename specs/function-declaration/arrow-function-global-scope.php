@@ -93,4 +93,19 @@ return [
 
             PHP,
     ),
+
+    'Declaration of arrow functions using symbols in their body in the global scope' => <<<'PHP'
+        <?php
+
+        $b = fn &(Foo ...$x): ?Foo => helper(strlen(LIMIT), new Bar(), \X\baz(), PHP_EOL);
+        $c = static fn (): int => 1;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        $b = fn &(Foo ...$x): ?Foo => helper(\strlen(\Humbug\LIMIT), new Bar(), \Humbug\X\baz(), \PHP_EOL);
+        $c = static fn (): int => 1;
+
+        PHP,
 ];

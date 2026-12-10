@@ -102,4 +102,25 @@ return [
 
             PHP,
     ),
+
+    'Property write on an exposed constant in the global scope' => SpecWithConfig::create(
+        exposeConstants: ['DEFAULTS'],
+        spec: <<<'PHP'
+            <?php
+
+            const DEFAULTS = new \stdClass();
+
+            DEFAULTS->name = 'acme';
+            \DEFAULTS->name = 'acme';
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \define('DEFAULTS', new \stdClass());
+            \DEFAULTS->name = 'acme';
+            \DEFAULTS->name = 'acme';
+
+            PHP,
+    ),
 ];

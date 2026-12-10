@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -74,4 +75,116 @@ return [
         }
 
         PHP,
+
+    'New expression of an exposed namespaced class relative to the current namespace' => SpecWithConfig::create(
+        exposeClasses: ['A\Foo\Bar'],
+        expectedRecordedClasses: [
+            ['A\Foo\Bar', 'Humbug\A\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                new Foo\Bar();
+            }
+            ----
+            <?php
+
+            namespace Humbug\A\Foo {
+                class Bar {}
+                \class_alias('Humbug\A\Foo\Bar', 'A\Foo\Bar', \false);
+            }
+
+            namespace Humbug\A {
+                new Foo\Bar();
+            }
+
+            PHP,
+    ),
+
+    'FQ new expression of an exposed namespaced class' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                new \Foo\Bar();
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug\A {
+                new \Humbug\Foo\Bar();
+            }
+
+            PHP,
+    ),
+
+    'New expression of a class of an excluded namespace relative to the current namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['A\Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                new Foo\Bar();
+            }
+            ----
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace Humbug\A {
+                new \A\Foo\Bar();
+            }
+
+            PHP,
+    ),
+
+    'New expression of a namespaced class with all namespaces excluded' => SpecWithConfig::create(
+        excludeNamespaces: ['/^.*$/'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                new Foo\Bar();
+            }
+            ----
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                new \A\Foo\Bar();
+            }
+
+            PHP,
+    ),
 ];

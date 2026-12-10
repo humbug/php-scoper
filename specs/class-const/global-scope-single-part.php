@@ -36,6 +36,7 @@ return [
 
         PHP,
 
+    // TODO: with the global namespace excluded, global classes are not prefixed, so no `class_alias()` should be appended and nothing should be recorded.
     'Class constant fetch of a global class declared in the same file with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: ['/^$/'],
         expectedRecordedClasses: [
@@ -128,6 +129,52 @@ return [
 
             namespace Humbug;
 
+            \Humbug\Foo::MAIN_CONST;
+
+            PHP,
+    ),
+
+    'Class constant fetch of a global class with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            class Foo {}
+
+            Foo::MAIN_CONST;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            class Foo {}
+            \class_alias('Humbug\Foo', 'Foo', \false);
+            Foo::MAIN_CONST;
+
+            PHP,
+    ),
+
+    'FQ class constant fetch of a global class with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            class Foo {}
+
+            \Foo::MAIN_CONST;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            class Foo {}
+            \class_alias('Humbug\Foo', 'Foo', \false);
             \Humbug\Foo::MAIN_CONST;
 
             PHP,

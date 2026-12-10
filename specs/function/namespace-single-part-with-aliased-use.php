@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -56,4 +57,45 @@ return [
         \Humbug\foo();
 
         PHP,
+
+    'Function call of an internal function imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        use function is_array as isArray;
+
+        $x = isArray([]);
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        use function is_array as isArray;
+
+        $x = isArray([]);
+
+        PHP,
+
+    'Function call of an excluded function imported with an aliased use statement' => SpecWithConfig::create(
+        excludeFunctions: ['main'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace X;
+
+            use function main as foo;
+
+            foo();
+            ----
+            <?php
+
+            namespace Humbug\X;
+
+            use function main as foo;
+
+            foo();
+
+            PHP,
+    ),
 ];

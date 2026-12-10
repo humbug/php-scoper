@@ -367,4 +367,209 @@ return [
 
             PHP,
     ),
+
+    'Declaration of an enum implementing an internal interface in the global scope with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Status', 'Humbug\Status'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            enum Status implements JsonSerializable {
+                case A;
+
+                public function jsonSerialize(): mixed {}
+            }
+            ----
+            <?php
+
+            namespace Humbug;
+
+            enum Status implements \JsonSerializable {
+                case A;
+
+                public function jsonSerialize(): mixed {}
+            }
+            \class_alias('Humbug\Status', 'Status', \false);
+
+            PHP,
+    ),
+
+    'Declaration of an exposed namespaced enum' => SpecWithConfig::create(
+        exposeClasses: ['Acme\Status'],
+        expectedRecordedClasses: [
+            ['Acme\Status', 'Humbug\Acme\Status'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            enum Status: string implements \JsonSerializable {
+                use T;
+
+                const DEFAULT = self::Draft;
+
+                case Draft = 'draft';
+            }
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            enum Status: string implements \JsonSerializable {
+                use T;
+
+                const DEFAULT = self::Draft;
+
+                case Draft = 'draft';
+            }
+            \class_alias('Humbug\Acme\Status', 'Acme\Status', \false);
+
+            PHP,
+    ),
+
+    'Declaration of an enum of an exposed namespace' => SpecWithConfig::create(
+        exposeNamespaces: ['Acme'],
+        expectedRecordedClasses: [
+            ['Acme\Status', 'Humbug\Acme\Status'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            enum Status {
+                case A;
+            }
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            enum Status {
+                case A;
+            }
+            \class_alias('Humbug\Acme\Status', 'Acme\Status', \false);
+
+            PHP,
+    ),
+
+    'Declaration of an enum of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            enum Status: string implements HasColor {
+                case A = 'a';
+            }
+            ----
+            <?php
+
+            namespace Acme;
+
+            enum Status: string implements \Acme\HasColor {
+                case A = 'a';
+            }
+
+            PHP,
+    ),
+
+    'Declaration of an internal enum in an if statement' => SpecWithConfig::create(
+        expectedRecordedClasses: [
+            ['RoundingMode', 'Humbug\RoundingMode'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            if (!enum_exists('RoundingMode')) {
+                enum RoundingMode {
+                    case HalfAwayFromZero;
+                }
+            }
+            ----
+            <?php
+
+            namespace Humbug;
+
+            if (!\enum_exists('RoundingMode')) {
+                enum RoundingMode {
+                    case HalfAwayFromZero;
+                }
+                \class_alias('Humbug\RoundingMode', 'RoundingMode', \false);
+            }
+
+            PHP,
+    ),
+
+    // TODO: `string` is the backing type of the enum, not a class: only `Status` should be recorded.
+    'Declaration of a backed enum in the global scope with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Status', 'Humbug\Status'],
+            ['string', 'Humbug\string'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            enum Status: string {
+                case Draft = 'draft';
+            }
+            ----
+            <?php
+
+            namespace Humbug;
+
+            enum Status: string {
+                case Draft = 'draft';
+            }
+            \class_alias('Humbug\Status', 'Status', \false);
+
+            PHP,
+    ),
+
+    'Declaration of an enum in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        enum Status {
+            case Draft;
+            case Published;
+        }
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        enum Status {
+            case Draft;
+            case Published;
+        }
+
+        PHP,
+
+    'Declaration of a backed enum in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        enum Status: string {
+            case Draft = 'draft';
+            case Published = 'published';
+        }
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        enum Status: string {
+            case Draft = 'draft';
+            case Published = 'published';
+        }
+
+        PHP,
 ];

@@ -82,4 +82,32 @@ return [
         namespace Humbug\Foo;
 
         PHP,
+
+    'Strict types declaration before braced namespaces' => <<<'PHP'
+        <?php
+
+        declare(strict_types=1);
+
+        namespace Foo {
+            echo 'foo';
+        }
+
+        namespace {
+            echo 'global';
+        }
+
+        ----
+        <?php
+
+        declare(strict_types=1);
+
+        namespace Humbug\Foo {
+            echo 'foo';
+        }
+
+        namespace Humbug {
+            echo 'global';
+        }
+
+        PHP,
 ];

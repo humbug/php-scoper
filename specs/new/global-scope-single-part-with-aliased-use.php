@@ -217,6 +217,40 @@ return [
             PHP,
     ),
 
+    'New expression of an exposed class imported with an aliased use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace {
+                use Foo as X;
+
+                new X();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug {
+                use Humbug\Foo as X;
+
+                new X();
+            }
+
+            PHP,
+    ),
+
     'FQ new expression of a global class with the same name as the alias of a namespaced class' => <<<'PHP'
         <?php
 

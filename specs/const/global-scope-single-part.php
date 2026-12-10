@@ -106,4 +106,38 @@ return [
         \INF;
 
         PHP,
+
+    'Constant fetch of an excluded constant' => SpecWithConfig::create(
+        excludeConstants: ['FOO'],
+        spec: <<<'PHP'
+            <?php
+
+            FOO;
+            \FOO;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \FOO;
+            \FOO;
+
+            PHP,
+    ),
+
+    'Constant fetch of a global constant with a class use statement of the same name' => <<<'PHP'
+        <?php
+
+        use Acme\Foo;
+
+        FOO;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use Humbug\Acme\Foo;
+        \Humbug\FOO;
+
+        PHP,
 ];

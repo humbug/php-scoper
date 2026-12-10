@@ -79,4 +79,48 @@ return [
 
             PHP,
     ),
+
+    'Constant fetch of an exposed global constant imported with a use statement' => SpecWithConfig::create(
+        exposeConstants: ['DUMMY_CONST'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A;
+
+            use const DUMMY_CONST;
+
+            DUMMY_CONST;
+            ----
+            <?php
+
+            namespace Humbug\A;
+
+            use const DUMMY_CONST;
+
+            DUMMY_CONST;
+
+            PHP,
+    ),
+
+    'Constant fetch of a constant of an exposed namespace imported with a use statement' => SpecWithConfig::create(
+        exposeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace X;
+
+            use const Acme\FOO;
+
+            FOO;
+            ----
+            <?php
+
+            namespace Humbug\X;
+
+            use const Acme\FOO;
+
+            FOO;
+
+            PHP,
+    ),
 ];

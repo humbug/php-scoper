@@ -56,4 +56,19 @@ return [
         $x = is_array([]);
 
         PHP,
+
+    'FQ function call of a namespaced function named like an internal function' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        $x = \Acme\is_array([]);
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        $x = \Humbug\Acme\is_array([]);
+
+        PHP,
 ];

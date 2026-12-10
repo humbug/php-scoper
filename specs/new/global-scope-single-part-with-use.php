@@ -167,6 +167,90 @@ return [
             PHP,
     ),
 
+    'FQ new expression of an internal class imported with a use statement' => <<<'PHP'
+        <?php
+
+        use ArrayIterator;
+
+        new \ArrayIterator();
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use ArrayIterator;
+        new \ArrayIterator();
+
+        PHP,
+
+    'New expression of an exposed class imported with a use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace {
+                use Foo;
+
+                new Foo();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug {
+                use Humbug\Foo;
+
+                new Foo();
+            }
+
+            PHP,
+    ),
+
+    'FQ new expression of an exposed class imported with a use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace {
+                use Foo;
+
+                new \Foo();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug {
+                use Humbug\Foo;
+
+                new \Humbug\Foo();
+            }
+
+            PHP,
+    ),
+
     'FQ new expression of a global class with the same name as a namespaced class imported with a use statement' => <<<'PHP'
         <?php
 

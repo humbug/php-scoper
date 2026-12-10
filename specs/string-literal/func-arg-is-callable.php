@@ -236,6 +236,42 @@ return [
             PHP,
     ),
 
+    'Function and array callable in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        is_callable('loader');
+        is_callable(['Swift', 'autoload']);
+        is_callable(['Acme\Swift', 'autoload']);
+        is_callable(['DateTime', 'autoload']);
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        is_callable('Humbug\loader');
+        is_callable(['Humbug\Swift', 'autoload']);
+        is_callable(['Humbug\Acme\Swift', 'autoload']);
+        is_callable(['DateTime', 'autoload']);
+
+        PHP,
+
+    // TODO: only the array values form the callable: the key `'x'` should not be prefixed.
+    'Array callable with string keys' => <<<'PHP'
+        <?php
+
+        is_callable(['x' => 'Swift', 'y' => 'autoload']);
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \is_callable(['Humbug\x' => 'Humbug\Swift', 'y' => 'autoload']);
+
+        PHP,
+
     'Namespaced internal function and static method' => <<<'PHP'
         <?php
 

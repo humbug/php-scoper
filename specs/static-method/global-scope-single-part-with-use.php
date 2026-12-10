@@ -157,6 +157,106 @@ return [
             PHP,
     ),
 
+    'Static method call of an internal class imported with a use statement' => <<<'PHP'
+        <?php
+
+        use ArrayIterator;
+
+        ArrayIterator::main();
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use ArrayIterator;
+        ArrayIterator::main();
+
+        PHP,
+
+    'FQ static method call of an internal class imported with a use statement' => <<<'PHP'
+        <?php
+
+        use ArrayIterator;
+
+        \ArrayIterator::main();
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use ArrayIterator;
+        \ArrayIterator::main();
+
+        PHP,
+
+    'Static method call of an exposed class imported with a use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace {
+                use Foo;
+
+                Foo::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug {
+                use Humbug\Foo;
+
+                Foo::main();
+            }
+
+            PHP,
+    ),
+
+    'FQ static method call of an exposed class imported with a use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace {
+                use Foo;
+
+                \Foo::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug {
+                use Humbug\Foo;
+
+                \Humbug\Foo::main();
+            }
+
+            PHP,
+    ),
+
     'FQ static method call of a global class with the same name as a namespaced class imported with a use statement' => <<<'PHP'
         <?php
 

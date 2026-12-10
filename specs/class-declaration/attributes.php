@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -218,4 +219,55 @@ return [
         }
 
         PHP,
+
+    'Declaration with attributes in the global scope' => <<<'PHP'
+        <?php
+
+        #[Attribute(Attribute::TARGET_CLASS)]
+        class Foo {}
+
+        #[Foo, Bar\Baz]
+        function f(#[SensitiveParameter] $a, #[Foo] $b) {}
+        $c = #[Foo] fn () => 1;
+        $d = #[Foo] static function () {};
+        ----
+        <?php
+
+        namespace Humbug;
+
+        #[\Attribute(\Attribute::TARGET_CLASS)]
+        class Foo {}
+        #[Foo, Bar\Baz]
+        function f(#[\SensitiveParameter] $a, #[Foo] $b) {}
+        $c = #[Foo] fn () => 1;
+        $d = #[Foo] static function () {};
+
+        PHP,
+
+    'Declaration of a class with exposed, excluded and relative attributes in a namespace' => SpecWithConfig::create(
+        exposeClasses: ['Lib\Exposed'],
+        excludeClasses: ['Lib\Excluded'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            use Lib\Exposed;
+            use Lib\Excluded;
+
+            #[Exposed, Excluded, Local, \Attribute]
+            class Foo {}
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            use Humbug\Lib\Exposed;
+            use Lib\Excluded;
+
+            #[Exposed, Excluded, Local, \Attribute]
+            class Foo {}
+
+            PHP,
+    ),
 ];

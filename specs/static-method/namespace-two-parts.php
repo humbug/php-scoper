@@ -121,4 +121,86 @@ return [
 
             PHP,
     ),
+
+    'FQ static method call of an exposed namespaced class' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                \Foo\Bar::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug\A {
+                \Humbug\Foo\Bar::main();
+            }
+
+            PHP,
+    ),
+
+    'Static method call of a class of an excluded namespace relative to the current namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['A\Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                Foo\Bar::main();
+            }
+            ----
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace Humbug\A {
+                \A\Foo\Bar::main();
+            }
+
+            PHP,
+    ),
+
+    'Static method call of a namespaced class with all namespaces excluded' => SpecWithConfig::create(
+        excludeNamespaces: ['/^.*$/'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                Foo\Bar::main();
+            }
+            ----
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                \A\Foo\Bar::main();
+            }
+
+            PHP,
+    ),
 ];

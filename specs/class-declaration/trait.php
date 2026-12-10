@@ -487,4 +487,72 @@ return [
 
             PHP,
     ),
+
+    'Constants in a trait and an enum referencing enum cases in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        use X\Status;
+
+        trait T
+        {
+            public const DEFAULT = Status::Active;
+            final public const OTHER = \X\Other::Draft;
+        }
+
+        enum E: string implements \X\I
+        {
+            const DEFAULT = Status::Active;
+
+            case A = 'a';
+        }
+
+        const STATUS = Status::Active;
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        use Humbug\X\Status;
+
+        trait T
+        {
+            public const DEFAULT = Status::Active;
+            final public const OTHER = \Humbug\X\Other::Draft;
+        }
+
+        enum E: string implements \Humbug\X\I
+        {
+            const DEFAULT = Status::Active;
+
+            case A = 'a';
+        }
+
+        const STATUS = Status::Active;
+
+        PHP,
+
+    'Use of an exposed global trait in the global scope' => SpecWithConfig::create(
+        exposeClasses: ['T'],
+        spec: <<<'PHP'
+            <?php
+
+            class A {
+                use T;
+                use U;
+            }
+            ----
+            <?php
+
+            namespace Humbug;
+
+            class A {
+                use \Humbug\T;
+                use U;
+            }
+
+            PHP,
+    ),
 ];

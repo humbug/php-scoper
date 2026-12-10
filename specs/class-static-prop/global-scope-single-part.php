@@ -36,6 +36,7 @@ return [
 
         PHP,
 
+    // TODO: with the global namespace excluded, global classes are not prefixed, so no `class_alias()` should be appended and nothing should be recorded.
     'Static property fetch of a global class with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: ['/^$/'],
         expectedRecordedClasses: [
@@ -129,6 +130,52 @@ return [
 
             namespace Humbug;
 
+            \Humbug\Foo::$mainStaticProp;
+
+            PHP,
+    ),
+
+    'Static property fetch of a global class with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            class Foo {}
+
+            Foo::$mainStaticProp;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            class Foo {}
+            \class_alias('Humbug\Foo', 'Foo', \false);
+            Foo::$mainStaticProp;
+
+            PHP,
+    ),
+
+    'FQ static property fetch of a global class with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            class Foo {}
+
+            \Foo::$mainStaticProp;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            class Foo {}
+            \class_alias('Humbug\Foo', 'Foo', \false);
             \Humbug\Foo::$mainStaticProp;
 
             PHP,

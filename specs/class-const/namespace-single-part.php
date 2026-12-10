@@ -127,4 +127,56 @@ return [
 
             PHP,
     ),
+
+    'FQ class constant fetch of a global class with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace A {
+                \Foo::MAIN_CONST;
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug\A {
+                \Humbug\Foo::MAIN_CONST;
+            }
+
+            PHP,
+    ),
+
+    'Class constant fetch of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['A'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A;
+
+            class Foo {}
+
+            Foo::MAIN_CONST;
+            ----
+            <?php
+
+            namespace A;
+
+            class Foo {}
+
+            \A\Foo::MAIN_CONST;
+
+            PHP,
+    ),
 ];

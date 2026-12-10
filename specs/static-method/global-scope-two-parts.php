@@ -125,4 +125,112 @@ return [
 
             PHP,
     ),
+
+    'Static method call of a class of an exposed namespace' => SpecWithConfig::create(
+        exposeNamespaces: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                Foo\Bar::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug {
+                \Humbug\Foo\Bar::main();
+            }
+
+            PHP,
+    ),
+
+    'Static method call of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                Foo\Bar::main();
+            }
+            ----
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace Humbug {
+                \Foo\Bar::main();
+            }
+
+            PHP,
+    ),
+
+    'FQ static method call of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                \Foo\Bar::main();
+            }
+            ----
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace Humbug {
+                \Foo\Bar::main();
+            }
+
+            PHP,
+    ),
+
+    'Static method call of an internal namespaced class' => <<<'PHP'
+        <?php
+
+        Random\Randomizer::main();
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \Random\Randomizer::main();
+
+        PHP,
+
+    'FQ static method call of an internal namespaced class' => <<<'PHP'
+        <?php
+
+        \Random\Randomizer::main();
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \Random\Randomizer::main();
+
+        PHP,
 ];

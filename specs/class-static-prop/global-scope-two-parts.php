@@ -125,4 +125,112 @@ return [
 
             PHP,
     ),
+
+    'Static property fetch of a class of an exposed namespace' => SpecWithConfig::create(
+        exposeNamespaces: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                Foo\Bar::$mainStaticProp;
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug {
+                \Humbug\Foo\Bar::$mainStaticProp;
+            }
+
+            PHP,
+    ),
+
+    'Static property fetch of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                Foo\Bar::$mainStaticProp;
+            }
+            ----
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace Humbug {
+                \Foo\Bar::$mainStaticProp;
+            }
+
+            PHP,
+    ),
+
+    'FQ static property fetch of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                \Foo\Bar::$mainStaticProp;
+            }
+            ----
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace Humbug {
+                \Foo\Bar::$mainStaticProp;
+            }
+
+            PHP,
+    ),
+
+    'Static property fetch of an internal namespaced class' => <<<'PHP'
+        <?php
+
+        Random\Randomizer::$mainStaticProp;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \Random\Randomizer::$mainStaticProp;
+
+        PHP,
+
+    'FQ static property fetch of an internal namespaced class' => <<<'PHP'
+        <?php
+
+        \Random\Randomizer::$mainStaticProp;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \Random\Randomizer::$mainStaticProp;
+
+        PHP,
 ];

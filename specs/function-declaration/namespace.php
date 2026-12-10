@@ -468,4 +468,29 @@ return [
 
             PHP,
     ),
+
+    'Declaration of an exposed namespaced function in an if statement' => SpecWithConfig::create(
+        exposeFunctions: ['Acme\foo'],
+        expectedRecordedFunctions: [
+            ['Acme\foo', 'Humbug\Acme\foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            if (!function_exists('Acme\foo')) {
+                function foo() {}
+            }
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            if (!function_exists('Humbug\Acme\foo')) {
+                function foo() {}
+            }
+
+            PHP,
+    ),
 ];

@@ -106,4 +106,85 @@ return [
 
             PHP,
     ),
+
+    'Excluded symbols matched with a regex used in a namespace' => SpecWithConfig::create(
+        excludeConstants: ['/^WP_.*$/'],
+        excludeClasses: ['/^WP_.*$/'],
+        excludeFunctions: ['/^wp_.*$/'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Plugin;
+
+            wp_die();
+            \wp_die();
+            echo WP_DEBUG;
+            echo \WP_DEBUG;
+            new \WP_Error();
+            new WP_Error();
+            other();
+
+            ----
+            <?php
+
+            namespace Humbug\Plugin;
+
+            wp_die();
+            \wp_die();
+            echo WP_DEBUG;
+            echo \WP_DEBUG;
+            new \WP_Error();
+            new WP_Error();
+            other();
+
+            PHP,
+    ),
+
+    'Declaration and usages of an excluded namespaced function and constant' => SpecWithConfig::create(
+        excludeConstants: ['Acme\BAR'],
+        excludeFunctions: ['Acme\foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            function foo() {}
+            const BAR = 1;
+
+            foo();
+            echo BAR;
+
+            namespace App;
+
+            use function Acme\foo;
+            use const Acme\BAR;
+
+            foo();
+            \Acme\foo();
+            echo BAR;
+            echo \Acme\BAR;
+
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            function foo() {}
+            \define('Acme\BAR', 1);
+
+            foo();
+            echo \Acme\BAR;
+
+            namespace Humbug\App;
+
+            use function Acme\foo;
+            use const Acme\BAR;
+
+            foo();
+            \Acme\foo();
+            echo BAR;
+            echo \Acme\BAR;
+
+            PHP,
+    ),
 ];

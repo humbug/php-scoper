@@ -178,4 +178,42 @@ return [
 
             PHP,
     ),
+
+    'Constant fetch of an internal constant imported with a use statement' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        use const PHP_EOL;
+
+        echo PHP_EOL;
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        use const PHP_EOL;
+
+        echo PHP_EOL;
+
+        PHP,
+
+    'Constant fetch of an internal constant imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        use const PHP_EOL as EOL;
+
+        echo EOL;
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        use const PHP_EOL as EOL;
+
+        echo EOL;
+
+        PHP,
 ];
