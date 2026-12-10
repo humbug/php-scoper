@@ -173,7 +173,7 @@ name, e.g. `use/class.php`, not `use/use-class.php`.
 
 The usage folders (`class-const`, `class-static-prop`, `new`, `static-method`,
 `function` and `const`) each cover the same matrix, and name their files
-`<scope>-<parts>[-with-use|-with-aliased-use].php`:
+`<scope>-<parts>[-with-use|-with-aliased-use][-with-<setting>].php`:
 
 - `<scope>` is where the code is: `global-scope` or `namespace`.
 - `<parts>` is the number of parts of the name as written in the code,
@@ -182,13 +182,74 @@ The usage folders (`class-const`, `class-static-prop`, `new`, `static-method`,
 - `-with-use` and `-with-aliased-use` mean the name goes through a use
   statement, aliased or not, which imports the whole name or only its first
   part.
+- `-with-<setting>` names the setting shared by every specification of the
+  file, e.g. `-with-global-exposed`. See below for when to use it.
 
 For example, `new Baz()` after `use Foo\Bar as Baz;` in a namespace belongs in
-`new/namespace-single-part-with-aliased-use.php`. What the symbol is (a user
-symbol, an internal symbol, an excluded or exposed symbol, a symbol of an
-excluded or exposed namespace) is not part of the file name: each file has a
-specification for each of these cases. The four class folders cover the same
-cases with the same file names.
+`new/namespace-single-part-with-aliased-use.php`. The four class folders cover
+the same cases with the same file names.
+
+A file covers one shape of code: where the code is and how the name is
+written. Inside it, put the specifications that differ only by what the symbol
+is: a user symbol, an internal symbol, an excluded or exposed symbol, a symbol
+of an excluded or exposed namespace. A reviewer then sees side by side how the
+same code is scoped in each case.
+
+For example, `const/global-scope-single-part.php` covers a constant fetched
+with a single-part name in the global scope, `FOO` or `\FOO`. It holds
+specifications such as:
+
+- `'Constant fetch of a global constant'`, with no setting;
+- `'Constant fetch of an internal constant'`, with `PHP_EOL`;
+- `'Constant fetch of an excluded constant'`, with
+  `excludeConstants: ['FOO']`;
+- `'Constant fetch of an exposed constant'`, with `exposeConstants: ['FOO']`.
+
+The same fetch in a namespace is another shape of code, so it goes in
+`const/namespace-single-part.php`, not in the same file.
+
+A file stays small enough to review at once. There is no fixed limit: a file
+of short specifications, e.g. one-line fetches of a constant, can hold many of
+them, while a few specifications with long input already make a file hard to
+follow. When a file gets too long to review, move the specifications that share
+one setting into a sibling file named after that setting, and set it once in
+the `meta` of that file. For example, the specifications of
+`const/global-scope-single-part.php` that need the global constants exposed
+move to:
+
+```
+const/
+├── global-scope-single-part.php                      # FOO, \FOO
+└── global-scope-single-part-with-global-exposed.php  # FOO, \FOO with the global constants exposed
+```
+
+```php
+// const/global-scope-single-part-with-global-exposed.php
+return [
+    'meta' => new Meta(
+        title: 'Constant fetch of a global constant in the global scope with the global constants exposed',
+        exposeGlobalConstants: true,
+    ),
+
+    'Constant fetch of a global constant' => <<<'PHP'
+        // ...
+        PHP,
+];
+```
+
+Each specification of that file then needs no `SpecWithConfig` for the
+setting, and the reader sees it once at the top.
+
+Use the same suffix for the same setting in every folder. For example,
+`function/global-scope-single-part-with-global-exposed.php` sets
+`exposeGlobalFunctions: true`, like its `const` counterpart sets
+`exposeGlobalConstants: true`.
+
+Split only by a setting that changes every specification of the file, such as
+`expose-global-constants` or the global namespace excluded. Do not split by the
+kind of symbol, e.g. one file for excluded constants and another for exposed
+constants, even though each case has its own setting: these are the cases a
+reviewer needs side by side.
 
 
 ##### Writing a specification
