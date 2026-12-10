@@ -14,13 +14,8 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Patcher;
 
-use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
-use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
-use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
-use PhpParser\PhpVersion;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
-use Psr\Log\NullLogger;
 use function implode;
 use function sprintf;
 use function str_replace;
@@ -63,14 +58,14 @@ class PatcherChainTest extends TestCase
         // The line returns are purely for readability
         $expected = str_replace([' ', "\n"], ['', ''], $expected);
 
-        $actual = $patcher($filePath, $prefix, $contents);
+        $actual = $patcher($filePath, $prefix, $contents, ScopingContextFactory::create());
 
         self::assertSame($expected, $actual);
     }
 
     public function test_it_passes_the_scoping_context_to_all_the_inner_patchers(): void
     {
-        $context = self::createContext();
+        $context = ScopingContextFactory::create();
         $receivedContexts = [];
         $createPatcher = static function (int $id) use (&$receivedContexts): callable {
             return static function (string $filePath, string $prefix, string $contents, ScopingContext $context) use ($id, &$receivedContexts): string {
@@ -109,22 +104,6 @@ class PatcherChainTest extends TestCase
             'patcher#%s{%s}',
             $id,
             implode(',', [$filePath, $prefix, $contents]),
-        );
-    }
-
-    private static function createContext(): ScopingContext
-    {
-        $symbolsConfiguration = SymbolsConfiguration::create();
-
-        return new ScopingContext(
-            PhpVersion::getHostVersion(),
-            false,
-            $symbolsConfiguration,
-            new ConfigurationSymbolReflector(
-                InternalSymbolReflector::createEmpty(),
-                $symbolsConfiguration,
-            ),
-            new NullLogger(),
         );
     }
 }

@@ -23,7 +23,5 @@ namespace Humbug\PhpScoper\Patcher;
  */
 interface Patcher
 {
-    // The commented parameter will be made mandatory in future versions.
-    // TODO: maybe we want to have a BC related patcher to warn users for passing this argument.
-    public function __invoke(string $filePath, string $prefix, string $contents /* ScopingContext $context */): string;
+    public function __invoke(string $filePath, string $prefix, string $contents, ScopingContext $context): string;
 }

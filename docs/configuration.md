@@ -286,8 +286,9 @@ return [
 ];
 ```
 
-Patchers declared with only three parameters keep working: PHP ignores the
-extra argument.
+A closure declared with only three parameters keeps working: PHP ignores the
+extra argument. A class implementing `Humbug\PhpScoper\Patcher\Patcher` must
+declare the fourth parameter, as the interface requires it.
 
 The context only describes the configuration. It does not list the symbols
 PHP-Scoper recorded while scoping, as PHP-Scoper patches each file right after

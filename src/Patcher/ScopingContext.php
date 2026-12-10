@@ -19,6 +19,14 @@ use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use PhpParser\PhpVersion;
 use Psr\Log\LoggerInterface;
 
+/**
+ * What a patcher can know about the scoping in progress: the PHP version, the
+ * printing mode, the symbols configuration, how each symbol is scoped, and a
+ * logger to report what it could not patch.
+ *
+ * It describes the configuration only, not the symbols recorded while scoping:
+ * a file is patched right after it is scoped, before the other files are.
+ */
 final readonly class ScopingContext
 {
     /**

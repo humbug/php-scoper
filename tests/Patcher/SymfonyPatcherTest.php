@@ -27,7 +27,7 @@ class SymfonyPatcherTest extends TestCase
     #[DataProvider('provideFiles')]
     public function test_patch_the_symfony_dependency_injection_container_php_dumper(string $filePath, string $contents, string $expected): void
     {
-        $actual = (new SymfonyPatcher())->__invoke($filePath, 'Humbug', $contents);
+        $actual = (new SymfonyPatcher())->__invoke($filePath, 'Humbug', $contents, ScopingContextFactory::create());
 
         self::assertSame($expected, $actual);
     }

@@ -30,7 +30,7 @@ final readonly class PatcherChain implements Patcher
     {
     }
 
-    public function __invoke(string $filePath, string $prefix, string $contents, ?ScopingContext $context = null): string
+    public function __invoke(string $filePath, string $prefix, string $contents, ScopingContext $context): string
     {
         return array_reduce(
             $this->patchers,
