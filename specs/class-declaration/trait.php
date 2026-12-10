@@ -430,7 +430,7 @@ return [
             PHP,
     ),
 
-    'Use statement of an exposed trait' => SpecWithConfig::create(
+    'Use of an exposed namespaced trait imported with a use statement in a namespace' => SpecWithConfig::create(
         exposeGlobalConstants: true,
         exposeGlobalFunctions: true,
         exposeClasses: ['IvoPetkov\Internal\QuerySelector'],

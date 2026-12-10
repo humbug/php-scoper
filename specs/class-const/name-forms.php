@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Class name resolution',
+        title: 'Class constant fetch of class names in different name forms',
     ),
 
-    'Different kind of exposed class constant calls in the global scope' => SpecWithConfig::create(
+    'Class constant fetch of global and exposed namespaced classes in different name forms in the global scope' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar', 'Foo\Bar\Poz'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],
@@ -103,7 +103,7 @@ return [
             PHP,
     ),
 
-    'Different kind of class constant calls in the global scope' => <<<'PHP'
+    'Class constant fetch of classes in different name forms in the global scope' => <<<'PHP'
         <?php
 
         namespace {

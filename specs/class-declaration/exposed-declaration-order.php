@@ -21,7 +21,7 @@ return [
         exposeClasses: ['/.h*/'],
     ),
 
-    'PHP 8.1 Polyfill (right order)' => SpecWithConfig::create(
+    'Declaration of a global class implementing a global interface declared before it (PHP 8.1 polyfill)' => SpecWithConfig::create(
         spec: <<<'PHP'
             <?php
 
@@ -45,7 +45,7 @@ return [
         ],
     ),
 
-    'PHP 8.1 Polyfill (wrong order)' => SpecWithConfig::create(
+    'Declaration of a global class implementing a global interface declared after it (PHP 8.1 polyfill)' => SpecWithConfig::create(
         spec: <<<'PHP'
             <?php
 
@@ -69,7 +69,7 @@ return [
         ],
     ),
 
-    'Class hierarchy declared in any order' => SpecWithConfig::create(
+    'Declaration of classes and interfaces extending or implementing ones declared after them' => SpecWithConfig::create(
         spec: <<<'PHP'
             <?php
 

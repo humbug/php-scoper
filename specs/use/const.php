@@ -124,7 +124,7 @@ return [
             PHP,
     ),
 
-    'Constant use statement for a namespaced constant which has NOT been exposed' => SpecWithConfig::create(
+    'Use statement of a namespaced constant not matched by an exposing regex' => SpecWithConfig::create(
         exposeConstants: ['/^Foo\\\Baru.*$/'],
         spec: <<<'PHP'
             <?php

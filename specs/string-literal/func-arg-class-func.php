@@ -146,7 +146,7 @@ return [
 
         PHP,
 
-    'FQCN string argument on exposed class' => SpecWithConfig::create(
+    'Exposed global class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Yaml', 'Swift'],
         spec: <<<'PHP'
             <?php
@@ -464,7 +464,7 @@ return [
 
         PHP,
 
-    'FQC constant call' => <<<'PHP'
+    'FQ global, already prefixed and internal classes resolved with ::class' => <<<'PHP'
         <?php
 
         namespace Symfony\Component\Yaml {
@@ -555,7 +555,7 @@ return [
 
         PHP,
 
-    'Regression test' => <<<'PHP'
+    'Class of the current namespace as a method_exists() argument in a namespace (regression)' => <<<'PHP'
         <?php
 
         namespace Grpc;

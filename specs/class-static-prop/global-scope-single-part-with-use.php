@@ -20,7 +20,7 @@ return [
         title: 'Static property fetch of a single-part class name imported with a use statement in the global scope',
     ),
 
-    'Constant call on a class which is imported via a use statement and which belongs to the global namespace' => <<<'PHP'
+    'Static property fetch of a global class imported with a use statement' => <<<'PHP'
         <?php
 
         class Command {}
@@ -39,7 +39,7 @@ return [
 
         PHP,
 
-    'FQ constant call on a class which is imported via a use statement and which belongs to the global namespace' => <<<'PHP'
+    'FQ static property fetch of a global class imported with a use statement' => <<<'PHP'
         <?php
 
         class Command {}
@@ -58,7 +58,7 @@ return [
 
         PHP,
 
-    'Constant call on an internal class which is imported via a use statement and which belongs to the global namespace' => <<<'PHP'
+    'Static property fetch of an internal global class imported with a use statement' => <<<'PHP'
         <?php
 
         use Reflector;
@@ -74,7 +74,7 @@ return [
 
         PHP,
 
-    'FQ constant call on an internal class which is imported via a use statement and which belongs to the global namespace' => <<<'PHP'
+    'FQ static property fetch of an internal global class imported with a use statement' => <<<'PHP'
         <?php
 
         use Reflector;
@@ -90,7 +90,7 @@ return [
 
         PHP,
 
-    'Constant call on an exposed class which is imported via a use statement and which belongs to the global namespace' => SpecWithConfig::create(
+    'Static property fetch of an exposed global class imported with a use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo'],
         spec: <<<'PHP'
             <?php
@@ -109,7 +109,7 @@ return [
             PHP,
     ),
 
-    'FQ constant call on an exposed class which is imported via a use statement and which belongs to the global namespace' => SpecWithConfig::create(
+    'FQ static property fetch of an exposed global class imported with a use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo'],
         spec: <<<'PHP'
             <?php

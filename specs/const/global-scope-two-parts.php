@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Single-level namespaced constant call in the global scope',
+        title: 'Constant fetch of a namespaced constant with a two-part name in the global scope',
     ),
 
     'Constant fetch of a namespaced constant' => <<<'PHP'

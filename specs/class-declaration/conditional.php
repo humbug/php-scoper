@@ -222,7 +222,7 @@ return [
 
         PHP,
 
-    'Exposed class within an if block' => SpecWithConfig::create(
+    'Declaration of an exposed global class with a method in an if statement with a variable condition' => SpecWithConfig::create(
         exposeClasses: ['A'],
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],

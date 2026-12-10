@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Ensures the function `assert()` cannot be exposed in any way (it is a reserved symbol).',
+        title: 'Function call of assert(), which cannot be exposed or excluded',
     ),
 
     'Function call in the global scope' => <<<'PHP'

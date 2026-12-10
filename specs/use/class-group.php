@@ -71,7 +71,7 @@ return [
 
         PHP,
 
-    'Multiple group use statement with exposed classes' => SpecWithConfig::create(
+    'Group use statements of exposed and non-exposed namespaced classes' => SpecWithConfig::create(
         exposeClasses: [
             'A\B',
             'A\B\C',

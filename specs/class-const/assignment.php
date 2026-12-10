@@ -16,7 +16,7 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Constant assignment',
+        title: 'Class constant fetch assigned to a variable',
     ),
 
     'Class constant fetch assigned to a variable in the global scope' => <<<'PHP'

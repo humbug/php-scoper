@@ -38,7 +38,7 @@ return [
 
         PHP,
 
-    'Known non-internal symbols with global symbols exposed (sanity check)' => SpecWithConfig::create(
+    'Use statements of global symbols that are not excluded with the global classes, functions and constants exposed' => SpecWithConfig::create(
         exposeGlobalConstants: true,
         exposeGlobalClasses: true,
         exposeGlobalFunctions: true,

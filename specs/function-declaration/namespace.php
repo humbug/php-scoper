@@ -58,7 +58,7 @@ return [
             PHP,
     ),
 
-    'Declaration of a function with typed parameters in a namespace' => SpecWithConfig::create(
+    'Declaration of a function with typed parameters in a namespace with an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['X\Y'],
         expectedRecordedClasses: [
             ['X\Y', 'Humbug\X\Y'],
@@ -144,7 +144,7 @@ return [
             PHP,
     ),
 
-    'Declaration of a function with parameters typed with classes imported with use statements in a namespace' => SpecWithConfig::create(
+    'Declaration of a function with parameters typed with classes imported with use statements in a namespace with an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['X\Y'],
         expectedRecordedClasses: [
             ['X\Y', 'Humbug\X\Y'],

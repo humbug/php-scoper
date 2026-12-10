@@ -118,7 +118,7 @@ return [
 
         PHP,
 
-    'Declaration in a namespace with global classes exposed' => SpecWithConfig::create(
+    'Declaration of typed properties in a namespace with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         spec: <<<'PHP'
             <?php
@@ -177,7 +177,7 @@ return [
             PHP,
     ),
 
-    'Declaration in a namespace with use statements' => <<<'PHP'
+    'Declaration of properties typed with classes imported with use statements in a namespace' => <<<'PHP'
         <?php
 
         namespace Foo;

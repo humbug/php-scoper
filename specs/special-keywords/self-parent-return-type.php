@@ -19,7 +19,7 @@ return [
         title: 'Self and parent keywords as return types',
     ),
 
-    'Usage for classes in the global scope' => <<<'PHP'
+    'Self and parent return types in classes declared in the global scope' => <<<'PHP'
         <?php
 
         class A {
@@ -87,7 +87,7 @@ return [
 
         PHP,
 
-    'Usage for classes in a namespaced' => <<<'PHP'
+    'Self and parent return types in classes declared in a namespace and imported with a use statement in the global scope' => <<<'PHP'
         <?php
 
         namespace Foo {

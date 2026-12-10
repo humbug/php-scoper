@@ -20,7 +20,7 @@ return [
         title: 'Method declaration',
     ),
 
-    'Method declarations' => SpecWithConfig::create(
+    'Declaration of methods with typed parameters in the global scope with an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['X\Y', 'BAR_CONST'],
         expectedRecordedClasses: [
             ['X\Y', 'Humbug\X\Y'],
@@ -124,7 +124,7 @@ return [
             PHP,
     ),
 
-    'Method declarations with return types' => SpecWithConfig::create(
+    'Declaration of methods with return types in the global scope with use statements and an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['X\Y'],
         expectedRecordedClasses: [
             ['X\Y', 'Humbug\X\Y'],

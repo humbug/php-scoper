@@ -165,7 +165,7 @@ return [
 
         PHP,
 
-    'Declaration in a namespace with global classes exposed' => SpecWithConfig::create(
+    'Declaration of an abstract class in a namespace with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         spec: <<<'PHP'
             <?php
@@ -189,7 +189,7 @@ return [
             PHP,
     ),
 
-    'Declaration in an excluded namespace' => SpecWithConfig::create(
+    'Declaration of an abstract class of an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Foo'],
         spec: <<<'PHP'
             <?php
@@ -213,7 +213,7 @@ return [
             PHP,
     ),
 
-    'Declaration in an exposed namespace' => SpecWithConfig::create(
+    'Declaration of an abstract class of an exposed namespace' => SpecWithConfig::create(
         exposeNamespaces: ['Foo'],
         expectedRecordedClasses: [
             ['Foo\A', 'Humbug\Foo\A'],
@@ -308,7 +308,7 @@ return [
             PHP,
     ),
 
-    'Multiple declarations in different namespaces with exposed classes' => SpecWithConfig::create(
+    'Declaration of exposed and non-exposed abstract classes in different namespaces including the global namespace' => SpecWithConfig::create(
         exposeClasses: ['Foo\WA', 'Bar\WB', 'WC'],
         expectedRecordedClasses: [
             ['Foo\WA', 'Humbug\Foo\WA'],

@@ -141,7 +141,7 @@ return [
 
         PHP,
 
-    'Function declaration in the global namespace with globally exposed symbols' => SpecWithConfig::create(
+    'Declaration of a function with a global constant default value in the global scope with the global classes, functions and constants exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         exposeGlobalFunctions: true,
         exposeGlobalConstants: true,
@@ -162,7 +162,7 @@ return [
             PHP,
     ),
 
-    'Function declaration in the global namespace with use statements' => <<<'PHP'
+    'Declaration of a function with parameters typed with classes imported with use statements in the global scope' => <<<'PHP'
         <?php
 
         namespace {

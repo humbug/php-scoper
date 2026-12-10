@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Use statements',
+        title: 'Use statements of classes',
         exposeGlobalConstants: true,
         exposeGlobalFunctions: true,
     ),
@@ -122,7 +122,7 @@ return [
             PHP,
     ),
 
-    'Use statement of a class belonging to the global scope which has been excluded' => SpecWithConfig::create(
+    'Use statement of a global class with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [''],
         expectedRecordedClasses: [
             ['Foo', 'Humbug\Foo'],
@@ -146,7 +146,7 @@ return [
             PHP,
     ),
 
-    'Use statement of an exposed class belonging to the global scope which has been excluded' => SpecWithConfig::create(
+    'Use statement of an exposed global class with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [''],
         exposeClasses: ['Foo'],
         expectedRecordedClasses: [

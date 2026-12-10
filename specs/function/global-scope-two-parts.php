@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Function call of a namespaced function in the global scope',
+        title: 'Function call of a namespaced function with a two-part name in the global scope',
     ),
 
     'Function call of a namespaced function' => <<<'PHP'

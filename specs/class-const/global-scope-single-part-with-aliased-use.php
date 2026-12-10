@@ -20,7 +20,7 @@ return [
         title: 'Class constant fetch of a single-part class name imported with an aliased use statement in the global scope',
     ),
 
-    'Constant call on a aliased class which is imported via an aliased use statement and which belongs to the global namespace' => <<<'PHP'
+    'Class constant fetch of a global class imported with an aliased use statement' => <<<'PHP'
         <?php
 
         class Foo {}
@@ -60,7 +60,7 @@ return [
 
         PHP,
 
-    'Constant call on an internal class which is imported via an aliased use statement and which belongs to the global namespace' => <<<'PHP'
+    'Class constant fetch of an internal global class imported with an aliased use statement' => <<<'PHP'
         <?php
 
         use Reflector as X;
@@ -95,7 +95,7 @@ return [
 
         PHP,
 
-    'Constant call on an exposed class which is imported via an aliased use statement and which belongs to the global namespace' => SpecWithConfig::create(
+    'Class constant fetch of an exposed global class imported with an aliased use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo'],
         spec: <<<'PHP'
             <?php
@@ -136,7 +136,7 @@ return [
             PHP,
     ),
 
-    'Constant call on a namespaced class imported with an aliased use statement' => <<<'PHP'
+    'Class constant fetch of a namespaced class imported with an aliased use statement' => <<<'PHP'
         <?php
 
         namespace Foo {

@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Global constant usage in a namespace with the global constants exposed',
+        title: 'Constant fetch of a global constant in a namespace with the global constants exposed',
         exposeGlobalConstants: true,
     ),
 
@@ -36,7 +36,7 @@ return [
 
         PHP,
 
-    'Exposed constant call in a namespace' => SpecWithConfig::create(
+    'Constant fetch of an exposed global constant' => SpecWithConfig::create(
         exposeConstants: ['DUMMY_CONST'],
         spec: <<<'PHP'
             <?php
@@ -69,7 +69,7 @@ return [
 
         PHP,
 
-    'Exposed FQ constant call in a namespace' => SpecWithConfig::create(
+    'FQ constant fetch of an exposed global constant' => SpecWithConfig::create(
         exposeConstants: ['DUMMY_CONST'],
         spec: <<<'PHP'
             <?php

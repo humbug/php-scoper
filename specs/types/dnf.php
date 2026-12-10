@@ -41,7 +41,7 @@ return [
 
         PHP,
 
-    'Function' => <<<'PHP'
+    'Function parameter and return types' => <<<'PHP'
         <?php
 
         function test((A&B)|(X&Y) $a): (A&B)|(X&Y) {}

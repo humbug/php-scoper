@@ -195,7 +195,7 @@ return [
             PHP,
     ),
 
-    'Declaration in the global namespace with some exposed classes' => SpecWithConfig::create(
+    'Declaration of anonymous classes extending an exposed global class and implementing an exposed global interface in the global scope' => SpecWithConfig::create(
         exposeClasses: ['A', 'C'],
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],

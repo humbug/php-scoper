@@ -90,7 +90,7 @@ return [
 
         PHP,
 
-    'Use statement for a namespaced function which has been exposed' => SpecWithConfig::create(
+    'Unused use statement of an exposed namespaced function' => SpecWithConfig::create(
         exposeFunctions: ['Foo\bar'],
         spec: <<<'PHP'
             <?php

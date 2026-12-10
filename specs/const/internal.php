@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Native constant calls',
+        title: 'Constant fetch of internal constants and of constants named like them',
         exposeGlobalFunctions: true,
     ),
 

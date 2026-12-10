@@ -74,7 +74,7 @@ return [
 
         PHP,
 
-    'New statement call of an internal class' => <<<'PHP'
+    'New expression of an internal class imported with a use statement' => <<<'PHP'
         <?php
 
         use ArrayIterator;
@@ -90,7 +90,7 @@ return [
 
         PHP,
 
-    'New statement call of a namespaced class imported with a use statement' => <<<'PHP'
+    'New expression of a namespaced class imported with a use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -125,7 +125,7 @@ return [
 
         PHP,
 
-    'New statement call of an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
+    'New expression of an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

@@ -525,7 +525,7 @@ return [
 
         PHP,
 
-    'Usages of null' => <<<'PHP'
+    'Null as values of constants, variables, function parameters and properties in the global scope' => <<<'PHP'
         <?php
 
         const LOWERCASE_NULL = null;

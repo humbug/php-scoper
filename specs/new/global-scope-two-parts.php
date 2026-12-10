@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'New statement call of a namespaced class in the global scope',
+        title: 'New expression of a two-part class name in the global scope',
         exposeGlobalConstants: true,
         exposeGlobalFunctions: true,
     ),
@@ -68,7 +68,7 @@ return [
 
         PHP,
 
-    'New statement call of an exposed namespaced class' => SpecWithConfig::create(
+    'New expression of an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

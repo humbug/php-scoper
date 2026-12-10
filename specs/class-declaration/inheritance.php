@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Class declaration with an extend',
+        title: 'Declaration of a class extending another class',
     ),
 
     'Declaration of a class extending a class in the global scope' => <<<'PHP'

@@ -19,7 +19,7 @@ return [
         title: 'Self, static and parent keywords on methods',
     ),
 
-    'Usage in the global scope' => <<<'PHP'
+    'Keywords in classes declared in the global scope' => <<<'PHP'
         <?php
 
         class A {
@@ -115,7 +115,7 @@ return [
 
         PHP,
 
-    'Usage in a namespace' => <<<'PHP'
+    'Keywords in classes declared in a namespace and imported with a use statement in the global scope' => <<<'PHP'
         <?php
 
         namespace Foo {

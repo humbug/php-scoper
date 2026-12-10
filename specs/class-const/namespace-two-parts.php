@@ -20,7 +20,7 @@ return [
         title: 'Class constant fetch of a two-part class name in a namespace',
     ),
 
-    'Constant call on a namespaced class' => <<<'PHP'
+    'Class constant fetch of a namespaced class' => <<<'PHP'
         <?php
 
         namespace X\PHPUnit {
@@ -43,7 +43,7 @@ return [
 
         PHP,
 
-    'FQ constant call on a namespaced class' => <<<'PHP'
+    'FQ class constant fetch of a namespaced class' => <<<'PHP'
         <?php
 
         namespace PHPUnit {
@@ -66,7 +66,7 @@ return [
 
         PHP,
 
-    'Constant call on an exposed namespaced class' => SpecWithConfig::create(
+    'Class constant fetch of an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['X\PHPUnit\Command'],
         expectedRecordedClasses: [
             ['X\PHPUnit\Command', 'Humbug\X\PHPUnit\Command'],
@@ -96,7 +96,7 @@ return [
             PHP,
     ),
 
-    'Constant call on a namespaced class belonging to an excluded namespace' => SpecWithConfig::create(
+    'Class constant fetch of a class of an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['X\PHPUnit'],
         spec: <<<'PHP'
             <?php
@@ -122,7 +122,7 @@ return [
             PHP,
     ),
 
-    'Constant call on a namespaced class belonging to an excluded namespace (2)' => SpecWithConfig::create(
+    'Class constant fetch of a class of a namespace excluded with a regex matching every namespace' => SpecWithConfig::create(
         excludeNamespaces: ['/^.*$/'],
         spec: <<<'PHP'
             <?php
@@ -148,7 +148,7 @@ return [
             PHP,
     ),
 
-    'FQ constant call on an exposed namespaced class' => SpecWithConfig::create(
+    'FQ class constant fetch of an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['PHPUnit\Command'],
         expectedRecordedClasses: [
             ['PHPUnit\Command', 'Humbug\PHPUnit\Command'],

@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'New statement call in a namespace',
+        title: 'New expression of a single-part class name in a namespace',
         exposeGlobalConstants: true,
         exposeGlobalFunctions: true,
     ),

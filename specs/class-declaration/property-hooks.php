@@ -209,7 +209,7 @@ return [
 
         PHP,
 
-    'Declaration in a namespace with global classes exposed' => SpecWithConfig::create(
+    'Declaration of property hooks in a namespace with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         spec: <<<'PHP'
             <?php

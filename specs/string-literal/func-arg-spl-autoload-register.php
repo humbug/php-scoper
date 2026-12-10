@@ -50,7 +50,7 @@ return [
 
         PHP,
 
-    'FQCN string argument on exposed class' => SpecWithConfig::create(
+    'Array callable of an exposed global class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Yaml', 'Swift'],
         spec: <<<'PHP'
             <?php
@@ -173,7 +173,7 @@ return [
 
         PHP,
 
-    'FQC constant call' => <<<'PHP'
+    'Array callables of FQ global, already prefixed and internal classes resolved with ::class' => <<<'PHP'
         <?php
 
         namespace Symfony\Component\Yaml {
@@ -200,7 +200,7 @@ return [
 
         PHP,
 
-    'FQC constant call on exposed class' => SpecWithConfig::create(
+    'Array callables of an exposed namespaced class resolved with ::class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Ya_1'],
         expectedRecordedClasses: [
             ['Symfony\Component\Yaml\Ya_1', 'Humbug\Symfony\Component\Yaml\Ya_1'],

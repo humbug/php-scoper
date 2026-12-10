@@ -144,7 +144,7 @@ return [
 
         PHP,
 
-    'Catch an exposed custom exception class in a namespace' => SpecWithConfig::create(
+    'Catch an exposed namespaced class in a namespace' => SpecWithConfig::create(
         exposeClasses: ['Acme\FooException'],
         spec: <<<'PHP'
             <?php

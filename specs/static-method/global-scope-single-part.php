@@ -19,7 +19,7 @@ return [
         title: 'Static method call of a single-part class name in the global scope',
     ),
 
-    'Static method call statement of a class belonging to the global namespace' => <<<'PHP'
+    'Static method call of a global class' => <<<'PHP'
         <?php
 
         class Command {}
@@ -35,7 +35,7 @@ return [
 
         PHP,
 
-    'FQ static method call statement of a class belonging to the global namespace' => <<<'PHP'
+    'FQ static method call of a global class' => <<<'PHP'
         <?php
 
         class Command {}
@@ -51,7 +51,7 @@ return [
 
         PHP,
 
-    'Static method call statement of an internal class' => <<<'PHP'
+    'Static method call of an internal class' => <<<'PHP'
         <?php
 
         Closure::bind();
@@ -64,7 +64,7 @@ return [
 
         PHP,
 
-    'FQ static method call statement of an internal class' => <<<'PHP'
+    'FQ static method call of an internal class' => <<<'PHP'
         <?php
 
         \Closure::bind();

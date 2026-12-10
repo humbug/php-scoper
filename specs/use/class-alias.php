@@ -110,7 +110,7 @@ return [
 
         PHP,
 
-    'Use statement of two-level class which has been exposed' => SpecWithConfig::create(
+    'Aliased use statement of an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         spec: <<<'PHP'
             <?php

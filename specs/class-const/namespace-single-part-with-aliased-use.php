@@ -103,7 +103,7 @@ return [
 
         PHP,
 
-    'Constant call on an internal class which is imported via an aliased use statement and which belongs to the global namespace' => <<<'PHP'
+    'Class constant fetch of an internal global class imported with an aliased use statement' => <<<'PHP'
         <?php
 
         namespace A;

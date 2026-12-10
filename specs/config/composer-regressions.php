@@ -19,7 +19,7 @@ return [
         title: 'Composer files that broke scoping in the past',
     ),
 
-    'ArrayLoader.php problematic sample' => <<<'PHP'
+    'Sample of ArrayLoader.php with class name strings compared next to a trigger_error() call' => <<<'PHP'
         <?php
 
         namespace Composer\Package\Loader;

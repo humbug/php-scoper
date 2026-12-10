@@ -74,7 +74,7 @@ return [
 
         PHP,
 
-    'simple declaration with explicit identical comparison check' => <<<'PHP'
+    'Declaration of an excluded global function in an if statement with an identical comparison to false' => <<<'PHP'
         <?php
 
         if (false === function_exists('new_php20_function')) {

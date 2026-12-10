@@ -20,7 +20,7 @@ return [
         title: 'Class constant fetch of a two-part class name partially imported with a use statement in a namespace',
     ),
 
-    'Constant call on a namespaced class partially imported with a use statement' => <<<'PHP'
+    'Class constant fetch of a namespaced class partially imported with a use statement' => <<<'PHP'
         <?php
 
         namespace {

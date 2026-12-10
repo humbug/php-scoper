@@ -50,7 +50,7 @@ return [
 
         PHP,
 
-    'Exposed namespaced function call' => SpecWithConfig::create(
+    'Function call of an exposed namespaced function' => SpecWithConfig::create(
         exposeFunctions: ['Acme\main'],
         expectedRecordedFunctions: [],   // Nothing registered here since the FQ could not be resolved
         spec: <<<'PHP'

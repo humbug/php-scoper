@@ -19,7 +19,7 @@ return [
         title: 'String literal used in an expression',
     ),
 
-    'String value used in a comparison expression' => <<<'PHP'
+    'Namespaced classes in a comparison expression in a namespace' => <<<'PHP'
         <?php
 
         namespace Composer\Package\Loader;

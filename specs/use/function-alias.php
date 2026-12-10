@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Use statements for functions',
+        title: 'Aliased use statements of functions',
     ),
 
     'Aliased use statement of a global function' => <<<'PHP'
@@ -76,7 +76,7 @@ return [
 
         PHP,
 
-    'Use statement for a namespaced function which has been exposed' => SpecWithConfig::create(
+    'Unused aliased use statement of an exposed namespaced function' => SpecWithConfig::create(
         exposeFunctions: ['Foo\bar'],
         spec: <<<'PHP'
             <?php

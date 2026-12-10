@@ -20,7 +20,7 @@ return [
         title: 'Static property fetch of a two-part class name in the global scope',
     ),
 
-    'Constant call on a namespaced class' => <<<'PHP'
+    'Static property fetch of a namespaced class' => <<<'PHP'
         <?php
 
         namespace PHPUnit {
@@ -43,7 +43,7 @@ return [
 
         PHP,
 
-    'FQ constant call on a namespaced class' => <<<'PHP'
+    'FQ static property fetch of a namespaced class' => <<<'PHP'
         <?php
 
         namespace PHPUnit {
@@ -66,7 +66,7 @@ return [
 
         PHP,
 
-    'Constant call on an exposed namespaced class' => SpecWithConfig::create(
+    'Static property fetch of an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['PHPUnit\Command'],
         expectedRecordedClasses: [
             ['PHPUnit\Command', 'Humbug\PHPUnit\Command'],
@@ -96,7 +96,7 @@ return [
             PHP,
     ),
 
-    'FQ constant call on an exposed namespaced class' => SpecWithConfig::create(
+    'FQ static property fetch of an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['PHPUnit\Command'],
         expectedRecordedClasses: [
             ['PHPUnit\Command', 'Humbug\PHPUnit\Command'],

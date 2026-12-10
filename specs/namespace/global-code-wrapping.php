@@ -87,7 +87,7 @@ return [
 
         PHP,
 
-    'Multiple classes should all receive namespace in the same file.' => <<<'PHP'
+    'Multiple classes in the same file' => <<<'PHP'
         <?php
 
         class AppKernalOther2
@@ -211,7 +211,7 @@ return [
 
         PHP,
 
-    'Trait of another namespace used in the global namespace' => <<<'PHP'
+    'Namespaced trait used in classes of the global scope with a qualified name and imported with an aliased use statement' => <<<'PHP'
         <?php
 
         namespace Foo {

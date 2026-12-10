@@ -20,7 +20,7 @@ return [
         title: 'Case-insensitive resolution of imported class names',
     ),
 
-    'Account for PHP case insentitiveness when resolving FQCNs' => SpecWithConfig::create(
+    'Classes imported with a use statement and an aliased use statement and used with a different case in the global scope' => SpecWithConfig::create(
         exposeGlobalConstants: true,
         exposeGlobalFunctions: true,
         spec: <<<'PHP'

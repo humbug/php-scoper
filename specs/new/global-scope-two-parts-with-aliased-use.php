@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'New statement call of a namespaced class imported with an aliased use statement in the global scope',
+        title: 'New expression of a two-part class name partially imported with an aliased use statement in the global scope',
     ),
 
     'New expression of a namespaced class partially imported with an aliased use statement' => <<<'PHP'

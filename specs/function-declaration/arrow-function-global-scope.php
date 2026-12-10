@@ -18,7 +18,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 return [
     'meta' => new Meta(
         minPhpVersion: 70_400,
-        title: 'Arrow function in the global namespace',
+        title: 'Arrow function in the global scope',
     ),
 
     'Declaration of arrow functions with typed parameters and return types in the global scope' => <<<'PHP'

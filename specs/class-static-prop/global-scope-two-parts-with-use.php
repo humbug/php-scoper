@@ -20,7 +20,7 @@ return [
         title: 'Static property fetch of a two-part class name partially imported with a use statement in the global scope',
     ),
 
-    'Constant call on a namespaced class partially imported with a use statement' => <<<'PHP'
+    'Static property fetch of a namespaced class partially imported with a use statement' => <<<'PHP'
         <?php
 
         namespace {

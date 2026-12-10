@@ -20,7 +20,7 @@ return [
         title: 'Interface declaration',
     ),
 
-    'Declaration in the global namespace' => <<<'PHP'
+    'Declaration of an interface in the global scope' => <<<'PHP'
         <?php
 
         class C {}
@@ -86,7 +86,7 @@ return [
             PHP,
     ),
 
-    'Declaration in the global namespace with global classes exposed' => SpecWithConfig::create(
+    'Declaration of an interface in the global scope with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -119,7 +119,7 @@ return [
             PHP,
     ),
 
-    'Declaration in a namespace' => <<<'PHP'
+    'Declaration of an interface in a namespace' => <<<'PHP'
         <?php
 
         namespace Foo;
@@ -150,7 +150,7 @@ return [
 
         PHP,
 
-    'Declaration in a namespace with global classes exposed' => SpecWithConfig::create(
+    'Declaration of an interface in a namespace with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         spec: <<<'PHP'
             <?php
@@ -184,7 +184,7 @@ return [
             PHP,
     ),
 
-    'Declaration of an exposed interface' => SpecWithConfig::create(
+    'Declaration of an exposed namespaced interface' => SpecWithConfig::create(
         exposeClasses: ['Foo\A'],
         expectedRecordedClasses: [
             ['Foo\A', 'Humbug\Foo\A'],
@@ -222,7 +222,7 @@ return [
             PHP,
     ),
 
-    'Multiple declarations in different namespaces' => <<<'PHP'
+    'Declaration of interfaces in different namespaces' => <<<'PHP'
         <?php
 
         namespace X {

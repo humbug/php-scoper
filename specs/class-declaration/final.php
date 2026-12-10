@@ -68,7 +68,7 @@ return [
 
         PHP,
 
-    'Declaration in a namespace with global classes exposed' => SpecWithConfig::create(
+    'Declaration of a final class in a namespace with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         spec: <<<'PHP'
             <?php
@@ -108,7 +108,7 @@ return [
             PHP,
     ),
 
-    'Multiple declarations in different namespaces' => <<<'PHP'
+    'Declaration of final classes in different namespaces' => <<<'PHP'
         <?php
 
         namespace X {

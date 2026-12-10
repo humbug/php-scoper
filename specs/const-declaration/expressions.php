@@ -18,7 +18,7 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 // https://wiki.php.net/rfc/fcc_in_const_expr
 return [
     'meta' => new Meta(
-        title: 'Closures, first-class callables and casts in constant declarations (PHP 8.5)',
+        title: 'Closures, first-class callables and casts in constant expressions (PHP 8.5)',
         phpVersionUsed: 80_500,
     ),
 
@@ -46,7 +46,7 @@ return [
 
         PHP,
 
-    'Declaration of constants with closures, first-class callables and casts in a namespace' => <<<'PHP'
+    'Closures, first-class callables and casts in constant expressions in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
