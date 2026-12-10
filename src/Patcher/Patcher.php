@@ -14,8 +14,6 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Patcher;
 
-use Humbug\PhpScoper\Scoper\ScopingContext;
-
 /**
  * Changes the scoped contents of a file, for the cases the scopers cannot
  * handle. Patchers are given the file path, the prefix, the scoped contents and

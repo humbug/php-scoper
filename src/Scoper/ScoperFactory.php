@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Scoper;
 
 use Humbug\PhpScoper\Configuration\Configuration;
+use Humbug\PhpScoper\Patcher\ScopingContext;
 use Humbug\PhpScoper\PhpParser\Printer\Printer;
 use Humbug\PhpScoper\PhpParser\Traverser\TraverserFactory;
 use Humbug\PhpScoper\Scoper\Composer\AutoloadPrefixer;
@@ -80,7 +81,6 @@ class ScoperFactory
             $prefix,
             $configuration->getPatcher(),
             new ScopingContext(
-                // TODO: is this correct?
                 PhpVersion::getHostVersion(),
                 false,
                 $symbolsConfiguration,

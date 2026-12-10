@@ -261,7 +261,7 @@ For this, PHP-Scoper passes a fourth argument to each patcher: a
 
 // scoper.inc.php
 
-use Humbug\PhpScoper\Scoper\ScopingContext;
+use Humbug\PhpScoper\Patcher\ScopingContext;
 
 return [
     'patchers' => [

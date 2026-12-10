@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Scoper;
 
 use Humbug\PhpScoper\Patcher\Patcher;
+use Humbug\PhpScoper\Patcher\ScopingContext;
 use function func_get_args;
 
 /**

@@ -21,7 +21,6 @@ use Fidry\Console\IO;
 use function sprintf;
 
 /**
- * TODO: scope alias?
  * @private
  *
  * @deprecated Use the "scope" command instead.

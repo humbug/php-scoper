@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Scoper\Factory;
 
 use Humbug\PhpScoper\Configuration\Configuration;
+use Humbug\PhpScoper\Patcher\ScopingContext;
 use Humbug\PhpScoper\PhpParser\Parser\ParserFactory;
 use Humbug\PhpScoper\PhpParser\Printer\PrinterFactory;
 use Humbug\PhpScoper\PhpParser\Traverser\TraverserFactory;
@@ -25,7 +26,6 @@ use Humbug\PhpScoper\Scoper\NullScoper;
 use Humbug\PhpScoper\Scoper\PatchScoper;
 use Humbug\PhpScoper\Scoper\PhpScoper;
 use Humbug\PhpScoper\Scoper\Scoper;
-use Humbug\PhpScoper\Scoper\ScopingContext;
 use Humbug\PhpScoper\Scoper\Symfony\SymfonyScoper;
 use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflectorFactory;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;

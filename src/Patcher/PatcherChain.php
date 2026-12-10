@@ -14,7 +14,6 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Patcher;
 
-use Humbug\PhpScoper\Scoper\ScopingContext;
 use function array_reduce;
 
 /**

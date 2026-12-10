@@ -14,8 +14,13 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Patcher;
 
+use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
+use PhpParser\PhpVersion;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\NullLogger;
 use function implode;
 use function sprintf;
 use function str_replace;
@@ -63,6 +68,28 @@ class PatcherChainTest extends TestCase
         self::assertSame($expected, $actual);
     }
 
+    public function test_it_passes_the_scoping_context_to_all_the_inner_patchers(): void
+    {
+        $context = self::createContext();
+        $receivedContexts = [];
+        $createPatcher = static function (int $id) use (&$receivedContexts): callable {
+            return static function (string $filePath, string $prefix, string $contents, ScopingContext $context) use ($id, &$receivedContexts): string {
+                $receivedContexts[$id] = $context;
+
+                return $contents;
+            };
+        };
+
+        $patcher = new PatcherChain([
+            $createPatcher(0),
+            $createPatcher(1),
+        ]);
+
+        $patcher('/path/to/file.php', 'Humbug', 'OriginalContent', $context);
+
+        self::assertSame([0 => $context, 1 => $context], $receivedContexts);
+    }
+
     public function test_it_exposes_its_inner_patchers(): void
     {
         $patchers = [
@@ -82,6 +109,22 @@ class PatcherChainTest extends TestCase
             'patcher#%s{%s}',
             $id,
             implode(',', [$filePath, $prefix, $contents]),
+        );
+    }
+
+    private static function createContext(): ScopingContext
+    {
+        $symbolsConfiguration = SymbolsConfiguration::create();
+
+        return new ScopingContext(
+            PhpVersion::getHostVersion(),
+            false,
+            $symbolsConfiguration,
+            new ConfigurationSymbolReflector(
+                InternalSymbolReflector::createEmpty(),
+                $symbolsConfiguration,
+            ),
+            new NullLogger(),
         );
     }
 }
