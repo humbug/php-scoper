@@ -1,19 +1,33 @@
 name: Release
 
+# See CONTRIBUTING.md#releasing.
+#
+# - workflow_dispatch: builds and signs the PHAR from main and creates a
+#   draft release with the PHAR attached.
+# - release (published): once a maintainer publishes the draft, publishes the
+#   Docker image from the released PHAR.
 on:
     push:
         branches: [ main ]
     pull_request: ~
     release:
-        types: [ created ]
+        types: [ published ]
     schedule:
         # Do not make it the first of the month and/or midnight since it is a very busy time
         - cron: "* 10 5 * *"
+    workflow_dispatch:
+        inputs:
+            version:
+                description: 'Version to release, e.g. 0.18.21 or 1.0.0-rc.1.'
+                required: true
+                type: string
 
 # See https://stackoverflow.com/a/72408109
+# The event is part of the group so that a push to main does not cancel a
+# release in progress.
 concurrency:
-    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-    cancel-in-progress: true
+    group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 permissions:
     contents: read
@@ -26,12 +40,43 @@ jobs:
     build-phar:
         runs-on: ubuntu-latest
         name: Build PHAR
+        if: github.event_name != 'release'
         steps:
+            -   name: Check the release version and branch
+                if: github.event_name == 'workflow_dispatch'
+                env:
+                    VERSION: ${{ inputs.version }}
+                run: |
+                    if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+                        echo "::error::Releases are made from main, got ${GITHUB_REF}."
+                        exit 1
+                    fi
+
+                    if ! [[ "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+                        echo "::error::Invalid version \"${VERSION}\", expected e.g. 0.18.21 or 1.0.0-rc.1."
+                        exit 1
+                    fi
+
             -   name: Checkout
                 uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
                 with:
                     persist-credentials: false
                     fetch-depth: 0
+
+            # The tag is only created locally so that the PHAR picks up the
+            # version (see the "git" setting in box.json). It is pushed to
+            # GitHub when the draft release is published.
+            -   name: Tag the release locally
+                if: github.event_name == 'workflow_dispatch'
+                env:
+                    VERSION: ${{ inputs.version }}
+                run: |
+                    if git rev-parse --quiet --verify "refs/tags/${VERSION}" > /dev/null; then
+                        echo "::error::The tag ${VERSION} already exists."
+                        exit 1
+                    fi
+
+                    git tag "${VERSION}"
 
             -   name: Setup PHP
                 uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
@@ -47,7 +92,7 @@ jobs:
                 with:
                     # Do not use the cache for building the published artefacts.
                     # This is to avoid any potential cache poisoning
-                    ignore-cache: ${{ github.event_name == 'release' }}
+                    ignore-cache: ${{ github.event_name == 'workflow_dispatch' }}
 
             -   name: Configure the PHP platform
                 run: composer config platform.php $(php -r 'echo phpversion();') && composer update --lock
@@ -59,15 +104,21 @@ jobs:
             -   name: Ensure the PHAR works
                 run: bin/php-scoper.phar --version
 
+            -   name: Ensure the PHAR has the release version
+                if: github.event_name == 'workflow_dispatch'
+                env:
+                    VERSION: ${{ inputs.version }}
+                run: bin/php-scoper.phar --version | grep --fixed-strings "${VERSION}"
+
             -   name: Import GPG key
-                if: github.event_name == 'release'
+                if: github.event_name == 'workflow_dispatch'
                 uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
                 with:
                     gpg_private_key: ${{ secrets.GPG_KEY_74A754C9778AA03AA451D1C1A000F927D67184EE }}
                     passphrase: ${{ secrets.GPG_KEY_74A754C9778AA03AA451D1C1A000F927D67184EE_PASSPHRASE }}
 
             -   name: Sign the PHAR
-                if: github.event_name == 'release'
+                if: github.event_name == 'workflow_dispatch'
                 env:
                     GPG_PASSPHRASE: ${{ secrets.GPG_KEY_74A754C9778AA03AA451D1C1A000F927D67184EE_PASSPHRASE }}
                 run: |
@@ -87,36 +138,58 @@ jobs:
                         bin/php-scoper.phar
                         bin/php-scoper.phar.asc
 
-    publish-phar:
+    draft-release:
         runs-on: ubuntu-latest
-        name: Publish PHAR
+        name: Draft the release
         needs:
             - 'build-phar'
-        if: github.event_name == 'release'
+        if: github.event_name == 'workflow_dispatch'
         permissions:
-            contents: write  # Required to upload the release assets.
+            contents: write  # Required to create the draft release and upload its assets.
         steps:
             -   uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
                 with:
                     name: php-scoper-phar
                     path: .
 
-            -   name: Upload php-scoper.phar
+            -   name: Create the draft release with the PHAR
                 env:
                     GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                    RELEASE_TAG: ${{ github.event.release.tag_name }}
+                    VERSION: ${{ inputs.version }}
                 run: |
-                    gh release upload "${RELEASE_TAG}" \
+                    set -euo pipefail
+
+                    # Fails the job on API errors instead of treating them as "no release".
+                    existing="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases" \
+                        --jq '.[] | select(.tag_name == env.VERSION) | .id')"
+
+                    if [ -n "${existing}" ]; then
+                        echo "::error::A release (or draft) for ${VERSION} already exists."
+                        exit 1
+                    fi
+
+                    prerelease=()
+                    if [[ "${VERSION}" == *-* ]]; then
+                        prerelease=(--prerelease)
+                    fi
+
+                    gh release create "${VERSION}" \
                         php-scoper.phar \
                         php-scoper.phar.asc \
                         --repo "${GITHUB_REPOSITORY}" \
-                        --clobber
+                        --draft \
+                        "${prerelease[@]}" \
+                        --target "${GITHUB_SHA}" \
+                        --title "${VERSION}" \
+                        --generate-notes
 
     publish-docker-image:
         runs-on: ubuntu-latest
         name: Publish the Docker image
         needs:
             - build-phar
+        # build-phar is skipped on release: the image uses the published PHAR.
+        if: ${{ !cancelled() && !failure() && github.event_name != 'workflow_dispatch' }}
         permissions:
             contents: read
             packages: read  # Required to log in to the GitHub Container Registry.
@@ -132,10 +205,22 @@ jobs:
                     php-version: '8.2'
                     ini-file: development
 
-            -   uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+            -   name: Download the PHAR artifact
+                if: github.event_name != 'release'
+                uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
                 with:
                     name: php-scoper-phar
                     path: .
+
+            -   name: Download the released PHAR
+                if: github.event_name == 'release'
+                env:
+                    GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                    RELEASE_TAG: ${{ github.event.release.tag_name }}
+                run: |
+                    gh release download "${RELEASE_TAG}" \
+                        --pattern php-scoper.phar \
+                        --repo "${GITHUB_REPOSITORY}"
 
             # See https://github.com/actions/download-artifact#limitations
             # the permissions are not guaranteed to be preserved
@@ -163,7 +248,7 @@ jobs:
                 # Selects a random value for $EOF as a delimiter, and sets the DOCKER_TAGS environment variable
                 # as a multi-line environment variable.
                 env:
-                    RELEASE_TAG: ${{ github.ref_name }}
+                    RELEASE_TAG: ${{ github.event.release.tag_name }}
                 run: |
                     EOF=$(dd if=/dev/urandom bs=15 count=1 status=none | base64)
 
