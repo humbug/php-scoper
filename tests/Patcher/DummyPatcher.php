@@ -18,8 +18,12 @@ use function sprintf;
 
 final class DummyPatcher implements Patcher
 {
-    public function __invoke(string $filePath, string $prefix, string $contents): string
+    public ?ScopingContext $context = null;
+
+    public function __invoke(string $filePath, string $prefix, string $contents, ScopingContext $context): string
     {
+        $this->context = $context;
+
         return sprintf('patchedContent<%s>', $contents);
     }
 }

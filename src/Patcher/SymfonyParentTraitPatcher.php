@@ -37,7 +37,7 @@ final class SymfonyParentTraitPatcher implements Patcher
      */
     private array $replacement = [];
 
-    public function __invoke(string $filePath, string $prefix, string $contents): string
+    public function __invoke(string $filePath, string $prefix, string $contents, ScopingContext $context): string
     {
         if (!self::isSupportedFile($filePath)) {
             return $contents;

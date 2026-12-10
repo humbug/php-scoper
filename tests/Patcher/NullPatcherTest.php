@@ -31,6 +31,6 @@ final class NullPatcherTest extends TestCase
 
         $patcher = new NullPatcher();
 
-        self::assertSame($contents, $patcher($filePath, $prefix, $contents));
+        self::assertSame($contents, $patcher($filePath, $prefix, $contents, ScopingContextFactory::create()));
     }
 }

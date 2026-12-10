@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Scoper;
 
 use Humbug\PhpScoper\Patcher\DummyPatcher;
+use Humbug\PhpScoper\Patcher\ScopingContextFactory;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Argument;
@@ -47,6 +48,7 @@ class PatchScoperTest extends TestCase
         $filePath = '/path/to/file.php';
         $contents = 'Original file content';
         $prefix = 'Humbug';
+        $context = ScopingContextFactory::create();
         $patcher = new DummyPatcher();
 
         $this->decoratedScoperProphecy
@@ -59,11 +61,13 @@ class PatchScoperTest extends TestCase
             $this->decoratedScoper,
             $prefix,
             $patcher,
+            $context,
         );
 
         $actual = $scoper->scope($filePath, $contents);
 
         self::assertSame($expected, $actual);
+        self::assertSame($context, $patcher->context);
 
         $this->decoratedScoperProphecy->scope(Argument::cetera())->shouldHaveBeenCalledTimes(1);
     }
