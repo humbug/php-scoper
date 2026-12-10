@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -253,4 +254,28 @@ return [
         }
 
         PHP,
+
+    'Empty file' => SpecWithConfig::create(
+        exposeGlobalConstants: true,
+        exposeGlobalFunctions: true,
+        spec: <<<'PHP'
+            <?php
+
+            ----
+            <?php
+
+            PHP,
+    ),
+
+    'Empty php file with a declare statement' => SpecWithConfig::create(
+        exposeGlobalConstants: true,
+        exposeGlobalFunctions: true,
+        spec: <<<'PHP'
+            <?php declare(strict_types=1);
+
+            ----
+            <?php declare(strict_types=1);
+
+            PHP,
+    ),
 ];

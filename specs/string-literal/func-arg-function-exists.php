@@ -228,4 +228,107 @@ return [
         \function_exists('\\Humbug\\var_dump'.'');
 
         PHP,
+
+    'Non exposed global function call' => <<<'PHP'
+        <?php
+
+        function_exists('main');
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \function_exists('Humbug\main');
+
+        PHP,
+
+    'Exposed global function call' => SpecWithConfig::create(
+        exposeFunctions: ['main'],
+        expectedRecordedFunctions: [
+            ['main', 'Humbug\main'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            function_exists('main');
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \function_exists('Humbug\main');
+
+            PHP,
+    ),
+
+    'Global function call with exposed global functions' => SpecWithConfig::create(
+        exposeGlobalFunctions: true,
+        expectedRecordedFunctions: [
+            ['main', 'Humbug\main'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            function_exists('main');
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \function_exists('Humbug\main');
+
+            PHP,
+    ),
+
+    'Global function call with non-exposed global functions' => <<<'PHP'
+        <?php
+
+        function_exists('main');
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \function_exists('Humbug\main');
+
+        PHP,
+
+    'Exposed namespaced function call' => SpecWithConfig::create(
+        exposeFunctions: ['Acme\main'],
+        expectedRecordedFunctions: [
+            ['Acme\main', 'Humbug\Acme\main'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            function_exists('Acme\main');
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            function_exists('Humbug\Acme\main');
+
+            PHP,
+    ),
+
+    'Namespaced function call from excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            function_exists('Acme\main');
+            ----
+            <?php
+
+            namespace Acme;
+
+            function_exists('Acme\main');
+
+            PHP,
+    ),
 ];

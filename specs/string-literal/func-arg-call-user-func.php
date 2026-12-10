@@ -243,11 +243,8 @@ return [
 
         call_user_func('Dom\\import_simplexml', $x);
         call_user_func('Random\\Randomizer::getInt');
-        is_callable('Dom\\import_simplexml');
-        is_callable('Random\\Randomizer::getInt');
 
         call_user_func('Acme\\foo');
-        is_callable('Acme\\Foo::bar');
 
         ----
         <?php
@@ -256,10 +253,7 @@ return [
 
         \call_user_func('Dom\\import_simplexml', $x);
         \call_user_func('Random\\Randomizer::getInt');
-        \is_callable('Dom\\import_simplexml');
-        \is_callable('Random\\Randomizer::getInt');
         \call_user_func('Humbug\Acme\foo');
-        \is_callable('Humbug\Acme\Foo::bar');
 
         PHP,
 ];

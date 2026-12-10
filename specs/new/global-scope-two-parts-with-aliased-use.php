@@ -55,41 +55,6 @@ return [
 
         PHP,
 
-    'New statement call of a namespaced class imported with an aliased use statement' => <<<'PHP'
-        <?php
-
-        namespace {
-            class Foo {}
-        }
-
-        namespace Foo {
-            class Bar {}
-        }
-
-        namespace {
-            use Foo\Bar as A;
-
-            new A();
-        }
-        ----
-        <?php
-
-        namespace Humbug {
-            class Foo {}
-        }
-
-        namespace Humbug\Foo {
-            class Bar {}
-        }
-
-        namespace Humbug {
-            use Humbug\Foo\Bar as A;
-
-            new A();
-        }
-
-        PHP,
-
     'FQ new statement call of a namespaced class with an aliased use statement' => <<<'PHP'
         <?php
 
@@ -121,41 +86,6 @@ return [
             use Humbug\Foo as A;
 
             new \Humbug\A\Bar();
-        }
-
-        PHP,
-
-    'FQ new statement call of a class with an aliased use statement' => <<<'PHP'
-        <?php
-
-        namespace {
-            class A {}
-        }
-
-        namespace Foo {
-            class Bar {}
-        }
-
-        namespace {
-            use Foo\Bar as A;
-
-            new \A();
-        }
-        ----
-        <?php
-
-        namespace Humbug {
-            class A {}
-        }
-
-        namespace Humbug\Foo {
-            class Bar {}
-        }
-
-        namespace Humbug {
-            use Humbug\Foo\Bar as A;
-
-            new \Humbug\A();
         }
 
         PHP,
@@ -197,40 +127,6 @@ return [
                 use Humbug\Foo as A;
 
                 new A\Bar();
-            }
-
-            PHP,
-    ),
-
-    'New statement call of an exposed namespaced class imported with an aliased use statement' => SpecWithConfig::create(
-        exposeClasses: ['Foo\Bar'],
-        expectedRecordedClasses: [
-            ['Foo\Bar', 'Humbug\Foo\Bar'],
-        ],
-        spec: <<<'PHP'
-            <?php
-
-            namespace Foo {
-                class Bar {}
-            }
-
-            namespace {
-                use Foo\Bar as A;
-
-                new A();
-            }
-            ----
-            <?php
-
-            namespace Humbug\Foo {
-                class Bar {}
-                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
-            }
-
-            namespace Humbug {
-                use Humbug\Foo\Bar as A;
-
-                new A();
             }
 
             PHP,

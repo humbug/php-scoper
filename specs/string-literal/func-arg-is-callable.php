@@ -235,4 +235,23 @@ return [
 
             PHP,
     ),
+
+    'String argument referencing a namespaced internal function or static method' => <<<'PHP'
+        <?php
+
+        is_callable('Dom\\import_simplexml');
+        is_callable('Random\\Randomizer::getInt');
+
+        is_callable('Acme\\Foo::bar');
+
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \is_callable('Dom\\import_simplexml');
+        \is_callable('Random\\Randomizer::getInt');
+        \is_callable('Humbug\Acme\Foo::bar');
+
+        PHP,
 ];
