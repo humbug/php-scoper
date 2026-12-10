@@ -34,7 +34,7 @@ return [
 
         PHP,
 
-    'Instance of an internal class in a namespace' => <<<'PHP'
+    'Instanceof an internal class imported with a use statement in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;

@@ -165,7 +165,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on class from an excluded namespace' => SpecWithConfig::create(
+    'Classes of an excluded namespace with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [
             'Symfony\Component\Yaml',
             '/^$/',

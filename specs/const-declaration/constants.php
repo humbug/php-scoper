@@ -630,7 +630,7 @@ return [
             PHP,
     ),
 
-    'Existence check of a constant of a global class' => <<<'PHP'
+    'Define check of a global class constant' => <<<'PHP'
         <?php
 
         if (!defined('Bar::TEST')) {
@@ -653,7 +653,7 @@ return [
 
         PHP,
 
-    'Existence check of a constant of a namespaced class' => <<<'PHP'
+    'Define check of a namespaced class constant' => <<<'PHP'
         <?php
 
         if (!defined('Acme\Bar::TEST')) {

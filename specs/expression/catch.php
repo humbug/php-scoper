@@ -39,7 +39,7 @@ return [
 
         PHP,
 
-    'Catch an internal class in a namespace' => <<<'PHP'
+    'Catch a FQ internal class in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;

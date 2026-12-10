@@ -103,7 +103,7 @@ return [
             PHP,
     ),
 
-    'FQFN string argument on function from an excluded namespace' => SpecWithConfig::create(
+    'Function of an excluded namespace with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [
             'Acme',
             '/^$/',
