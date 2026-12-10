@@ -26,8 +26,8 @@ return [
         'Humbug\PhpScoper\Symbol\Reflector\SymbolReflector',
         'Humbug\PhpScoper\Symbol\SymbolRegistry',
     ],
-    'exclude-classes' => [
-        'Isolated\Symfony\Component\Finder\Finder',
+    'exclude-namespaces' => [
+        'Isolated',
     ],
     'exclude-functions' => [
         'trigger_deprecation',

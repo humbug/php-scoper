@@ -278,6 +278,30 @@ The context only describes the configuration. It does not list the symbols
 PHP-Scoper recorded while scoping, as PHP-Scoper patches each file right after
 scoping it, before the other files are scoped.
 
+The PHP-Scoper PHAR prefixes its own code and the code it ships, such as
+PHP-Parser. To use one of the classes above in a type declaration, use its
+alias in the `Isolated` namespace, as you would use
+`Isolated\Symfony\Component\Finder\Finder` for the finders:
+
+- `Isolated\Humbug\PhpScoper\Patcher\Patcher`
+- `Isolated\Humbug\PhpScoper\Patcher\ScopingContext`
+- `Isolated\Humbug\PhpScoper\Configuration\SymbolsConfiguration`
+- `Isolated\Humbug\PhpScoper\Symbol\NamespaceRegistry`
+- `Isolated\Humbug\PhpScoper\Symbol\SymbolRegistry`
+- `Isolated\Humbug\PhpScoper\Symbol\Reflector\SymbolReflector`
+- `Isolated\PhpParser\PhpVersion`
+- `Isolated\Psr\Log\LoggerInterface`
+
+The aliases also exist when PHP-Scoper is installed with Composer, so the same
+configuration works in both cases:
+
+```php
+use Isolated\Humbug\PhpScoper\Patcher\ScopingContext;
+use Isolated\PhpParser\PhpVersion;
+
+$getPhpVersion = static fn (ScopingContext $context): PhpVersion => $context->getPhpVersion();
+```
+
 #### When a patcher fails
 
 A patcher fails when it throws an exception or an error. Patching is part of
