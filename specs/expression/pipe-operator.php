@@ -22,7 +22,7 @@ return [
         phpVersionUsed: 80_500,
     ),
 
-    'Pipe in the global namespace' => <<<'PHP'
+    'Pipe in the global scope' => <<<'PHP'
         <?php
 
         $a = $input

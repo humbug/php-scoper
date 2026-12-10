@@ -19,7 +19,7 @@ return [
         title: 'Instanceof expressions',
     ),
 
-    'Instance of an internal class' => <<<'PHP'
+    'Instanceof an internal class in the global scope' => <<<'PHP'
         <?php
 
         $x = new stdClass();
@@ -56,7 +56,7 @@ return [
 
         PHP,
 
-    'Instance of a custom exception class' => <<<'PHP'
+    'Instanceof a global class in the global scope' => <<<'PHP'
         <?php
 
         $x = new Foo();
@@ -72,7 +72,7 @@ return [
 
         PHP,
 
-    'Instance of a custom exception class in a namespace' => <<<'PHP'
+    'Instanceof a namespaced class in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -90,7 +90,7 @@ return [
 
         PHP,
 
-    'Instance of with ternary' => <<<'PHP'
+    'Instanceof in a ternary' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -110,7 +110,7 @@ return [
 
         PHP,
 
-    'Instance of with special keyword' => <<<'PHP'
+    'Instanceof special keywords' => <<<'PHP'
         <?php
 
         namespace Acme;

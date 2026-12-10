@@ -20,7 +20,7 @@ return [
         title: 'Static method call of a two-part class name partially imported with an aliased use statement in the global scope',
     ),
 
-    'Static method call statement of a namespaced class partially imported with an aliased use statement' => <<<'PHP'
+    'Static method call of a namespaced class partially imported with an aliased use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -90,7 +90,7 @@ return [
 
         PHP,
 
-    'Static method call statement of an exposed namespaced class partially imported with an aliased use statement' => SpecWithConfig::create(
+    'Static method call of an exposed namespaced class partially imported with an aliased use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

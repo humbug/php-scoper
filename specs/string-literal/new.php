@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'String literal used as a new statement argument',
+        title: 'String literal used as a new expression argument',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Class-like strings as argument and array item' => <<<'PHP'
         <?php
 
         new X('Yaml', ['Yaml']);
@@ -106,7 +106,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on classes belonging to an excluded namespace' => SpecWithConfig::create(
+    'Classes of an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Symfony\Component'],
         spec: <<<'PHP'
             <?php
@@ -131,7 +131,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument formed by concatenated strings' => <<<'PHP'
+    'Class name formed by concatenated strings' => <<<'PHP'
         <?php
 
         new X('Symfony\\Component' . '\\Yaml\\Ya_1', ['Symfony\\Component' . '\\Yaml\\Ya_1']);

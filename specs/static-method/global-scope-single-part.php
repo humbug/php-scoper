@@ -16,7 +16,7 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Static method call statement in the global scope',
+        title: 'Static method call of a single-part class name in the global scope',
     ),
 
     'Static method call statement of a class belonging to the global namespace' => <<<'PHP'

@@ -19,7 +19,7 @@ return [
         title: 'String literal used as a method argument',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Method parameter default value and method call arguments' => <<<'PHP'
         <?php
 
         class Foo {
@@ -46,7 +46,7 @@ return [
 
         PHP,
 
-    'FQCN string argument with a static method' => <<<'PHP'
+    'Static method parameter default value and static call argument' => <<<'PHP'
         <?php
 
         class Foo {

@@ -21,7 +21,7 @@ return [
         exposeGlobalFunctions: true,
     ),
 
-    'Constant call imported with a use statement' => <<<'PHP'
+    'Constant fetch of a global constant imported with a use statement' => <<<'PHP'
         <?php
 
         use const DUMMY_CONST;
@@ -56,7 +56,7 @@ return [
             PHP,
     ),
 
-    'FQ constant call imported with a use statement' => <<<'PHP'
+    'FQ constant fetch of a global constant imported with a use statement' => <<<'PHP'
         <?php
 
         use const DUMMY_CONST;

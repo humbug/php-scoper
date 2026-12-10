@@ -20,7 +20,7 @@ return [
         title: 'Anonymous class declaration',
     ),
 
-    'Declaration in the global namespace' => <<<'PHP'
+    'Declaration of anonymous classes in the global scope' => <<<'PHP'
         <?php
 
         interface B {}
@@ -71,7 +71,7 @@ return [
 
         PHP,
 
-    'Declaration in the global namespace with global classes exposed' => SpecWithConfig::create(
+    'Declaration of anonymous classes in the global scope with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -133,7 +133,7 @@ return [
             PHP,
     ),
 
-    'Declaration in the global namespace which is excluded' => SpecWithConfig::create(
+    'Declaration of anonymous classes in the global scope with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: ['/^$/'],
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -255,7 +255,7 @@ return [
             PHP,
     ),
 
-    'Declaration in a namespace' => <<<'PHP'
+    'Declaration of anonymous classes in a namespace' => <<<'PHP'
         <?php
 
         namespace Foo;
@@ -316,7 +316,7 @@ return [
 
         PHP,
 
-    'Multiple declarations in different namespaces' => <<<'PHP'
+    'Declaration of anonymous classes in different namespaces' => <<<'PHP'
         <?php
 
         namespace {

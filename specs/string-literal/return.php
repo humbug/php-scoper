@@ -16,7 +16,7 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Scalar literal returned',
+        title: 'String literal returned',
     ),
 
     'Class-like and global strings returned by closures' => <<<'PHP'

@@ -20,7 +20,7 @@ return [
         title: 'Function call with a single-part name in a namespace',
     ),
 
-    'Global function call in a namespace' => <<<'PHP'
+    'Function call of a global function' => <<<'PHP'
         <?php
 
         namespace A;
@@ -35,7 +35,7 @@ return [
 
         PHP,
 
-    'Global FQ function call in a namespace' => <<<'PHP'
+    'FQ function call of a global function' => <<<'PHP'
         <?php
 
         namespace A;

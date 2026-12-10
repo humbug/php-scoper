@@ -19,7 +19,7 @@ return [
         title: 'Disjoint Normal Form (DNF) types',
     ),
 
-    'Property' => <<<'PHP'
+    'Property types' => <<<'PHP'
         <?php
 
         class X

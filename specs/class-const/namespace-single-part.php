@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Class constant call in a namespace',
+        title: 'Class constant fetch of a single-part class name in a namespace',
     ),
 
     'Class constant fetch of a class of the current namespace' => <<<'PHP'

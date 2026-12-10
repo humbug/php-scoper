@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Namespaced function call statement in the global scope',
+        title: 'Function call of a namespaced function in the global scope',
     ),
 
-    'Namespaced function call' => <<<'PHP'
+    'Function call of a namespaced function' => <<<'PHP'
         <?php
 
         PHPUnit\main();
@@ -33,7 +33,7 @@ return [
 
         PHP,
 
-    'FQ namespaced function call' => <<<'PHP'
+    'FQ function call of a namespaced function' => <<<'PHP'
         <?php
 
         \PHPUnit\main();
@@ -46,7 +46,7 @@ return [
 
         PHP,
 
-    'Exposed namespaced function call' => SpecWithConfig::create(
+    'Function call of an exposed namespaced function' => SpecWithConfig::create(
         exposeFunctions: ['PHPUnit\main'],
         expectedRecordedFunctions: [
             ['PHPUnit\main', 'Humbug\PHPUnit\main'],
@@ -65,7 +65,7 @@ return [
             PHP,
     ),
 
-    'FQ exposed namespaced function call' => SpecWithConfig::create(
+    'FQ function call of an exposed namespaced function' => SpecWithConfig::create(
         exposeFunctions: ['PHPUnit\main'],
         expectedRecordedFunctions: [
             ['PHPUnit\main', 'Humbug\PHPUnit\main'],

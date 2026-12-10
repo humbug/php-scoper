@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'New statement call of a namespaced class imported with a use statement in a namespace',
+        title: 'New expression of a two-part class name partially imported with a use statement in a namespace',
     ),
 
-    'New statement call of a class via a use statement' => <<<'PHP'
+    'New expression of a namespaced class partially imported with a two-part use statement' => <<<'PHP'
         <?php
 
         namespace X {
@@ -90,7 +90,7 @@ return [
 
         PHP,
 
-    'New statement call of an exposed class via a use statement' => SpecWithConfig::create(
+    'New expression of an exposed namespaced class partially imported with a two-part use statement' => SpecWithConfig::create(
         exposeClasses: ['X\Foo\Bar'],
         expectedRecordedClasses: [
             ['X\Foo\Bar', 'Humbug\X\Foo\Bar'],

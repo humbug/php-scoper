@@ -21,7 +21,7 @@ return [
         exposeGlobalConstants: true,
     ),
 
-    'Constant call in the global namespace' => <<<'PHP'
+    'Constant fetch of a global constant with the global constants exposed' => <<<'PHP'
         <?php
 
         DUMMY_CONST;
@@ -50,7 +50,7 @@ return [
             PHP,
     ),
 
-    'Constant call in the global namespace which is excluded' => SpecWithConfig::create(
+    'Constant fetch of a global constant with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [''],
         spec: <<<'PHP'
             <?php
@@ -66,7 +66,7 @@ return [
             PHP,
     ),
 
-    'Internal constant call in the global namespace' => <<<'PHP'
+    'Constant fetch of an internal constant' => <<<'PHP'
         <?php
 
         DIRECTORY_SEPARATOR;
@@ -79,7 +79,7 @@ return [
 
         PHP,
 
-    'FQ constant call in the global namespace' => <<<'PHP'
+    'FQ constant fetch of a global constant with the global constants exposed' => <<<'PHP'
         <?php
 
         \DUMMY_CONST;
@@ -92,7 +92,7 @@ return [
 
         PHP,
 
-    'Global constant call in the global scope of a constant which has a use statement for a class importing a class with the same name' => <<<'PHP'
+    'Constant fetch of an internal constant with a class use statement of the same name' => <<<'PHP'
         <?php
 
         use Acme\Inf;

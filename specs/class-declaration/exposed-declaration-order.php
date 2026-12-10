@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Ensures the exposed symbols follow the required hierarchy.',
+        title: 'Class aliases of classes exposed with a regex declared in any order',
         exposeClasses: ['/.h*/'],
     ),
 
@@ -69,7 +69,7 @@ return [
         ],
     ),
 
-    'simple case with extend' => SpecWithConfig::create(
+    'Class hierarchy declared in any order' => SpecWithConfig::create(
         spec: <<<'PHP'
             <?php
 

@@ -19,7 +19,7 @@ return [
         title: 'Internal symbols',
     ),
 
-    'PHP native symbols' => <<<'PHP'
+    'Internal classes, functions and constants used in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -103,7 +103,7 @@ return [
 
         PHP,
 
-    'PCOV patch' => <<<'PHP'
+    'PCOV extension symbols' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -135,7 +135,7 @@ return [
 
         PHP,
 
-    'parallel ext patch' => <<<'PHP'
+    'Symbols of the parallel extension' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -167,7 +167,7 @@ return [
 
         PHP,
 
-    'php-crypto patch' => <<<'PHP'
+    'Symbols of the php-crypto extension' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -189,7 +189,7 @@ return [
 
         PHP,
 
-    'AMPHP UV ext patch' => <<<'PHP'
+    'AMPHP UV extension symbols' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -227,7 +227,7 @@ return [
 
         PHP,
 
-    'Swole patch' => <<<'PHP'
+    'Swoole extension symbols' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -271,7 +271,7 @@ return [
 
         PHP,
 
-    'Tideways patch' => <<<'PHP'
+    'Tideways extension symbols' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -302,7 +302,7 @@ return [
         PHP,
 
     // https://github.com/humbug/php-scoper/issues/540
-    'Xdebug patch' => <<<'PHP'
+    'Xdebug extension symbols' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -325,7 +325,7 @@ return [
         PHP,
 
     // https://youtrack.jetbrains.com/issue/WI-29503
-    'MongoDB patch' => <<<'PHP'
+    'MongoDB extension symbols' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -397,7 +397,7 @@ return [
 
         PHP,
 
-    'PHP 8.4 and 8.5 native symbols' => <<<'PHP'
+    'Internal symbols added in PHP 8.4 and 8.5' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -435,7 +435,7 @@ return [
 
         PHP,
 
-    'PHP 8.6 native symbols' => <<<'PHP'
+    'Internal symbols added in PHP 8.6' => <<<'PHP'
         <?php
 
         namespace Acme;

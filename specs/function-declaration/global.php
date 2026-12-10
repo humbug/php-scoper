@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Function declarations in the global scope',
+        title: 'Function declaration in the global scope',
     ),
 
-    'Simple function declaration' => <<<'PHP'
+    'Declaration of a function in the global scope' => <<<'PHP'
         <?php
 
         function foo() {}
@@ -34,7 +34,7 @@ return [
 
         PHP,
 
-    'Simple exposed function' => SpecWithConfig::create(
+    'Declaration of an exposed global function' => SpecWithConfig::create(
         exposeFunctions: ['foo'],
         expectedRecordedFunctions: [
             ['foo', 'Humbug\foo'],
@@ -54,7 +54,7 @@ return [
             PHP,
     ),
 
-    'Simple exposed function with global functions exposed' => SpecWithConfig::create(
+    'Declaration of a function in the global scope with the global functions exposed' => SpecWithConfig::create(
         exposeGlobalFunctions: true,
         expectedRecordedFunctions: [
             ['foo', 'Humbug\foo'],
@@ -74,7 +74,7 @@ return [
             PHP,
     ),
 
-    'Function declaration in the global namespace' => <<<'PHP'
+    'Declaration of a function with typed parameters in the global scope' => <<<'PHP'
         <?php
 
         namespace {
@@ -408,7 +408,7 @@ return [
             PHP,
     ),
 
-    'User defined global function with global functions exposed' => SpecWithConfig::create(
+    'Declaration of a global function in an if statement with the global functions exposed' => SpecWithConfig::create(
         exposeGlobalFunctions: true,
         expectedRecordedFunctions: [
             ['trigger_deprecation', 'Humbug\trigger_deprecation'],
@@ -453,7 +453,7 @@ return [
             PHP,
     ),
 
-    'User defined global function' => SpecWithConfig::create(
+    'Declaration of a global function in an if statement' => SpecWithConfig::create(
         exposeGlobalFunctions: false,
         spec: <<<'PHP'
             <?php
@@ -540,7 +540,7 @@ return [
             PHP,
     ),
 
-    'User defined excluded global function' => SpecWithConfig::create(
+    'Declaration of an excluded global function in an if statement' => SpecWithConfig::create(
         excludeFunctions: [
             'trigger_deprecation',
         ],

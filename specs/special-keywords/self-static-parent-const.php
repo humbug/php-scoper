@@ -19,7 +19,7 @@ return [
         title: 'Self, static and parent keywords on constants',
     ),
 
-    'Usage for classes in the global scope' => <<<'PHP'
+    'Usage in the global scope' => <<<'PHP'
         <?php
 
         class A {
@@ -93,7 +93,7 @@ return [
 
         PHP,
 
-    'Usage for classes in a namespaced' => <<<'PHP'
+    'Usage in a namespace' => <<<'PHP'
         <?php
 
         namespace Foo {

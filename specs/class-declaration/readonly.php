@@ -20,7 +20,7 @@ return [
         title: 'Readonly class declaration',
     ),
 
-    'Declaration in the global namespace' => <<<'PHP'
+    'Declaration of a readonly class in the global scope' => <<<'PHP'
         <?php
 
         readonly class A {}
@@ -33,7 +33,7 @@ return [
 
         PHP,
 
-    'Declaration in the global namespace with global classes exposed' => SpecWithConfig::create(
+    'Declaration of a readonly class in the global scope with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -53,7 +53,7 @@ return [
             PHP,
     ),
 
-    'Declaration in a namespace' => <<<'PHP'
+    'Declaration of a readonly class in a namespace' => <<<'PHP'
         <?php
 
         namespace Foo;
@@ -86,7 +86,7 @@ return [
             PHP,
     ),
 
-    'Declaration of an exposed readonly class' => SpecWithConfig::create(
+    'Declaration of an exposed readonly namespaced class' => SpecWithConfig::create(
         exposeClasses: ['Foo\A'],
         expectedRecordedClasses: [
             ['Foo\A', 'Humbug\Foo\A'],

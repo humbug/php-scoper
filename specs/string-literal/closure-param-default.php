@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'String literal used as a function argument of an anonymous function',
+        title: 'String literal used as a closure or arrow function parameter default value',
     ),
 
     'FQCN string argument' => <<<'PHP'

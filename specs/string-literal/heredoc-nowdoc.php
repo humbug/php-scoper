@@ -20,7 +20,7 @@ return [
         title: 'Strings, nowdocs and heredocs containing PHP code',
     ),
 
-    'string' => <<<'PHP'
+    'PHP code in a string' => <<<'PHP'
         <?php
 
         $x = '
@@ -44,7 +44,7 @@ return [
 
         PHP,
 
-    'string with invalid PHP' => <<<'PHP'
+    'Invalid PHP in a string' => <<<'PHP'
         <?php
 
         $x = '
@@ -68,7 +68,7 @@ return [
 
         PHP,
 
-    'Nowdoc' => <<<'PHP'
+    'PHP code in a nowdoc' => <<<'PHP'
         <?php
 
         $x = <<<'PHP_NOWDOC'
@@ -93,7 +93,7 @@ return [
 
         PHP,
 
-    'Nowdoc with non PHP' => <<<'PHP'
+    'Non-PHP content in a nowdoc' => <<<'PHP'
         <?php
 
         $x = <<<'PHP_NOWDOC'
@@ -111,7 +111,7 @@ return [
 
         PHP,
 
-    'Nowdoc with invalid PHP' => <<<'PHP'
+    'Invalid PHP in a nowdoc' => <<<'PHP'
         <?php
 
         $x = <<<'PHP_NOWDOC'
@@ -149,7 +149,7 @@ return [
 
         PHP,
 
-    'Heredoc' => <<<'PHP'
+    'PHP code in a heredoc' => <<<'PHP'
         <?php
 
         $x = <<<PHP_HEREDOC

@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Conditional class declaration',
+        title: 'Class declaration in conditional and nested statements',
     ),
 
-    'Declaration in the global namespace' => <<<'PHP'
+    'Declaration of a class in an if statement in the global scope' => <<<'PHP'
         <?php
 
         if (true) {
@@ -37,7 +37,7 @@ return [
 
         PHP,
 
-    'Declaration of an exposed class in the global namespace' => SpecWithConfig::create(
+    'Declaration of an exposed global class in an if statement' => SpecWithConfig::create(
         exposeClasses: ['A'],
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -61,7 +61,7 @@ return [
             PHP,
     ),
 
-    'Declaration in a namespace' => <<<'PHP'
+    'Declaration of a class in an if statement in a namespace' => <<<'PHP'
         <?php
 
         namespace Foo;
@@ -80,7 +80,7 @@ return [
 
         PHP,
 
-    'Declaration of an exposed class' => SpecWithConfig::create(
+    'Declaration of an exposed namespaced class in an if statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\A'],
         expectedRecordedClasses: [
             ['Foo\A', 'Humbug\Foo\A'],
@@ -106,7 +106,7 @@ return [
             PHP,
     ),
 
-    'Declaration of an internal class in a namespace' => SpecWithConfig::create(
+    'Declaration of an internal namespaced class in an if statement' => SpecWithConfig::create(
         expectedRecordedClasses: [
             ['Pdo\Mysql', 'Humbug\Pdo\Mysql'],
         ],
@@ -131,7 +131,7 @@ return [
             PHP,
     ),
 
-    'Declaration of an excluded class in a namespace' => SpecWithConfig::create(
+    'Declaration of an excluded namespaced class in an if statement' => SpecWithConfig::create(
         excludeClasses: ['Foo\A'],
         expectedRecordedClasses: [
             ['Foo\A', 'Humbug\Foo\A'],
@@ -157,7 +157,7 @@ return [
             PHP,
     ),
 
-    'Declaration of a class in an excluded namespace' => SpecWithConfig::create(
+    'Declaration of a class of an excluded namespace in an if statement' => SpecWithConfig::create(
         excludeNamespaces: ['Foo'],
         spec: <<<'PHP'
             <?php
@@ -179,7 +179,7 @@ return [
             PHP,
     ),
 
-    'Multiple declarations in different namespaces' => <<<'PHP'
+    'Declaration of classes in if statements in different namespaces' => <<<'PHP'
         <?php
 
         namespace X {
@@ -250,7 +250,7 @@ return [
             PHP,
     ),
 
-    'Exposed interface within an if block' => SpecWithConfig::create(
+    'Declaration of an exposed global interface in an if statement' => SpecWithConfig::create(
         exposeClasses: ['A'],
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -278,7 +278,7 @@ return [
             PHP,
     ),
 
-    'Exposed class within a nested if block' => SpecWithConfig::create(
+    'Declaration of an exposed global class in a nested if statement' => SpecWithConfig::create(
         exposeClasses: ['A'],
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -310,7 +310,7 @@ return [
             PHP,
     ),
 
-    'Exposed class within an else' => SpecWithConfig::create(
+    'Declaration of an exposed global class in an else statement' => SpecWithConfig::create(
         exposeClasses: ['A'],
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -340,7 +340,7 @@ return [
             PHP,
     ),
 
-    'Exposed class within an elseif' => SpecWithConfig::create(
+    'Declaration of an exposed global class in an elseif statement' => SpecWithConfig::create(
         exposeClasses: ['A'],
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -370,7 +370,7 @@ return [
             PHP,
     ),
 
-    'Exposed class within a switch case' => SpecWithConfig::create(
+    'Declaration of an exposed global class in switch cases' => SpecWithConfig::create(
         exposeClasses: ['A'],
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -415,7 +415,7 @@ return [
             PHP,
     ),
 
-    'Exposed class within a try statement' => SpecWithConfig::create(
+    'Declaration of an exposed global class in a try statement' => SpecWithConfig::create(
         exposeClasses: ['A'],
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -445,7 +445,7 @@ return [
             PHP,
     ),
 
-    'Exposed class within a catch statement' => SpecWithConfig::create(
+    'Declaration of an exposed global class in a catch statement' => SpecWithConfig::create(
         exposeClasses: ['A'],
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -475,7 +475,7 @@ return [
             PHP,
     ),
 
-    'Exposed class within a finally statement' => SpecWithConfig::create(
+    'Declaration of an exposed global class in a finally statement' => SpecWithConfig::create(
         exposeClasses: ['A'],
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],

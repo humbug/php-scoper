@@ -22,7 +22,7 @@ return [
         phpVersionUsed: 80_400,
     ),
 
-    'Dereferenced new in the global namespace' => <<<'PHP'
+    'Dereferenced new expression in the global scope' => <<<'PHP'
         <?php
 
         $a = new Builder()->build();
@@ -40,7 +40,7 @@ return [
 
         PHP,
 
-    'Dereferenced new in a namespace' => <<<'PHP'
+    'Dereferenced new expression in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -70,7 +70,7 @@ return [
 
         PHP,
 
-    'Dereferenced new printed for a PHP version before 8.4' => SpecWithConfig::create(
+    'Dereferenced new expression printed for a PHP version before 8.4' => SpecWithConfig::create(
         phpVersionUsed: 80_200,
         spec: <<<'PHP'
             <?php

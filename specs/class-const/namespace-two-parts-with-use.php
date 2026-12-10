@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Class constant call of a namespaced class imported with a use statement in a namespace',
+        title: 'Class constant fetch of a two-part class name partially imported with a use statement in a namespace',
     ),
 
     'Constant call on a namespaced class partially imported with a use statement' => <<<'PHP'

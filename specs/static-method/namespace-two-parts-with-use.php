@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Static method call statement of a namespaced class imported with a use statement in a namespace',
+        title: 'Static method call of a two-part class name partially imported with a use statement in a namespace',
     ),
 
-    'Static method call statement of a class via a use statement' => <<<'PHP'
+    'Static method call of a namespaced class partially imported with a two-part use statement' => <<<'PHP'
         <?php
 
         namespace X {
@@ -90,7 +90,7 @@ return [
 
         PHP,
 
-    'Static method call statement of an exposed class via a use statement' => SpecWithConfig::create(
+    'Static method call of an exposed namespaced class partially imported with a two-part use statement' => SpecWithConfig::create(
         exposeClasses: ['X\Foo\Bar'],
         expectedRecordedClasses: [
             ['X\Foo\Bar', 'Humbug\X\Foo\Bar'],

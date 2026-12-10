@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Trait declaration',
+        title: 'Trait declaration and use',
     ),
 
-    'Declaration in the global namespace' => <<<'PHP'
+    'Declaration of a trait in the global scope' => <<<'PHP'
         <?php
 
         trait A {
@@ -66,7 +66,7 @@ return [
 
         PHP,
 
-    'Declaration in the global namespace with global classes exposed' => SpecWithConfig::create(
+    'Declaration of a trait in the global scope with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         expectedRecordedClasses: [
             ['A', 'Humbug\A'],
@@ -121,7 +121,7 @@ return [
             PHP,
     ),
 
-    'Declaration in a namespace' => <<<'PHP'
+    'Declaration of a trait in a namespace' => <<<'PHP'
         <?php
 
         namespace Foo;
@@ -170,7 +170,7 @@ return [
 
         PHP,
 
-    'Declaration of an exposed trait' => SpecWithConfig::create(
+    'Declaration of an exposed namespaced trait' => SpecWithConfig::create(
         exposeClasses: ['Foo\A'],
         expectedRecordedClasses: [
             ['Foo\A', 'Humbug\Foo\A'],
@@ -226,7 +226,7 @@ return [
             PHP,
     ),
 
-    'Multiple declarations in different namespaces' => <<<'PHP'
+    'Declaration of traits in different namespaces' => <<<'PHP'
         <?php
 
         namespace X {
@@ -378,7 +378,7 @@ return [
         PHP,
 
     // https://github.com/humbug/php-scoper/issues/455
-    'Use statement of a FQCN trait' => SpecWithConfig::create(
+    'Use of a FQ namespaced trait in a namespace' => SpecWithConfig::create(
         exposeGlobalConstants: true,
         exposeGlobalFunctions: true,
         spec: <<<'PHP'
@@ -402,7 +402,7 @@ return [
             PHP,
     ),
 
-    'Use statement of an imported trait' => SpecWithConfig::create(
+    'Use of a namespaced trait imported with a use statement in a namespace' => SpecWithConfig::create(
         exposeGlobalConstants: true,
         exposeGlobalFunctions: true,
         spec: <<<'PHP'
@@ -459,7 +459,7 @@ return [
             PHP,
     ),
 
-    'Use statement of an excluded trait' => SpecWithConfig::create(
+    'Use of an excluded namespaced trait imported with a use statement in a namespace' => SpecWithConfig::create(
         exposeGlobalConstants: true,
         exposeGlobalFunctions: true,
         excludeClasses: ['IvoPetkov\Internal\QuerySelector'],

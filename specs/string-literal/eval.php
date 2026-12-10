@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Eval',
+        title: 'Code evaluated with eval()',
     ),
 
-    'string' => <<<'PHP'
+    'PHP code in a string' => <<<'PHP'
         <?php
 
         eval('
@@ -46,7 +46,7 @@ return [
 
         PHP,
 
-    'string with invalid PHP' => <<<'PHP'
+    'Invalid PHP in a string' => <<<'PHP'
         <?php
 
         eval('invalid PHP');
@@ -60,7 +60,7 @@ return [
 
         PHP,
 
-    'concatenated string' => <<<'PHP'
+    'Concatenated string' => <<<'PHP'
         <?php
 
         eval('<?php'.' echo "Hello!";');
@@ -74,7 +74,7 @@ return [
 
         PHP,
 
-    'Nowdoc' => <<<'PHP'
+    'PHP code in a nowdoc' => <<<'PHP'
         <?php
 
         eval(<<<'PHP_NOWDOC'
@@ -117,7 +117,7 @@ return [
 
         PHP,
 
-    'Nowdoc with invalid PHP' => <<<'PHP'
+    'Non-PHP content in a nowdoc' => <<<'PHP'
         <?php
 
         eval(<<<'PHP_NOWDOC'
@@ -137,7 +137,7 @@ return [
 
         PHP,
 
-    'Heredoc' => <<<'PHP'
+    'PHP code in a heredoc' => <<<'PHP'
         <?php
 
         eval(<<<PHP_HEREDOC
@@ -165,7 +165,7 @@ return [
 
         PHP,
 
-    'string with exposed function' => SpecWithConfig::create(
+    'String declaring an exposed function' => SpecWithConfig::create(
         exposeFunctions: ['Acme\foo'],
         expectedRecordedFunctions: [
             ['Acme\foo', 'Humbug\Acme\foo'],

@@ -37,7 +37,7 @@ return [
 
         PHP,
 
-    'Namespaced function having the same name as an internal function' => <<<'PHP'
+    'Function call of a namespaced function named like an internal function imported with a use statement' => <<<'PHP'
         <?php
 
         namespace Acme;

@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Excluding a symbol/namespace should have precedence over exposing a symbol/namespace',
+        title: 'Exclusion taking precedence over exposure',
     ),
 
-    'namespace' => SpecWithConfig::create(
+    'Namespace both excluded and exposed' => SpecWithConfig::create(
         excludeNamespaces: ['Acme'],
         exposeNamespaces: ['Acme'],
         spec: <<<'PHP'
@@ -48,7 +48,7 @@ return [
             PHP,
     ),
 
-    'symbol' => SpecWithConfig::create(
+    'Class both excluded and exposed' => SpecWithConfig::create(
         excludeClasses: [
             'Acme\X',
         ],

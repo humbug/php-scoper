@@ -22,7 +22,7 @@ return [
         exposeGlobalFunctions: true,
     ),
 
-    'New statement call of a namespaced class' => <<<'PHP'
+    'New expression of a namespaced class' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -45,7 +45,7 @@ return [
 
         PHP,
 
-    'FQ new statement call of a namespaced class' => <<<'PHP'
+    'FQ new expression of a namespaced class' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -98,7 +98,7 @@ return [
             PHP,
     ),
 
-    'FQ new statement call of an exposed namespaced class' => SpecWithConfig::create(
+    'FQ new expression of an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

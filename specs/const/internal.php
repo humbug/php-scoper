@@ -73,7 +73,7 @@ return [
 
         PHP,
 
-    'Internal constants in a namespace' => <<<'PHP'
+    'Constant fetch of internal constants in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -93,7 +93,7 @@ return [
 
         PHP,
 
-    'Internal constants in the global namespace' => <<<'PHP'
+    'Constant fetch of internal constants in the global scope' => <<<'PHP'
         <?php
 
         if (true !== false && defined('PHP_VERSION')) {
@@ -115,7 +115,7 @@ return [
     // when it exists, and otherwise falls back to the global one. Leaving it
     // unqualified preserves this: making it fully qualified would make it
     // refer to the internal constant instead.
-    'Namespaced constant with the same name as an internal constant' => <<<'PHP'
+    'Constant fetch of a namespaced constant named like an internal constant' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -137,7 +137,7 @@ return [
 
         PHP,
 
-    'Internal constants in an excluded namespace' => SpecWithConfig::create(
+    'Constant fetch of an internal constant in an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Acme'],
         spec: <<<'PHP'
             <?php
@@ -160,7 +160,7 @@ return [
 
     // Exposed constants are made fully qualified, but internal constants are
     // left unqualified, even when they are also listed as exposed.
-    'Internal and exposed constants in a namespace' => SpecWithConfig::create(
+    'Constant fetch of internal and exposed constants in a namespace' => SpecWithConfig::create(
         exposeConstants: ['FOO', 'PHP_EOL'],
         spec: <<<'PHP'
             <?php

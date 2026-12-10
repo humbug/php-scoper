@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Class constant call of a class imported with an aliased use statement in the global scope',
+        title: 'Class constant fetch of a single-part class name imported with an aliased use statement in the global scope',
     ),
 
     'Constant call on a aliased class which is imported via an aliased use statement and which belongs to the global namespace' => <<<'PHP'

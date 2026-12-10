@@ -21,7 +21,7 @@ return [
         title: 'Writing to a property of an object held by a constant (PHP 8.6)',
     ),
 
-    'Property write in the global namespace' => <<<'PHP'
+    'Property write on a constant in the global scope' => <<<'PHP'
         <?php
 
         const DEFAULTS = new stdClass();
@@ -44,7 +44,7 @@ return [
 
         PHP,
 
-    'Property write in a namespace' => <<<'PHP'
+    'Property write on a constant in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -80,7 +80,7 @@ return [
 
         PHP,
 
-    'Property write on an exposed constant' => SpecWithConfig::create(
+    'Property write on an exposed constant in a namespace' => SpecWithConfig::create(
         exposeConstants: ['Acme\DEFAULTS'],
         spec: <<<'PHP'
             <?php

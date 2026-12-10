@@ -161,7 +161,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument formed by concatenated strings' => <<<'PHP'
+    'Class name formed by concatenated strings' => <<<'PHP'
         <?php
 
         call_user_func_array(['Swift'.'', 'autoload'], []);
@@ -238,7 +238,7 @@ return [
             PHP,
     ),
 
-    'String argument referencing a namespaced internal function or static method' => <<<'PHP'
+    'Namespaced internal function and static method' => <<<'PHP'
         <?php
 
         call_user_func('Dom\\import_simplexml', $x);

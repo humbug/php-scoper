@@ -16,7 +16,7 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Scalar literal used in an expression',
+        title: 'String literal used in an expression',
     ),
 
     'String value used in a comparison expression' => <<<'PHP'
@@ -39,7 +39,7 @@ return [
 
         PHP,
 
-    'Non valid class name string value used in a comparison expression' => <<<'PHP'
+    'Invalid class names in a comparison' => <<<'PHP'
         <?php
 
         namespace Composer\Package\Loader;

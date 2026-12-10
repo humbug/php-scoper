@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Method declarations',
+        title: 'Method declaration',
     ),
 
     'Method declarations' => SpecWithConfig::create(

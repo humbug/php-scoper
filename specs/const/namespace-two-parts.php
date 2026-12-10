@@ -21,7 +21,7 @@ return [
         exposeGlobalFunctions: true,
     ),
 
-    'Namespaced constant call' => <<<'PHP'
+    'Constant fetch of a namespaced constant' => <<<'PHP'
         <?php
 
         namespace A;
@@ -36,7 +36,7 @@ return [
 
         PHP,
 
-    'FQ namespaced constant call' => <<<'PHP'
+    'FQ constant fetch of a namespaced constant' => <<<'PHP'
         <?php
 
         namespace A;
@@ -69,7 +69,7 @@ return [
             PHP,
     ),
 
-    'Exposed FQ namespaced constant call on an exposed constant' => SpecWithConfig::create(
+    'FQ constant fetch of an exposed namespaced constant' => SpecWithConfig::create(
         exposeConstants: ['PHPUnit\DUMMY_CONST'],
         spec: <<<'PHP'
             <?php

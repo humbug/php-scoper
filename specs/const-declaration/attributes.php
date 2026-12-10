@@ -22,7 +22,7 @@ return [
         phpVersionUsed: 80_500,
     ),
 
-    'Attributes on constants in the global namespace' => <<<'PHP'
+    'Declaration of constants with attributes in the global scope' => <<<'PHP'
         <?php
 
         #[\Deprecated(since: '2.0')]
@@ -45,7 +45,7 @@ return [
 
         PHP,
 
-    'Attributes on constants in a namespace' => <<<'PHP'
+    'Declaration of constants with attributes in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -86,7 +86,7 @@ return [
     // Known limitation: an exposed constant is declared with define(), which
     // cannot carry attributes, so they are dropped. PHP-Scoper logs a warning.
     // See docs/configuration.md#exposing-constants.
-    'Attributes on an exposed constant in the global namespace' => SpecWithConfig::create(
+    'Declaration of a constant with attributes in the global scope with the global constants exposed' => SpecWithConfig::create(
         exposeGlobalConstants: true,
         spec: <<<'PHP'
             <?php
@@ -104,7 +104,7 @@ return [
             PHP,
     ),
 
-    'Attributes on an exposed constant in a namespace' => SpecWithConfig::create(
+    'Declaration of an exposed constant with attributes in a namespace' => SpecWithConfig::create(
         exposeConstants: ['Acme\OLD'],
         spec: <<<'PHP'
             <?php

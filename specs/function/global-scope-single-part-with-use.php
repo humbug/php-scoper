@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        'Global function call imported with a use statement in the global scope',
+        title: 'Function call of a global function imported with a use statement in the global scope',
     ),
 
-    'Global function call imported with a use statement in the global scope' => <<<'PHP'
+    'Function call of a global function imported with a use statement' => <<<'PHP'
         <?php
 
         use function main;
@@ -36,7 +36,7 @@ return [
 
         PHP,
 
-    'Uppercase global function call imported with a use statement in the global scope' => <<<'PHP'
+    'Uppercase function call of a global function imported with a use statement' => <<<'PHP'
         <?php
 
         use function main;
@@ -52,7 +52,7 @@ return [
 
         PHP,
 
-    'Global function call imported with a use statement in the global scope with global functions exposed' => SpecWithConfig::create(
+    'Function call of a global function imported with a use statement with the global functions exposed' => SpecWithConfig::create(
         exposeGlobalFunctions: true,
         expectedRecordedFunctions: [
             ['main', 'Humbug\main'],
@@ -74,7 +74,7 @@ return [
             PHP,
     ),
 
-    'Global FQ function call imported with a use statement in the global scope' => <<<'PHP'
+    'FQ function call of a global function imported with a use statement' => <<<'PHP'
         <?php
 
         use function main;
@@ -90,7 +90,7 @@ return [
 
         PHP,
 
-    'Global FQ function call imported with a use statement in the global scope with global functions exposed' => SpecWithConfig::create(
+    'FQ function call of a global function imported with a use statement with the global functions exposed' => SpecWithConfig::create(
         exposeGlobalFunctions: true,
         expectedRecordedFunctions: [
             ['main', 'Humbug\main'],
@@ -112,7 +112,7 @@ return [
             PHP,
     ),
 
-    'Uppercase global FQ function call imported with a use statement in the global scope with global functions exposed' => SpecWithConfig::create(
+    'Uppercase FQ function call of a global function imported with a use statement with the global functions exposed' => SpecWithConfig::create(
         exposeGlobalFunctions: true,
         expectedRecordedFunctions: [
             ['MAIN', 'Humbug\MAIN'],

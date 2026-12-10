@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 // https://wiki.php.net/rfc/readonly_property_defaults
 return [
     'meta' => new Meta(
-        title: 'Readonly property default values (PHP 8.6)',
+        title: 'Declaration of readonly properties with a default value (PHP 8.6)',
     ),
 
-    'Readonly properties with a default value in the global namespace' => <<<'PHP'
+    'Declaration of readonly properties with a default value in the global scope' => <<<'PHP'
         <?php
 
         final class Config
@@ -46,7 +46,7 @@ return [
 
         PHP,
 
-    'Readonly properties with a default value in a namespace' => <<<'PHP'
+    'Declaration of readonly properties with a default value in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -84,7 +84,7 @@ return [
 
         PHP,
 
-    'Readonly class with a property default value' => <<<'PHP'
+    'Declaration of a readonly class with a property default value' => <<<'PHP'
         <?php
 
         namespace Acme;

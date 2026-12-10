@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'String literal used as a function argument of an spl_auto_register call',
+        title: 'String literal used as a spl_autoload_register() argument',
     ),
 
     'Global and namespaced functions and array callables of global, already prefixed and internal classes' => <<<'PHP'
@@ -159,7 +159,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument formed by concatenated strings' => <<<'PHP'
+    'Class name formed by concatenated strings' => <<<'PHP'
         <?php
 
         spl_autoload_register(['Swift'.'', 'autoload']);

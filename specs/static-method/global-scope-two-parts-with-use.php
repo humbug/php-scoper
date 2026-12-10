@@ -20,7 +20,7 @@ return [
         title: 'Static method call of a two-part class name partially imported with a use statement in the global scope',
     ),
 
-    'Static method call statement of a namespaced class partially imported with a use statement' => <<<'PHP'
+    'Static method call of a namespaced class partially imported with a single-part use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -55,7 +55,7 @@ return [
 
         PHP,
 
-    'FQ static method call statement of a namespaced class partially imported with a use statement' => <<<'PHP'
+    'FQ static method call of a namespaced class whose first part is imported with a use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -90,7 +90,7 @@ return [
 
         PHP,
 
-    'Static method call statement of an exposed namespaced class partially imported with a use statement' => SpecWithConfig::create(
+    'Static method call of an exposed namespaced class partially imported with a single-part use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],
@@ -132,7 +132,7 @@ return [
             PHP,
     ),
 
-    'FQ static method call statement of an exposed namespaced class partially imported with a use statement' => SpecWithConfig::create(
+    'FQ static method call of an exposed namespaced class whose first part is imported with a use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

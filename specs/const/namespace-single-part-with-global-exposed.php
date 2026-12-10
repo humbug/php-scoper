@@ -21,7 +21,7 @@ return [
         exposeGlobalConstants: true,
     ),
 
-    'Constant call in a namespace' => <<<'PHP'
+    'Constant fetch of a global constant' => <<<'PHP'
         <?php
 
         namespace A;
@@ -54,7 +54,7 @@ return [
             PHP,
     ),
 
-    'FQ constant call in a namespace' => <<<'PHP'
+    'FQ constant fetch of a global constant with the global constants exposed' => <<<'PHP'
         <?php
 
         namespace A;

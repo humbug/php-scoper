@@ -20,7 +20,7 @@ return [
         title: 'String literal used as a function argument of a user-defined function',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Class-like and global strings' => <<<'PHP'
         <?php
 
         foo('Symfony\\Component\\Yaml\\Ya_1');
@@ -148,7 +148,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument formed by concatenated strings' => <<<'PHP'
+    'Class name formed by concatenated strings' => <<<'PHP'
         <?php
 
         foo('Symfony\\Component' . '\\Yaml\\Ya_1');

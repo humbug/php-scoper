@@ -20,7 +20,7 @@ return [
         title: 'Global constant usage in a namespace',
     ),
 
-    'Constant call in a namespace' => <<<'PHP'
+    'Constant fetch of a global constant' => <<<'PHP'
         <?php
 
         namespace A;
@@ -38,7 +38,7 @@ return [
     // In theory this case CAN be wrong. There is however a very high chance it
     // is not as it implies having both A\DUMMY_CONST and DUMMY_CONST in the
     // codebase with only DUMMY_CONST exposed.
-    'Exposed constant call in a namespace' => SpecWithConfig::create(
+    'Constant fetch of an exposed global constant' => SpecWithConfig::create(
         exposeConstants: ['DUMMY_CONST'],
         spec: <<<'PHP'
             <?php
@@ -56,7 +56,7 @@ return [
             PHP,
     ),
 
-    'FQ constant call in a namespace' => <<<'PHP'
+    'FQ constant fetch of a global constant' => <<<'PHP'
         <?php
 
         namespace A;
@@ -71,7 +71,7 @@ return [
 
         PHP,
 
-    'Exposed FQ constant call in a namespace' => SpecWithConfig::create(
+    'FQ constant fetch of an exposed global constant' => SpecWithConfig::create(
         exposeConstants: ['DUMMY_CONST'],
         spec: <<<'PHP'
             <?php

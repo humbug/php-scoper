@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Aliased use statements',
+        title: 'Aliased use statements of classes',
     ),
 
-    'Use statement of a class belonging to the global scope' => <<<'PHP'
+    'Aliased use statement of a global class' => <<<'PHP'
         <?php
 
         class Foo {}
@@ -37,7 +37,7 @@ return [
 
         PHP,
 
-    'FQ use statement of a class belonging to the global scope' => <<<'PHP'
+    'FQ aliased use statement of a global class' => <<<'PHP'
         <?php
 
         class Foo {}
@@ -54,7 +54,7 @@ return [
 
         PHP,
 
-    'Use statement of an internal class belonging to the global scope' => <<<'PHP'
+    'Aliased use statement of an internal class' => <<<'PHP'
         <?php
 
         use ArrayIterator as A;
@@ -68,7 +68,7 @@ return [
 
         PHP,
 
-    'FQ use statement of an internal class belonging to the global scope' => <<<'PHP'
+    'FQ aliased use statement of an internal class' => <<<'PHP'
         <?php
 
         use \ArrayIterator as A;
@@ -82,7 +82,7 @@ return [
 
         PHP,
 
-    'Use statement of two-level class' => <<<'PHP'
+    'Aliased use statement of a namespaced class' => <<<'PHP'
         <?php
 
         use Foo\Bar as A;
@@ -96,7 +96,7 @@ return [
 
         PHP,
 
-    'Use statement of two-level class which has been already prefixed' => <<<'PHP'
+    'Aliased use statement of an already prefixed namespaced class' => <<<'PHP'
         <?php
 
         use Humbug\Foo\Bar as A;

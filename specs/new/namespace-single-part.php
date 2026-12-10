@@ -22,7 +22,7 @@ return [
         exposeGlobalFunctions: true,
     ),
 
-    'New statement call of a class' => SpecWithConfig::create(
+    'New expression of a class of the current namespace' => SpecWithConfig::create(
         spec: <<<'PHP'
             <?php
 
@@ -43,7 +43,7 @@ return [
             PHP,
     ),
 
-    'FQ new statement call of a class belonging to the global namespace' => SpecWithConfig::create(
+    'FQ new expression of a global class' => SpecWithConfig::create(
         spec: <<<'PHP'
             <?php
 

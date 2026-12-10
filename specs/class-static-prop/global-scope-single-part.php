@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Class static property call in the global scope',
+        title: 'Static property fetch of a single-part class name in the global scope',
     ),
 
     'Constant call on a class belonging to the global namespace' => <<<'PHP'

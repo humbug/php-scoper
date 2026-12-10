@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Class static property call of a namespaced class in a namespace',
+        title: 'Static property fetch of a two-part class name in a namespace',
     ),
 
     'Constant call on a namespaced class' => <<<'PHP'

@@ -20,7 +20,7 @@ return [
         title: 'String literal used as a function argument of class-related functions',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Global, FQ, already prefixed and internal classes' => <<<'PHP'
         <?php
 
         is_a($swift, 'Swift');
@@ -436,7 +436,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument formed by concatenated strings' => <<<'PHP'
+    'Class name formed by concatenated strings' => <<<'PHP'
         <?php
 
         is_a($swift, 'Swift'.'');

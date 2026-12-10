@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Static method call statement of a namespaced class in the global scope',
+        title: 'Static method call of a two-part class name in the global scope',
     ),
 
-    'Static method call statement of a namespaced class' => <<<'PHP'
+    'Static method call of a namespaced class' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -43,7 +43,7 @@ return [
 
         PHP,
 
-    'FQ static method call statement of a namespaced class' => <<<'PHP'
+    'FQ static method call of a namespaced class' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -66,7 +66,7 @@ return [
 
         PHP,
 
-    'Static method call statement of a namespaced class which has been exposed' => SpecWithConfig::create(
+    'Static method call of an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],
@@ -96,7 +96,7 @@ return [
             PHP,
     ),
 
-    'FQ static method call statement of a namespaced class which has been exposed' => SpecWithConfig::create(
+    'FQ static method call of an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

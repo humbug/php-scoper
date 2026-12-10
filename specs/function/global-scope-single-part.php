@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Global function call in the global scope',
+        title: 'Function call of a global function in the global scope',
     ),
 
-    'Global function call in the global scope' => <<<'PHP'
+    'Function call of a global function' => <<<'PHP'
         <?php
 
         main();
@@ -33,7 +33,7 @@ return [
 
         PHP,
 
-    'Uppercase global function call in the global scope' => <<<'PHP'
+    'Uppercase function call of a global function' => <<<'PHP'
         <?php
 
         MAIN();
@@ -46,7 +46,7 @@ return [
 
         PHP,
 
-    'FQ global function call in the global scope' => <<<'PHP'
+    'FQ function call of a global function' => <<<'PHP'
         <?php
 
         \main();
@@ -59,7 +59,7 @@ return [
 
         PHP,
 
-    'Global function call in the global scope of an internal function' => <<<'PHP'
+    'Function call of an internal function' => <<<'PHP'
         <?php
 
         is_array();
@@ -72,7 +72,7 @@ return [
 
         PHP,
 
-    'Uppercase global function call in the global scope of an internal function' => <<<'PHP'
+    'Uppercase function call of an internal function' => <<<'PHP'
         <?php
 
         IS_ARRAY();
@@ -85,7 +85,7 @@ return [
 
         PHP,
 
-    'FQ global function call in the global scope of an internal function' => <<<'PHP'
+    'FQ function call of an internal function' => <<<'PHP'
         <?php
 
         \is_array();
@@ -98,7 +98,7 @@ return [
 
         PHP,
 
-    'Uppercase FQ global function call in the global scope of an internal function' => <<<'PHP'
+    'Uppercase FQ function call of an internal function' => <<<'PHP'
         <?php
 
         \IS_ARRAY();
@@ -111,7 +111,7 @@ return [
 
         PHP,
 
-    'Global function call in the global scope of a function which has a use statement for a class importing a class with the same name' => <<<'PHP'
+    'Function call of an internal function with a class use statement of the same name' => <<<'PHP'
         <?php
 
         use Acme\Glob;
@@ -127,7 +127,7 @@ return [
 
         PHP,
 
-    'Exposed global function call' => SpecWithConfig::create(
+    'Function call of an exposed global function' => SpecWithConfig::create(
         exposeFunctions: ['main'],
         expectedRecordedFunctions: [
             ['main', 'Humbug\main'],
@@ -146,7 +146,7 @@ return [
             PHP,
     ),
 
-    'Global function call with exposed global functions' => SpecWithConfig::create(
+    'Function call of a global function with the global functions exposed' => SpecWithConfig::create(
         exposeGlobalFunctions: true,
         expectedRecordedFunctions: [
             ['main', 'Humbug\main'],

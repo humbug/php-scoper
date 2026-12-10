@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Global function call imported with an aliased use statement in the global scope',
+        title: 'Function call of a global function imported with an aliased use statement in the global scope',
     ),
 
     'Function call of a global function imported with an aliased use statement' => <<<'PHP'

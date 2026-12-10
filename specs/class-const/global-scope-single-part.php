@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Class constant call in the global scope',
+        title: 'Class constant fetch of a single-part class name in the global scope',
     ),
 
     'Constant call on a class belonging to the global namespace' => <<<'PHP'
@@ -36,7 +36,7 @@ return [
 
         PHP,
 
-    'Constant call on a class belonging to the global namespace which is excluded' => SpecWithConfig::create(
+    'Class constant fetch of a global class declared in the same file with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: ['/^$/'],
         expectedRecordedClasses: [
             ['Command', 'Humbug\Command'],

@@ -35,7 +35,7 @@ return [
 
         PHP,
 
-    'Comment' => <<<'PHP'
+    'Block comment' => <<<'PHP'
         <?php
 
         /* Comment */
@@ -51,7 +51,7 @@ return [
 
         PHP,
 
-    'Simple comment' => <<<'PHP'
+    'Line comment' => <<<'PHP'
         <?php
 
         // Comment
@@ -67,7 +67,7 @@ return [
 
         PHP,
 
-    'Doc block' => <<<'PHP'
+    'Docblock' => <<<'PHP'
         <?php
 
         /** Comment */

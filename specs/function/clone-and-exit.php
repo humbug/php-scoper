@@ -20,11 +20,11 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 // https://wiki.php.net/rfc/exit-as-function
 return [
     'meta' => new Meta(
-        title: 'clone() and exit() as functions (PHP 8.4 and 8.5)',
+        title: 'Function calls of clone() and exit() (PHP 8.4 and 8.5)',
         phpVersionUsed: 80_500,
     ),
 
-    'clone() and exit() in the global namespace' => <<<'PHP'
+    'Function calls of clone() and exit() in the global scope' => <<<'PHP'
         <?php
 
         $a = clone $p;
@@ -49,7 +49,7 @@ return [
 
         PHP,
 
-    'clone() and exit() in a namespace' => <<<'PHP'
+    'Function calls of clone() and exit() in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;

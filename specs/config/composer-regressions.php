@@ -16,7 +16,7 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Some Composer files which caused problems at some point.',
+        title: 'Composer files that broke scoping in the past',
     ),
 
     'ArrayLoader.php problematic sample' => <<<'PHP'
@@ -39,7 +39,7 @@ return [
 
         PHP,
 
-    'ArrayLoader.php' => <<<'PHP'
+    'Whole ArrayLoader.php file' => <<<'PHP'
         <?php declare(strict_types=1);
 
         /*

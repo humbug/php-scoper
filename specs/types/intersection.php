@@ -19,7 +19,7 @@ return [
         title: 'Intersection types',
     ),
 
-    'Method casts' => <<<'PHP'
+    'Method parameter and return types' => <<<'PHP'
         <?php
 
         class X
@@ -43,7 +43,7 @@ return [
 
         PHP,
 
-    'Function casts' => <<<'PHP'
+    'Function parameter and return types' => <<<'PHP'
         <?php
 
         function fun1(Y&Z $a): Y&Z
@@ -61,7 +61,7 @@ return [
 
         PHP,
 
-    'Property casts' => <<<'PHP'
+    'Property types' => <<<'PHP'
         <?php
 
         class X
@@ -81,7 +81,7 @@ return [
 
         PHP,
 
-    'Trait casts' => <<<'PHP'
+    'Trait property, parameter and return types' => <<<'PHP'
         <?php
 
         trait X
@@ -107,7 +107,7 @@ return [
 
         PHP,
 
-    'Interface casts' => <<<'PHP'
+    'Interface method parameter and return types' => <<<'PHP'
         <?php
 
         interface X

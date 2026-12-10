@@ -20,7 +20,7 @@ return [
         title: 'Use statements for functions',
     ),
 
-    'Use statement for a function belonging to the global namespace' => <<<'PHP'
+    'Aliased use statement of a global function' => <<<'PHP'
         <?php
 
         use function foo as greet;
@@ -34,7 +34,7 @@ return [
 
         PHP,
 
-    'Use statement for a function belonging to the global namespace which has already been prefixed' => <<<'PHP'
+    'Aliased use statement of an already prefixed global function' => <<<'PHP'
         <?php
 
         use function Humbug\foo as greet;
@@ -48,7 +48,7 @@ return [
 
         PHP,
 
-    'Use statement for a namespaced function' => <<<'PHP'
+    'Aliased use statement of a namespaced function' => <<<'PHP'
         <?php
 
         use function Foo\bar as greet;
@@ -62,7 +62,7 @@ return [
 
         PHP,
 
-    'Use statement for a namespaced function which has already been prefixed' => <<<'PHP'
+    'Aliased use statement of an already prefixed namespaced function' => <<<'PHP'
         <?php
 
         use function Humbug\Foo\bar as greet;

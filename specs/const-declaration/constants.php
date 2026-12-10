@@ -269,7 +269,7 @@ return [
 
         PHP,
 
-    'Constants declaration in an excluded namespace' => SpecWithConfig::create(
+    'Declaration of constants in an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Acme'],
         spec: <<<'PHP'
             <?php
@@ -630,7 +630,7 @@ return [
             PHP,
     ),
 
-    'Define check of a global class constant' => <<<'PHP'
+    'Existence check of a constant of a global class' => <<<'PHP'
         <?php
 
         if (!defined('Bar::TEST')) {
@@ -653,7 +653,7 @@ return [
 
         PHP,
 
-    'Define check of a namespaced class constant' => <<<'PHP'
+    'Existence check of a constant of a namespaced class' => <<<'PHP'
         <?php
 
         if (!defined('Acme\Bar::TEST')) {

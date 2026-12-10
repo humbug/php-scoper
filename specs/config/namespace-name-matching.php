@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'A namespace name matches the namespace itself and its sub-namespaces only',
+        title: 'Matching of excluded and exposed namespace names',
     ),
 
-    'excluded namespace name' => SpecWithConfig::create(
+    'Classes of an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Psr'],
         spec: <<<'PHP'
             <?php
@@ -67,7 +67,7 @@ return [
             PHP,
     ),
 
-    'excluded namespace name: functions and constants' => SpecWithConfig::create(
+    'Functions and constants of an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Psr'],
         spec: <<<'PHP'
             <?php
@@ -112,7 +112,7 @@ return [
             PHP,
     ),
 
-    'excluded namespace name: use statements' => SpecWithConfig::create(
+    'Use statements of an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Psr'],
         spec: <<<'PHP'
             <?php
@@ -155,7 +155,7 @@ return [
             PHP,
     ),
 
-    'excluded namespace name: string literals' => SpecWithConfig::create(
+    'String literals of an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Psr'],
         spec: <<<'PHP'
             <?php
@@ -176,7 +176,7 @@ return [
             PHP,
     ),
 
-    'excluded namespace name with several segments' => SpecWithConfig::create(
+    'Excluded namespace with several segments' => SpecWithConfig::create(
         excludeNamespaces: ['Acme\Foo'],
         spec: <<<'PHP'
             <?php
@@ -213,7 +213,7 @@ return [
             PHP,
     ),
 
-    'excluded namespace name with several segments sharing a prefix with other namespaces' => SpecWithConfig::create(
+    'Excluded namespace with several segments sharing a prefix with other namespaces' => SpecWithConfig::create(
         excludeNamespaces: ['Symfony\Component'],
         spec: <<<'PHP'
             <?php
@@ -280,7 +280,7 @@ return [
             PHP,
     ),
 
-    'excluded namespace name sharing a prefix with other namespaces' => SpecWithConfig::create(
+    'Excluded namespace sharing a prefix with other namespaces' => SpecWithConfig::create(
         excludeNamespaces: ['WP'],
         spec: <<<'PHP'
             <?php
@@ -301,7 +301,7 @@ return [
             PHP,
     ),
 
-    'exposed namespace name' => SpecWithConfig::create(
+    'Classes of an exposed namespace' => SpecWithConfig::create(
         exposeNamespaces: ['Psr'],
         expectedRecordedClasses: [
             ['Psr\Http\Message\Response', 'Humbug\Psr\Http\Message\Response'],
@@ -340,7 +340,7 @@ return [
             PHP,
     ),
 
-    'exposed namespace name: functions and constants' => SpecWithConfig::create(
+    'Functions and constants of an exposed namespace' => SpecWithConfig::create(
         exposeNamespaces: ['Psr'],
         expectedRecordedFunctions: [
             ['Psr\Log\foo', 'Humbug\Psr\Log\foo'],

@@ -23,7 +23,7 @@ return [
         phpVersionUsed: 80_500,
     ),
 
-    'Asymmetric visibility in the global namespace' => <<<'PHP'
+    'Declaration of properties with asymmetric visibility in the global scope' => <<<'PHP'
         <?php
 
         final class User
@@ -57,7 +57,7 @@ return [
 
         PHP,
 
-    'Asymmetric visibility in a namespace' => <<<'PHP'
+    'Declaration of properties with asymmetric visibility in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;

@@ -20,7 +20,7 @@ return [
         title: 'Wrapping of global code in the prefix namespace',
     ),
 
-    'Single class should receive namespace' => <<<'PHP'
+    'Class' => <<<'PHP'
         <?php
 
         class AppKernel
@@ -38,7 +38,7 @@ return [
 
         PHP,
 
-    'Single abstract class should receive namespace.' => <<<'PHP'
+    'Abstract class' => <<<'PHP'
         <?php
 
         abstract class AppKernel
@@ -56,7 +56,7 @@ return [
 
         PHP,
 
-    'Final class declaration should be prefixed.' => <<<'PHP'
+    'Final class' => <<<'PHP'
         <?php
 
         final class AppKernel {}
@@ -69,7 +69,7 @@ return [
 
         PHP,
 
-    'Interfaces can be exposed too.' => <<<'PHP'
+    'Interface' => <<<'PHP'
         <?php
 
         interface AppKernel
@@ -151,7 +151,7 @@ return [
 
         PHP,
 
-    'Defines should be wrapped in namespace alongside rest.' => <<<'PHP'
+    'Constant declared with define()' => <<<'PHP'
         <?php
 
         define("MY_DEFINE", "value");
@@ -172,7 +172,7 @@ return [
 
         PHP,
 
-    'Make sure anonymous classes are wrapped in a prefixed namespace.' => <<<'PHP'
+    'Anonymous class' => <<<'PHP'
         <?php
 
         new class {};
@@ -193,7 +193,7 @@ return [
 
         PHP,
 
-    'Make sure traits are wrapped in a prefix namespace.' => <<<'PHP'
+    'Trait' => <<<'PHP'
         <?php
 
         trait AppKernel
@@ -211,7 +211,7 @@ return [
 
         PHP,
 
-    'Traits in different namespace.' => <<<'PHP'
+    'Trait of another namespace used in the global namespace' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -267,7 +267,7 @@ return [
             PHP,
     ),
 
-    'Empty php file with a declare statement' => SpecWithConfig::create(
+    'Empty file with a declare statement' => SpecWithConfig::create(
         exposeGlobalConstants: true,
         exposeGlobalFunctions: true,
         spec: <<<'PHP'

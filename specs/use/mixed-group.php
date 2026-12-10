@@ -16,10 +16,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Mixed use statements with group statements',
+        title: 'Mixed group use statements',
     ),
 
-    <<<'PHP'
+    'Mixed group use statement' => <<<'PHP'
         <?php
 
         use A\B\{C\D, function b\c, const D};

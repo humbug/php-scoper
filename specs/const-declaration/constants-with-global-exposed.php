@@ -155,7 +155,7 @@ return [
 
         PHP,
 
-    'Constants declaration in an excluded namespace' => SpecWithConfig::create(
+    'Declaration of constants in an excluded namespace with the global constants exposed' => SpecWithConfig::create(
         excludeNamespaces: ['Acme'],
         spec: <<<'PHP'
             <?php
@@ -211,7 +211,7 @@ return [
             PHP,
     ),
 
-    'Exposed constants declaration in an exposed namespace' => SpecWithConfig::create(
+    'Declaration of constants of an exposed namespace with the global constants exposed' => SpecWithConfig::create(
         exposeNamespaces: ['Acme'],
         spec: <<<'PHP'
             <?php

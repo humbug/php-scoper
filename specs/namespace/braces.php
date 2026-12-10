@@ -19,7 +19,7 @@ return [
         title: 'Namespace declarations with braces',
     ),
 
-    'Root namespace' => <<<'PHP'
+    'Global namespace' => <<<'PHP'
         <?php
 
         namespace {
@@ -35,7 +35,7 @@ return [
 
         PHP,
 
-    'One level' => <<<'PHP'
+    'Single-level namespace' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -49,7 +49,7 @@ return [
 
         PHP,
 
-    'Already prefixed one-level namespace' => <<<'PHP'
+    'Already prefixed single-level namespace' => <<<'PHP'
         <?php
 
         namespace Humbug\Foo {
@@ -63,7 +63,7 @@ return [
 
         PHP,
 
-    'Two levels namespace' => <<<'PHP'
+    'Two-level namespace' => <<<'PHP'
         <?php
 
         namespace Foo\Bar {
@@ -77,7 +77,7 @@ return [
 
         PHP,
 
-    'Mix' => <<<'PHP'
+    'Several namespaces' => <<<'PHP'
         <?php
 
         // single level

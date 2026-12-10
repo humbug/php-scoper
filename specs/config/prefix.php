@@ -20,7 +20,7 @@ return [
         prefix: 'Humbug\Scoped',
     ),
 
-    'Namespace' => <<<'PHP'
+    'Namespace declaration' => <<<'PHP'
         <?php
 
         namespace Foo;
@@ -88,7 +88,7 @@ return [
 
         PHP,
 
-    'Already prefixed fully qualified name' => <<<'PHP'
+    'Already prefixed FQ name' => <<<'PHP'
         <?php
 
         namespace Humbug\Scoped\Foo;

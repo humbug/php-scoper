@@ -20,7 +20,7 @@ return [
         title: 'Class declaration with an extend',
     ),
 
-    'Declaration in the global namespace' => <<<'PHP'
+    'Declaration of a class extending a class in the global scope' => <<<'PHP'
         <?php
 
         class A {
@@ -42,7 +42,7 @@ return [
 
         PHP,
 
-    'Declaration in a namespace' => <<<'PHP'
+    'Declaration of a class extending a class in a namespace' => <<<'PHP'
         <?php
 
         namespace Foo;
@@ -71,7 +71,7 @@ return [
 
         PHP,
 
-    'Declaration of an exposed class' => SpecWithConfig::create(
+    'Declaration of an exposed namespaced class extending a class' => SpecWithConfig::create(
         exposeClasses: ['Foo\B'],
         expectedRecordedClasses: [
             ['Foo\B', 'Humbug\Foo\B'],
@@ -103,7 +103,7 @@ return [
             PHP,
     ),
 
-    'Declaration in a different namespace imported via a use statement' => <<<'PHP'
+    'Declaration of a class extending a class of another namespace imported with a use statement' => <<<'PHP'
         <?php
 
         namespace Foo;
@@ -136,7 +136,7 @@ return [
 
         PHP,
 
-    'Declaration in a different namespace imported via a FQ call' => <<<'PHP'
+    'Declaration of a class extending a FQ class of another namespace' => <<<'PHP'
         <?php
 
         namespace Foo;

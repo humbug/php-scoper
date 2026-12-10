@@ -21,7 +21,7 @@ return [
         title: 'Partial function application (PHP 8.6)',
     ),
 
-    'Partial application in the global namespace' => <<<'PHP'
+    'Partial application in the global scope' => <<<'PHP'
         <?php
 
         $f = foo(1, ?, 3);
