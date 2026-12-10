@@ -17,7 +17,9 @@ namespace Humbug\PhpScoper;
 
 use Fidry\Console\Application\ApplicationRunner;
 use Humbug\PhpScoper\Console\Application;
+use Isolated\PhpParser\PhpVersion as IsolatedPhpVersion;
 use Isolated\Symfony\Component\Finder\Finder as IsolatedFinder;
+use PhpParser\PhpVersion;
 use RuntimeException;
 use Symfony\Component\Finder\Finder;
 use const PHP_EOL;
@@ -47,9 +49,14 @@ $autoload = $findAutoload();
 
 require $autoload;
 
-// Exposes the finder used by PHP-Scoper PHAR to allow its usage in the configuration file.
+// Exposes, under the Isolated namespace, the third-party classes the PHP-Scoper PHAR prefixes, to allow their usage in
+// the configuration file.
 if (false === class_exists(IsolatedFinder::class)) {
     class_alias(Finder::class, IsolatedFinder::class);
+}
+
+if (false === class_exists(IsolatedPhpVersion::class)) {
+    class_alias(PhpVersion::class, IsolatedPhpVersion::class);
 }
 
 ApplicationRunner::runApplication(Application::create());

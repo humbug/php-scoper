@@ -288,7 +288,7 @@ e2e_031: $(PHP_SCOPER_PHAR_BIN)
 	diff fixtures/set031-extension-symbol/expected-main.php build/set031-extension-symbol/main.php
 
 .PHONY: e2e_032
-e2e_032: # Runs end-to-end tests for the fixture set 032 — Scoping of a codebase using the isolated finder in the configuration
+e2e_032: # Runs end-to-end tests for the fixture set 032 — Scoping of a codebase using the isolated classes in the configuration
 e2e_032: $(PHP_SCOPER_PHAR_BIN)
 	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set032-isolated-finder \

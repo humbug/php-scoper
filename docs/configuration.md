@@ -261,6 +261,20 @@ The context only describes the configuration. It does not list the symbols
 PHP-Scoper recorded while scoping, as PHP-Scoper patches each file right after
 scoping it, before the other files are scoped.
 
+The PHP-Scoper PHAR prefixes the third-party code it ships, such as
+PHP-Parser. To use `PhpParser\PhpVersion` in a type declaration, use its alias
+`Isolated\PhpParser\PhpVersion` instead, as you would use
+`Isolated\Symfony\Component\Finder\Finder` for the finders. The alias also
+exists when PHP-Scoper is installed with Composer, so the same configuration
+works in both cases:
+
+```php
+use Humbug\PhpScoper\Patcher\ScopingContext;
+use Isolated\PhpParser\PhpVersion;
+
+$getPhpVersion = static fn (ScopingContext $context): PhpVersion => $context->getPhpVersion();
+```
+
 
 ### Excluded files
 
