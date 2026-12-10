@@ -212,7 +212,7 @@ The namespace and the `use` statement are prefixed. `strlen()` is a PHP
 function, so it is left as is. `PHP_EOL` is made fully qualified, so that PHP
 does not look for a `Scoped\Acme\PHP_EOL` constant.
 
-`PhpParser\TraverserFactory` registers the node visitors. Their order
+`PhpParser\Traverser\TraverserFactory` registers the node visitors. Their order
 matters, as each visitor relies on the work of the previous ones: for
 example, names must be resolved before they can be prefixed.
 

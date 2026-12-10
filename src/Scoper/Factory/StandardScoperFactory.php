@@ -17,7 +17,7 @@ namespace Humbug\PhpScoper\Scoper\Factory;
 use Humbug\PhpScoper\Configuration\Configuration;
 use Humbug\PhpScoper\PhpParser\Parser\ParserFactory;
 use Humbug\PhpScoper\PhpParser\Printer\PrinterFactory;
-use Humbug\PhpScoper\PhpParser\TraverserFactory;
+use Humbug\PhpScoper\PhpParser\Traverser\TraverserFactory;
 use Humbug\PhpScoper\Scoper\Composer\AutoloadPrefixer;
 use Humbug\PhpScoper\Scoper\Composer\InstalledPackagesScoper;
 use Humbug\PhpScoper\Scoper\Composer\JsonFileScoper;
@@ -83,10 +83,10 @@ final readonly class StandardScoperFactory implements ScoperFactory
                     $symbolReflector,
                     $prefix,
                     $symbolRecorder,
-                    $this->logger,
+                    cloneStatements: $preserveFormatting,
+                    logger: $this->logger,
                 ),
                 $printer,
-                $preserveFormatting,
             ),
             $prefix,
             $configuration->getPatcher(),

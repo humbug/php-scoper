@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Patcher;
 
+use Humbug\PhpScoper\PHPUnit\Comparator\ClosureIdentityComparator;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
@@ -37,6 +38,8 @@ final class StandardPatcherFactoryTest extends TestCase
 
     public function test_it_adds_the_configured_patchers_after_the_built_in_ones(): void
     {
+        $this->registerComparator(new ClosureIdentityComparator());
+
         $configuredPatcher = new FakePatcher();
         $configuredCallable = static fn (string $filePath, string $prefix, string $contents): string => $contents;
 

@@ -20,7 +20,7 @@ use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\PhpParser\Printer\FormatPreservingPrinter;
 use Humbug\PhpScoper\PhpParser\Printer\Printer;
 use Humbug\PhpScoper\PhpParser\Printer\StandardPrinter;
-use Humbug\PhpScoper\PhpParser\TraverserFactory;
+use Humbug\PhpScoper\PhpParser\Traverser\TraverserFactory;
 use Humbug\PhpScoper\SpecFramework\SpecFinder;
 use Humbug\PhpScoper\SpecFramework\SpecNormalizer;
 use Humbug\PhpScoper\SpecFramework\SpecParser;
@@ -163,9 +163,9 @@ class PhpScoperSpecTest extends TestCase
                 $symbolReflector,
                 $prefix,
                 $symbolRecorder,
+                cloneStatements: $preserveFormatting,
             ),
             self::createPrinter($phpVersionUsed, $preserveFormatting),
-            $preserveFormatting,
         );
     }
 

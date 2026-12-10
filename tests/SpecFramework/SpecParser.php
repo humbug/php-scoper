@@ -22,7 +22,6 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 use Humbug\PhpScoper\SpecFramework\Throwable\UnparsableFile;
 use PHPUnit\Framework\Assert;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\Finder\SplFileInfo;
 use Throwable;
 use function array_merge;
@@ -37,7 +36,7 @@ use const PREG_OFFSET_CAPTURE;
 /**
  * @internal
  */
-class SpecParser extends TestCase
+class SpecParser
 {
     use NotInstantiable;
 

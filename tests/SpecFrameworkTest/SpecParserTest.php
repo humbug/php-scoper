@@ -26,7 +26,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Path;
 use Symfony\Component\Finder\SplFileInfo;
 use function basename;
-use function iter\toArrayWithKeys;
+use function iterator_to_array;
 
 /**
  * @internal
@@ -42,7 +42,7 @@ final class SpecParserTest extends TestCase
         string $path,
         array $expected,
     ): void {
-        $actual = toArrayWithKeys(
+        $actual = iterator_to_array(
             SpecParser::parseSpecFile(
                 self::FIXTURE_DIR,
                 self::createSpecSplFileInfo($path),

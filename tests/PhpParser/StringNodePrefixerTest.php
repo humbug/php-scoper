@@ -16,6 +16,7 @@ namespace Humbug\PhpScoper\PhpParser;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\PhpParser\Printer\StandardPrinter;
+use Humbug\PhpScoper\PhpParser\Traverser\TraverserFactory;
 use Humbug\PhpScoper\RecordingLogger;
 use Humbug\PhpScoper\Scoper\FakeScoper;
 use Humbug\PhpScoper\Scoper\PhpScoper;
@@ -207,10 +208,10 @@ final class StringNodePrefixerTest extends TestCase
                 ),
                 'Humbug',
                 new SymbolRecorder(),
-                $logger,
+                cloneStatements: false,
+                logger: $logger,
             ),
             printer: new StandardPrinter(new Standard()),
-            preserveFormatting: false,
         );
     }
 }

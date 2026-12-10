@@ -55,26 +55,6 @@ final class SymbolRecorderTest extends TestCase
         );
     }
 
-    /**
-     * @param array<array{FullyQualified, FullyQualified}> $functions
-     * @param array<array{FullyQualified, FullyQualified}> $classes
-     * @param array<string, FunctionAliasSignature>        $functionSignatures
-     */
-    #[DataProvider('provideRecords')]
-    public function test_it_can_be_serialized_and_unserialized(
-        array $functions,
-        array $classes,
-        array $functionSignatures,
-    ): void {
-        $symbolRecorder = SymbolRecorder::create($functions, $classes, $functionSignatures);
-
-        $unserializedSymbolRecorder = SymbolRecorder::unserialize(
-            $symbolRecorder->serialize(),
-        );
-
-        self::assertEquals($symbolRecorder, $unserializedSymbolRecorder);
-    }
-
     public static function provideRecords(): iterable
     {
         $main = new FullyQualified('PHPUnit\main');
@@ -164,6 +144,33 @@ final class SymbolRecorderTest extends TestCase
             ['PHPUnit\main' => $mainSignature],
             2,
         ];
+    }
+
+    /**
+     * @param array<array{FullyQualified, FullyQualified}> $functions
+     * @param array<array{FullyQualified, FullyQualified}> $classes
+     * @param array<string, FunctionAliasSignature>        $functionSignatures
+     */
+    #[DataProvider('provideSerializableRecords')]
+    public function test_it_can_be_serialized_and_unserialized(
+        array $functions,
+        array $classes,
+        array $functionSignatures,
+    ): void {
+        $symbolRecorder = SymbolRecorder::create($functions, $classes, $functionSignatures);
+
+        $unserializedSymbolRecorder = SymbolRecorder::unserialize(
+            $symbolRecorder->serialize(),
+        );
+
+        self::assertEquals($symbolRecorder, $unserializedSymbolRecorder);
+    }
+
+    public static function provideSerializableRecords(): iterable
+    {
+        foreach (self::provideRecords() as $title => [$functions, $classes, $functionSignatures]) {
+            yield $title => [$functions, $classes, $functionSignatures];
+        }
     }
 
     /**

@@ -12,9 +12,11 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\PhpParser;
+namespace Humbug\PhpScoper\PhpParser\Traverser;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
+use Humbug\PhpScoper\PhpParser\Parser\FakeParser;
+use Humbug\PhpScoper\PhpParser\Printer\FakePrinter;
 use Humbug\PhpScoper\Scoper\FakeScoper;
 use Humbug\PhpScoper\Scoper\PhpScoper;
 use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
@@ -38,7 +40,6 @@ class TraverserFactoryTest extends TestCase
             decoratedScoper: new FakeScoper(),
             traverserFactory: (new ReflectionClass(TraverserFactory::class))->newInstanceWithoutConstructor(),
             printer: new FakePrinter(),
-            preserveFormatting: false,
         );
         $symbolRecorder = new SymbolRecorder();
 
@@ -49,6 +50,7 @@ class TraverserFactoryTest extends TestCase
             ),
             $prefix,
             $symbolRecorder,
+            cloneStatements: false,
         );
 
         $firstTraverser = $traverserFactory->create($phpScoper, 'file.php');
