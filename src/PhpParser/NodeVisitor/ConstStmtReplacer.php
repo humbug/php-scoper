@@ -16,6 +16,7 @@ namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
 use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\IdentifierResolver;
 use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
+use LogicException;
 use PhpParser\Node;
 use PhpParser\Node\Arg;
 use PhpParser\Node\Expr;
@@ -26,7 +27,6 @@ use PhpParser\Node\Stmt\Const_;
 use PhpParser\Node\Stmt\Expression;
 use PhpParser\NodeVisitorAbstract;
 use Psr\Log\LoggerInterface;
-use UnexpectedValueException;
 use function count;
 use function sprintf;
 
@@ -61,49 +61,41 @@ final class ConstStmtReplacer extends NodeVisitorAbstract
             return $node;
         }
 
-        foreach ($node->consts as $constant) {
-            $replacement = $this->replaceConst($node, $constant);
+        self::assertDeclaresSingleConstant($node);
 
-            if (null !== $replacement) {
-                // If there is more than one constant declare in the node we
-                // will not have a replacement (this case is not supported)
-                // hence the return statement is safe here.
-                return $replacement;
-            }
-        }
+        $constant = $node->consts[0];
 
-        return $node;
-    }
-
-    private function replaceConst(Const_ $const, Node\Const_ $constant): ?Node
-    {
-        $resolvedConstantName = $this->identifierResolver->resolveIdentifier(
+        $resolvedConstantName = (string) $this->identifierResolver->resolveIdentifier(
             $constant->name,
         );
 
-        if (!$this->symbolReflector->isExposedConstant((string) $resolvedConstantName)) {
-            // No replacement
-            return null;
+        if (!$this->symbolReflector->isExposedConstant($resolvedConstantName)) {
+            return $node;
         }
 
-        if (count($const->consts) > 1) {
-            // TODO: add support for this case instead of bailing out.
-            throw new UnexpectedValueException(
-                'Exposing a constant declared in a grouped constant statement (e.g. `const FOO = \'foo\', BAR = \'bar\'; is not supported. Consider breaking it down in multiple constant declaration statements',
-            );
-        }
-
-        if ([] !== $const->attrGroups) {
+        if ([] !== $node->attrGroups) {
             $this->warnOfDroppedAttributes(
-                (string) $resolvedConstantName,
-                $const->getStartLine(),
+                $resolvedConstantName,
+                $node->getStartLine(),
             );
         }
 
         return self::createConstDefineNode(
-            (string) $resolvedConstantName,
+            $resolvedConstantName,
             $constant->value,
         );
+    }
+
+    private static function assertDeclaresSingleConstant(Const_ $statement): void
+    {
+        if (1 !== count($statement->consts)) {
+            throw new LogicException(
+                sprintf(
+                    'Expected the constant statement to declare a single constant. The visitor "%s" should have split it.',
+                    MultiConstStmtReplacer::class,
+                ),
+            );
+        }
     }
 
     private function warnOfDroppedAttributes(string $constantName, int $line): void

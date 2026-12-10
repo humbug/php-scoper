@@ -375,6 +375,26 @@ return [
             PHP,
     ),
 
+    'Declaration of grouped constants in a namespace with one of them exposed' => SpecWithConfig::create(
+        exposeConstants: ['Acme\Y'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            const X = 'x', Y = X . 'y', Z = Y . 'z';
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            const X = 'x';
+            \define('Acme\Y', X . 'y');
+            const Z = \Acme\Y . 'z';
+
+            PHP,
+    ),
+
     'Exposed namespaced constant used unqualified in its namespace' => SpecWithConfig::create(
         exposeConstants: ['Acme\VERSION'],
         spec: <<<'PHP'
