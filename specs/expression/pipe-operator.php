@@ -103,4 +103,22 @@ return [
 
             PHP,
     ),
+
+    'Pipe into an exposed function' => SpecWithConfig::create(
+        exposeFunctions: ['Acme\slugify'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            $a = $input |> slugify(...);
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            $a = $input |> slugify(...);
+
+            PHP,
+    ),
 ];

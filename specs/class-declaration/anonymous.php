@@ -133,6 +133,7 @@ return [
             PHP,
     ),
 
+    // TODO: with the global namespace excluded, global classes are not prefixed, so no `class_alias()` should be appended and nothing should be recorded.
     'Declaration of anonymous classes in the global scope with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: ['/^$/'],
         expectedRecordedClasses: [
@@ -393,4 +394,24 @@ return [
         }
 
         PHP,
+
+    'Declaration of anonymous classes extending an exposed namespaced class in a namespace' => SpecWithConfig::create(
+        exposeClasses: ['Lib\P'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            new class extends \Lib\P implements \Countable {};
+            new #[\Lib\Attr] class {};
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            new class extends \Humbug\Lib\P implements \Countable {};
+            new #[\Humbug\Lib\Attr] class {};
+
+            PHP,
+    ),
 ];

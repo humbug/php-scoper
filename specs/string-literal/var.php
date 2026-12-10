@@ -319,4 +319,30 @@ return [
 
             PHP,
     ),
+
+    'Class-like strings in a namespace' => <<<'PHP'
+        <?php
+
+        namespace App;
+
+        $x = 'Foo';
+        $x = '\\Foo';
+        $x = 'Acme\\Foo';
+        $x = '\\Acme\\Foo';
+        $x = 'Humbug\\Acme\\Foo';
+        $x = 'App\\Foo';
+
+        ----
+        <?php
+
+        namespace Humbug\App;
+
+        $x = 'Foo';
+        $x = '\\Foo';
+        $x = 'Humbug\Acme\Foo';
+        $x = 'Humbug\Acme\Foo';
+        $x = 'Humbug\\Acme\\Foo';
+        $x = 'Humbug\App\Foo';
+
+        PHP,
 ];

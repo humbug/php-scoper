@@ -79,4 +79,89 @@ return [
 
             PHP,
     ),
+
+    'Constant fetch of an exposed global constant imported with an aliased use statement' => SpecWithConfig::create(
+        exposeConstants: ['DUMMY_CONST'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A;
+
+            use const DUMMY_CONST as FOO;
+
+            FOO;
+            ----
+            <?php
+
+            namespace Humbug\A;
+
+            use const DUMMY_CONST as FOO;
+
+            FOO;
+
+            PHP,
+    ),
+
+    'Constant fetch of a constant of an excluded namespace imported with an aliased use statement' => SpecWithConfig::create(
+        excludeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace X;
+
+            use const Acme\FOO as BAR;
+
+            BAR;
+            ----
+            <?php
+
+            namespace Humbug\X;
+
+            use const Acme\FOO as BAR;
+
+            BAR;
+
+            PHP,
+    ),
+
+    'Constant fetch of a constant of an exposed namespace imported with an aliased use statement' => SpecWithConfig::create(
+        exposeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace X;
+
+            use const Acme\FOO as BAR;
+
+            BAR;
+            ----
+            <?php
+
+            namespace Humbug\X;
+
+            use const Acme\FOO as BAR;
+
+            BAR;
+
+            PHP,
+    ),
+
+    'FQ constant fetch of a global constant imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        namespace A;
+
+        use const DUMMY_CONST as FOO;
+
+        \DUMMY_CONST;
+        ----
+        <?php
+
+        namespace Humbug\A;
+
+        use const Humbug\DUMMY_CONST as FOO;
+
+        \Humbug\DUMMY_CONST;
+
+        PHP,
 ];

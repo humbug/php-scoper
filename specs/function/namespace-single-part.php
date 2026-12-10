@@ -68,4 +68,103 @@ return [
 
             PHP,
     ),
+
+    'Function call of an internal function' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        $x = is_array([]);
+        $x = IS_ARRAY([]);
+        $x = \is_array([]);
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        $x = is_array([]);
+        $x = IS_ARRAY([]);
+        $x = \is_array([]);
+
+        PHP,
+
+    'FQ function call of an exposed global function' => SpecWithConfig::create(
+        exposeFunctions: ['foo'],
+        expectedRecordedFunctions: [
+            ['foo', 'Humbug\foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A;
+
+            \foo();
+            ----
+            <?php
+
+            namespace Humbug\A;
+
+            \Humbug\foo();
+
+            PHP,
+    ),
+
+    'FQ function call of a global function with the global functions exposed' => SpecWithConfig::create(
+        exposeGlobalFunctions: true,
+        expectedRecordedFunctions: [
+            ['foo', 'Humbug\foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A;
+
+            \foo();
+            ----
+            <?php
+
+            namespace Humbug\A;
+
+            \Humbug\foo();
+
+            PHP,
+    ),
+
+    'Function call of an excluded function' => SpecWithConfig::create(
+        excludeFunctions: ['foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A;
+
+            foo();
+            \foo();
+            ----
+            <?php
+
+            namespace Humbug\A;
+
+            foo();
+            \foo();
+
+            PHP,
+    ),
+
+    'Function call of an internal function with the global functions exposed' => SpecWithConfig::create(
+        exposeGlobalFunctions: true,
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            $x = is_array([]);
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            $x = is_array([]);
+
+            PHP,
+    ),
 ];

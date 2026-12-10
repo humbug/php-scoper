@@ -133,4 +133,42 @@ return [
 
             PHP,
     ),
+
+    'Function call of an exposed global function imported with a use statement' => SpecWithConfig::create(
+        exposeFunctions: ['main'],
+        expectedRecordedFunctions: [
+            ['main', 'Humbug\main'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            use function main;
+
+            main();
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use function Humbug\main;
+            main();
+
+            PHP,
+    ),
+
+    'Function call of an internal function imported with a use statement' => <<<'PHP'
+        <?php
+
+        use function is_array;
+
+        is_array([]);
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use function is_array;
+        is_array([]);
+
+        PHP,
 ];

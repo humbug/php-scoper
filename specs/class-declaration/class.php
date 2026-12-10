@@ -360,4 +360,120 @@ return [
 
             PHP,
     ),
+
+    'Declaration of an excluded global class' => SpecWithConfig::create(
+        excludeClasses: ['A'],
+        expectedRecordedClasses: [
+            ['A', 'Humbug\A'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            class A {
+                public function a() {}
+            }
+            ----
+            <?php
+
+            namespace Humbug;
+
+            class A {
+                public function a() {}
+            }
+            \class_alias('Humbug\A', 'A', \false);
+
+            PHP,
+    ),
+
+    'Declaration of a namespaced class named like an internal class' => <<<'PHP'
+        <?php
+
+        namespace Foo;
+
+        class DateTime {}
+        class Normalizer {}
+        ----
+        <?php
+
+        namespace Humbug\Foo;
+
+        class DateTime {}
+        class Normalizer {}
+
+        PHP,
+
+    // TODO: a `class_alias()` for `B` should be appended, as for an exposed class declared at the top level.
+    'Declaration of an exposed class in a closure' => SpecWithConfig::create(
+        exposeClasses: ['B'],
+        expectedRecordedClasses: [
+            ['B', 'Humbug\B'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            $x = function () {
+                class B {}
+            };
+            ----
+            <?php
+
+            namespace Humbug;
+
+            $x = function () {
+                class B {}
+            };
+
+            PHP,
+    ),
+
+    // TODO: a `class_alias()` for `B` should be appended, as for an exposed class declared at the top level.
+    'Declaration of an exposed class in a method body' => SpecWithConfig::create(
+        exposeClasses: ['B'],
+        expectedRecordedClasses: [
+            ['B', 'Humbug\B'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            class A {
+                public function create() {
+                    class B {}
+                }
+            }
+            ----
+            <?php
+
+            namespace Humbug;
+
+            class A {
+                public function create() {
+                    class B {}
+                }
+            }
+
+            PHP,
+    ),
+
+    // TODO: the constant type should be prefixed like any other class name: `\Humbug\Acme\Local`.
+    'Declaration of a typed class constant in a namespace (PHP 8.3)' => SpecWithConfig::create(
+        phpVersionUsed: 80_300,
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            class Foo {
+                const Local C = null;
+            }
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            class Foo {
+                const \Acme\Local C = null;
+            }
+
+            PHP,
+    ),
 ];

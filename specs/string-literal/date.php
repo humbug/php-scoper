@@ -19,6 +19,7 @@ return [
         title: 'Date format strings',
     ),
 
+    // TODO: date format strings are not class names: the `date_format()` format should not be prefixed.
     'Date format strings in the global scope' => <<<'PHP'
         <?php
 
@@ -58,6 +59,7 @@ return [
 
         PHP,
 
+    // TODO: date format strings are not class names: the `date_format()` format should not be prefixed.
     'Date format strings in a namespace' => <<<'PHP'
         <?php
 

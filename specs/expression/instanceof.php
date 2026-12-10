@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -129,4 +130,129 @@ return [
         $file instanceof parent;
 
         PHP,
+
+    'Instanceof an exposed global class in the global scope' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            $x instanceof Foo;
+
+            ----
+            <?php
+
+            namespace Humbug;
+
+            $x instanceof \Humbug\Foo;
+
+            PHP,
+    ),
+
+    'Instanceof a global class with the global namespace excluded' => SpecWithConfig::create(
+        excludeNamespaces: ['/^$/'],
+        spec: <<<'PHP'
+            <?php
+
+            $x instanceof Foo;
+
+            ----
+            <?php
+
+            namespace {
+                $x instanceof \Foo;
+            }
+
+            PHP,
+    ),
+
+    'Instanceof a FQ class of an excluded namespace in a namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['X'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            $x instanceof \X\Foo;
+
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            $x instanceof \X\Foo;
+
+            PHP,
+    ),
+
+    'Instanceof a variable' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        $x instanceof $class;
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        $x instanceof $class;
+
+        PHP,
+
+    'Instanceof a FQ internal class in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        $x = new \stdClass();
+        $x instanceof \stdClass;
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        $x = new \stdClass();
+        $x instanceof \stdClass;
+
+        PHP,
+
+    'Instanceof a namespaced class imported with a use statement in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        use X\Foo;
+
+        $x instanceof Foo;
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        use Humbug\X\Foo;
+
+        $x instanceof Foo;
+
+        PHP,
+
+    // TODO: should not be made into FQ here
+    'Instanceof a class of an excluded namespace in a namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            $x instanceof Foo;
+            ----
+            <?php
+
+            namespace Acme;
+
+            $x instanceof \Acme\Foo;
+
+            PHP,
+    ),
 ];

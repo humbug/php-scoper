@@ -504,4 +504,60 @@ return [
 
             PHP,
     ),
+
+    'Declaration of exposed global classes in a function, loops and a declare statement' => SpecWithConfig::create(
+        exposeClasses: ['A', 'B', 'C', 'D', 'E'],
+        expectedRecordedClasses: [
+            ['A', 'Humbug\A'],
+            ['B', 'Humbug\B'],
+            ['C', 'Humbug\C'],
+            ['D', 'Humbug\D'],
+            ['E', 'Humbug\E'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            function f() {
+                class A {}
+            }
+            while ($condition) {
+                class B {}
+            }
+            foreach ($items as $item) {
+                class C {}
+            }
+            do {
+                class D {}
+            } while ($condition);
+            declare(ticks=1) {
+                class E {}
+            }
+            ----
+            <?php
+
+            namespace Humbug;
+
+            function f() {
+                class A {}
+                \class_alias('Humbug\A', 'A', \false);
+            }
+            while ($condition) {
+                class B {}
+                \class_alias('Humbug\B', 'B', \false);
+            }
+            foreach ($items as $item) {
+                class C {}
+                \class_alias('Humbug\C', 'C', \false);
+            }
+            do {
+                class D {}
+                \class_alias('Humbug\D', 'D', \false);
+            } while ($condition);
+            declare(ticks=1) {
+                class E {}
+                \class_alias('Humbug\E', 'E', \false);
+            }
+
+            PHP,
+    ),
 ];

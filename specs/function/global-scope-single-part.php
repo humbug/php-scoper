@@ -164,4 +164,78 @@ return [
 
             PHP,
     ),
+
+    'FQ function call of an exposed global function' => SpecWithConfig::create(
+        exposeFunctions: ['main'],
+        expectedRecordedFunctions: [
+            ['main', 'Humbug\main'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            \main();
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \Humbug\main();
+
+            PHP,
+    ),
+
+    'FQ function call of a global function with the global functions exposed' => SpecWithConfig::create(
+        exposeGlobalFunctions: true,
+        expectedRecordedFunctions: [
+            ['main', 'Humbug\main'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            \main();
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \Humbug\main();
+
+            PHP,
+    ),
+
+    'Function call of an excluded function' => SpecWithConfig::create(
+        excludeFunctions: ['foo'],
+        spec: <<<'PHP'
+            <?php
+
+            foo();
+            FOO();
+            \foo();
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \foo();
+            \FOO();
+            \foo();
+
+            PHP,
+    ),
+
+    'Function call of a global function with a class use statement of the same name' => <<<'PHP'
+        <?php
+
+        use Acme\Foo;
+
+        foo();
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use Humbug\Acme\Foo;
+        foo();
+
+        PHP,
 ];

@@ -90,4 +90,64 @@ return [
 
             PHP,
     ),
+
+    'Function call of an exposed namespaced function' => SpecWithConfig::create(
+        exposeFunctions: ['X\PHPUnit\main'],
+        expectedRecordedFunctions: [
+            ['X\PHPUnit\main', 'Humbug\X\PHPUnit\main'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace X;
+
+            PHPUnit\main();
+            ----
+            <?php
+
+            namespace Humbug\X;
+
+            PHPUnit\main();
+
+            PHP,
+    ),
+
+    'FQ function call of a function of an exposed namespace' => SpecWithConfig::create(
+        exposeNamespaces: ['Acme'],
+        expectedRecordedFunctions: [
+            ['Acme\foo', 'Humbug\Acme\foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace X;
+
+            \Acme\foo();
+            ----
+            <?php
+
+            namespace Humbug\X;
+
+            \Humbug\Acme\foo();
+
+            PHP,
+    ),
+
+    'FQ function call of a function of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace X;
+
+            \Acme\foo();
+            ----
+            <?php
+
+            namespace Humbug\X;
+
+            \Acme\foo();
+
+            PHP,
+    ),
 ];

@@ -272,4 +272,20 @@ return [
         \defined('Humbug\Acme\Foo::BAR');
 
         PHP,
+
+    'Namespaced class as named argument in a namespace' => <<<'PHP'
+        <?php
+
+        namespace App;
+
+        foo(x: 'Acme\Foo');
+
+        ----
+        <?php
+
+        namespace Humbug\App;
+
+        foo(x: 'Humbug\Acme\Foo');
+
+        PHP,
 ];

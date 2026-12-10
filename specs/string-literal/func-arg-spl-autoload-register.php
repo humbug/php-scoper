@@ -235,4 +235,46 @@ return [
 
             PHP,
     ),
+
+    'Function and array callable in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        spl_autoload_register('loader');
+        spl_autoload_register(['Swift', 'autoload']);
+        spl_autoload_register(['Acme\Swift', 'autoload']);
+        spl_autoload_register(['DateTime', 'autoload']);
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        spl_autoload_register('Humbug\loader');
+        spl_autoload_register(['Humbug\Swift', 'autoload']);
+        spl_autoload_register(['Humbug\Acme\Swift', 'autoload']);
+        spl_autoload_register(['DateTime', 'autoload']);
+
+        PHP,
+
+    'Array callable of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Symfony\Component\Yaml'],
+        spec: <<<'PHP'
+            <?php
+
+            spl_autoload_register(['Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            spl_autoload_register(['\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            spl_autoload_register(['Humbug\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \spl_autoload_register(['Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            \spl_autoload_register(['\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            \spl_autoload_register(['Humbug\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+
+            PHP,
+    ),
 ];

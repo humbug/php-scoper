@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -188,4 +189,56 @@ return [
         }
 
         PHP,
+
+    'Union types of internal classes in the global scope' => <<<'PHP'
+        <?php
+
+        function f(Countable|Traversable $a, ?Iterator $b): Countable|false {}
+        ----
+        <?php
+
+        namespace Humbug;
+
+        function f(\Countable|\Traversable $a, ?\Iterator $b): \Countable|false {}
+
+        PHP,
+
+    'Union types of exposed and excluded classes in a namespace' => SpecWithConfig::create(
+        exposeClasses: ['Lib\Exposed'],
+        excludeClasses: ['Lib\Excluded'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            use Lib\Exposed;
+
+            function f(Exposed|\Lib\Excluded $a): \Lib\Exposed|null {}
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            use Humbug\Lib\Exposed;
+
+            function f(Exposed|\Lib\Excluded $a): \Humbug\Lib\Exposed|null {}
+
+            PHP,
+    ),
+
+    'Union types of an exposed global class in the global scope' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            function f(Foo|Bar $a, ?Foo $b): Foo|Bar {}
+            ----
+            <?php
+
+            namespace Humbug;
+
+            function f(\Humbug\Foo|Bar $a, ?\Humbug\Foo $b): \Humbug\Foo|Bar {}
+
+            PHP,
+    ),
 ];

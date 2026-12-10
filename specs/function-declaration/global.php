@@ -586,4 +586,200 @@ return [
 
             PHP,
     ),
+
+    'Declaration of an internal function in an if statement' => SpecWithConfig::create(
+        excludeFunctions: ['new_php20_function'],
+        expectedRecordedFunctions: [
+            ['array_is_list', 'Humbug\array_is_list'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            if (!function_exists('array_is_list')) {
+                function array_is_list(array $array): bool {}
+            }
+            ----
+            <?php
+
+            namespace Humbug;
+
+            if (!\function_exists('array_is_list') && !\function_exists('Humbug\array_is_list')) {
+                function array_is_list(array $array): bool {}
+            }
+
+            PHP,
+    ),
+
+    'Declaration of an exposed global function in an if statement' => SpecWithConfig::create(
+        exposeFunctions: ['foo'],
+        expectedRecordedFunctions: [
+            ['foo', 'Humbug\foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            if (!function_exists('foo')) {
+                function foo() {}
+            }
+            ----
+            <?php
+
+            namespace Humbug;
+
+            if (!\function_exists('Humbug\foo')) {
+                function foo() {}
+            }
+
+            PHP,
+    ),
+
+    'Declaration of an excluded global function' => SpecWithConfig::create(
+        excludeFunctions: ['foo'],
+        expectedRecordedFunctions: [
+            ['foo', 'Humbug\foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            function foo() {}
+            ----
+            <?php
+
+            namespace Humbug;
+
+            function foo() {}
+
+            PHP,
+    ),
+
+    'Declaration of functions with return types in the global scope with use statements' => <<<'PHP'
+        <?php
+
+        namespace {
+            class Foo {}
+        }
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace X {
+            class Y {}
+        }
+
+        namespace {
+            use Foo;
+            use ArrayIterator;
+
+            function foo(): void {}
+            function foo(): self {}
+            function foo(): static {}
+            function foo(): never {}
+
+            function foo(): false {}
+            function foo(): true {}
+            function foo(): null {}
+
+            function foo(): bool {}
+            function foo(): ?bool {}
+
+            function foo(): int {}
+            function foo(): ?int {}
+
+            function foo(): float {}
+            function foo(): ?float {}
+
+            function foo(): string {}
+            function foo(): ?string {}
+
+            function foo(): array {}
+            function foo(): ?array {}
+
+            function foo(): iterable {}
+            function foo(): ?iterable {}
+
+            function foo(): callable {}
+            function foo(): ?callable {}
+
+            function foo(): Foo {}
+            function foo(): \Foo {}
+            function foo(): ?Foo {}
+            function foo(): ?\Foo {}
+
+            function foo(): ArrayIterator {}
+            function foo(): \ArrayIterator {}
+            function foo(): ?ArrayIterator {}
+            function foo(): ?\ArrayIterator {}
+
+            function foo(): X\Y {}
+            function foo(): \X\Y {}
+            function foo(): ?X\Y {}
+            function foo(): ?\X\Y {}
+        }
+        ----
+        <?php
+
+        namespace Humbug {
+            class Foo {}
+        }
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\X {
+            class Y {}
+        }
+
+        namespace Humbug {
+            use Humbug\Foo;
+            use ArrayIterator;
+
+            function foo(): void {}
+            function foo(): self {}
+            function foo(): static {}
+            function foo(): never {}
+
+            function foo(): false {}
+            function foo(): true {}
+            function foo(): null {}
+
+            function foo(): bool {}
+            function foo(): ?bool {}
+
+            function foo(): int {}
+            function foo(): ?int {}
+
+            function foo(): float {}
+            function foo(): ?float {}
+
+            function foo(): string {}
+            function foo(): ?string {}
+
+            function foo(): array {}
+            function foo(): ?array {}
+
+            function foo(): iterable {}
+            function foo(): ?iterable {}
+
+            function foo(): callable {}
+            function foo(): ?callable {}
+
+            function foo(): Foo {}
+            function foo(): \Humbug\Foo {}
+            function foo(): ?Foo {}
+            function foo(): ?\Humbug\Foo {}
+
+            function foo(): ArrayIterator {}
+            function foo(): \ArrayIterator {}
+            function foo(): ?ArrayIterator {}
+            function foo(): ?\ArrayIterator {}
+
+            function foo(): X\Y {}
+            function foo(): \Humbug\X\Y {}
+            function foo(): ?X\Y {}
+            function foo(): ?\Humbug\X\Y {}
+        }
+
+        PHP,
 ];

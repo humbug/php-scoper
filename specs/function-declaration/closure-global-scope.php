@@ -121,4 +121,19 @@ return [
 
             PHP,
     ),
+
+    'Declaration of closures using symbols in their body in the global scope' => <<<'PHP'
+        <?php
+
+        $a = function (Foo $x) use ($y, &$z): Foo { return helper(strlen(LIMIT), new Bar(), \X\baz(), PHP_EOL); };
+        $b = function &() { return $y; };
+        ----
+        <?php
+
+        namespace Humbug;
+
+        $a = function (Foo $x) use ($y, &$z): Foo { return helper(\strlen(\Humbug\LIMIT), new Bar(), \Humbug\X\baz(), \PHP_EOL); };
+        $b = function &() { return $y; };
+
+        PHP,
 ];

@@ -65,6 +65,7 @@ return [
             PHP,
     ),
 
+    // TODO: with the global namespace excluded, global classes are not prefixed, so no `class_alias()` should be appended and nothing should be recorded.
     'Declaration of an abstract class in the global scope with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: ['/^$/'],
         expectedRecordedClasses: [
@@ -117,6 +118,7 @@ return [
             PHP,
     ),
 
+    // TODO: with the global namespace excluded, global classes are not prefixed, so no `class_alias()` should be appended and nothing should be recorded.
     'Declaration of an exposed abstract global class with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: ['/^$/'],
         exposeClasses: ['A'],
@@ -387,6 +389,31 @@ return [
                     public function c() {}
                 }
                 \class_alias('Humbug\WC', 'WC', \false);
+            }
+
+            PHP,
+    ),
+
+    'Declaration of an exposed abstract namespaced class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        exposeClasses: ['Foo\A'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo;
+
+            abstract class A {
+                public function a() {}
+                abstract public function b();
+            }
+            ----
+            <?php
+
+            namespace Foo;
+
+            abstract class A {
+                public function a() {}
+                abstract public function b();
             }
 
             PHP,

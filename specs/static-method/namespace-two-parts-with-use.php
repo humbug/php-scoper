@@ -169,4 +169,158 @@ return [
 
             PHP,
     ),
+
+    'Static method call of a namespaced class partially imported with a single-part use statement' => <<<'PHP'
+        <?php
+
+        namespace {
+            class Foo {}
+        }
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace A {
+            use Foo;
+
+            Foo\Bar::main();
+        }
+        ----
+        <?php
+
+        namespace Humbug {
+            class Foo {}
+        }
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\A {
+            use Humbug\Foo;
+
+            Foo\Bar::main();
+        }
+
+        PHP,
+
+    'Static method call of an exposed namespaced class partially imported with a single-part use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                use Foo;
+
+                Foo\Bar::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+            }
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug\A {
+                use Humbug\Foo;
+
+                Foo\Bar::main();
+            }
+
+            PHP,
+    ),
+
+    'FQ static method call of an exposed namespaced class whose first part is imported with a use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                use Foo;
+
+                \Foo\Bar::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+            }
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug\A {
+                use Humbug\Foo;
+
+                \Humbug\Foo\Bar::main();
+            }
+
+            PHP,
+    ),
+
+    'FQ static method call of a namespaced class whose first part is imported with a use statement' => <<<'PHP'
+        <?php
+
+        namespace {
+            class Foo {}
+        }
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace A {
+            use Foo;
+
+            \Foo\Bar::main();
+        }
+        ----
+        <?php
+
+        namespace Humbug {
+            class Foo {}
+        }
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\A {
+            use Humbug\Foo;
+
+            \Humbug\Foo\Bar::main();
+        }
+
+        PHP,
 ];

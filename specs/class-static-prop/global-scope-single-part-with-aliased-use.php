@@ -162,4 +162,127 @@ return [
         }
 
         PHP,
+
+    'Static property fetch of a global class imported with an aliased use statement using its original name' => <<<'PHP'
+        <?php
+
+        namespace {
+            class Foo {}
+        }
+
+        namespace {
+            use Foo as X;
+
+            Foo::$mainStaticProp;
+        }
+        ----
+        <?php
+
+        namespace Humbug {
+            class Foo {}
+        }
+
+        namespace Humbug {
+            use Humbug\Foo as X;
+
+            Foo::$mainStaticProp;
+        }
+
+        PHP,
+
+    'Static property fetch of an exposed namespaced class imported with an aliased use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                use Foo\Bar as A;
+
+                A::$mainStaticProp;
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug {
+                use Humbug\Foo\Bar as A;
+
+                A::$mainStaticProp;
+            }
+
+            PHP,
+    ),
+
+    'FQ static property fetch of a global class imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        namespace {
+            class Foo {}
+        }
+
+        namespace {
+            use Foo as X;
+
+            \Foo::$mainStaticProp;
+        }
+        ----
+        <?php
+
+        namespace Humbug {
+            class Foo {}
+        }
+
+        namespace Humbug {
+            use Humbug\Foo as X;
+
+            \Humbug\Foo::$mainStaticProp;
+        }
+
+        PHP,
+
+    'FQ static property fetch of an internal class imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        use Reflector as X;
+
+        \Reflector::$mainStaticProp;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use Reflector as X;
+        \Reflector::$mainStaticProp;
+
+        PHP,
+
+    'FQ static property fetch of an exposed class imported with an aliased use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            use Foo as X;
+
+            \Foo::$mainStaticProp;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use Humbug\Foo as X;
+            \Humbug\Foo::$mainStaticProp;
+
+            PHP,
+    ),
 ];

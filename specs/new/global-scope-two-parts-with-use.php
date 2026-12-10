@@ -173,4 +173,100 @@ return [
 
             PHP,
     ),
+
+    'New expression of a namespaced class partially imported with a two-part use statement' => <<<'PHP'
+        <?php
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace Foo\Bar {
+            class X {}
+        }
+
+        namespace {
+            use Foo\Bar;
+
+            new Bar\X();
+        }
+        ----
+        <?php
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\Foo\Bar {
+            class X {}
+        }
+
+        namespace Humbug {
+            use Humbug\Foo\Bar;
+
+            new Bar\X();
+        }
+
+        PHP,
+
+    'FQ new expression of a namespaced class imported with a use statement' => <<<'PHP'
+        <?php
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace {
+            use Foo\Bar;
+
+            new \Foo\Bar();
+        }
+        ----
+        <?php
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug {
+            use Humbug\Foo\Bar;
+
+            new \Humbug\Foo\Bar();
+        }
+
+        PHP,
+
+    'FQ new expression of an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                use Foo\Bar;
+
+                new \Foo\Bar();
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug {
+                use Humbug\Foo\Bar;
+
+                new \Humbug\Foo\Bar();
+            }
+
+            PHP,
+    ),
 ];

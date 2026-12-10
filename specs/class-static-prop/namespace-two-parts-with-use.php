@@ -208,4 +208,142 @@ return [
 
             PHP,
     ),
+
+    'Static property fetch of an exposed namespaced class partially imported with a two-part use statement' => SpecWithConfig::create(
+        exposeClasses: ['X\Foo\Bar'],
+        expectedRecordedClasses: [
+            ['X\Foo\Bar', 'Humbug\X\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace X {
+                class Foo {}
+            }
+
+            namespace X\Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                use X\Foo;
+
+                Foo\Bar::$mainStaticProp;
+            }
+            ----
+            <?php
+
+            namespace Humbug\X {
+                class Foo {}
+            }
+
+            namespace Humbug\X\Foo {
+                class Bar {}
+                \class_alias('Humbug\X\Foo\Bar', 'X\Foo\Bar', \false);
+            }
+
+            namespace Humbug\A {
+                use Humbug\X\Foo;
+
+                Foo\Bar::$mainStaticProp;
+            }
+
+            PHP,
+    ),
+
+    'FQ static property fetch of a namespaced class whose first part is the same as an imported class' => <<<'PHP'
+        <?php
+
+        namespace X {
+            class Foo {}
+        }
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace A {
+            use X\Foo;
+
+            \Foo\Bar::$mainStaticProp;
+        }
+        ----
+        <?php
+
+        namespace Humbug\X {
+            class Foo {}
+        }
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\A {
+            use Humbug\X\Foo;
+
+            \Humbug\Foo\Bar::$mainStaticProp;
+        }
+
+        PHP,
+
+    'FQ static property fetch of a namespaced class imported with a use statement' => <<<'PHP'
+        <?php
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace A {
+            use Foo\Bar;
+
+            \Foo\Bar::$mainStaticProp;
+        }
+        ----
+        <?php
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\A {
+            use Humbug\Foo\Bar;
+
+            \Humbug\Foo\Bar::$mainStaticProp;
+        }
+
+        PHP,
+
+    'FQ static property fetch of an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                use Foo\Bar;
+
+                \Foo\Bar::$mainStaticProp;
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug\A {
+                use Humbug\Foo\Bar;
+
+                \Humbug\Foo\Bar::$mainStaticProp;
+            }
+
+            PHP,
+    ),
 ];

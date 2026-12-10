@@ -58,4 +58,97 @@ return [
         }
 
         PHP,
+
+    'Namespaced class in other expressions' => <<<'PHP'
+        <?php
+
+        namespace App;
+
+        $x = $y ? 'Acme\Foo' : 'Acme\Bar';
+        $x = $y ?: 'Acme\Foo';
+        $x = $y ?? 'Acme\Foo';
+        $x .= 'Acme\Foo';
+        $x = (string) 'Acme\Foo';
+        $x = $a['Acme\Foo'];
+        print 'Acme\Foo';
+        $f = fn () => 'Acme\Foo';
+
+        function gen() {
+            yield 'Acme\Foo';
+            yield 'Acme\Bar' => 1;
+        }
+
+        ----
+        <?php
+
+        namespace Humbug\App;
+
+        $x = $y ? 'Humbug\Acme\Foo' : 'Humbug\Acme\Bar';
+        $x = $y ?: 'Humbug\Acme\Foo';
+        $x = $y ?? 'Humbug\Acme\Foo';
+        $x .= 'Humbug\Acme\Foo';
+        $x = (string) 'Humbug\Acme\Foo';
+        $x = $a['Humbug\Acme\Foo'];
+        print 'Humbug\Acme\Foo';
+        $f = fn () => 'Humbug\Acme\Foo';
+
+        function gen() {
+            yield 'Humbug\Acme\Foo';
+            yield 'Humbug\Acme\Bar' => 1;
+        }
+
+        PHP,
+
+    // TODO: these strings should be prefixed like the ones in `print` and class constants.
+    'Class-like strings in echo, match arms, case labels, enum case values and static variables' => <<<'PHP'
+        <?php
+
+        print 'Acme\\Foo';
+        echo 'Acme\\Foo';
+
+        class A {
+            const X = 'Acme\\Foo';
+        }
+
+        $x = match ($y) {
+            'Acme\\Foo' => 'Acme\\Foo',
+        };
+
+        switch ($y) {
+            case 'Acme\\Foo':
+                break;
+        }
+
+        enum E: string {
+            case Foo = 'Acme\\Foo';
+        }
+
+        function f() {
+            static $x = 'Acme\\Foo';
+        }
+        ----
+        <?php
+
+        namespace Humbug;
+
+        print 'Humbug\Acme\Foo';
+        echo 'Acme\\Foo';
+        class A {
+            const X = 'Humbug\Acme\Foo';
+        }
+        $x = match ($y) {
+            'Acme\\Foo' => 'Acme\\Foo',
+        };
+        switch ($y) {
+            case 'Acme\\Foo':
+                break;
+        }
+        enum E: string {
+            case Foo = 'Acme\\Foo';
+        }
+        function f() {
+            static $x = 'Acme\\Foo';
+        }
+
+        PHP,
 ];

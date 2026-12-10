@@ -85,4 +85,30 @@ return [
         };
 
         PHP,
+
+    'Namespaced class returned by a method in a namespace' => <<<'PHP'
+        <?php
+
+        namespace App;
+
+        class Foo {
+            public function bar(): string
+            {
+                return 'Acme\Foo';
+            }
+        }
+
+        ----
+        <?php
+
+        namespace Humbug\App;
+
+        class Foo {
+            public function bar(): string
+            {
+                return 'Humbug\Acme\Foo';
+            }
+        }
+
+        PHP,
 ];

@@ -109,4 +109,33 @@ return [
 
             PHP,
     ),
+
+    'Aliased use statement of an internal constant' => <<<'PHP'
+        <?php
+
+        use const PHP_EOL as EOL;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use const PHP_EOL as EOL;
+
+        PHP,
+
+    'Aliased use statement of an excluded constant' => SpecWithConfig::create(
+        excludeConstants: ['FOO'],
+        spec: <<<'PHP'
+            <?php
+
+            use const FOO as A;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use const FOO as A;
+
+            PHP,
+    ),
 ];

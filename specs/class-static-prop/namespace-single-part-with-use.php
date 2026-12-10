@@ -155,4 +155,114 @@ return [
 
             PHP,
     ),
+
+    'Static property fetch of a namespaced class imported with a use statement' => <<<'PHP'
+        <?php
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace A {
+            use Foo\Bar;
+
+            Bar::$mainStaticProp;
+        }
+        ----
+        <?php
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\A {
+            use Humbug\Foo\Bar;
+
+            Bar::$mainStaticProp;
+        }
+
+        PHP,
+
+    'Static property fetch of an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                use Foo\Bar;
+
+                Bar::$mainStaticProp;
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug\A {
+                use Humbug\Foo\Bar;
+
+                Bar::$mainStaticProp;
+            }
+
+            PHP,
+    ),
+
+    'Static property fetch of a class of an excluded namespace imported with a use statement' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                use Foo\Bar;
+
+                Bar::$mainStaticProp;
+            }
+            ----
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace Humbug\A {
+                use Foo\Bar;
+
+                Bar::$mainStaticProp;
+            }
+
+            PHP,
+    ),
+
+    'Static property fetch of an internal namespaced class imported with a use statement' => <<<'PHP'
+        <?php
+
+        namespace A;
+
+        use Random\Randomizer;
+
+        Randomizer::$mainStaticProp;
+        ----
+        <?php
+
+        namespace Humbug\A;
+
+        use Random\Randomizer;
+
+        Randomizer::$mainStaticProp;
+
+        PHP,
 ];

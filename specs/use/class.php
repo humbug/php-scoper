@@ -304,4 +304,62 @@ return [
 
             PHP,
     ),
+
+    'Use statement of an internal class with a different case' => <<<'PHP'
+        <?php
+
+        use arrayiterator;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use arrayiterator;
+
+        PHP,
+
+    'Use statement of an excluded class' => SpecWithConfig::create(
+        excludeClasses: ['Foo\Bar', 'Baz'],
+        spec: <<<'PHP'
+            <?php
+
+            use Foo\Bar;
+            use Baz;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use Foo\Bar;
+            use Baz;
+
+            PHP,
+    ),
+
+    'Use statement of an exposed class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        exposeClasses: ['Foo\Bar'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                use Foo\Bar;
+            }
+            ----
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace Humbug {
+                use Foo\Bar;
+            }
+
+            PHP,
+    ),
 ];

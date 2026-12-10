@@ -256,4 +256,59 @@ return [
         \call_user_func('Humbug\Acme\foo');
 
         PHP,
+
+    'Function and array callable in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        call_user_func_array('loader', []);
+        call_user_func_array(['Swift', 'autoload'], []);
+        call_user_func_array(['Acme\Swift', 'autoload'], []);
+        call_user_func_array(['DateTime', 'autoload'], []);
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        call_user_func_array('Humbug\loader', []);
+        call_user_func_array(['Humbug\Swift', 'autoload'], []);
+        call_user_func_array(['Humbug\Acme\Swift', 'autoload'], []);
+        call_user_func_array(['DateTime', 'autoload'], []);
+
+        PHP,
+    // TODO: the argument list holds values, not callables: `'Bar'` should not be prefixed.
+    'Argument list of call_user_func_array()' => <<<'PHP'
+        <?php
+
+        call_user_func_array('foo', ['Bar']);
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \call_user_func_array('Humbug\foo', ['Humbug\Bar']);
+
+        PHP,
+
+    'Array callable of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Symfony\Component\Yaml'],
+        spec: <<<'PHP'
+            <?php
+
+            call_user_func_array(['Symfony\\Component\\Yaml\\Yaml', 'autoload'], []);
+            call_user_func_array(['\\Symfony\\Component\\Yaml\\Yaml', 'autoload'], []);
+            call_user_func_array(['Humbug\\Symfony\\Component\\Yaml\\Yaml', 'autoload'], []);
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \call_user_func_array(['Symfony\\Component\\Yaml\\Yaml', 'autoload'], []);
+            \call_user_func_array(['\\Symfony\\Component\\Yaml\\Yaml', 'autoload'], []);
+            \call_user_func_array(['Humbug\\Symfony\\Component\\Yaml\\Yaml', 'autoload'], []);
+
+            PHP,
+    ),
 ];

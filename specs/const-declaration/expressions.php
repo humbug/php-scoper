@@ -113,4 +113,37 @@ return [
         function f() {}
 
         PHP,
+
+    'Declaration of constants with closures, first-class callables and casts in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        use X\Validator;
+        use function X\validate;
+
+        const CHECK = static function (string $v): bool { return Validator::check($v) && \X\other($v); };
+        const STRLEN = strlen(...);
+        const VALIDATE = validate(...);
+        const LOCAL = local(...);
+        const FQ = \X\other(...);
+        const STATIC_FCC = Validator::check(...);
+        const CAST = (int) Validator::MAX;
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        use Humbug\X\Validator;
+        use function Humbug\X\validate;
+
+        const CHECK = static function (string $v): bool { return Validator::check($v) && \Humbug\X\other($v); };
+        const STRLEN = strlen(...);
+        const VALIDATE = validate(...);
+        const LOCAL = local(...);
+        const FQ = \Humbug\X\other(...);
+        const STATIC_FCC = Validator::check(...);
+        const CAST = (int) Validator::MAX;
+
+        PHP,
 ];

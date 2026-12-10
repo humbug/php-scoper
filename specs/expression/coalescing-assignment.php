@@ -82,4 +82,19 @@ return [
         $x ??= new Foo();
 
         PHP,
+
+    'Assignment of a new FQ internal class instance in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        $x ??= new \stdClass();
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        $x ??= new \stdClass();
+
+        PHP,
 ];

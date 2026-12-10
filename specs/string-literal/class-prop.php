@@ -42,4 +42,50 @@ return [
         }
 
         PHP,
+
+    'Namespaced class as static, typed and promoted property default values in a namespace' => <<<'PHP'
+        <?php
+
+        namespace App;
+
+        class Foo {
+            public static $a = 'Acme\Foo';
+            public string $b = 'Acme\Foo';
+
+            public function __construct(private string $c = 'Acme\Foo') {}
+        }
+
+        ----
+        <?php
+
+        namespace Humbug\App;
+
+        class Foo {
+            public static $a = 'Humbug\Acme\Foo';
+            public string $b = 'Humbug\Acme\Foo';
+
+            public function __construct(private string $c = 'Humbug\Acme\Foo') {}
+        }
+
+        PHP,
+
+    'Global class as property default value in a namespace' => <<<'PHP'
+        <?php
+
+        namespace App;
+
+        class Foo {
+            public $a = 'Foo';
+        }
+
+        ----
+        <?php
+
+        namespace Humbug\App;
+
+        class Foo {
+            public $a = 'Foo';
+        }
+
+        PHP,
 ];

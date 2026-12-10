@@ -83,4 +83,43 @@ return [
 
             PHP,
     ),
+
+    'Function call of a function of an exposed namespace' => SpecWithConfig::create(
+        exposeNamespaces: ['Acme'],
+        expectedRecordedFunctions: [
+            ['Acme\foo', 'Humbug\Acme\foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            Acme\foo();
+            \Acme\foo();
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \Humbug\Acme\foo();
+            \Humbug\Acme\foo();
+
+            PHP,
+    ),
+
+    'Function call of a function of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            Acme\foo();
+            \Acme\foo();
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \Acme\foo();
+            \Acme\foo();
+
+            PHP,
+    ),
 ];

@@ -300,4 +300,28 @@ return [
 
             PHP,
     ),
+
+    'Multiple interfaces in the same file' => <<<'PHP'
+        <?php
+
+        interface AppKernel
+        {
+        }
+
+        interface SomeInterface
+        {
+        }
+        ----
+        <?php
+
+        namespace Humbug;
+
+        interface AppKernel
+        {
+        }
+        interface SomeInterface
+        {
+        }
+
+        PHP,
 ];

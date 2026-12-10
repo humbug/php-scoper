@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
@@ -56,4 +57,26 @@ return [
         \Humbug\main();
 
         PHP,
+
+    'Function call of a namespaced function named like an internal function imported with a use statement with the global functions exposed' => SpecWithConfig::create(
+        exposeGlobalFunctions: true,
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            use function Acme\is_array;
+
+            $x = is_array([]);
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            use function Humbug\Acme\is_array;
+
+            $x = is_array([]);
+
+            PHP,
+    ),
 ];

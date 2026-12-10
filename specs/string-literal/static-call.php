@@ -74,4 +74,24 @@ return [
         \DateTime::create('Foo');
 
         PHP,
+
+    'Namespaced class as argument of createFromFormat() in a namespace' => <<<'PHP'
+        <?php
+
+        namespace App;
+
+        \DateTime::createFromFormat('Acme\Foo', 'x');
+        \DateTimeImmutable::createFromFormat('Acme\Foo', 'x');
+        \Acme\Foo::createFromFormat('Acme\Foo', 'x');
+
+        ----
+        <?php
+
+        namespace Humbug\App;
+
+        \DateTime::createFromFormat('Acme\Foo', 'x');
+        \DateTimeImmutable::createFromFormat('Acme\Foo', 'x');
+        \Humbug\Acme\Foo::createFromFormat('Humbug\Acme\Foo', 'x');
+
+        PHP,
 ];

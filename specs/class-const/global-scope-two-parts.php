@@ -125,4 +125,112 @@ return [
 
             PHP,
     ),
+
+    'Class constant fetch of a class of an exposed namespace' => SpecWithConfig::create(
+        exposeNamespaces: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                Foo\Bar::MAIN_CONST;
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug {
+                \Humbug\Foo\Bar::MAIN_CONST;
+            }
+
+            PHP,
+    ),
+
+    'Class constant fetch of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                Foo\Bar::MAIN_CONST;
+            }
+            ----
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace Humbug {
+                \Foo\Bar::MAIN_CONST;
+            }
+
+            PHP,
+    ),
+
+    'FQ class constant fetch of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                \Foo\Bar::MAIN_CONST;
+            }
+            ----
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace Humbug {
+                \Foo\Bar::MAIN_CONST;
+            }
+
+            PHP,
+    ),
+
+    'Class constant fetch of an internal namespaced class' => <<<'PHP'
+        <?php
+
+        Random\Randomizer::MAIN_CONST;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \Random\Randomizer::MAIN_CONST;
+
+        PHP,
+
+    'FQ class constant fetch of an internal namespaced class' => <<<'PHP'
+        <?php
+
+        \Random\Randomizer::MAIN_CONST;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \Random\Randomizer::MAIN_CONST;
+
+        PHP,
 ];

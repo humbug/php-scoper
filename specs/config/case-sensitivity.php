@@ -165,4 +165,154 @@ return [
 
             PHP,
     ),
+
+    'Exposed function matched case-insensitively' => SpecWithConfig::create(
+        exposeFunctions: ['acme\FOO'],
+        expectedRecordedFunctions: [
+            ['Acme\foo', 'Humbug\Acme\foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            function foo() {}
+
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            function foo() {}
+
+            PHP,
+    ),
+
+    'Exposed namespace matched case-insensitively' => SpecWithConfig::create(
+        exposeNamespaces: ['acme'],
+        expectedRecordedClasses: [
+            ['Acme\Foo', 'Humbug\Acme\Foo'],
+        ],
+        expectedRecordedFunctions: [
+            ['Acme\foo', 'Humbug\Acme\foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            class Foo {}
+            function foo() {}
+            const FOO = 1;
+
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            class Foo {}
+            \class_alias('Humbug\Acme\Foo', 'Acme\Foo', \false);
+            function foo() {}
+            \define('Acme\FOO', 1);
+
+            PHP,
+    ),
+
+    'Excluded symbols matched case-insensitively except for the constant short names' => SpecWithConfig::create(
+        excludeConstants: ['acme\BAZ', 'Acme\qux'],
+        excludeClasses: ['acme\foo'],
+        excludeFunctions: ['ACME\BAR'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace App;
+
+            new \Acme\Foo();
+            \Acme\bar();
+            echo \Acme\BAZ;
+            echo \ACME\BAZ;
+            echo \Acme\QUX;
+
+            ----
+            <?php
+
+            namespace Humbug\App;
+
+            new \Acme\Foo();
+            \Acme\bar();
+            echo \Acme\BAZ;
+            echo \ACME\BAZ;
+            echo \Humbug\Acme\QUX;
+
+            PHP,
+    ),
+
+    'Class excluded or exposed with a regex matched case-insensitively' => SpecWithConfig::create(
+        exposeClasses: ['/^acme\\\bar$/'],
+        excludeClasses: ['/^acme\\\foo$/'],
+        expectedRecordedClasses: [
+            ['Acme\Bar', 'Humbug\Acme\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            class Bar {}
+
+            new \Acme\Foo();
+
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            class Bar {}
+            \class_alias('Humbug\Acme\Bar', 'Acme\Bar', \false);
+
+            new \Acme\Foo();
+
+            PHP,
+    ),
+
+    // TODO: `\Acme\foo` should be prefixed: constant names are case-sensitive, and the plain name `'Acme\FOO'` does not match it either.
+    'Excluded constant matched case-insensitively by a regex' => SpecWithConfig::create(
+        excludeConstants: ['/^Acme\\\FOO$/'],
+        spec: <<<'PHP'
+            <?php
+
+            \Acme\FOO;
+            \Acme\foo;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \Acme\FOO;
+            \Acme\foo;
+
+            PHP,
+    ),
+
+    'Use statements of an excluded namespace matched case-insensitively in a namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace X;
+
+            use Acme\Foo;
+            use const Acme\FOO;
+            use const Acme\BAR;
+            ----
+            <?php
+
+            namespace Humbug\X;
+
+            use Acme\Foo;
+            use const Acme\FOO;
+            use const Acme\BAR;
+
+            PHP,
+    ),
 ];

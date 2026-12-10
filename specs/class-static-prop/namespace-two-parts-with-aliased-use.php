@@ -131,4 +131,143 @@ return [
 
             PHP,
     ),
+
+    'Static property fetch of a namespaced class partially imported with an aliased use statement written in a different case' => <<<'PHP'
+        <?php
+
+        namespace {
+            class Foo {}
+        }
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace A {
+            use Foo as X;
+
+            x\Bar::$mainStaticProp;
+        }
+        ----
+        <?php
+
+        namespace Humbug {
+            class Foo {}
+        }
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\A {
+            use Humbug\Foo as X;
+
+            x\Bar::$mainStaticProp;
+        }
+
+        PHP,
+
+    'Static property fetch of a namespaced class partially imported with an aliased two-part use statement' => <<<'PHP'
+        <?php
+
+        namespace X {
+            class Foo {}
+        }
+
+        namespace X\Foo {
+            class Bar {}
+        }
+
+        namespace A {
+            use X\Foo as Y;
+
+            Y\Bar::$mainStaticProp;
+        }
+        ----
+        <?php
+
+        namespace Humbug\X {
+            class Foo {}
+        }
+
+        namespace Humbug\X\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\A {
+            use Humbug\X\Foo as Y;
+
+            Y\Bar::$mainStaticProp;
+        }
+
+        PHP,
+
+    'FQ static property fetch of a namespaced class imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace A {
+            use Foo\Bar as X;
+
+            \Foo\Bar::$mainStaticProp;
+        }
+        ----
+        <?php
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\A {
+            use Humbug\Foo\Bar as X;
+
+            \Humbug\Foo\Bar::$mainStaticProp;
+        }
+
+        PHP,
+
+    'FQ static property fetch of an exposed namespaced class partially imported with an aliased use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                use Foo as X;
+
+                \Foo\Bar::$mainStaticProp;
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+            }
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug\A {
+                use Humbug\Foo as X;
+
+                \Humbug\Foo\Bar::$mainStaticProp;
+            }
+
+            PHP,
+    ),
 ];

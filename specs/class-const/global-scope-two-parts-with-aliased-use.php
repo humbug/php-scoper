@@ -169,4 +169,107 @@ return [
 
             PHP,
     ),
+
+    'FQ class constant fetch of a namespaced class imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace {
+            use Foo\Bar as X;
+
+            \Foo\Bar::MAIN_CONST;
+        }
+        ----
+        <?php
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug {
+            use Humbug\Foo\Bar as X;
+
+            \Humbug\Foo\Bar::MAIN_CONST;
+        }
+
+        PHP,
+
+    'FQ class constant fetch of an exposed namespaced class whose first part is imported with an aliased use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                use Foo as X;
+
+                \Foo\Bar::MAIN_CONST;
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+            }
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug {
+                use Humbug\Foo as X;
+
+                \Humbug\Foo\Bar::MAIN_CONST;
+            }
+
+            PHP,
+    ),
+
+    'FQ class constant fetch of an exposed namespaced class imported with an aliased use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                use Foo\Bar as X;
+
+                \Foo\Bar::MAIN_CONST;
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug {
+                use Humbug\Foo\Bar as X;
+
+                \Humbug\Foo\Bar::MAIN_CONST;
+            }
+
+            PHP,
+    ),
 ];

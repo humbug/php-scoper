@@ -675,4 +675,36 @@ return [
         }
 
         PHP,
+
+    'Internal and global constants used unqualified in an exposed namespace' => SpecWithConfig::create(
+        exposeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                const GLOBAL_CONST = 1;
+            }
+
+            namespace Acme {
+                var_dump(true, FALSE, null);
+                echo PHP_EOL;
+                echo E_ALL;
+                echo GLOBAL_CONST;
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                const GLOBAL_CONST = 1;
+            }
+
+            namespace Humbug\Acme {
+                var_dump(true, FALSE, null);
+                echo PHP_EOL;
+                echo E_ALL;
+                echo GLOBAL_CONST;
+            }
+
+            PHP,
+    ),
 ];

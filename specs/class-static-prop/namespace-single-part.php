@@ -127,4 +127,82 @@ return [
 
             PHP,
     ),
+
+    'Static property fetch of an exposed class of the current namespace' => SpecWithConfig::create(
+        exposeClasses: ['A\Foo'],
+        expectedRecordedClasses: [
+            ['A\Foo', 'Humbug\A\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A;
+
+            class Foo {}
+
+            Foo::$mainStaticProp;
+            ----
+            <?php
+
+            namespace Humbug\A;
+
+            class Foo {}
+            \class_alias('Humbug\A\Foo', 'A\Foo', \false);
+
+            Foo::$mainStaticProp;
+
+            PHP,
+    ),
+
+    'FQ static property fetch of a global class with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace A {
+                \Foo::$mainStaticProp;
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug\A {
+                \Humbug\Foo::$mainStaticProp;
+            }
+
+            PHP,
+    ),
+
+    'Static property fetch of a class of an excluded current namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['A'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A;
+
+            class Foo {}
+
+            Foo::$mainStaticProp;
+            ----
+            <?php
+
+            namespace A;
+
+            class Foo {}
+
+            \A\Foo::$mainStaticProp;
+
+            PHP,
+    ),
 ];

@@ -19,6 +19,7 @@ return [
         title: 'String literal used as a key or value in an array',
     ),
 
+    // TODO: the strings of the array passed to the dynamic call should be prefixed like those of the array assigned to `$x`.
     'Class-like and global strings as keys and values of an array assigned to a variable and of an array passed to a dynamic call' => <<<'PHP'
         <?php
 

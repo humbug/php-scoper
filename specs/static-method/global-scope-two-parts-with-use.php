@@ -173,4 +173,100 @@ return [
 
             PHP,
     ),
+
+    'Static method call of a namespaced class partially imported with a two-part use statement' => <<<'PHP'
+        <?php
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace Foo\Bar {
+            class X {}
+        }
+
+        namespace {
+            use Foo\Bar;
+
+            Bar\X::main();
+        }
+        ----
+        <?php
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug\Foo\Bar {
+            class X {}
+        }
+
+        namespace Humbug {
+            use Humbug\Foo\Bar;
+
+            Bar\X::main();
+        }
+
+        PHP,
+
+    'FQ static method call of a namespaced class imported with a use statement' => <<<'PHP'
+        <?php
+
+        namespace Foo {
+            class Bar {}
+        }
+
+        namespace {
+            use Foo\Bar;
+
+            \Foo\Bar::main();
+        }
+        ----
+        <?php
+
+        namespace Humbug\Foo {
+            class Bar {}
+        }
+
+        namespace Humbug {
+            use Humbug\Foo\Bar;
+
+            \Humbug\Foo\Bar::main();
+        }
+
+        PHP,
+
+    'FQ static method call of an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                use Foo\Bar;
+
+                \Foo\Bar::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug {
+                use Humbug\Foo\Bar;
+
+                \Humbug\Foo\Bar::main();
+            }
+
+            PHP,
+    ),
 ];

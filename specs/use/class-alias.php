@@ -126,4 +126,60 @@ return [
 
             PHP,
     ),
+
+    'Aliased use statement of an excluded class' => SpecWithConfig::create(
+        excludeClasses: ['Foo\Bar'],
+        spec: <<<'PHP'
+            <?php
+
+            use Foo\Bar as A;
+            ----
+            <?php
+
+            namespace Humbug;
+
+            use Foo\Bar as A;
+
+            PHP,
+    ),
+
+    // TODO: `use Acme as A;` should not be prefixed since `Acme` is excluded: `A\Foo` now resolves to `Humbug\Acme\Foo`, which does not exist.
+    'Aliased use statement of an excluded namespace used as a prefix in a namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace X;
+
+            use Acme as A;
+
+            new A\Foo();
+            ----
+            <?php
+
+            namespace Humbug\X;
+
+            use Humbug\Acme as A;
+
+            new A\Foo();
+
+            PHP,
+    ),
+
+    // TODO: `use Random as R;` should not be prefixed since `Random` is an internal namespace: `R\Randomizer` now resolves to `Humbug\Random\Randomizer`, which does not exist.
+    'Aliased use statement of an internal namespace used as a prefix in the global scope' => <<<'PHP'
+        <?php
+
+        use Random as R;
+
+        R\Randomizer::class;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use Humbug\Random as R;
+        R\Randomizer::class;
+
+        PHP,
 ];

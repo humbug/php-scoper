@@ -66,4 +66,61 @@ return [
         function b() {}
 
         PHP,
+
+    'First-class callables in the global scope' => <<<'PHP'
+        <?php
+
+        strlen(...);
+        something(...);
+        \X\something(...);
+
+        A::foo(...);
+        \X\A::foo(...);
+
+        $this->foo(...);
+
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \strlen(...);
+        something(...);
+        \Humbug\X\something(...);
+        A::foo(...);
+        \Humbug\X\A::foo(...);
+        $this->foo(...);
+
+        PHP,
+
+    'First-class callables of internal symbols in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        use function strlen;
+        use DateTimeImmutable;
+
+        strlen(...);
+        \strlen(...);
+        is_array(...);
+
+        DateTimeImmutable::createFromFormat(...);
+        \DateTimeImmutable::createFromFormat(...);
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        use function strlen;
+        use DateTimeImmutable;
+
+        strlen(...);
+        \strlen(...);
+        is_array(...);
+
+        DateTimeImmutable::createFromFormat(...);
+        \DateTimeImmutable::createFromFormat(...);
+
+        PHP,
 ];

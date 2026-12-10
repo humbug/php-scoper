@@ -21,6 +21,7 @@ return [
         preserveFormatting: false,
     ),
 
+    // TODO: the result is invalid PHP: the namespace declaration must come before any inline HTML.
     'Inline HTML with short echo tags' => <<<'PHP'
         <div class="<?= $class ?>">
             <?php foreach ($items as $item) { ?>

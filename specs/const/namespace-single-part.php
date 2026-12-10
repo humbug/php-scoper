@@ -88,4 +88,24 @@ return [
 
             PHP,
     ),
+
+    'Constant fetch of an excluded constant' => SpecWithConfig::create(
+        excludeConstants: ['FOO'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A;
+
+            FOO;
+            \FOO;
+            ----
+            <?php
+
+            namespace Humbug\A;
+
+            FOO;
+            \FOO;
+
+            PHP,
+    ),
 ];
