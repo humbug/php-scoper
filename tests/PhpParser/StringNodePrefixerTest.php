@@ -207,10 +207,10 @@ final class StringNodePrefixerTest extends TestCase
                 ),
                 'Humbug',
                 new SymbolRecorder(),
-                $logger,
+                cloneStatements: false,
+                logger: $logger,
             ),
             printer: new StandardPrinter(new Standard()),
-            preserveFormatting: false,
         );
     }
 }

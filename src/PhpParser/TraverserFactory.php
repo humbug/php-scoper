@@ -38,6 +38,7 @@ class TraverserFactory
         private readonly SymbolReflector $reflector,
         private readonly string $prefix,
         private readonly SymbolRecorder $symbolRecorder,
+        private readonly bool $cloneStatements,
         private readonly LoggerInterface $logger = new NullLogger(),
     ) {
     }
@@ -45,6 +46,7 @@ class TraverserFactory
     public function create(PhpScoper $scoper, string $filePath): NodeTraverserInterface
     {
         return self::createTraverser(
+            $this->cloneStatements,
             self::createNodeVisitors(
                 $this->prefix,
                 $this->reflector,
@@ -59,11 +61,17 @@ class TraverserFactory
     /**
      * @param PhpParserNodeVisitor[] $nodeVisitors
      */
-    private static function createTraverser(array $nodeVisitors): NodeTraverserInterface
-    {
+    private static function createTraverser(
+        bool $cloneStatements,
+        array $nodeVisitors,
+    ): NodeTraverserInterface {
         $traverser = new NodeTraverser(
             new PhpParserNodeTraverser(),
         );
+
+        if ($cloneStatements) {
+            $traverser = new CloningNodeTraverser($traverser);
+        }
 
         foreach ($nodeVisitors as $nodeVisitor) {
             $traverser->addVisitor($nodeVisitor);

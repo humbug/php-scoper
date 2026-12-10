@@ -163,9 +163,9 @@ class PhpScoperSpecTest extends TestCase
                 $symbolReflector,
                 $prefix,
                 $symbolRecorder,
+                cloneStatements: $preserveFormatting,
             ),
             self::createPrinter($phpVersionUsed, $preserveFormatting),
-            $preserveFormatting,
         );
     }
 
