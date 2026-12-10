@@ -22,13 +22,12 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 use Humbug\PhpScoper\SpecFramework\Throwable\UnparsableFile;
 use PHPUnit\Framework\Assert;
-use PHPUnit\Framework\Attributes\Group;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\Finder\SplFileInfo;
 use Throwable;
 use function array_merge;
 use function is_int;
 use function is_string;
+use function preg_quote;
 use function Safe\preg_match;
 use function sprintf;
 use function substr;
@@ -38,8 +37,7 @@ use const PREG_OFFSET_CAPTURE;
 /**
  * @internal
  */
-#[Group('integration')]
-class SpecParser extends TestCase
+class SpecParser
 {
     use NotInstantiable;
 
@@ -131,6 +129,7 @@ class SpecParser extends TestCase
             $specWithConfigOrSimpleSpec->expectedRecordedFunctions ?? $meta->expectedRecordedFunctions,
             $specWithConfigOrSimpleSpec->expectedRecordedFunctionSignatures ?? $meta->expectedRecordedFunctionSignatures,
             $specWithConfig->preserveFormatting ?? $meta->preserveFormatting,
+            $specWithConfig->allowNonPhpCode ?? $meta->allowNonPhpCode,
         );
     }
 
@@ -145,7 +144,7 @@ class SpecParser extends TestCase
 
         $titleRegex = sprintf(
             '/ *\'%s\' => (?:SpecWithConfig|<<<\'PHP\')/',
-            $title,
+            preg_quote($title, '/'),
         );
 
         if (1 !== preg_match($titleRegex, $fileContents, $matches, PREG_OFFSET_CAPTURE)) {

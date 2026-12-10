@@ -20,7 +20,7 @@ return [
         title: 'String literal assigned as a constant',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Global, internal and namespaced classes as constant values' => <<<'PHP'
         <?php
 
         const X = 'Yaml';
@@ -48,7 +48,7 @@ return [
 
         PHP,
 
-    'FQCN string argument on exposed class' => SpecWithConfig::create(
+    'Classes of the namespace of an exposed class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Yaml'],
         spec: <<<'PHP'
             <?php
@@ -73,7 +73,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on classes belonging to an excluded namespace' => SpecWithConfig::create(
+    'Classes of an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Symfony\Component'],
         spec: <<<'PHP'
             <?php
@@ -98,7 +98,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument formed by concatenated strings' => <<<'PHP'
+    'Class name formed by concatenated strings' => <<<'PHP'
         <?php
 
         const X = 'Symfony\\Component' . '\\Yaml\\Ya_1';
@@ -114,7 +114,7 @@ return [
 
         PHP,
 
-    'FQC constant call' => <<<'PHP'
+    'Namespaced class name resolved with ::class as constant value' => <<<'PHP'
         <?php
 
         namespace Symfony\Component\Yaml {
@@ -143,7 +143,7 @@ return [
 
         PHP,
 
-    'FQC constant call on exposed class' => SpecWithConfig::create(
+    'Exposed namespaced class name resolved with ::class as constant value' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Ya_1'],
         expectedRecordedClasses: [
             ['Symfony\Component\Yaml\Ya_1', 'Humbug\Symfony\Component\Yaml\Ya_1'],

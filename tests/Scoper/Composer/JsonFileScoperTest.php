@@ -17,8 +17,8 @@ namespace Humbug\PhpScoper\Scoper\Composer;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Scoper\Scoper;
 use Humbug\PhpScoper\Scoper\ScoperStub;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\Reflector;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -41,8 +41,8 @@ class JsonFileScoperTest extends TestCase
     {
         $autoloadPrefixer = new AutoloadPrefixer(
             self::PREFIX,
-            new EnrichedReflector(
-                Reflector::createEmpty(),
+            new ConfigurationSymbolReflector(
+                InternalSymbolReflector::createEmpty(),
                 SymbolsConfiguration::create(),
             ),
         );

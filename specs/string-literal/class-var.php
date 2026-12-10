@@ -16,10 +16,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'String value assigned as a class property',
+        title: 'String literal assigned as a default value of a property declared with var',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Namespaced classes, FQ and already prefixed, as default values of properties declared with var' => <<<'PHP'
         <?php
 
         class Foo {

@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'String literal used as a new statement argument',
+        title: 'String literal used as a new expression argument',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Class-like strings as argument and array item' => <<<'PHP'
         <?php
 
         new X('Yaml', ['Yaml']);
@@ -48,7 +48,7 @@ return [
 
         PHP,
 
-    'FQCN string argument referencing a namespaced internal class' => <<<'PHP'
+    'Namespaced internal classes, plain and FQ, as argument' => <<<'PHP'
         <?php
 
         new X('Random\\Randomizer');
@@ -81,7 +81,7 @@ return [
 
         PHP,
 
-    'FQCN string argument on exposed class' => SpecWithConfig::create(
+    'Classes of the namespace of an exposed class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Yaml'],
         spec: <<<'PHP'
             <?php
@@ -106,7 +106,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on classes belonging to an excluded namespace' => SpecWithConfig::create(
+    'Classes of an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Symfony\Component'],
         spec: <<<'PHP'
             <?php
@@ -131,7 +131,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument formed by concatenated strings' => <<<'PHP'
+    'Class name formed by concatenated strings' => <<<'PHP'
         <?php
 
         new X('Symfony\\Component' . '\\Yaml\\Ya_1', ['Symfony\\Component' . '\\Yaml\\Ya_1']);
@@ -147,7 +147,7 @@ return [
 
         PHP,
 
-    'FQC constant call' => <<<'PHP'
+    'Namespaced class name resolved with ::class as argument and array item' => <<<'PHP'
         <?php
 
         namespace Symfony\Component\Yaml {
@@ -176,7 +176,7 @@ return [
 
         PHP,
 
-    'FQC constant call on exposed class' => SpecWithConfig::create(
+    'Exposed namespaced class name resolved with ::class as argument and array item' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Ya_1'],
         expectedRecordedClasses: [
             ['Symfony\Component\Yaml\Ya_1', 'Humbug\Symfony\Component\Yaml\Ya_1'],
@@ -287,4 +287,45 @@ return [
         new class('abc') {};
 
         PHP,
+
+    'Partial FQ class name concatenated into the class of a new expression in a namespace' => <<<'PHP'
+        <?php
+        namespace Acme;
+
+        class BplaaYai {}
+
+        $prefix = '\Acme\Bplaa';
+        new ($prefix . 'Yai')('abc');
+        ----
+        <?php
+        namespace Humbug\Acme;
+
+        class BplaaYai {}
+
+        $prefix = 'Humbug\Acme\Bplaa';
+        new ($prefix . 'Yai')('abc');
+
+        PHP,
+
+    'Exposed class' => SpecWithConfig::create(
+        exposeClasses: ['Symfony\Component\Yaml\Yaml'],
+        spec: <<<'PHP'
+            <?php
+
+            new X('Symfony\\Component\\Yaml\\Yaml', ['Symfony\\Component\\Yaml\\Yaml']);
+            new X('\\Symfony\\Component\\Yaml\\Yaml', ['\\Symfony\\Component\\Yaml\\Yaml']);
+            new X('Humbug\\Symfony\\Component\\Yaml\\Yaml', ['Humbug\\Symfony\\Component\\Yaml\\Yaml']);
+            new X('\\Humbug\\Symfony\\Component\\Yaml\\Yaml', ['\\Humbug\\Symfony\\Component\\Yaml\\Yaml']);
+            ----
+            <?php
+
+            namespace Humbug;
+
+            new X('Humbug\Symfony\Component\Yaml\Yaml', ['Humbug\Symfony\Component\Yaml\Yaml']);
+            new X('Humbug\Symfony\Component\Yaml\Yaml', ['Humbug\Symfony\Component\Yaml\Yaml']);
+            new X('Humbug\\Symfony\\Component\\Yaml\\Yaml', ['Humbug\\Symfony\\Component\\Yaml\\Yaml']);
+            new X('Humbug\Symfony\Component\Yaml\Yaml', ['Humbug\Symfony\Component\Yaml\Yaml']);
+
+            PHP,
+    ),
 ];

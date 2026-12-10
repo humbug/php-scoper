@@ -16,16 +16,18 @@ namespace Humbug\PhpScoper\Console\Command;
 
 use Composer\InstalledVersions;
 use Fidry\Console\Bridge\Application\SymfonyApplication;
-use Fidry\Console\Bridge\Command\SymfonyCommand;
+use Fidry\Console\Bridge\Command\BasicSymfonyCommandFactory;
+use Fidry\Console\Bridge\CommandLoader\SymfonyFactoryCommandLoaderFactory;
 use Humbug\PhpScoper\Configuration\ConfigurationFactory;
 use Humbug\PhpScoper\Configuration\RegexChecker;
 use Humbug\PhpScoper\Configuration\SymbolsConfigurationFactory;
 use Humbug\PhpScoper\Console\Application;
 use Humbug\PhpScoper\Console\AppTesterAbilities;
 use Humbug\PhpScoper\Console\AppTesterTestCase;
-use Humbug\PhpScoper\Console\SwitchableLogger;
 use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\FileSystemTestCase;
+use Humbug\PhpScoper\Logger\SwitchableLogger;
+use Humbug\PhpScoper\Patcher\StandardPatcherFactory;
 use Humbug\PhpScoper\Scoper\Factory\DummyScoperFactory;
 use Humbug\PhpScoper\Scoper\Scoper;
 use PHPUnit\Framework\Attributes\CoversNothing;
@@ -100,13 +102,14 @@ class AppIntegrationTest extends FileSystemTestCase implements AppTesterTestCase
                   -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
 
                 Available commands:
-                  add-prefix      Goes through all the PHP files found in the given paths to apply the given prefix to namespaces & FQNs.
+                  add-prefix      Deprecated: use the "scope" command instead.
                   completion      Dump the shell completion script
                   help            Display help for a command
                   init            Generates a configuration file.
                   inspect         Outputs the processed file content based on the configuration.
                   inspect-symbol  Checks the given symbol for a given configuration. Helpful to have an insight on how PHP-Scoper will interpret this symbol
                   list            List commands
+                  scope           Goes through all the PHP files found in the given paths to apply the given prefix to namespaces & FQNs.
 
                 EOF
             : <<<'EOF'
@@ -132,13 +135,14 @@ class AppIntegrationTest extends FileSystemTestCase implements AppTesterTestCase
                   -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
 
                 Available commands:
-                  add-prefix      Goes through all the PHP files found in the given paths to apply the given prefix to namespaces & FQNs.
+                  add-prefix      Deprecated: use the "scope" command instead.
                   completion      Dump the shell completion script
                   help            Display help for a command
                   init            Generates a configuration file.
                   inspect         Outputs the processed file content based on the configuration.
                   inspect-symbol  Checks the given symbol for a given configuration. Helpful to have an insight on how PHP-Scoper will interpret this symbol
                   list            List commands
+                  scope           Goes through all the PHP files found in the given paths to apply the given prefix to namespaces & FQNs.
 
                 EOF;
 
@@ -181,28 +185,37 @@ class AppIntegrationTest extends FileSystemTestCase implements AppTesterTestCase
 
         $application = new SymfonyApplication(
             $innerApp = new Application(
-                new Container(),
-                'TestVersion',
-                '28/01/2020',
-                false,
-                false,
+                container: new Container(),
+                version: 'TestVersion',
+                releaseDate: '28/01/2020',
+                isAutoExitEnabled: false,
+                areExceptionsCaught: false,
             ),
         );
-        $application->add(
-            new SymfonyCommand(
-                new AddPrefixCommand(
-                    $fileSystem,
-                    new DummyScoperFactory($scoper),
-                    $innerApp,
-                    new ConfigurationFactory(
-                        $fileSystem,
-                        new SymbolsConfigurationFactory(
-                            new RegexChecker(),
-                        ),
-                    ),
-                    new SwitchableLogger(),
+
+        $scopeCommand = new ScopeCommand(
+            $fileSystem,
+            new DummyScoperFactory($scoper),
+            $innerApp,
+            new ConfigurationFactory(
+                $fileSystem,
+                new SymbolsConfigurationFactory(
+                    new RegexChecker(),
                 ),
+                new StandardPatcherFactory(),
             ),
+            new SwitchableLogger(),
+        );
+
+        $commandLoaderFactory = new SymfonyFactoryCommandLoaderFactory(
+            new BasicSymfonyCommandFactory(),
+        );
+
+        $application->setCommandLoader(
+            $commandLoaderFactory->createCommandLoader([
+                ...$innerApp->getCommands(),
+                $scopeCommand,
+            ]),
         );
 
         return new ApplicationTester($application);

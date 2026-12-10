@@ -16,10 +16,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'String value assigned as a private property initial value',
+        title: 'String literal assigned as a property default value',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Namespaced classes, FQ and already prefixed, as property default values in the global scope' => <<<'PHP'
         <?php
 
         class Foo {
@@ -39,6 +39,52 @@ return [
             private $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
             private $x = 'Humbug\\Symfony\\Component\\Yaml\\Ya_1';
             private $x = 'Humbug\Symfony\Component\Yaml\Ya_1';
+        }
+
+        PHP,
+
+    'Namespaced class as static, typed and promoted property default values in a namespace' => <<<'PHP'
+        <?php
+
+        namespace App;
+
+        class Foo {
+            public static $a = 'Acme\Foo';
+            public string $b = 'Acme\Foo';
+
+            public function __construct(private string $c = 'Acme\Foo') {}
+        }
+
+        ----
+        <?php
+
+        namespace Humbug\App;
+
+        class Foo {
+            public static $a = 'Humbug\Acme\Foo';
+            public string $b = 'Humbug\Acme\Foo';
+
+            public function __construct(private string $c = 'Humbug\Acme\Foo') {}
+        }
+
+        PHP,
+
+    'Global class as property default value in a namespace' => <<<'PHP'
+        <?php
+
+        namespace App;
+
+        class Foo {
+            public $a = 'Foo';
+        }
+
+        ----
+        <?php
+
+        namespace Humbug\App;
+
+        class Foo {
+            public $a = 'Foo';
         }
 
         PHP,

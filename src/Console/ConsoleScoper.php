@@ -19,10 +19,11 @@ use Fidry\Console\IO;
 use Humbug\PhpScoper\Autoload\ComposerFileHasher;
 use Humbug\PhpScoper\Autoload\ScoperAutoloadGenerator;
 use Humbug\PhpScoper\Configuration\Configuration;
+use Humbug\PhpScoper\Logger\SwitchableLogger;
 use Humbug\PhpScoper\Scoper\Factory\ScoperFactory;
 use Humbug\PhpScoper\Scoper\Scoper;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
-use Humbug\PhpScoper\Throwable\Exception\ParsingException;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
+use Humbug\PhpScoper\Throwable\ParsingException;
 use PhpParser\PhpVersion;
 use Psr\Log\NullLogger;
 use Symfony\Component\Filesystem\Filesystem;
@@ -41,6 +42,9 @@ use function usort;
 use const DIRECTORY_SEPARATOR;
 
 /**
+ * Scopes the files of a configuration into the output directory and writes the
+ * scoper autoload. The output directory is removed if the scoping fails.
+ *
  * @private
  */
 final readonly class ConsoleScoper
@@ -119,7 +123,7 @@ final readonly class ConsoleScoper
 
         [$files, $excludedFilesWithContents] = self::getFiles($config, $workingDirectory, $outputDir);
 
-        $symbolsRegistry = new SymbolsRegistry();
+        $symbolRecorder = new SymbolRecorder();
 
         $this->scopeFiles(
             $config,
@@ -127,7 +131,7 @@ final readonly class ConsoleScoper
             $files,
             $stopOnFailure,
             $logger,
-            $symbolsRegistry,
+            $symbolRecorder,
         );
 
         foreach ($excludedFilesWithContents as $excludedFileWithContent) {
@@ -137,7 +141,7 @@ final readonly class ConsoleScoper
         $this->dumpScoperAutoloader(
             $files,
             $excludedFilesWithContents,
-            $symbolsRegistry,
+            $symbolRecorder,
         );
     }
 
@@ -148,7 +152,7 @@ final readonly class ConsoleScoper
     private function dumpScoperAutoloader(
         array $files,
         array $excludedFilesWithContents,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
     ): void {
         $excludeFileInputPaths = self::mapFilesToInputPath($excludedFilesWithContents);
 
@@ -178,7 +182,7 @@ final readonly class ConsoleScoper
         );
         $fileHashes = $fileHashGenerator->generateHashes();
 
-        $autoload = (new ScoperAutoloadGenerator($symbolsRegistry, $fileHashes))->dump();
+        $autoload = (new ScoperAutoloadGenerator($symbolRecorder, $fileHashes))->dump();
 
         $this->fileSystem->dumpFile(
             $scopedFilesVendorDir.DIRECTORY_SEPARATOR.'scoper-autoload.php',
@@ -195,7 +199,7 @@ final readonly class ConsoleScoper
         array $files,
         bool $stopOnFailure,
         ScoperLogger $logger,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
     ): void {
         $logger->outputFileCount(count($files));
 
@@ -204,7 +208,7 @@ final readonly class ConsoleScoper
         $scoper = $this->scoperFactory
             ->createScoper(
                 $config,
-                $symbolsRegistry,
+                $symbolRecorder,
                 $resolvedPhpVersion,
             );
 

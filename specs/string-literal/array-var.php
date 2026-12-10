@@ -16,10 +16,11 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Scalar literal assigned as key or value in an array',
+        title: 'String literal used as a key or value in an array',
     ),
 
-    'String argument' => <<<'PHP'
+    // TODO: the strings of the array passed to the dynamic call should be prefixed like those of the array assigned to `$x`.
+    'Class-like and global strings as keys and values of an array assigned to a variable and of an array passed to a dynamic call' => <<<'PHP'
         <?php
 
         $x = [
@@ -72,7 +73,7 @@ return [
 
         PHP,
 
-    'Array item of a list' => <<<'PHP'
+    'Global strings as keys of a list() destructuring' => <<<'PHP'
         <?php
 
         $array = ['locality' => 'Tunis', 'postal_code' => '1110'];
@@ -88,7 +89,7 @@ return [
 
         PHP,
 
-    'String argument referencing a namespaced internal class' => <<<'PHP'
+    'Namespaced internal classes as array keys and values' => <<<'PHP'
         <?php
 
         $subclasses['PDO\\Mysql'] = 'PDO\\Mysql';
@@ -117,7 +118,7 @@ return [
 
         PHP,
 
-    'Array item of a list with class-like symbols' => <<<'PHP'
+    'Class-like strings as keys of a list() destructuring' => <<<'PHP'
         <?php
 
         $array = ['Acme\locality' => 'Acme\Foo', 'Acme\postal_code' => 'Acme\Bar'];

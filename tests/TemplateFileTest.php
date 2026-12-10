@@ -16,6 +16,7 @@ namespace Humbug\PhpScoper;
 
 use Humbug\PhpScoper\Configuration\ConfigurationKeys;
 use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use function Safe\file_get_contents;
 use function Safe\preg_match_all;
@@ -24,6 +25,7 @@ use function Safe\preg_match_all;
  * @internal
  */
 #[CoversNothing]
+#[Group('integration')]
 final class TemplateFileTest extends TestCase
 {
     private const TEMPLATE_PATH = __DIR__.'/../res/scoper.inc.php.tpl';

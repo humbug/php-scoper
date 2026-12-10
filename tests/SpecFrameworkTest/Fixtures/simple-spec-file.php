@@ -39,4 +39,14 @@ return [
         echo "Hello world!";
 
         PHP,
+
+    'A spec with regex characters in its title: a/b (c) [d] e.f?' => <<<'PHP'
+        echo "Hello world!";
+
+        ----
+        namespace Humbug;
+
+        echo "Hello world!";
+
+        PHP,
 ];

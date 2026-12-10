@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Scoper;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
-use Humbug\PhpScoper\Symbol\SymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use PhpParser\PhpVersion;
 use Psr\Log\LoggerInterface;
 

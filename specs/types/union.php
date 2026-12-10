@@ -13,13 +13,14 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
         title: 'Union types',
     ),
 
-    'Method casts' => <<<'PHP'
+    'Method parameter and return types' => <<<'PHP'
         <?php
 
         class X
@@ -55,7 +56,7 @@ return [
 
         PHP,
 
-    'Function casts' => <<<'PHP'
+    'Function parameter and return types' => <<<'PHP'
         <?php
 
         function fun1(Y|Z $a, null|Y $b): null|Y|Z
@@ -79,7 +80,7 @@ return [
 
         PHP,
 
-    'Property casts' => <<<'PHP'
+    'Property types' => <<<'PHP'
         <?php
 
         class X
@@ -103,7 +104,7 @@ return [
 
         PHP,
 
-    'Trait casts' => <<<'PHP'
+    'Trait property, parameter and return types' => <<<'PHP'
         <?php
 
         trait X
@@ -145,7 +146,7 @@ return [
 
         PHP,
 
-    'Interface casts' => <<<'PHP'
+    'Interface method parameter and return types' => <<<'PHP'
         <?php
 
         interface X
@@ -169,7 +170,7 @@ return [
 
         PHP,
 
-    'Untouched scalar casts' => <<<'PHP'
+    'Scalar types' => <<<'PHP'
         <?php
 
         interface X
@@ -188,4 +189,56 @@ return [
         }
 
         PHP,
+
+    'Union types of internal classes in the global scope' => <<<'PHP'
+        <?php
+
+        function f(Countable|Traversable $a, ?Iterator $b): Countable|false {}
+        ----
+        <?php
+
+        namespace Humbug;
+
+        function f(\Countable|\Traversable $a, ?\Iterator $b): \Countable|false {}
+
+        PHP,
+
+    'Union types of exposed and excluded classes in a namespace' => SpecWithConfig::create(
+        exposeClasses: ['Lib\Exposed'],
+        excludeClasses: ['Lib\Excluded'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            use Lib\Exposed;
+
+            function f(Exposed|\Lib\Excluded $a): \Lib\Exposed|null {}
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            use Humbug\Lib\Exposed;
+
+            function f(Exposed|\Lib\Excluded $a): \Humbug\Lib\Exposed|null {}
+
+            PHP,
+    ),
+
+    'Union types of an exposed global class in the global scope' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            function f(Foo|Bar $a, ?Foo $b): Foo|Bar {}
+            ----
+            <?php
+
+            namespace Humbug;
+
+            function f(\Humbug\Foo|Bar $a, ?\Humbug\Foo $b): \Humbug\Foo|Bar {}
+
+            PHP,
+    ),
 ];

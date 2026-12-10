@@ -17,8 +17,8 @@ namespace Humbug\PhpScoper\PhpParser;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\RecordingLogger;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\Reflector;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
 use PhpParser\Node\Stmt\Function_;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -28,7 +28,7 @@ use function sprintf;
 
 /**
  * The signatures themselves are covered by the specs, see
- * specs/func-declaration/by-reference.php.
+ * specs/function-declaration/by-reference.php.
  *
  * @internal
  */
@@ -45,8 +45,8 @@ final class FunctionAliasSignatureFactoryTest extends TestCase
     ): void {
         $logger = new RecordingLogger();
         $factory = new FunctionAliasSignatureFactory(
-            new EnrichedReflector(
-                Reflector::createWithPhpStormStubs(),
+            new ConfigurationSymbolReflector(
+                InternalSymbolReflector::createWithPhpStormStubs(),
                 SymbolsConfiguration::create(),
             ),
             $logger,

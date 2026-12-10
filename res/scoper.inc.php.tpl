@@ -34,7 +34,7 @@ return [
     // This will be overridden by the 'output-dir' command line option if present.
     'output-dir' => null,
 
-    // By default when running php-scoper add-prefix, it will prefix all relevant code found in the current working
+    // By default when running php-scoper scope, it will prefix all relevant code found in the current working
     // directory. You can however define which files should be scoped by defining a collection of Finders in the
     // following configuration key.
     //

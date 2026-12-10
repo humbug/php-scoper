@@ -17,26 +17,26 @@ namespace Humbug\PhpScoper\PhpParser;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\NamespaceStmt\NamespaceStmtCollection;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\UseStmt\UseStmtCollection;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\Reflector;
+use Humbug\PhpScoper\PhpParser\Traverser\NormalizingNodeTraverser;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
 use LogicException;
 use PhpParser\Node\Name;
 use PhpParser\Node\Stmt\Use_;
 use PhpParser\NodeTraverser as PhpParserNodeTraverser;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use function Humbug\PhpScoper\create_parser;
 use function sprintf;
 
 /**
- * @covers \Humbug\PhpScoper\PhpParser\UseStmtName
- *
  * @internal
  */
+#[CoversClass(UseStmtName::class)]
 final class UseStmtNameTest extends TestCase
 {
-    /**
-     * @dataProvider provideUseStmtName
-     */
+    #[DataProvider('provideUseStmtName')]
     public function test_it_can_tell_whether_it_contains_a_name(
         Name $useStmt,
         Name $name,
@@ -76,9 +76,7 @@ final class UseStmtNameTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider provideUseStmtAliasType
-     */
+    #[DataProvider('provideUseStmtAliasType')]
     public function test_it_can_retrieve_its_use_stmt_alias_and_type(
         Name $name,
         ?string $expectedAlias,
@@ -182,7 +180,7 @@ final class UseStmtNameTest extends TestCase
         $namespaceStatements = new NamespaceStmtCollection();
         $useStatements = new UseStmtCollection();
 
-        $traverser = new NodeTraverser(
+        $traverser = new NormalizingNodeTraverser(
             new PhpParserNodeTraverser(),
         );
 
@@ -190,8 +188,8 @@ final class UseStmtNameTest extends TestCase
         $traverser->addVisitor(
             new NodeVisitor\NamespaceStmt\NamespaceStmtPrefixer(
                 'Humbug',
-                new EnrichedReflector(
-                    Reflector::createWithPhpStormStubs(),
+                new ConfigurationSymbolReflector(
+                    InternalSymbolReflector::createWithPhpStormStubs(),
                     SymbolsConfiguration::create(),
                 ),
                 $namespaceStatements,

@@ -2,7 +2,7 @@
 
 1. [System architecture](#system-architecture)
     1. [Main components](#main-components)
-    1. [A run of `add-prefix`, step by step](#a-run-of-add-prefix-step-by-step)
+    1. [A run of `scope`, step by step](#a-run-of-scope-step-by-step)
 1. [Code transformation process](#code-transformation-process)
     1. [Scopers](#scopers)
     1. [Scoping PHP files](#scoping-php-files)
@@ -10,7 +10,7 @@
 1. [Symbol prefixing decision flow](#symbol-prefixing-decision-flow)
 1. [Reflector](#reflector)
     1. [Internal symbols](#internal-symbols)
-    1. [Enriched Reflector](#enriched-reflector)
+    1. [Configuration symbol reflector](#configuration-symbol-reflector)
 1. [Exposed symbols and the scoper autoload](#exposed-symbols-and-the-scoper-autoload)
 
 This page explains how PHP-Scoper works internally. It is meant for
@@ -27,22 +27,22 @@ directory. For example, `Psr\Log\LoggerInterface` becomes
 `Scoped\Psr\Log\LoggerInterface`. Code that the configuration excludes (and
 PHP's own classes, functions and constants) is left untouched.
 
-The diagram shows how a run of the main command, `add-prefix`, goes through
+The diagram shows how a run of the main command, `scope`, goes through
 the system. It moves through three stages: load the configuration, scope each
 file, then write the files and the scoper autoload.
 
 ```mermaid
 flowchart TB
-    user(["User"]) -->|"php-scoper add-prefix"| cliApplication
+    user(["User"]) -->|"php-scoper scope"| cliApplication
 
     subgraph consoleLayer ["Console layer"]
         cliApplication["bin/php-scoper<br/>Console\Application"]
-        addPrefixCommand["AddPrefixCommand"]
-        configLoader["ConfigLoader"]
+        scopeCommand["ScopeCommand"]
+        configurationLoader["ConfigurationLoader"]
         consoleScoper["ConsoleScoper"]
-        cliApplication --> addPrefixCommand
-        addPrefixCommand --> configLoader
-        addPrefixCommand --> consoleScoper
+        cliApplication --> scopeCommand
+        scopeCommand --> configurationLoader
+        scopeCommand --> consoleScoper
     end
 
     subgraph configurationLayer ["Configuration"]
@@ -55,11 +55,11 @@ flowchart TB
     subgraph scopingLayer ["Scoping"]
         scoperFactory["StandardScoperFactory"]
         scoperChain["Scoper chain<br/>PHP, Composer, Symfony, patchers"]
-        enrichedReflector["EnrichedReflector<br/>should this symbol be prefixed?"]
-        symbolsRegistry["SymbolsRegistry<br/>exposed symbols seen so far"]
+        symbolReflector["ConfigurationSymbolReflector<br/>should this symbol be prefixed?"]
+        symbolRecorder["SymbolRecorder<br/>exposed symbols seen so far"]
         scoperFactory --> scoperChain
-        scoperChain -->|asks| enrichedReflector
-        scoperChain -->|records| symbolsRegistry
+        scoperChain -->|asks| symbolReflector
+        scoperChain -->|records| symbolRecorder
     end
 
     subgraph outputDirectory ["Output directory"]
@@ -72,40 +72,40 @@ flowchart TB
     consoleScoper --> scoperFactory
     consoleScoper -->|"one file at a time"| scoperChain
     scoperChain --> scopedFiles
-    symbolsRegistry --> autoloadGenerator["ScoperAutoloadGenerator"] --> scoperAutoload
+    symbolRecorder --> autoloadGenerator["ScoperAutoloadGenerator"] --> scoperAutoload
 ```
 
 #### Main components
 
 | Component | Where | Role |
 |---|---|---|
-| Console application | `Console\Application`, `Console\Command\*` | The CLI, built on [fidry/console][fidry-console]. Commands: `add-prefix` (the main one), `init`, `inspect` and `inspect-symbol`. |
+| Console application | `Console\Application`, `Console\Command\*` | The CLI, built on [fidry/console][fidry-console]. Commands: `scope` (the main one), `init`, `inspect` and `inspect-symbol`. |
 | Service container | `Container` | Wires the services by hand and creates them lazily. There is no dependency injection framework. |
 | Configuration | `Configuration\*` | `ConfigurationFactory` turns `scoper.inc.php` into a `Configuration`: the prefix, the files to scope, the patchers and the `SymbolsConfiguration` (exposed and excluded symbols). |
 | Console scoper | `Console\ConsoleScoper` | Runs the scoping: maps each input file to its output path, scopes it, writes it and finally writes the scoper autoload. |
 | Scopers | `Scoper\*` | Turn the contents of one file into its scoped contents. See [Scopers](#scopers). |
 | PHP-Parser integration | `PhpParser\*` | Parses PHP code, rewrites the syntax tree with node visitors and prints it back. See [Scoping PHP files](#scoping-php-files). |
-| Reflector | `Symbol\Reflector`, `Symbol\EnrichedReflector` | Decides whether a symbol must be prefixed. See [Reflector](#reflector). |
-| Symbols registry and autoload | `Symbol\SymbolsRegistry`, `Autoload\*` | Collect the exposed symbols and generate `scoper-autoload.php`. See [Exposed symbols](#exposed-symbols-and-the-scoper-autoload). |
+| Reflector | `Symbol\Reflector\InternalSymbolReflector`, `Symbol\Reflector\SymbolReflector`, `Symbol\Reflector\ConfigurationSymbolReflector` | Decides whether a symbol must be prefixed. See [Reflector](#reflector). |
+| Symbol recorder and autoload | `Symbol\SymbolRecorder`, `Autoload\*` | Collect the exposed symbols and generate `scoper-autoload.php`. See [Exposed symbols](#exposed-symbols-and-the-scoper-autoload). |
 
-#### A run of `add-prefix`, step by step
+#### A run of `scope`, step by step
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor User
-    participant AddPrefixCommand
-    participant ConfigLoader
+    participant ScopeCommand
+    participant ConfigurationLoader
     participant ConsoleScoper
     participant ScoperChain as Scoper chain
     participant OutputDirectory as Output directory
 
-    User->>AddPrefixCommand: php-scoper add-prefix [paths] [options]
-    AddPrefixCommand->>ConfigLoader: load the configuration
-    ConfigLoader-->>AddPrefixCommand: Configuration
-    AddPrefixCommand->>OutputDirectory: delete the existing output directory (asks first, unless --force)
-    AddPrefixCommand->>ConsoleScoper: scope(configuration, output directory)
-    ConsoleScoper->>ConsoleScoper: create the scoper chain and an empty SymbolsRegistry
+    User->>ScopeCommand: php-scoper scope [paths] [options]
+    ScopeCommand->>ConfigurationLoader: load the configuration
+    ConfigurationLoader-->>ScopeCommand: Configuration
+    ScopeCommand->>OutputDirectory: delete the existing output directory (asks first, unless --force)
+    ScopeCommand->>ConsoleScoper: scope(configuration, output directory)
+    ConsoleScoper->>ConsoleScoper: create the scoper chain and an empty SymbolRecorder
     loop for each file to scope
         ConsoleScoper->>ScoperChain: scope(file path, contents)
         alt scoped successfully
@@ -160,8 +160,8 @@ flowchart TD
 ```
 
 `PatchScoper` wraps the whole chain, so the patchers run on every file, after
-the other scopers. The patchers are the built-in ones (`ComposerPatcher`,
-`SymfonyParentTraitPatcher` and `SymfonyPatcher`), followed by the
+the other scopers. The patchers are the built-in ones
+(`SymfonyParentTraitPatcher` and `SymfonyPatcher`), followed by the
 [patchers][patchers] from the configuration. They fix the cases that
 PHP-Scoper cannot detect on its own, such as a class name built from a string
 at runtime.
@@ -212,7 +212,7 @@ The namespace and the `use` statement are prefixed. `strlen()` is a PHP
 function, so it is left as is. `PHP_EOL` is made fully qualified, so that PHP
 does not look for a `Scoped\Acme\PHP_EOL` constant.
 
-`PhpParser\TraverserFactory` registers the node visitors. Their order
+`PhpParser\Traverser\TraverserFactory` registers the node visitors. Their order
 matters, as each visitor relies on the work of the previous ones: for
 example, names must be resolved before they can be prefixed.
 
@@ -223,7 +223,7 @@ name should be prefixed. The visitors delegate that decision to the
 
 ### Configuration decision flow
 
-Before scoping any file, `add-prefix` decides how the run is set up: which
+Before scoping any file, `scope` decides how the run is set up: which
 configuration file to read, which prefix to use and where to write the
 result. Each setting can come from a command-line option, the configuration
 file or a default value. A command-line option always wins over the
@@ -231,7 +231,7 @@ configuration file.
 
 ```mermaid
 flowchart TD
-    addPrefixCommand(["php-scoper add-prefix"]) --> hasNoConfigOption{"--no-config?"}
+    scopeCommand(["php-scoper scope"]) --> hasNoConfigOption{"--no-config?"}
     hasNoConfigOption -->|yes| noConfigFile["No configuration file"]
     hasNoConfigOption -->|no| hasConfigOption{"--config given?"}
     hasConfigOption -->|yes| useGivenConfigFile["Use that file"]
@@ -277,7 +277,7 @@ the `SymbolsConfiguration`, which drives the
 ### Symbol prefixing decision flow
 
 Every time a node visitor meets a class, function or constant, it asks the
-[`EnrichedReflector`](#enriched-reflector) what to do with it. The answer is one of three outcomes:
+[`ConfigurationSymbolReflector`](#configuration-symbol-reflector) what to do with it. The answer is one of three outcomes:
 
 - **Prefix**: the symbol is renamed, for example `Acme\Foo` becomes
   `Scoped\Acme\Foo`.
@@ -314,7 +314,7 @@ is replaced by a `define()` call with the original fully qualified name. For
 the same reason, internal constants and the ones listed in `exclude-constants`
 are treated as exposed constants.
 
-The rules above live in `Symbol\EnrichedReflector`. The node visitors add
+The rules above live in `Symbol\Reflector\ConfigurationSymbolReflector`. The node visitors add
 context on top of them. For example, `NameStmtPrefixer` does not prefix a name
 that is already prefixed, or that a `use` statement already covers.
 
@@ -323,7 +323,7 @@ that is already prefixed, or that a `use` statement already covers.
 
 #### Internal symbols
 
-`Symbol\Reflector` identifies _internal_ symbols, i.e. the classes, functions
+`Symbol\Reflector\InternalSymbolReflector` identifies _internal_ symbols, i.e. the classes, functions
 and constants provided by PHP itself or by a PHP extension. Internal symbols
 are never prefixed, as prefixing `strlen()` or `\Exception` would break the
 code.
@@ -334,23 +334,23 @@ from [JetBrains/phpstorm-stubs][phpstorm-stubs] (`PhpStormStubsMap`), which
 covers all PHP versions and the most common extensions.
 
 As the stubs are not always complete or up to date, missing symbols are
-declared manually in `Reflector` (`MISSING_CLASSES`, `MISSING_FUNCTIONS` and
+declared manually in `InternalSymbolReflector` (`MISSING_CLASSES`, `MISSING_FUNCTIONS` and
 `MISSING_CONSTANTS`). This is notably required when a new PHP version
 introduces new symbols. Additions should be covered in
 `tests/Symbol/Reflector/PhpStormStubsReflectorTest.php`.
 
 Users can extend the list of internal symbols with the
 [excluded symbols][excluded-symbols] configuration:
-`Symbol\EnrichedReflectorFactory` adds them to the `Reflector`.
+`Symbol\Reflector\ConfigurationSymbolReflectorFactory` adds them to the `InternalSymbolReflector`.
 
 As PHP-Scoper scopes itself, the phpstorm-stubs package also requires special
 handling when building the PHAR: the stub files must not be scoped, whereas the
 namespace of the stubs map must be. The scripts in `res/`, used in
 `scoper.inc.php`, take care of this.
 
-#### Enriched Reflector
+#### Configuration symbol reflector
 
-`Symbol\EnrichedReflector` combines the `Reflector` with the user's
+`Symbol\Reflector\ConfigurationSymbolReflector` combines the `InternalSymbolReflector` with the user's
 `SymbolsConfiguration` to answer the questions the node visitors ask, for
 example "should this class be prefixed?" or "is this function exposed?". It
 takes into account:
@@ -371,17 +371,17 @@ must remain accessible under its original name.
 
 ```mermaid
 flowchart LR
-    filesBeingScoped(["Files being scoped"]) --> symbolRecorders["Symbol recorders<br/>ClassIdentifierRecorder,<br/>FunctionIdentifierRecorder"]
-    symbolRecorders -->|"register exposed<br/>classes and functions"| symbolsRegistry["SymbolsRegistry"]
-    symbolsRegistry -->|"once all files<br/>are scoped"| autoloadGenerator["ScoperAutoloadGenerator"]
+    filesBeingScoped(["Files being scoped"]) --> identifierRecorders["Identifier recorders<br/>ClassIdentifierRecorder,<br/>FunctionIdentifierRecorder"]
+    identifierRecorders -->|"register exposed<br/>classes and functions"| symbolRecorder["SymbolRecorder"]
+    symbolRecorder -->|"once all files<br/>are scoped"| autoloadGenerator["ScoperAutoloadGenerator"]
     autoloadGenerator --> scoperAutoload[/"vendor/scoper-autoload.php<br/>class and function aliases"/]
 ```
 
-During scoping, the symbol recorders register the exposed classes and functions
-they encounter in a `Symbol\SymbolsRegistry`. For a function declaration,
+During scoping, the identifier recorders register the exposed classes and functions
+they encounter in a `Symbol\SymbolRecorder`. For a function declaration,
 `FunctionIdentifierRecorder` also records the parameters its alias must
 declare to pass references on. Once all files are scoped,
-`Autoload\ScoperAutoloadGenerator` uses this registry to generate
+`Autoload\ScoperAutoloadGenerator` uses this recorder to generate
 `vendor/scoper-autoload.php`, which declares the
 [class and function aliases][autoload-aliases] that make the exposed symbols
 available under their original names. It also makes sure that the files

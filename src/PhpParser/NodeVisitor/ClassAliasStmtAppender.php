@@ -18,8 +18,8 @@ use Humbug\PhpScoper\PhpParser\Node\ClassAliasFuncCall;
 use Humbug\PhpScoper\PhpParser\Node\NodeAttributes;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\IdentifierResolver;
-use Humbug\PhpScoper\PhpParser\UnexpectedParsingScenario;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\PhpParser\Throwable\UnexpectedParsingScenario;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Node;
 use PhpParser\Node\Name\FullyQualified;
 use PhpParser\Node\Stmt;
@@ -62,7 +62,7 @@ final class ClassAliasStmtAppender extends NodeVisitorAbstract
 {
     public function __construct(
         private readonly IdentifierResolver $identifierResolver,
-        private readonly SymbolsRegistry $symbolsRegistry,
+        private readonly SymbolRecorder $symbolRecorder,
     ) {
     }
 
@@ -112,7 +112,7 @@ final class ClassAliasStmtAppender extends NodeVisitorAbstract
         $statement->stmts = array_reduce(
             $statement->stmts,
             $this->appendClassAliasStmtIfApplicable(...),
-            [],
+            initial: [],
         );
     }
 
@@ -166,7 +166,7 @@ final class ClassAliasStmtAppender extends NodeVisitorAbstract
             return $stmts;
         }
 
-        $record = $this->symbolsRegistry->getRecordedClass((string) $resolvedName);
+        $record = $this->symbolRecorder->getRecordedClass((string) $resolvedName);
 
         if (null !== $record) {
             $stmts[] = self::createAliasStmt($record[0], $record[1], $stmt);

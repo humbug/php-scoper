@@ -15,15 +15,21 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\SpecFramework;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\PhpVersion;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\SkippedWithMessageException;
 use PHPUnit\Framework\TestCase;
 use Throwable;
+use function in_array;
+use function is_array;
 use function sort;
+use function sprintf;
+use function token_get_all;
 use function usort;
 use const PHP_VERSION_ID;
+use const T_OPEN_TAG;
+use const T_OPEN_TAG_WITH_ECHO;
 
 final readonly class SpecScenario
 {
@@ -44,6 +50,7 @@ final readonly class SpecScenario
         public array $expectedRegisteredFunctions,
         public array $expectedRecordedFunctionSignatures,
         public bool $preserveFormatting = true,
+        public bool $allowNonPhpCode = false,
     ) {
     }
 
@@ -87,6 +94,23 @@ final readonly class SpecScenario
         }
     }
 
+    public function checkInputIsPhpCode(): void
+    {
+        if (
+            $this->allowNonPhpCode
+            || self::containsPhpOpeningTag($this->inputCode)
+        ) {
+            return;
+        }
+
+        Assert::fail(
+            sprintf(
+                'The input of the spec "%s" has no PHP opening tag, so it is parsed as inline HTML. Add the opening tag, or set "allowNonPhpCode: true" if the spec is about code that is not PHP.',
+                $this->title,
+            ),
+        );
+    }
+
     public function failIfExpectedFailure(Assert $assert): void
     {
         if (null === $this->expectedCode) {
@@ -105,18 +129,18 @@ final readonly class SpecScenario
 
     public function assertExpectedResult(
         Assert $assert,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
         ?string $actualCode,
     ): void {
         $specMessage = SpecPrinter::createSpecMessage(
             $this,
-            $symbolsRegistry,
+            $symbolRecorder,
             $actualCode,
         );
 
         $assert->assertSame($this->expectedCode, $actualCode, $specMessage);
 
-        $actualRecordedExposedClasses = $symbolsRegistry->getRecordedClasses();
+        $actualRecordedExposedClasses = $symbolRecorder->getRecordedClasses();
 
         self::assertSameRecordedSymbols(
             $assert,
@@ -125,7 +149,7 @@ final readonly class SpecScenario
             $specMessage,
         );
 
-        $actualRecordedExposedFunctions = $symbolsRegistry->getRecordedFunctions();
+        $actualRecordedExposedFunctions = $symbolRecorder->getRecordedFunctions();
 
         self::assertSameRecordedSymbols(
             $assert,
@@ -136,7 +160,7 @@ final readonly class SpecScenario
 
         $expectedRecordedFunctionSignatures = $this->expectedRecordedFunctionSignatures;
         $actualRecordedFunctionSignatures = SpecPrinter::formatFunctionSignatures(
-            $symbolsRegistry->getRecordedFunctionSignatures(),
+            $symbolRecorder->getRecordedFunctionSignatures(),
         );
 
         sort($expectedRecordedFunctionSignatures);
@@ -147,6 +171,17 @@ final readonly class SpecScenario
             $actualRecordedFunctionSignatures,
             $specMessage,
         );
+    }
+
+    private static function containsPhpOpeningTag(string $code): bool
+    {
+        foreach (token_get_all($code) as $token) {
+            if (is_array($token) && in_array($token[0], [T_OPEN_TAG, T_OPEN_TAG_WITH_ECHO], true)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

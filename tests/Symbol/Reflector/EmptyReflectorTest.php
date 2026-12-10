@@ -14,7 +14,6 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Symbol\Reflector;
 
-use Humbug\PhpScoper\Symbol\Reflector;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 use PHPUnit\Framework\TestCase;
@@ -22,18 +21,18 @@ use PHPUnit\Framework\TestCase;
 /**
  * @internal
  */
-#[CoversClass(Reflector::class)]
+#[CoversClass(InternalSymbolReflector::class)]
 class EmptyReflectorTest extends TestCase
 {
-    private Reflector $reflector;
+    private InternalSymbolReflector $reflector;
 
     protected function setUp(): void
     {
-        $this->reflector = Reflector::createEmpty();
+        $this->reflector = InternalSymbolReflector::createEmpty();
     }
 
     #[DataProviderExternal(PhpStormStubsReflectorTest::class, 'provideClasses')]
-    public function test_it_can_identify_internal_classes(string $class): void
+    public function test_it_can_identify_internal_classes(string $class, bool $expected): void
     {
         $actual = $this->reflector->isClassInternal($class);
 

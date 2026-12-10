@@ -206,7 +206,7 @@ blackfire: ## Runs Blackfire profiling
 blackfire: vendor
 	@echo "By https://blackfire.io"
 	@echo "This might take a while (~2min)"
-	$(BLACKFIRE) run php bin/php-scoper add-prefix --output-dir=build/php-scoper --force --quiet
+	$(BLACKFIRE) run php bin/php-scoper scope --output-dir=build/php-scoper --force --quiet
 
 .PHONY: clean
 clean: ## Cleans all created artifacts

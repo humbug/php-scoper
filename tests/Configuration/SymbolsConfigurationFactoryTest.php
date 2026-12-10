@@ -66,7 +66,7 @@ final class SymbolsConfigurationFactoryTest extends TestCase
                 ConfigurationKeys::EXPOSE_GLOBAL_CONSTANTS_KEYWORD => false,
             ],
             SymbolsConfiguration::create(
-                false,
+                exposeGlobalConstants: false,
             ),
         ];
 
@@ -109,8 +109,7 @@ final class SymbolsConfigurationFactoryTest extends TestCase
             ],
             SymbolsConfiguration::create(
                 excludedNamespaces: NamespaceRegistry::create(
-                    [],
-                    ['~^PHPUnit\Runner(\.*)?$~i'],
+                    namespaceRegexes: ['~^PHPUnit\Runner(\.*)?$~i'],
                 ),
             ),
         ];
@@ -123,8 +122,7 @@ final class SymbolsConfigurationFactoryTest extends TestCase
             ],
             SymbolsConfiguration::create(
                 excludedNamespaces: NamespaceRegistry::create(
-                    [],
-                    ['~^PHPUnit\Runner(\.*)?$~ui'],
+                    namespaceRegexes: ['~^PHPUnit\Runner(\.*)?$~ui'],
                 ),
             ),
         ];
@@ -137,8 +135,7 @@ final class SymbolsConfigurationFactoryTest extends TestCase
             ],
             SymbolsConfiguration::create(
                 excludedNamespaces: NamespaceRegistry::create(
-                    [],
-                    ['~^PHPUnit\Runner(\.*)?$~i'],
+                    namespaceRegexes: ['~^PHPUnit\Runner(\.*)?$~i'],
                 ),
             ),
         ];
@@ -151,8 +148,33 @@ final class SymbolsConfigurationFactoryTest extends TestCase
             ],
             SymbolsConfiguration::create(
                 excludedNamespaces: NamespaceRegistry::create(
-                    [],
-                    ['~^PHPUnit\Runner(\.*)?$~uiA'],
+                    namespaceRegexes: ['~^PHPUnit\Runner(\.*)?$~uiA'],
+                ),
+            ),
+        ];
+
+        yield 'exclude namespace regex with an escaped delimiter' => [
+            [
+                ConfigurationKeys::EXCLUDE_NAMESPACES_KEYWORD => [
+                    '/^PHPUnit\/Runner$/',
+                ],
+            ],
+            SymbolsConfiguration::create(
+                excludedNamespaces: NamespaceRegistry::create(
+                    namespaceRegexes: ['/^PHPUnit\/Runner$/i'],
+                ),
+            ),
+        ];
+
+        yield 'exclude namespace regex with bracket delimiters' => [
+            [
+                ConfigurationKeys::EXCLUDE_NAMESPACES_KEYWORD => [
+                    '{^PHPUnit\\\Runner$}u',
+                ],
+            ],
+            SymbolsConfiguration::create(
+                excludedNamespaces: NamespaceRegistry::create(
+                    namespaceRegexes: ['{^PHPUnit\\\Runner$}ui'],
                 ),
             ),
         ];
@@ -168,10 +190,10 @@ final class SymbolsConfigurationFactoryTest extends TestCase
                 ],
             ],
             SymbolsConfiguration::create(
-                false,
-                false,
-                false,
-                NamespaceRegistry::create(
+                exposeGlobalConstants: false,
+                exposeGlobalClasses: false,
+                exposeGlobalFunctions: false,
+                excludedNamespaces: NamespaceRegistry::create(
                     [
                         'PHPUnit\Internal',
                     ],
@@ -179,10 +201,9 @@ final class SymbolsConfigurationFactoryTest extends TestCase
                         '~^PHPUnit\Runner(\.*)?$~i',
                     ],
                 ),
-                null,
-                SymbolRegistry::create(),
-                SymbolRegistry::create(),
-                SymbolRegistry::createForConstants(),
+                exposedClasses: SymbolRegistry::create(),
+                exposedFunctions: SymbolRegistry::create(),
+                exposedConstants: SymbolRegistry::createForConstants(),
             ),
         ];
     }
@@ -236,7 +257,12 @@ final class SymbolsConfigurationFactoryTest extends TestCase
             'Expected "exclude-namespaces" to be an array of strings, found "bool" for the element with the index "foo".',
         ];
 
-        // TODO: need to find a case
-        // yield 'exclude namespace contains an invalid regex-like expression' => [];
+        yield 'exclude namespace contains an invalid regex-like expression' => [
+            [
+                ConfigurationKeys::EXCLUDE_NAMESPACES_KEYWORD => ['/^PHPUnit(/'],
+            ],
+            InvalidArgumentException::class,
+            'Expected "exclude-namespaces" to be an array of valid regexes. The element "/^PHPUnit(/" with the index "0" is not: Invalid regex: Compilation failed: missing closing parenthesis at offset 9.',
+        ];
     }
 }

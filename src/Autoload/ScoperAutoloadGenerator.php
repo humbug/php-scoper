@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Autoload;
 
 use Humbug\PhpScoper\Symbol\FunctionAliasSignature;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Node\Name\FullyQualified;
 use function array_keys;
 use function array_map;
@@ -31,6 +31,12 @@ use function str_repeat;
 use function str_replace;
 use function usort;
 
+/**
+ * Generates `scoper-autoload.php`, the file to load instead of Composer's
+ * `autoload.php`. On top of the Composer autoload, it declares the aliases of
+ * the exposed classes and functions, and ensures the scoped Composer files are
+ * loaded even if their non-scoped counterpart already was.
+ */
 final class ScoperAutoloadGenerator
 {
     private const FUNCTION_ALIASES_DOC = <<<'EOF'
@@ -90,7 +96,7 @@ final class ScoperAutoloadGenerator
      * @param string[] $excludedComposerAutoloadFileHashes
      */
     public function __construct(
-        private readonly SymbolsRegistry $registry,
+        private readonly SymbolRecorder $symbolRecorder,
         private readonly array $excludedComposerAutoloadFileHashes,
     ) {
         self::$eol = chr(10);
@@ -99,21 +105,21 @@ final class ScoperAutoloadGenerator
     public function dump(): string
     {
         $exposedFunctions = self::sortExposedFunctions(
-            $this->registry->getRecordedFunctions(),
+            $this->symbolRecorder->getRecordedFunctions(),
         );
 
         $wrapInNamespace = self::hasNamespacedFunctions($exposedFunctions);
 
         $statements = [
             ...self::createClassAliasStatementsSection(
-                $this->registry->getRecordedClasses(),
+                $this->symbolRecorder->getRecordedClasses(),
                 $wrapInNamespace,
             ),
             self::$eol,
             self::$eol,
             ...self::createFunctionAliasStatements(
                 $exposedFunctions,
-                $this->registry->getRecordedFunctionSignatures(),
+                $this->symbolRecorder->getRecordedFunctionSignatures(),
                 $wrapInNamespace,
             ),
         ];
@@ -247,7 +253,10 @@ final class ScoperAutoloadGenerator
         ];
 
         if ($wrapInNamespace) {
-            $statements = self::wrapStatementsInNamespaceBlock('', $statements);
+            $statements = self::wrapStatementsInNamespaceBlock(
+                namespace: '',
+                statements: $statements,
+            );
         }
 
         array_unshift($statements, self::CLASS_ALIASES_DOC);

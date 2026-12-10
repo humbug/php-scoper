@@ -41,14 +41,14 @@ final class ConfigurationTest extends TestCase
         $this->expectExceptionMessage($expectedExceptionMessage);
 
         new Configuration(
-            null,
-            null,
-            $prefix,
-            null,
-            [],
-            [],
-            new PatcherChain([]),
-            SymbolsConfiguration::create(),
+            path: null,
+            outputDir: null,
+            prefix: $prefix,
+            phpVersion: null,
+            filesWithContents: [],
+            excludedFilesWithContents: [],
+            patcher: new PatcherChain(),
+            symbolsConfiguration: SymbolsConfiguration::create(),
         );
     }
 
@@ -125,14 +125,14 @@ final class ConfigurationTest extends TestCase
     public function test_it_preserves_the_formatting_by_default(): void
     {
         $configuration = new Configuration(
-            null,
-            null,
-            'Humbug',
-            null,
-            [],
-            [],
-            new PatcherChain([]),
-            SymbolsConfiguration::create(),
+            path: null,
+            outputDir: null,
+            prefix: 'Humbug',
+            phpVersion: null,
+            filesWithContents: [],
+            excludedFilesWithContents: [],
+            patcher: new PatcherChain(),
+            symbolsConfiguration: SymbolsConfiguration::create(),
         );
 
         self::assertTrue($configuration->shouldPreserveFormatting());

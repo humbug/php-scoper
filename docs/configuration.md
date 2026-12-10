@@ -112,7 +112,7 @@ directory, like any other command-line path.
 
 ### Finders and paths
 
-By default, `php-scoper add-prefix` prefixes all relevant code found in the
+By default, `php-scoper scope` prefixes all relevant code found in the
 current working directory. You can, however, define which files should be
 scoped by using [Finders][symfony_finder] in the configuration:
 
@@ -151,7 +151,7 @@ return [
 In addition to the finders, you can pass any path directly to the command:
 
 ```
-php-scoper add-prefix file1.php bin/file2.php
+php-scoper scope file1.php bin/file2.php
 ```
 
 Paths added manually are appended to those found by the finders.
@@ -249,7 +249,7 @@ For this, PHP-Scoper passes a fourth argument to each patcher: a
 - `getSymbolsConfiguration()`: the symbols configuration, as a
   `Humbug\PhpScoper\Configuration\SymbolsConfiguration`: the namespaces and
   symbols you excluded or exposed.
-- `getSymbolReflector()`: a `Humbug\PhpScoper\Symbol\SymbolReflector`, which
+- `getSymbolReflector()`: a `Humbug\PhpScoper\Symbol\Reflector\SymbolReflector`, which
   tells you whether a class, function or constant is internal, excluded or
   exposed, according to your configuration.
 - `getLogger()`: a PSR-3 `Psr\Log\LoggerInterface`. PHP-Scoper shows the

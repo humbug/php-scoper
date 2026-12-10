@@ -16,11 +16,11 @@ namespace Humbug\PhpScoper\Scoper\Symfony;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Scoper\Scoper;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
 use Humbug\PhpScoper\Symbol\NamespaceRegistry;
-use Humbug\PhpScoper\Symbol\Reflector;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use Humbug\PhpScoper\Symbol\SymbolRegistry;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -69,11 +69,11 @@ class YamlScoperTest extends TestCase
         $scoper = new YamlScoper(
             $this->decoratedScoper,
             $prefix,
-            new EnrichedReflector(
-                Reflector::createEmpty(),
+            new ConfigurationSymbolReflector(
+                InternalSymbolReflector::createEmpty(),
                 SymbolsConfiguration::create(),
             ),
-            new SymbolsRegistry(),
+            new SymbolRecorder(),
         );
 
         $actual = $scoper->scope($file, $contents);
@@ -106,24 +106,24 @@ class YamlScoperTest extends TestCase
         $prefix = 'Humbug';
         $file = 'file.yaml';
 
-        $symbolsRegistry = new SymbolsRegistry();
+        $symbolRecorder = new SymbolRecorder();
 
         $scoper = new YamlScoper(
             $this->decoratedScoper,
             $prefix,
-            new EnrichedReflector(
-                Reflector::createEmpty(),
+            new ConfigurationSymbolReflector(
+                InternalSymbolReflector::createEmpty(),
                 $symbolsConfiguration,
             ),
-            $symbolsRegistry,
+            $symbolRecorder,
         );
 
         $actual = $scoper->scope($file, $contents);
 
         self::assertSame($expected, $actual);
 
-        self::assertSame($expectedClasses, $symbolsRegistry->getRecordedClasses());
-        self::assertSame([], $symbolsRegistry->getRecordedFunctions());
+        self::assertSame($expectedClasses, $symbolRecorder->getRecordedClasses());
+        self::assertSame([], $symbolRecorder->getRecordedFunctions());
 
         $this->decoratedScoperProphecy
             ->scope(Argument::cetera())
@@ -177,10 +177,7 @@ class YamlScoperTest extends TestCase
                     Symfony\Component\Finder\Output\OutputInterface: '@Symfony\Component\Console\Output\ConsoleOutput'
                 YAML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                NamespaceRegistry::create(
+                excludedNamespaces: NamespaceRegistry::create(
                     ['Symfony\Component\Console'],
                 ),
             ),
@@ -259,10 +256,7 @@ class YamlScoperTest extends TestCase
                         resource: "../src"
                 YAML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                NamespaceRegistry::create(
+                excludedNamespaces: NamespaceRegistry::create(
                     ['Acme\Controller'],
                 ),
             ),
@@ -299,10 +293,7 @@ class YamlScoperTest extends TestCase
                     Acme\Bar: '@Acme\Bar\Acme\Foo'
                 YAML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                NamespaceRegistry::create(
+                excludedNamespaces: NamespaceRegistry::create(
                     ['Acme\Foo'],
                 ),
             ),
@@ -339,10 +330,7 @@ class YamlScoperTest extends TestCase
                         - '@Acme\Bar\Y'
                 YAML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                NamespaceRegistry::create(
+                excludedNamespaces: NamespaceRegistry::create(
                     ['Acme\Foo'],
                 ),
             ),
@@ -398,10 +386,7 @@ class YamlScoperTest extends TestCase
                             - { name: my_tag, id: 'Acme\Bar\Z' }
                 YAML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                NamespaceRegistry::create(
+                excludedNamespaces: NamespaceRegistry::create(
                     ['Acme\Foo'],
                 ),
             ),
@@ -431,12 +416,7 @@ class YamlScoperTest extends TestCase
                         - '@Acme\Bar'
                 YAML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                null,
-                null,
-                SymbolRegistry::create(['Acme\Foo']),
+                exposedClasses: SymbolRegistry::create(['Acme\Foo']),
             ),
             <<<'YAML'
                 services:
@@ -477,10 +457,7 @@ class YamlScoperTest extends TestCase
                         - '@Emca\Bar'
                 YAML,
             SymbolsConfiguration::create(
-                true,
-                true,
-                true,
-                NamespaceRegistry::create(
+                excludedNamespaces: NamespaceRegistry::create(
                     ['Acme'],
                 ),
             ),

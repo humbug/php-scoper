@@ -19,7 +19,7 @@ return [
         title: 'String literal used as a method argument',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Method parameter default value and method call arguments' => <<<'PHP'
         <?php
 
         class Foo {
@@ -46,7 +46,7 @@ return [
 
         PHP,
 
-    'FQCN string argument with a static method' => <<<'PHP'
+    'Static method parameter default value and static call argument' => <<<'PHP'
         <?php
 
         class Foo {
@@ -64,6 +64,26 @@ return [
             static function foo($x = 'Humbug\Symfony\Component\Yaml\Ya_1', $y = 'Foo') {}
         }
         X::foo('Humbug\Symfony\Component\Yaml\Ya_1', $y = 'Foo');
+
+        PHP,
+
+    'Namespaced class as method call and nullsafe method call argument in a namespace' => <<<'PHP'
+        <?php
+
+        namespace App;
+
+        $foo->bar('Acme\Foo');
+        $foo?->bar('Acme\Foo');
+        $foo->bar('Foo');
+
+        ----
+        <?php
+
+        namespace Humbug\App;
+
+        $foo->bar('Humbug\Acme\Foo');
+        $foo?->bar('Humbug\Acme\Foo');
+        $foo->bar('Foo');
 
         PHP,
 ];

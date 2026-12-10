@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'String literal used as a function argument of an is_callable call',
+        title: 'String literal used as an is_callable() argument',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Global and namespaced functions and array callables of global, already prefixed and internal classes' => <<<'PHP'
         <?php
 
         is_callable('sodiumCompatAutoloader');
@@ -50,7 +50,7 @@ return [
 
         PHP,
 
-    'FQCN string argument on exposed class' => SpecWithConfig::create(
+    'Array callable of an exposed global class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Yaml', 'Swift'],
         spec: <<<'PHP'
             <?php
@@ -73,7 +73,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on exposed function' => SpecWithConfig::create(
+    'Exposed global function' => SpecWithConfig::create(
         exposeFunctions: ['sodiumCompatAutoloader'],
         spec: <<<'PHP'
             <?php
@@ -90,7 +90,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on class from an excluded namespace' => SpecWithConfig::create(
+    'Array callables of global, already prefixed and internal classes with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [
             'Symfony\Component\Yaml',
             '/^$/',
@@ -116,7 +116,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on function from an excluded namespace' => SpecWithConfig::create(
+    'Function of an excluded namespace with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [
             'Sodium',
             '/^$/',
@@ -136,7 +136,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument with global functions not exposed' => SpecWithConfig::create(
+    'Array callables of global, already prefixed and internal classes with the global functions not exposed' => SpecWithConfig::create(
         exposeGlobalFunctions: false,
         spec: <<<'PHP'
             <?php
@@ -159,7 +159,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument formed by concatenated strings' => <<<'PHP'
+    'Class name formed by concatenated strings' => <<<'PHP'
         <?php
 
         is_callable(['Swift'.'', 'autoload']);
@@ -173,7 +173,7 @@ return [
 
         PHP,
 
-    'FQC constant call' => <<<'PHP'
+    'Array callables of FQ global, already prefixed and internal classes resolved with ::class' => <<<'PHP'
         <?php
 
         namespace Symfony\Component\Yaml {
@@ -200,7 +200,7 @@ return [
 
         PHP,
 
-    'FQC constant call on exposed class' => SpecWithConfig::create(
+    'Array callables of an exposed namespaced class resolved with ::class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Ya_1'],
         expectedRecordedClasses: [
             ['Symfony\Component\Yaml\Ya_1', 'Humbug\Symfony\Component\Yaml\Ya_1'],
@@ -235,4 +235,79 @@ return [
 
             PHP,
     ),
+
+    'Function and array callable in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        is_callable('loader');
+        is_callable(['Swift', 'autoload']);
+        is_callable(['Acme\Swift', 'autoload']);
+        is_callable(['DateTime', 'autoload']);
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        is_callable('Humbug\loader');
+        is_callable(['Humbug\Swift', 'autoload']);
+        is_callable(['Humbug\Acme\Swift', 'autoload']);
+        is_callable(['DateTime', 'autoload']);
+
+        PHP,
+
+    // TODO: only the array values form the callable: the key `'x'` should not be prefixed.
+    'Array callable with string keys' => <<<'PHP'
+        <?php
+
+        is_callable(['x' => 'Swift', 'y' => 'autoload']);
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \is_callable(['Humbug\x' => 'Humbug\Swift', 'y' => 'autoload']);
+
+        PHP,
+
+    'Array callable of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Symfony\Component\Yaml'],
+        spec: <<<'PHP'
+            <?php
+
+            is_callable(['Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            is_callable(['\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            is_callable(['Humbug\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \is_callable(['Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            \is_callable(['\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+            \is_callable(['Humbug\\Symfony\\Component\\Yaml\\Yaml', 'autoload']);
+
+            PHP,
+    ),
+
+    'Namespaced internal function and static method' => <<<'PHP'
+        <?php
+
+        is_callable('Dom\\import_simplexml');
+        is_callable('Random\\Randomizer::getInt');
+
+        is_callable('Acme\\Foo::bar');
+
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \is_callable('Dom\\import_simplexml');
+        \is_callable('Random\\Randomizer::getInt');
+        \is_callable('Humbug\Acme\Foo::bar');
+
+        PHP,
 ];

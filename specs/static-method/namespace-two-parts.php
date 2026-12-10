@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Static method call statement of a namespaced class in a namespace',
+        title: 'Static method call of a two-part class name in a namespace',
     ),
 
-    'Static method call statement of a class' => <<<'PHP'
+    'Static method call of a namespaced class relative to the current namespace' => <<<'PHP'
         <?php
 
         namespace X\Foo {
@@ -43,7 +43,7 @@ return [
 
         PHP,
 
-    'FQ static method call statement of a class' => <<<'PHP'
+    'FQ static method call of a namespaced class' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -66,7 +66,7 @@ return [
 
         PHP,
 
-    'Static method call statement of an exposed class' => SpecWithConfig::create(
+    'Static method call of an exposed namespaced class relative to the current namespace' => SpecWithConfig::create(
         exposeClasses: ['X\Foo\Bar'],
         expectedRecordedClasses: [
             ['X\Foo\Bar', 'Humbug\X\Foo\Bar'],
@@ -96,7 +96,7 @@ return [
             PHP,
     ),
 
-    'FQ static method call statement of a non-exposed class' => SpecWithConfig::create(
+    'FQ static method call of a namespaced class with the same name relative to the current namespace exposed' => SpecWithConfig::create(
         exposeClasses: ['X\Foo\Bar'],
         spec: <<<'PHP'
             <?php
@@ -117,6 +117,88 @@ return [
 
             namespace Humbug\X {
                 \Humbug\Foo\Bar::main();
+            }
+
+            PHP,
+    ),
+
+    'FQ static method call of an exposed namespaced class' => SpecWithConfig::create(
+        exposeClasses: ['Foo\Bar'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                \Foo\Bar::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug\A {
+                \Humbug\Foo\Bar::main();
+            }
+
+            PHP,
+    ),
+
+    'Static method call of a class of an excluded namespace relative to the current namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['A\Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                Foo\Bar::main();
+            }
+            ----
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace Humbug\A {
+                \A\Foo\Bar::main();
+            }
+
+            PHP,
+    ),
+
+    'Static method call of a namespaced class with all namespaces excluded' => SpecWithConfig::create(
+        excludeNamespaces: ['/^.*$/'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                Foo\Bar::main();
+            }
+            ----
+            <?php
+
+            namespace A\Foo {
+                class Bar {}
+            }
+
+            namespace A {
+                \A\Foo\Bar::main();
             }
 
             PHP,

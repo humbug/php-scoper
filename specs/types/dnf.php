@@ -13,13 +13,14 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
         title: 'Disjoint Normal Form (DNF) types',
     ),
 
-    'Property' => <<<'PHP'
+    'Property types' => <<<'PHP'
         <?php
 
         class X
@@ -41,7 +42,7 @@ return [
 
         PHP,
 
-    'Function' => <<<'PHP'
+    'Function parameter and return types' => <<<'PHP'
         <?php
 
         function test((A&B)|(X&Y) $a): (A&B)|(X&Y) {}
@@ -56,4 +57,56 @@ return [
         function test((\Humbug\U\A&\Humbug\U\B)|(\Humbug\U\X&\Humbug\U\Y) $a): (\Humbug\U\A&\Humbug\U\B)|(\Humbug\U\X&\Humbug\U\Y) {}
 
         PHP,
+
+    'DNF types of internal classes in the global scope' => <<<'PHP'
+        <?php
+
+        function f((Countable&Traversable)|null $a): (Countable&Traversable)|Iterator {}
+        ----
+        <?php
+
+        namespace Humbug;
+
+        function f((\Countable&\Traversable)|null $a): (\Countable&\Traversable)|\Iterator {}
+
+        PHP,
+
+    'DNF types of exposed and excluded classes in a namespace' => SpecWithConfig::create(
+        exposeClasses: ['Lib\Exposed'],
+        excludeClasses: ['Lib\Excluded'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            use Lib\Exposed;
+
+            function f((Exposed&\Countable)|\Lib\Excluded $a): (\Lib\Exposed&\Countable)|null {}
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            use Humbug\Lib\Exposed;
+
+            function f((Exposed&\Countable)|\Lib\Excluded $a): (\Humbug\Lib\Exposed&\Countable)|null {}
+
+            PHP,
+    ),
+
+    'DNF types of an exposed global class in the global scope' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            function f((Foo&Bar)|null $a): (Foo&Bar)|null {}
+            ----
+            <?php
+
+            namespace Humbug;
+
+            function f((\Humbug\Foo&Bar)|null $a): (\Humbug\Foo&Bar)|null {}
+
+            PHP,
+    ),
 ];

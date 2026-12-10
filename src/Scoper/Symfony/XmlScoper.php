@@ -15,8 +15,8 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Scoper\Symfony;
 
 use Humbug\PhpScoper\Scoper\Scoper;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Node\Name\FullyQualified;
 use function array_filter;
 use function func_get_args;
@@ -42,8 +42,8 @@ final readonly class XmlScoper implements Scoper
     public function __construct(
         private Scoper $decoratedScoper,
         private string $prefix,
-        private EnrichedReflector $enrichedReflector,
-        private SymbolsRegistry $symbolsRegistry,
+        private SymbolReflector $symbolReflector,
+        private SymbolRecorder $symbolRecorder,
     ) {
     }
 
@@ -56,23 +56,23 @@ final readonly class XmlScoper implements Scoper
         $contents = self::scopeClasses(
             $contents,
             $this->prefix,
-            $this->enrichedReflector,
-            $this->symbolsRegistry,
+            $this->symbolReflector,
+            $this->symbolRecorder,
         );
 
         return self::scopeNamespaces(
             $contents,
             $this->prefix,
-            $this->enrichedReflector,
-            $this->symbolsRegistry,
+            $this->symbolReflector,
+            $this->symbolRecorder,
         );
     }
 
     private static function scopeClasses(
         string $contents,
         string $prefix,
-        EnrichedReflector $enrichedReflector,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolReflector $symbolReflector,
+        SymbolRecorder $symbolRecorder,
     ): string {
         if (1 > native_preg_match_all(self::SINGLE_CLASS_PATTERN, $contents, $matches)) {
             return $contents;
@@ -83,8 +83,8 @@ final readonly class XmlScoper implements Scoper
             array_filter($matches['singleSeparator']),
             $prefix,
             $contents,
-            $enrichedReflector,
-            $symbolsRegistry,
+            $symbolReflector,
+            $symbolRecorder,
         );
 
         return self::replaceClasses(
@@ -92,16 +92,16 @@ final readonly class XmlScoper implements Scoper
             array_filter($matches['separator']),
             $prefix,
             $contents,
-            $enrichedReflector,
-            $symbolsRegistry,
+            $symbolReflector,
+            $symbolRecorder,
         );
     }
 
     private static function scopeNamespaces(
         string $contents,
         string $prefix,
-        EnrichedReflector $enrichedReflector,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolReflector $symbolReflector,
+        SymbolRecorder $symbolRecorder,
     ): string {
         if (1 > native_preg_match_all(self::NAMESPACE_PATTERN, $contents, $matches)) {
             return $contents;
@@ -112,8 +112,8 @@ final readonly class XmlScoper implements Scoper
             $matches['separator'],
             $prefix,
             $contents,
-            $enrichedReflector,
-            $symbolsRegistry,
+            $symbolReflector,
+            $symbolRecorder,
         );
     }
 
@@ -126,8 +126,8 @@ final readonly class XmlScoper implements Scoper
         array $separators,
         string $prefix,
         string $contents,
-        EnrichedReflector $enrichedReflector,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolReflector $symbolReflector,
+        SymbolRecorder $symbolRecorder,
     ): string {
         if ([] === $classes) {
             return $contents;
@@ -148,7 +148,7 @@ final readonly class XmlScoper implements Scoper
 
                 $prefixedClass = $prefix.$separator.$class;
 
-                $scopedContents .= $enrichedReflector->belongsToExcludedNamespace($class.$separator.'__UnknownService__')
+                $scopedContents .= $symbolReflector->belongsToExcludedNamespace($class.$separator.'__UnknownService__')
                     ? $stringToScope
                     : str_replace($class, $prefixedClass, $stringToScope);
 
@@ -162,12 +162,12 @@ final readonly class XmlScoper implements Scoper
 
             $prefixedClass = $prefix.$separator.$class;
 
-            $scopedContents .= $enrichedReflector->belongsToExcludedNamespace($class)
+            $scopedContents .= $symbolReflector->belongsToExcludedNamespace($class)
                 ? $stringToScope
                 : str_replace($class, $prefixedClass, $stringToScope);
 
-            if ($enrichedReflector->isExposedClass($class)) {
-                $symbolsRegistry->recordClass(
+            if ($symbolReflector->isExposedClass($class)) {
+                $symbolRecorder->recordClass(
                     new FullyQualified($class),
                     new FullyQualified($prefixedClass),
                 );

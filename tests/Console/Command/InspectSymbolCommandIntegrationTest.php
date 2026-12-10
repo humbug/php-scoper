@@ -20,14 +20,12 @@ use Humbug\PhpScoper\Console\Application;
 use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\FileSystemTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Console\Tester\ApplicationTester;
 
 /**
  * @internal
  */
 #[CoversClass(InspectSymbolCommand::class)]
-#[Group('integration')]
 class InspectSymbolCommandIntegrationTest extends FileSystemTestCase
 {
     private const STATIC_CONTENT = <<<'EOL'
@@ -53,11 +51,11 @@ class InspectSymbolCommandIntegrationTest extends FileSystemTestCase
         parent::setUp();
 
         $application = new Application(
-            new Container(),
-            'TestVersion',
-            '28/01/2020',
-            false,
-            false,
+            container: new Container(),
+            version: 'TestVersion',
+            releaseDate: '28/01/2020',
+            isAutoExitEnabled: false,
+            areExceptionsCaught: false,
         );
 
         $this->appTester = new ApplicationTester(

@@ -17,13 +17,13 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'global function call in a namespace',
+        title: 'Function call of a global function in a namespace',
         exposeGlobalConstants: true,
     ),
 
     // We don't do anything as there is no ways to distinguish between a namespaced function call
     // from the same namespace and a function registered in the global scope
-    'single-part' => <<<'PHP'
+    'Function call of a global function' => <<<'PHP'
         <?php
 
         namespace X;
@@ -38,7 +38,7 @@ return [
 
         PHP,
 
-    'FQ single-part' => <<<'PHP'
+    'FQ function call of a global function' => <<<'PHP'
         <?php
 
         namespace X;
@@ -53,7 +53,7 @@ return [
 
         PHP,
 
-    'Exposed constant call in a namespace' => SpecWithConfig::create(
+    'Function call of an exposed global function' => SpecWithConfig::create(
         exposeFunctions: ['foo'],
         spec: <<<'PHP'
             <?php

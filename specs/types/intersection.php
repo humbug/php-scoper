@@ -13,13 +13,14 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Union types',
+        title: 'Intersection types',
     ),
 
-    'Method casts' => <<<'PHP'
+    'Method parameter and return types' => <<<'PHP'
         <?php
 
         class X
@@ -43,7 +44,7 @@ return [
 
         PHP,
 
-    'Function casts' => <<<'PHP'
+    'Function parameter and return types' => <<<'PHP'
         <?php
 
         function fun1(Y&Z $a): Y&Z
@@ -61,7 +62,7 @@ return [
 
         PHP,
 
-    'Property casts' => <<<'PHP'
+    'Property types' => <<<'PHP'
         <?php
 
         class X
@@ -81,7 +82,7 @@ return [
 
         PHP,
 
-    'Trait casts' => <<<'PHP'
+    'Trait property, parameter and return types' => <<<'PHP'
         <?php
 
         trait X
@@ -107,7 +108,7 @@ return [
 
         PHP,
 
-    'Interface casts' => <<<'PHP'
+    'Interface method parameter and return types' => <<<'PHP'
         <?php
 
         interface X
@@ -126,4 +127,56 @@ return [
         }
 
         PHP,
+
+    'Intersection types of internal classes in the global scope' => <<<'PHP'
+        <?php
+
+        function f(Countable&Traversable $a): Countable&Traversable {}
+        ----
+        <?php
+
+        namespace Humbug;
+
+        function f(\Countable&\Traversable $a): \Countable&\Traversable {}
+
+        PHP,
+
+    'Intersection types of exposed and excluded classes in a namespace' => SpecWithConfig::create(
+        exposeClasses: ['Lib\Exposed'],
+        excludeClasses: ['Lib\Excluded'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            use Lib\Exposed;
+
+            function f(\Lib\Exposed&\Lib\Excluded $a): Exposed&\Countable {}
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            use Humbug\Lib\Exposed;
+
+            function f(\Humbug\Lib\Exposed&\Lib\Excluded $a): Exposed&\Countable {}
+
+            PHP,
+    ),
+
+    'Intersection types of an exposed global class in the global scope' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            function f(Foo&Bar $a): Foo&Bar {}
+            ----
+            <?php
+
+            namespace Humbug;
+
+            function f(\Humbug\Foo&Bar $a): \Humbug\Foo&Bar {}
+
+            PHP,
+    ),
 ];

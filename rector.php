@@ -44,14 +44,14 @@ return RectorConfig::configure()
             __DIR__.'/tests/Symbol/NamespaceRegistryTest.php',
             __DIR__.'/tests/Symbol/Reflector/UserSymbolsReflectorTest.php',
             __DIR__.'/tests/Symbol/SymbolRegistryTest.php',
-            __DIR__.'/tests/Symbol/SymbolsRegistryTest.php',
+            __DIR__.'/tests/Symbol/SymbolRecorderTest.php',
         ],
         StringClassNameToClassConstantRector::class => [
-            __DIR__.'/src/Symbol/Reflector.php',
+            __DIR__.'/src/Symbol/Reflector/InternalSymbolReflector.php',
             __DIR__.'/tests/Symbol/NamespaceRegistryTest.php',
             __DIR__.'/tests/Symbol/Reflector/UserSymbolsReflectorTest.php',
             __DIR__.'/tests/Symbol/Reflector/PhpStormStubsReflectorTest.php',
             __DIR__.'/tests/Symbol/SymbolRegistryTest.php',
-            __DIR__.'/tests/Symbol/SymbolsRegistryTest.php',
+            __DIR__.'/tests/Symbol/SymbolRecorderTest.php',
         ],
     ]);

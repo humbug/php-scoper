@@ -35,7 +35,7 @@ return [
 
         PHP,
 
-    'Comment' => <<<'PHP'
+    'Block comment' => <<<'PHP'
         <?php
 
         /* Comment */
@@ -51,7 +51,7 @@ return [
 
         PHP,
 
-    'Simple comment' => <<<'PHP'
+    'Line comment' => <<<'PHP'
         <?php
 
         // Comment
@@ -67,7 +67,7 @@ return [
 
         PHP,
 
-    'Doc block' => <<<'PHP'
+    'Docblock' => <<<'PHP'
         <?php
 
         /** Comment */
@@ -80,6 +80,34 @@ return [
         /** Comment */
 
         namespace Humbug\Foo;
+
+        PHP,
+
+    'Strict types declaration before braced namespaces' => <<<'PHP'
+        <?php
+
+        declare(strict_types=1);
+
+        namespace Foo {
+            echo 'foo';
+        }
+
+        namespace {
+            echo 'global';
+        }
+
+        ----
+        <?php
+
+        declare(strict_types=1);
+
+        namespace Humbug\Foo {
+            echo 'foo';
+        }
+
+        namespace Humbug {
+            echo 'global';
+        }
 
         PHP,
 ];

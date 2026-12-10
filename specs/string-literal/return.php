@@ -16,10 +16,10 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Scalar literal returned',
+        title: 'String literal returned',
     ),
 
-    'String argument' => <<<'PHP'
+    'Class-like and global strings returned by closures' => <<<'PHP'
         <?php
 
         function () {
@@ -83,6 +83,32 @@ return [
         function () {
             return 'PHP_EOL';
         };
+
+        PHP,
+
+    'Namespaced class returned by a method in a namespace' => <<<'PHP'
+        <?php
+
+        namespace App;
+
+        class Foo {
+            public function bar(): string
+            {
+                return 'Acme\Foo';
+            }
+        }
+
+        ----
+        <?php
+
+        namespace Humbug\App;
+
+        class Foo {
+            public function bar(): string
+            {
+                return 'Humbug\Acme\Foo';
+            }
+        }
 
         PHP,
 ];

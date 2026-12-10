@@ -27,6 +27,7 @@ use PhpParser\NodeVisitorAbstract;
  * if (!function_exists('str_split')) {
  *     // ...
  * }
+ * ```
  *
  * @internal
  */

@@ -16,12 +16,13 @@ namespace Humbug\PhpScoper\Scoper;
 
 use Humbug\PhpScoper\Configuration\Configuration;
 use Humbug\PhpScoper\PhpParser\Printer\Printer;
-use Humbug\PhpScoper\PhpParser\TraverserFactory;
+use Humbug\PhpScoper\PhpParser\Traverser\TraverserFactory;
 use Humbug\PhpScoper\Scoper\Composer\AutoloadPrefixer;
 use Humbug\PhpScoper\Scoper\Composer\InstalledPackagesScoper;
 use Humbug\PhpScoper\Scoper\Composer\JsonFileScoper;
-use Humbug\PhpScoper\Symbol\EnrichedReflectorFactory;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Scoper\Symfony\SymfonyScoper;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflectorFactory;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Parser;
 use PhpParser\PhpVersion;
 use Psr\Log\NullLogger;
@@ -35,22 +36,22 @@ class ScoperFactory
 {
     public function __construct(
         private readonly Parser $parser,
-        private readonly EnrichedReflectorFactory $enrichedReflectorFactory,
+        private readonly ConfigurationSymbolReflectorFactory $symbolReflectorFactory,
         private readonly Printer $printer,
     ) {
     }
 
     public function createScoper(
         Configuration $configuration,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
     ): Scoper {
         $prefix = $configuration->getPrefix();
         $symbolsConfiguration = $configuration->getSymbolsConfiguration();
-        $enrichedReflector = $this->enrichedReflectorFactory->create($symbolsConfiguration);
+        $symbolReflector = $this->symbolReflectorFactory->create($symbolsConfiguration);
 
         $autoloadPrefixer = new AutoloadPrefixer(
             $prefix,
-            $enrichedReflector,
+            $symbolReflector,
         );
 
         return new PatchScoper(
@@ -61,20 +62,20 @@ class ScoperFactory
                         new SymfonyScoper(
                             new NullScoper(),
                             $prefix,
-                            $enrichedReflector,
-                            $symbolsRegistry,
+                            $symbolReflector,
+                            $symbolRecorder,
                         ),
                         $autoloadPrefixer,
                     ),
                     $autoloadPrefixer,
                 ),
                 new TraverserFactory(
-                    $enrichedReflector,
+                    $symbolReflector,
                     $prefix,
-                    $symbolsRegistry,
+                    $symbolRecorder,
+                    cloneStatements: false,
                 ),
                 $this->printer,
-                preserveFormatting: false,
             ),
             $prefix,
             $configuration->getPatcher(),
@@ -83,7 +84,7 @@ class ScoperFactory
                 PhpVersion::getHostVersion(),
                 false,
                 $symbolsConfiguration,
-                $enrichedReflector,
+                $symbolReflector,
                 new NullLogger(),
             ),
         );

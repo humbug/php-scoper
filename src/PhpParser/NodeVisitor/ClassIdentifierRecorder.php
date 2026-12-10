@@ -17,9 +17,9 @@ namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 use Humbug\PhpScoper\PhpParser\Node\FullyQualifiedFactory;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\IdentifierResolver;
-use Humbug\PhpScoper\PhpParser\UnexpectedParsingScenario;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\PhpParser\Throwable\UnexpectedParsingScenario;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Node;
 use PhpParser\Node\Identifier;
 use PhpParser\Node\Name\FullyQualified;
@@ -37,8 +37,8 @@ final class ClassIdentifierRecorder extends NodeVisitorAbstract
     public function __construct(
         private readonly string $prefix,
         private readonly IdentifierResolver $identifierResolver,
-        private readonly SymbolsRegistry $symbolsRegistry,
-        private readonly EnrichedReflector $enrichedReflector,
+        private readonly SymbolRecorder $symbolRecorder,
+        private readonly SymbolReflector $symbolReflector,
     ) {
     }
 
@@ -65,7 +65,7 @@ final class ClassIdentifierRecorder extends NodeVisitorAbstract
         }
 
         if ($this->shouldBeAliased($resolvedName->toString())) {
-            $this->symbolsRegistry->recordClass(
+            $this->symbolRecorder->recordClass(
                 $resolvedName,
                 FullyQualifiedFactory::concat($this->prefix, $resolvedName),
             );
@@ -76,7 +76,7 @@ final class ClassIdentifierRecorder extends NodeVisitorAbstract
 
     private function shouldBeAliased(string $resolvedName): bool
     {
-        if ($this->enrichedReflector->isExposedClass($resolvedName)) {
+        if ($this->symbolReflector->isExposedClass($resolvedName)) {
             return true;
         }
 
@@ -86,10 +86,10 @@ final class ClassIdentifierRecorder extends NodeVisitorAbstract
         // but the declaration will now declare a prefixed version (due to the
         // namespace). A namespaced class of an excluded namespace is the
         // exception: its declaration is not prefixed.
-        return $this->enrichedReflector->isClassExcluded($resolvedName)
+        return $this->symbolReflector->isClassExcluded($resolvedName)
             && (
-                $this->enrichedReflector->belongsToGlobalNamespace($resolvedName)
-                || !$this->enrichedReflector->belongsToExcludedNamespace($resolvedName)
+                $this->symbolReflector->belongsToGlobalNamespace($resolvedName)
+                || !$this->symbolReflector->belongsToExcludedNamespace($resolvedName)
             );
     }
 }

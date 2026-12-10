@@ -14,703 +14,105 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Console\Command;
 
-use Fidry\Console\Bridge\Application\SymfonyApplication;
-use Fidry\Console\Bridge\Command\SymfonyCommand;
-use Fidry\FileSystem\FS;
-use Humbug\PhpScoper\Configuration\ConfigurationFactory;
-use Humbug\PhpScoper\Configuration\RegexChecker;
-use Humbug\PhpScoper\Configuration\SymbolsConfigurationFactory;
-use Humbug\PhpScoper\Configuration\Throwable\InvalidConfigurationValue;
+use Fidry\Console\Command\Command;
+use Fidry\Console\Test\AppTester;
 use Humbug\PhpScoper\Console\Application;
-use Humbug\PhpScoper\Console\AppTesterAbilities;
-use Humbug\PhpScoper\Console\AppTesterTestCase;
-use Humbug\PhpScoper\Console\ConfigLoader;
-use Humbug\PhpScoper\Console\ConsoleScoper;
-use Humbug\PhpScoper\Console\SwitchableLogger;
 use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\FileSystemTestCase;
-use Humbug\PhpScoper\Scoper\Factory\DummyScoperFactory;
-use Humbug\PhpScoper\Scoper\Scoper;
-use Humbug\PhpScoper\Throwable\Exception\ParsingException;
-use PhpParser\Error as PhpParserError;
 use PHPUnit\Framework\Attributes\CoversClass;
-use Prophecy\Argument;
-use Prophecy\PhpUnit\ProphecyTrait;
-use Prophecy\Prophecy\ObjectProphecy;
-use Symfony\Component\Console\Exception\RuntimeException;
-use Symfony\Component\Console\Tester\ApplicationTester;
-use Symfony\Component\Filesystem\Filesystem;
-use function count;
-use function Safe\chdir;
 use function Safe\file_get_contents;
-use function Safe\preg_replace;
-use function Safe\realpath;
-use function sprintf;
-use function str_replace;
 use const DIRECTORY_SEPARATOR;
 
 /**
  * @internal
  */
 #[CoversClass(AddPrefixCommand::class)]
-#[CoversClass(ConfigLoader::class)]
-#[CoversClass(ConsoleScoper::class)]
-class AddPrefixCommandTest extends FileSystemTestCase implements AppTesterTestCase
+final class AddPrefixCommandTest extends FileSystemTestCase
 {
-    use AppTesterAbilities;
-    use ProphecyTrait;
+    private const FIXTURE_PATH = __DIR__.'/../../../fixtures/set002/original';
 
-    private const FIXTURE_PATH = __DIR__.'/../../../fixtures';
-
-    /**
-     * @var ObjectProphecy<Filesystem>
-     */
-    private ObjectProphecy $fileSystemProphecy;
-
-    /**
-     * @var ObjectProphecy<Scoper>
-     */
-    private ObjectProphecy $scoperProphecy;
+    private Application $application;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->fileSystemProphecy = $this->prophesize(Filesystem::class);
-        $this->fileSystemProphecy
-            ->isAbsolutePath('scoper.inc.php')
-            ->willReturn(false);
-
-        $this->scoperProphecy = $this->prophesize(Scoper::class);
-
-        $this->appTester = $this->createAppTester();
+        $this->application = new Application(
+            container: new Container(),
+            version: 'TestVersion',
+            releaseDate: '28/01/2020',
+            isAutoExitEnabled: false,
+            areExceptionsCaught: false,
+        );
     }
 
-    public function test_scope_the_given_paths(): void
+    public function test_it_accepts_the_same_input_as_the_scope_command(): void
     {
-        $input = [
-            'add-prefix',
-            '--prefix' => 'MyPrefix',
-            'paths' => [
-                $root = self::FIXTURE_PATH.'/set002/original',
-            ],
-            '--output-dir' => $this->tmp,
-            '--no-interaction',
-            '--no-config' => null,
-        ];
+        $scopeConfiguration = $this->getCommand(ScopeCommand::class)->getConfiguration();
+        $addPrefixConfiguration = $this->getCommand(AddPrefixCommand::class)->getConfiguration();
 
-        $this->fileSystemProphecy->isAbsolutePath($root)->willReturn(true);
-        $this->fileSystemProphecy->isAbsolutePath($this->tmp)->willReturn(true);
-
-        $this->fileSystemProphecy->mkdir($this->tmp)->shouldBeCalled();
-        $this->fileSystemProphecy->exists(Argument::cetera())->willReturn(false);
-        $this->fileSystemProphecy->remove(Argument::cetera())->shouldNotBeCalled();
-
-        $expectedFiles = [
-            'composer/installed.json' => '{"packages": []}}',
-            'executable-file.php' => 'f5',
-            'file.php' => 'f2',
-            'invalid-file.php' => 'f3',
-            'scoper.inc.php' => 'f4',
-        ];
-
-        $root = realpath($root);
-
-        $this->fileSystemProphecy
-            ->chmod(
-                $this->tmp.'/executable-file.php',
-                493,
-            )
-            ->shouldBeCalled();
-
-        foreach ($expectedFiles as $expectedFile => $prefixedContents) {
-            $inputPath = FS::escapePath($root.'/'.$expectedFile);
-            $outputPath = FS::escapePath($this->tmp.'/'.$expectedFile);
-
-            $inputContents = file_get_contents($inputPath);
-
-            $this->scoperProphecy
-                ->scope(
-                    $inputPath,
-                    $inputContents,
-                )
-                ->willReturn($prefixedContents);
-
-            $this->fileSystemProphecy->dumpFile($outputPath, $prefixedContents)->shouldBeCalled();
-        }
-
-        $this->appTester->run($input);
-
-        self::assertSame(0, $this->appTester->getStatusCode());
-
-        $this->scoperProphecy
-            ->scope(Argument::cetera())
-            ->shouldHaveBeenCalledTimes(count($expectedFiles));
+        self::assertSame('add-prefix', $addPrefixConfiguration->getName());
+        self::assertSame(
+            'Deprecated: use the "scope" command instead.',
+            $addPrefixConfiguration->getDescription(),
+        );
+        self::assertEquals($scopeConfiguration->getArguments(), $addPrefixConfiguration->getArguments());
+        self::assertEquals($scopeConfiguration->getOptions(), $addPrefixConfiguration->getOptions());
     }
 
-    public function test_let_the_file_unchanged_when_cannot_scope_a_file_but_is_marked_as_continue_on_failure(): void
+    public function test_it_scopes_the_given_paths_and_warns_about_its_deprecation(): void
     {
-        $input = [
-            'add-prefix',
-            '--prefix' => 'MyPrefix',
-            'paths' => [
-                $root = self::FIXTURE_PATH.'/set002/original',
+        $scopeOutputDir = $this->tmp.DIRECTORY_SEPARATOR.'scope';
+        $addPrefixOutputDir = $this->tmp.DIRECTORY_SEPARATOR.'add-prefix';
+        $deprecationMessage = '[WARNING] The command "add-prefix" is deprecated.';
+
+        $scopeDisplay = $this->runCommand('scope', $scopeOutputDir);
+        $addPrefixDisplay = $this->runCommand('add-prefix', $addPrefixOutputDir);
+
+        self::assertStringNotContainsString($deprecationMessage, $scopeDisplay);
+        self::assertStringContainsString($deprecationMessage, $addPrefixDisplay);
+        self::assertSame(
+            file_get_contents($scopeOutputDir.DIRECTORY_SEPARATOR.'file.php'),
+            file_get_contents($addPrefixOutputDir.DIRECTORY_SEPARATOR.'file.php'),
+        );
+    }
+
+    private function runCommand(string $name, string $outputDir): string
+    {
+        $appTester = AppTester::fromConsoleApp($this->application);
+
+        $appTester->run(
+            [
+                $name,
+                '--prefix' => 'MyPrefix',
+                'paths' => [self::FIXTURE_PATH],
+                '--output-dir' => $outputDir,
+                '--no-interaction' => null,
+                '--no-config' => null,
             ],
-            '--output-dir' => $this->tmp,
-            '--no-interaction',
-            '--no-config' => null,
-            '--continue-on-failure' => null,
-        ];
+            ['decorated' => false],
+        );
 
-        $this->fileSystemProphecy->isAbsolutePath($root)->willReturn(true);
-        $this->fileSystemProphecy->isAbsolutePath($this->tmp)->willReturn(true);
+        self::assertSame(0, $appTester->getStatusCode());
 
-        $this->fileSystemProphecy->mkdir($this->tmp)->shouldBeCalled();
-        $this->fileSystemProphecy->exists(Argument::cetera())->willReturn(false);
-        $this->fileSystemProphecy->remove(Argument::cetera())->shouldNotBeCalled();
+        return $appTester->getDisplay(true);
+    }
 
-        $expectedFiles = [
-            'composer/installed.json' => 'f1',
-            'executable-file.php' => 'f5',
-            'file.php' => 'f2',
-            'invalid-file.php' => 'f3',
-            'scoper.inc.php' => null,
-        ];
-
-        $root = realpath($root);
-
-        $this->fileSystemProphecy
-            ->chmod(
-                $this->tmp.'/executable-file.php',
-                493,
-            )
-            ->shouldBeCalled();
-
-        foreach ($expectedFiles as $expectedFile => $prefixedContents) {
-            $inputPath = FS::escapePath($root.'/'.$expectedFile);
-            $outputPath = FS::escapePath($this->tmp.'/'.$expectedFile);
-
-            $inputContents = file_get_contents($inputPath);
-
-            if (null !== $prefixedContents) {
-                $this->scoperProphecy
-                    ->scope($inputPath, $inputContents)
-                    ->willReturn($prefixedContents);
-
-                $this->fileSystemProphecy->dumpFile($outputPath, $prefixedContents)->shouldBeCalled();
-            } else {
-                $this->scoperProphecy
-                    ->scope($inputPath, $inputContents)
-                    ->willThrow(new RuntimeException('Scoping of the file failed'));
-
-                $this->fileSystemProphecy->dumpFile($outputPath, $inputContents)->shouldBeCalled();
+    /**
+     * @template T of Command
+     *
+     * @param class-string<T> $commandClassName
+     *
+     * @return T
+     */
+    private function getCommand(string $commandClassName): Command
+    {
+        foreach ($this->application->getCommands() as $command) {
+            if ($command instanceof $commandClassName) {
+                return $command;
             }
         }
 
-        $this->appTester->run($input);
-
-        self::assertSame(0, $this->appTester->getStatusCode());
-
-        $display = preg_replace('/\s+/', ' ', $this->appTester->getDisplay(true));
-
-        self::assertStringContainsString(
-            sprintf(
-                'Could not scope the file "%s", it was copied unchanged: Scoping of the file failed',
-                FS::escapePath($root.'/scoper.inc.php'),
-            ),
-            $display,
-        );
-        self::assertStringContainsString(
-            'Prefixed 4 of 5 files. 1 file could not be scoped and was copied unchanged.',
-            $display,
-        );
-        self::assertStringContainsString(
-            'Increase the verbosity with -vv to see more details about the files that could not be scoped.',
-            str_replace(' // ', ' ', $display),
-        );
-        self::assertStringNotContainsString('Successfully prefixed', $display);
-
-        $this->scoperProphecy
-            ->scope(Argument::cetera())
-            ->shouldHaveBeenCalledTimes(count($expectedFiles));
-    }
-
-    public function test_do_not_scope_duplicated_given_paths(): void
-    {
-        $input = [
-            'add-prefix',
-            '--prefix' => 'MyPrefix',
-            'paths' => [
-                self::FIXTURE_PATH.'/set002/original/file.php',
-                self::FIXTURE_PATH.'/set002/original/file.php',
-            ],
-            '--output-dir' => $this->tmp,
-            '--no-interaction',
-            '--no-config' => null,
-        ];
-
-        $root = realpath(self::FIXTURE_PATH.'/set002/original');
-
-        $this->fileSystemProphecy->isAbsolutePath(Argument::cetera())->willReturn(true);
-
-        $this->fileSystemProphecy->mkdir($this->tmp)->shouldBeCalled();
-        $this->fileSystemProphecy->exists(Argument::cetera())->willReturn(false);
-        $this->fileSystemProphecy->remove(Argument::cetera())->shouldNotBeCalled();
-
-        $expectedFiles = [
-            'file.php' => 'f1',
-        ];
-
-        foreach ($expectedFiles as $expectedFile => $prefixedContents) {
-            $inputPath = FS::escapePath($root.'/'.$expectedFile);
-            $outputPath = FS::escapePath($this->tmp.'/'.$expectedFile);
-
-            $inputContents = file_get_contents($inputPath);
-
-            $this->scoperProphecy
-                ->scope($inputPath, $inputContents)
-                ->willReturn($prefixedContents);
-
-            $this->fileSystemProphecy->dumpFile($outputPath, $prefixedContents)->shouldBeCalled();
-        }
-
-        $this->appTester->run($input);
-
-        self::assertSame(0, $this->appTester->getStatusCode());
-
-        $this->scoperProphecy
-            ->scope(Argument::cetera())
-            ->shouldHaveBeenCalledTimes(count($expectedFiles));
-    }
-
-    public function test_scope_the_given_paths_and_the_ones_found_by_the_finder(): void
-    {
-        chdir($rootPath = FS::escapePath(self::FIXTURE_PATH.'/set012'));
-
-        $input = [
-            'add-prefix',
-            '--prefix' => 'MyPrefix',
-            'paths' => [
-                self::FIXTURE_PATH.'/set002/original/file.php',
-            ],
-            '--output-dir' => $this->tmp,
-            '--no-interaction',
-        ];
-
-        $this->fileSystemProphecy->isAbsolutePath('scoper.inc.php')->willReturn(false);
-        $this->fileSystemProphecy->isAbsolutePath(Argument::cetera())->willReturn(true);
-
-        $this->fileSystemProphecy->mkdir($this->tmp)->shouldBeCalled();
-        $this->fileSystemProphecy->exists(Argument::cetera())->willReturn(false);
-        $this->fileSystemProphecy->remove(Argument::cetera())->shouldNotBeCalled();
-
-        $expectedFiles = [
-            self::FIXTURE_PATH.'/set002/original/file.php' => $this->tmp.'/set002/original/file.php',
-            $rootPath.'/dir/file1.php' => $this->tmp.'/set012/dir/file1.php',
-            $rootPath.'/dir/file2.php' => $this->tmp.'/set012/dir/file2.php',
-        ];
-
-        foreach ($expectedFiles as $inputPath => $outputPath) {
-            $inputPath = realpath($inputPath);
-            $outputPath = FS::escapePath($outputPath);
-
-            $inputContents = file_get_contents($inputPath);
-            $prefixedFileContents = 'Random string';
-
-            $this->scoperProphecy
-                ->scope($inputPath, $inputContents)
-                ->willReturn($prefixedFileContents);
-
-            $this->fileSystemProphecy->dumpFile($outputPath, $prefixedFileContents)->shouldBeCalled();
-        }
-
-        $this->appTester->run($input);
-
-        self::assertSame(0, $this->appTester->getStatusCode());
-
-        $this->scoperProphecy
-            ->scope(Argument::cetera())
-            ->shouldHaveBeenCalledTimes(count($expectedFiles));
-    }
-
-    public function test_scope_the_current_working_directory_if_no_path_given(): void
-    {
-        chdir($root = self::FIXTURE_PATH.'/set002/original');
-
-        $input = [
-            'add-prefix',
-            '--prefix' => 'MyPrefix',
-            '--output-dir' => $this->tmp,
-            '--no-interaction',
-            '--no-config' => null,
-        ];
-
-        $this->fileSystemProphecy->isAbsolutePath($root)->willReturn(true);
-        $this->fileSystemProphecy->isAbsolutePath($this->tmp)->willReturn(true);
-
-        $this->fileSystemProphecy->mkdir($this->tmp)->shouldBeCalled();
-        $this->fileSystemProphecy->exists(Argument::cetera())->willReturn(false);
-        $this->fileSystemProphecy->remove(Argument::cetera())->shouldNotBeCalled();
-
-        $expectedFiles = [
-            'composer/installed.json' => 'f1',
-            'executable-file.php' => 'f5',
-            'file.php' => 'f2',
-            'invalid-file.php' => 'f3',
-            'scoper.inc.php' => 'f4',
-        ];
-
-        $root = realpath($root);
-
-        $this->fileSystemProphecy
-            ->chmod(
-                $this->tmp.'/executable-file.php',
-                493,
-            )
-            ->shouldBeCalled();
-
-        foreach ($expectedFiles as $expectedFile => $prefixedContents) {
-            $inputPath = FS::escapePath($root.'/'.$expectedFile);
-            $outputPath = FS::escapePath($this->tmp.'/'.$expectedFile);
-
-            $inputContents = file_get_contents($inputPath);
-
-            $this->scoperProphecy
-                ->scope($inputPath, $inputContents)
-                ->willReturn($prefixedContents);
-
-            $this->fileSystemProphecy->dumpFile($outputPath, $prefixedContents)->shouldBeCalled();
-        }
-
-        $this->appTester->run($input);
-
-        self::assertSame(0, $this->appTester->getStatusCode());
-
-        $this->scoperProphecy
-            ->scope(Argument::cetera())
-            ->shouldHaveBeenCalledTimes(count($expectedFiles));
-    }
-
-    public function test_an_output_directory_can_be_given(): void
-    {
-        $input = [
-            'add-prefix',
-            '--prefix' => 'MyPrefix',
-            'paths' => [
-                $root = self::FIXTURE_PATH.'/set002/original',
-            ],
-            '--output-dir' => $outDir = $this->tmp.DIRECTORY_SEPARATOR.'output-dir',
-            '--no-interaction',
-            '--no-config' => null,
-        ];
-
-        $this->fileSystemProphecy->isAbsolutePath(Argument::cetera())->willReturn(true);
-
-        $this->fileSystemProphecy->mkdir($outDir)->shouldBeCalled();
-        $this->fileSystemProphecy->exists(Argument::cetera())->willReturn(false);
-        $this->fileSystemProphecy->remove(Argument::cetera())->shouldNotBeCalled();
-
-        $expectedFiles = [
-            'composer/installed.json' => 'f1',
-            'executable-file.php' => 'f5',
-            'file.php' => 'f2',
-            'invalid-file.php' => 'f3',
-            'scoper.inc.php' => 'f4',
-        ];
-
-        $root = realpath($root);
-
-        $this->fileSystemProphecy
-            ->chmod(
-                $outDir.'/executable-file.php',
-                493,
-            )
-            ->shouldBeCalled();
-
-        foreach ($expectedFiles as $expectedFile => $prefixedContents) {
-            $inputPath = FS::escapePath($root.'/'.$expectedFile);
-            $outputPath = FS::escapePath($outDir.'/'.$expectedFile);
-
-            $inputContents = file_get_contents($inputPath);
-
-            $this->scoperProphecy
-                ->scope($inputPath, $inputContents)
-                ->willReturn($prefixedContents);
-
-            $this->fileSystemProphecy->dumpFile($outputPath, $prefixedContents)->shouldBeCalled();
-        }
-
-        $this->appTester->run($input);
-
-        self::assertSame(0, $this->appTester->getStatusCode());
-
-        $this->scoperProphecy
-            ->scope(Argument::cetera())
-            ->shouldHaveBeenCalledTimes(count($expectedFiles));
-    }
-
-    public function test_relative_output_directory_are_made_absolute(): void
-    {
-        $input = [
-            'add-prefix',
-            '--prefix' => 'MyPrefix',
-            'paths' => [
-                $root = self::FIXTURE_PATH.'/set002/original',
-            ],
-            '--output-dir' => $outDir = 'output-dir',
-            '--no-interaction',
-            '--no-config' => null,
-        ];
-
-        $this->fileSystemProphecy->isAbsolutePath($outDir)->willReturn(false);
-        $this->fileSystemProphecy->isAbsolutePath(Argument::cetera())->willReturn(true);
-
-        $this->fileSystemProphecy->mkdir($this->tmp.DIRECTORY_SEPARATOR.$outDir)->shouldBeCalled();
-        $this->fileSystemProphecy->exists(Argument::cetera())->willReturn(false);
-        $this->fileSystemProphecy->remove(Argument::cetera())->shouldNotBeCalled();
-
-        $expectedFiles = [
-            'composer/installed.json' => 'f1',
-            'executable-file.php' => 'f5',
-            'file.php' => 'f2',
-            'invalid-file.php' => 'f3',
-            'scoper.inc.php' => 'f4',
-        ];
-
-        $root = realpath($root);
-
-        $this->fileSystemProphecy
-            ->chmod(
-                $this->tmp.DIRECTORY_SEPARATOR.$outDir.'/executable-file.php',
-                493,
-            )
-            ->shouldBeCalled();
-
-        foreach ($expectedFiles as $expectedFile => $prefixedContents) {
-            $inputPath = FS::escapePath($root.'/'.$expectedFile);
-            $outputPath = FS::escapePath($this->tmp.DIRECTORY_SEPARATOR.$outDir.'/'.$expectedFile);
-
-            $inputContents = file_get_contents($inputPath);
-
-            $this->scoperProphecy
-                ->scope($inputPath, $inputContents)
-                ->willReturn($prefixedContents);
-
-            $this->fileSystemProphecy->dumpFile($outputPath, $prefixedContents)->shouldBeCalled();
-        }
-
-        $this->appTester->run($input);
-
-        self::assertSame(0, $this->appTester->getStatusCode());
-
-        $this->scoperProphecy
-            ->scope(Argument::cetera())
-            ->shouldHaveBeenCalledTimes(count($expectedFiles));
-    }
-
-    public function test_throws_an_error_when_passing_a_non_existent_config(): void
-    {
-        $input = [
-            'add-prefix',
-            '--prefix' => 'MyPrefix',
-            '--config' => 'unknown',
-            '--no-interaction',
-        ];
-
-        $this->fileSystemProphecy->isAbsolutePath(Argument::cetera())->willReturn(false);
-        $this->fileSystemProphecy->exists(Argument::cetera())->willReturn(false);
-
-        $this->scoperProphecy->scope(Argument::cetera())->shouldNotBeCalled();
-
-        try {
-            $this->appTester->run($input);
-
-            self::fail('Expected exception to be thrown.');
-        } catch (RuntimeException $exception) {
-            self::assertSame(
-                sprintf(
-                    'Could not find the configuration file "%sunknown".',
-                    $this->tmp.DIRECTORY_SEPARATOR,
-                ),
-                $exception->getMessage(),
-            );
-        }
-
-        $this->scoperProphecy
-            ->scope(Argument::cetera())
-            ->shouldNotHaveBeenCalled();
-    }
-
-    public function test_throws_an_error_if_patch_file_returns_an_array_with_invalid_values(): void
-    {
-        chdir(FS::escapePath(self::FIXTURE_PATH.'/set009'));
-
-        $input = [
-            'add-prefix',
-            '--prefix' => 'MyPrefix',
-            '--no-interaction',
-        ];
-
-        $this->fileSystemProphecy->isAbsolutePath(Argument::cetera())->willReturn(true);
-        $this->fileSystemProphecy->exists(Argument::cetera())->willReturn(false);
-
-        $this->scoperProphecy->scope(Argument::cetera())->shouldNotBeCalled();
-
-        try {
-            $this->appTester->run($input);
-
-            self::fail('Expected exception to be thrown.');
-        } catch (InvalidConfigurationValue $exception) {
-            self::assertSame(
-                'Expected patchers to be an array of callables, the "0" element is not (found "string" instead).',
-                $exception->getMessage(),
-            );
-        }
-
-        $this->scoperProphecy
-            ->scope(Argument::cetera())
-            ->shouldNotHaveBeenCalled();
-    }
-
-    public function test_cannot_scope_projects_with_invalid_files(): void
-    {
-        chdir(FS::escapePath($root = self::FIXTURE_PATH.'/set010'));
-
-        $input = [
-            'add-prefix',
-            '--prefix' => 'MyPrefix',
-            '--output-dir' => $this->tmp,
-            '--no-interaction',
-            '--no-config' => null,
-        ];
-
-        $this->fileSystemProphecy->isAbsolutePath($this->tmp)->willReturn(true);
-
-        $this->fileSystemProphecy->mkdir($this->tmp)->shouldBeCalled();
-        $this->fileSystemProphecy->exists(Argument::cetera())->willReturn(false);
-        $this->fileSystemProphecy->remove(Argument::cetera())->shouldBeCalled();
-        $this->fileSystemProphecy->chmod(Argument::cetera())->shouldNotBeCalled();
-
-        $root = realpath($root);
-
-        $validInputPath = FS::escapePath($root.'/a-file1');
-        $validOutputPath = FS::escapePath($this->tmp.'/a-file1');
-
-        $this->scoperProphecy
-            ->scope(
-                $validInputPath,
-                file_get_contents($validInputPath),
-            )
-            ->willReturn('scoped-file-1');
-
-        $this->fileSystemProphecy->dumpFile($validOutputPath, 'scoped-file-1')->shouldBeCalled();
-
-        $invalidInputPath = FS::escapePath($root.'/invalid-json.json');
-        $invalidFileContents = file_get_contents($invalidInputPath);
-
-        $this->scoperProphecy
-            ->scope($invalidInputPath, $invalidFileContents)
-            ->willThrow(new PhpParserError('Could not scope file'));
-
-        $this->expectException(ParsingException::class);
-
-        $this->appTester->run($input);
-    }
-
-    public function test_it_outputs_in_the_build_directory_if_no_output_dir_is_given(): void
-    {
-        $input = [
-            'add-prefix',
-            '--prefix' => 'MyPrefix',
-            'paths' => [
-                $root = self::FIXTURE_PATH.'/set002/original',
-            ],
-            '--no-interaction',
-            '--no-config' => null,
-        ];
-
-        $outDir = 'build';
-
-        $this->fileSystemProphecy->isAbsolutePath($outDir)->willReturn(false);
-        $this->fileSystemProphecy->isAbsolutePath(Argument::cetera())->willReturn(true);
-
-        $this->fileSystemProphecy->mkdir($this->tmp.DIRECTORY_SEPARATOR.$outDir)->shouldBeCalled();
-        $this->fileSystemProphecy->exists(Argument::cetera())->willReturn(false);
-        $this->fileSystemProphecy->remove(Argument::cetera())->shouldNotBeCalled();
-
-        $expectedFiles = [
-            'composer/installed.json' => 'f1',
-            'executable-file.php' => 'f5',
-            'file.php' => 'f2',
-            'invalid-file.php' => 'f3',
-            'scoper.inc.php' => 'f4',
-        ];
-
-        $root = realpath($root);
-
-        $this->fileSystemProphecy
-            ->chmod(
-                $this->tmp.DIRECTORY_SEPARATOR.$outDir.'/executable-file.php',
-                493,
-            )
-            ->shouldBeCalled();
-
-        foreach ($expectedFiles as $expectedFile => $prefixedContents) {
-            $inputPath = FS::escapePath($root.'/'.$expectedFile);
-            $outputPath = FS::escapePath($this->tmp.DIRECTORY_SEPARATOR.$outDir.'/'.$expectedFile);
-
-            $inputContents = file_get_contents($inputPath);
-
-            $this->scoperProphecy
-                ->scope($inputPath, $inputContents)
-                ->willReturn($prefixedContents);
-
-            $this->fileSystemProphecy->dumpFile($outputPath, $prefixedContents)->shouldBeCalled();
-        }
-
-        $this->appTester->run($input);
-
-        self::assertSame(0, $this->appTester->getStatusCode());
-
-        $this->scoperProphecy
-            ->scope(Argument::cetera())
-            ->shouldHaveBeenCalledTimes(count($expectedFiles));
-    }
-
-    private function createAppTester(): ApplicationTester
-    {
-        /** @var Filesystem $fileSystem */
-        $fileSystem = $this->fileSystemProphecy->reveal();
-
-        /** @var Scoper $scoper */
-        $scoper = $this->scoperProphecy->reveal();
-
-        $application = new SymfonyApplication(
-            $innerApp = new Application(
-                new Container(),
-                'TestVersion',
-                '28/01/2020',
-                false,
-                false,
-            ),
-        );
-        $application->add(
-            new SymfonyCommand(
-                new AddPrefixCommand(
-                    $fileSystem,
-                    new DummyScoperFactory($scoper),
-                    $innerApp,
-                    new ConfigurationFactory(
-                        $fileSystem,
-                        new SymbolsConfigurationFactory(
-                            new RegexChecker(),
-                        ),
-                    ),
-                    new SwitchableLogger(),
-                ),
-            ),
-        );
-
-        return new ApplicationTester($application);
+        self::fail('Expected the command to be registered.');
     }
 }

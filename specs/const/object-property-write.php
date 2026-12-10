@@ -21,7 +21,7 @@ return [
         title: 'Writing to a property of an object held by a constant (PHP 8.6)',
     ),
 
-    'Property write in the global namespace' => <<<'PHP'
+    'Constant fetch with a property write in the global scope' => <<<'PHP'
         <?php
 
         const DEFAULTS = new stdClass();
@@ -44,7 +44,7 @@ return [
 
         PHP,
 
-    'Property write in a namespace' => <<<'PHP'
+    'Constant fetch with a property write in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -80,7 +80,7 @@ return [
 
         PHP,
 
-    'Property write on an exposed constant' => SpecWithConfig::create(
+    'Constant fetch of an exposed namespaced constant with a property write in a namespace' => SpecWithConfig::create(
         exposeConstants: ['Acme\DEFAULTS'],
         spec: <<<'PHP'
             <?php
@@ -99,6 +99,27 @@ return [
             \define('Acme\DEFAULTS', new \stdClass());
 
             \Acme\DEFAULTS->name = 'acme';
+
+            PHP,
+    ),
+
+    'Constant fetch of an exposed global constant with a property write in the global scope' => SpecWithConfig::create(
+        exposeConstants: ['DEFAULTS'],
+        spec: <<<'PHP'
+            <?php
+
+            const DEFAULTS = new \stdClass();
+
+            DEFAULTS->name = 'acme';
+            \DEFAULTS->name = 'acme';
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \define('DEFAULTS', new \stdClass());
+            \DEFAULTS->name = 'acme';
+            \DEFAULTS->name = 'acme';
 
             PHP,
     ),

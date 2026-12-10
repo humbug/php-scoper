@@ -14,9 +14,10 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser;
 
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
+use Humbug\PhpScoper\PhpParser\Throwable\UnexpectedParsingScenario;
 use Humbug\PhpScoper\Symbol\FunctionAliasParameter;
 use Humbug\PhpScoper\Symbol\FunctionAliasSignature;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use PhpParser\Node;
 use PhpParser\Node\ArrayItem;
 use PhpParser\Node\Expr;
@@ -45,12 +46,15 @@ use function sprintf;
 use function strtolower;
 
 /**
+ * Creates the signature the alias of an exposed function needs to pass
+ * references through.
+ *
  * @private
  */
 final readonly class FunctionAliasSignatureFactory
 {
     public function __construct(
-        private EnrichedReflector $reflector,
+        private SymbolReflector $reflector,
         private LoggerInterface $logger,
         private string $filePath,
     ) {

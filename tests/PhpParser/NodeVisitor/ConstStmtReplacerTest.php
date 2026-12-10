@@ -16,14 +16,14 @@ namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\PhpParser\Printer\StandardPrinter;
-use Humbug\PhpScoper\PhpParser\TraverserFactory;
+use Humbug\PhpScoper\PhpParser\Traverser\TraverserFactory;
 use Humbug\PhpScoper\RecordingLogger;
 use Humbug\PhpScoper\Scoper\FakeScoper;
 use Humbug\PhpScoper\Scoper\PhpScoper;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\Reflector;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use Humbug\PhpScoper\Symbol\SymbolRegistry;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
 use PhpParser\PrettyPrinter\Standard;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -143,22 +143,22 @@ final class ConstStmtReplacerTest extends TestCase
         RecordingLogger $logger,
     ): PhpScoper {
         return new PhpScoper(
-            create_parser(),
-            new FakeScoper(),
-            new TraverserFactory(
-                new EnrichedReflector(
-                    Reflector::createEmpty(),
+            parser: create_parser(),
+            decoratedScoper: new FakeScoper(),
+            traverserFactory: new TraverserFactory(
+                new ConfigurationSymbolReflector(
+                    InternalSymbolReflector::createEmpty(),
                     SymbolsConfiguration::create(
                         exposeGlobalConstants: $exposeGlobalConstants,
                         exposedConstants: SymbolRegistry::createForConstants($exposedConstants),
                     ),
                 ),
                 'Humbug',
-                new SymbolsRegistry(),
-                $logger,
+                new SymbolRecorder(),
+                cloneStatements: false,
+                logger: $logger,
             ),
-            new StandardPrinter(new Standard()),
-            false,
+            printer: new StandardPrinter(new Standard()),
         );
     }
 

@@ -18,6 +18,10 @@ use PhpParser\Node;
 use PhpParser\NodeVisitorAbstract;
 
 /**
+ * Unsets the original node of the nodes replaced by a node of another type,
+ * e.g. a `const` statement replaced by a `define()` call, as the
+ * format-preserving printer expects both to be of the same type.
+ *
  * @private
  */
 final class MismatchingOriginalNodeRemover extends NodeVisitorAbstract

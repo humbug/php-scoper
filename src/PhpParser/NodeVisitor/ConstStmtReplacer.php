@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
 use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\IdentifierResolver;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use PhpParser\Node;
 use PhpParser\Node\Arg;
 use PhpParser\Node\Expr;
@@ -49,7 +49,7 @@ final class ConstStmtReplacer extends NodeVisitorAbstract
 {
     public function __construct(
         private readonly IdentifierResolver $identifierResolver,
-        private readonly EnrichedReflector $enrichedReflector,
+        private readonly SymbolReflector $symbolReflector,
         private readonly LoggerInterface $logger,
         private readonly string $filePath,
     ) {
@@ -81,7 +81,7 @@ final class ConstStmtReplacer extends NodeVisitorAbstract
             $constant->name,
         );
 
-        if (!$this->enrichedReflector->isExposedConstant((string) $resolvedConstantName)) {
+        if (!$this->symbolReflector->isExposedConstant((string) $resolvedConstantName)) {
             // No replacement
             return null;
         }

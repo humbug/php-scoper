@@ -20,7 +20,7 @@ return [
         title: 'String literal used as a function argument of class-related functions',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Global, FQ, already prefixed and internal classes' => <<<'PHP'
         <?php
 
         is_a($swift, 'Swift');
@@ -146,7 +146,7 @@ return [
 
         PHP,
 
-    'FQCN string argument on exposed class' => SpecWithConfig::create(
+    'Exposed global class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Yaml', 'Swift'],
         spec: <<<'PHP'
             <?php
@@ -241,7 +241,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on class from an excluded namespace' => SpecWithConfig::create(
+    'Global, already prefixed and internal classes with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [
             'Symfony\Component\Yaml',
             '/^$/',
@@ -339,7 +339,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument with global functions not exposed' => SpecWithConfig::create(
+    'Global, already prefixed and internal classes with the global functions not exposed' => SpecWithConfig::create(
         exposeGlobalFunctions: false,
         spec: <<<'PHP'
             <?php
@@ -436,7 +436,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument formed by concatenated strings' => <<<'PHP'
+    'Class name formed by concatenated strings' => <<<'PHP'
         <?php
 
         is_a($swift, 'Swift'.'');
@@ -464,7 +464,7 @@ return [
 
         PHP,
 
-    'FQC constant call' => <<<'PHP'
+    'FQ global, already prefixed and internal classes resolved with ::class' => <<<'PHP'
         <?php
 
         namespace Symfony\Component\Yaml {
@@ -555,7 +555,8 @@ return [
 
         PHP,
 
-    'Regression test' => <<<'PHP'
+    // TODO: `ChannelCredentials` is the internal class `Grpc\ChannelCredentials` referenced relative to its namespace: it should be made FQ as `\Grpc\ChannelCredentials`, since `Humbug\Grpc\ChannelCredentials` does not exist.
+    'Class of the current namespace as a method_exists() argument in a namespace (regression)' => <<<'PHP'
         <?php
 
         namespace Grpc;
@@ -593,4 +594,151 @@ return [
         }
 
         PHP,
+
+    'Global, namespaced and internal classes in a namespace' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        class_exists('Swift');
+        class_exists('\\Swift');
+        \class_exists('Swift');
+        class_exists('Acme\\Swift');
+        class_exists('Humbug\\Acme\\Swift');
+        class_exists('DateTime');
+        is_a($x, 'Swift');
+        method_exists('Swift', 'foo');
+
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        class_exists('Humbug\Swift');
+        class_exists('Humbug\Swift');
+        \class_exists('Humbug\Swift');
+        class_exists('Humbug\Acme\Swift');
+        class_exists('Humbug\\Acme\\Swift');
+        class_exists('DateTime');
+        is_a($x, 'Humbug\Swift');
+        method_exists('Humbug\Swift', 'foo');
+
+        PHP,
+
+    'Excluded classes' => SpecWithConfig::create(
+        excludeClasses: ['Acme\ExcludedClass', 'GlobalExcluded'],
+        spec: <<<'PHP'
+            <?php
+
+            is_a($x, 'Acme\\ExcludedClass');
+            is_subclass_of('GlobalExcluded', 'Acme\\ExcludedClass');
+            interface_exists('GlobalExcluded');
+            class_exists('Acme\\ExcludedClass');
+            class_exists('GlobalExcluded');
+            trait_exists('GlobalExcluded');
+            class_alias('Acme\\ExcludedClass', 'Acme\\Alias');
+            method_exists('Acme\\ExcludedClass', 'foo');
+            method_exists('GlobalExcluded', 'foo');
+
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \is_a($x, 'Acme\\ExcludedClass');
+            \is_subclass_of('GlobalExcluded', 'Acme\\ExcludedClass');
+            \interface_exists('GlobalExcluded');
+            \class_exists('Acme\\ExcludedClass');
+            \class_exists('GlobalExcluded');
+            \trait_exists('GlobalExcluded');
+            \class_alias('Acme\\ExcludedClass', 'Humbug\Acme\Alias');
+            \method_exists('Acme\\ExcludedClass', 'foo');
+            \method_exists('GlobalExcluded', 'foo');
+
+            PHP,
+    ),
+
+    'Namespaced internal classes' => <<<'PHP'
+        <?php
+
+        class_exists('Random\\Randomizer');
+        class_exists('\\Random\\Randomizer');
+        is_a($x, 'Random\\Randomizer');
+        method_exists('Random\\Randomizer', 'getInt');
+
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \class_exists('Random\\Randomizer');
+        \class_exists('\\Random\\Randomizer');
+        \is_a($x, 'Random\\Randomizer');
+        \method_exists('Random\\Randomizer', 'getInt');
+
+        PHP,
+
+    // TODO: the `enum_exists()` argument should be prefixed like the `class_exists()` one.
+    'Class name as an argument of enum_exists()' => <<<'PHP'
+        <?php
+
+        class_exists('Swift');
+        enum_exists('Swift');
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \class_exists('Humbug\Swift');
+        \enum_exists('Swift');
+
+        PHP,
+
+    // TODO: function names are case-insensitive: the `Class_Exists()` argument should be prefixed like the `class_exists()` one.
+    'Class name as an argument of a function called with a different case' => <<<'PHP'
+        <?php
+
+        class_exists('Swift');
+        Class_Exists('Swift');
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \class_exists('Humbug\Swift');
+        \Class_Exists('Swift');
+
+        PHP,
+
+    'Class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Symfony\Component\Yaml'],
+        spec: <<<'PHP'
+            <?php
+
+            is_a($x, 'Symfony\\Component\\Yaml\\Yaml');
+            is_subclass_of($x, '\\Symfony\\Component\\Yaml\\Yaml');
+            interface_exists('Symfony\\Component\\Yaml\\Yaml');
+            class_exists('Symfony\\Component\\Yaml\\Yaml');
+            class_exists('\\Symfony\\Component\\Yaml\\Yaml');
+            class_exists('Humbug\\Symfony\\Component\\Yaml\\Yaml');
+            trait_exists('Symfony\\Component\\Yaml\\Yaml');
+            class_alias('Symfony\\Component\\Yaml\\Yaml', 'Symfony\\Component\\Yaml\\Alias');
+            method_exists('Symfony\\Component\\Yaml\\Yaml', 'parse');
+            ----
+            <?php
+
+            namespace Humbug;
+
+            \is_a($x, 'Symfony\\Component\\Yaml\\Yaml');
+            \is_subclass_of($x, '\\Symfony\\Component\\Yaml\\Yaml');
+            \interface_exists('Symfony\\Component\\Yaml\\Yaml');
+            \class_exists('Symfony\\Component\\Yaml\\Yaml');
+            \class_exists('\\Symfony\\Component\\Yaml\\Yaml');
+            \class_exists('Humbug\\Symfony\\Component\\Yaml\\Yaml');
+            \trait_exists('Symfony\\Component\\Yaml\\Yaml');
+            \class_alias('Symfony\\Component\\Yaml\\Yaml', 'Symfony\\Component\\Yaml\\Alias');
+            \method_exists('Symfony\\Component\\Yaml\\Yaml', 'parse');
+
+            PHP,
+    ),
 ];

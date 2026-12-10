@@ -17,10 +17,10 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Static method call statement of a namespaced class in the global scope',
+        title: 'Static method call of a two-part class name in the global scope',
     ),
 
-    'Static method call statement of a namespaced class' => <<<'PHP'
+    'Static method call of a namespaced class' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -43,7 +43,9 @@ return [
 
         PHP,
 
-    'FQ static method call statement of a namespaced class' => <<<'PHP'
+    'FQ static method call of a namespaced class' => <<<'PHP'
+        <?php
+
         namespace Foo {
             class Bar {}
         }
@@ -52,17 +54,19 @@ return [
             \Foo\Bar::main();
         }
         ----
-        namespace Foo {
+        <?php
+
+        namespace Humbug\Foo {
             class Bar {}
         }
 
-        namespace {
-            \Foo\Bar::main();
+        namespace Humbug {
+            \Humbug\Foo\Bar::main();
         }
 
         PHP,
 
-    'Static method call statement of a namespaced class which has been exposed' => SpecWithConfig::create(
+    'Static method call of an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],
@@ -92,7 +96,7 @@ return [
             PHP,
     ),
 
-    'FQ static method call statement of a namespaced class which has been exposed' => SpecWithConfig::create(
+    'FQ static method call of an exposed namespaced class' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],
@@ -121,4 +125,112 @@ return [
 
             PHP,
     ),
+
+    'Static method call of a class of an exposed namespace' => SpecWithConfig::create(
+        exposeNamespaces: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo\Bar', 'Humbug\Foo\Bar'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                Foo\Bar::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug\Foo {
+                class Bar {}
+                \class_alias('Humbug\Foo\Bar', 'Foo\Bar', \false);
+            }
+
+            namespace Humbug {
+                \Humbug\Foo\Bar::main();
+            }
+
+            PHP,
+    ),
+
+    'Static method call of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                Foo\Bar::main();
+            }
+            ----
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace Humbug {
+                \Foo\Bar::main();
+            }
+
+            PHP,
+    ),
+
+    'FQ static method call of a class of an excluded namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace {
+                \Foo\Bar::main();
+            }
+            ----
+            <?php
+
+            namespace Foo {
+                class Bar {}
+            }
+
+            namespace Humbug {
+                \Foo\Bar::main();
+            }
+
+            PHP,
+    ),
+
+    'Static method call of an internal namespaced class' => <<<'PHP'
+        <?php
+
+        Random\Randomizer::main();
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \Random\Randomizer::main();
+
+        PHP,
+
+    'FQ static method call of an internal namespaced class' => <<<'PHP'
+        <?php
+
+        \Random\Randomizer::main();
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \Random\Randomizer::main();
+
+        PHP,
 ];

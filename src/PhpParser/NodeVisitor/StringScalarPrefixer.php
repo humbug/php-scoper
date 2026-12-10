@@ -16,8 +16,8 @@ namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
 use Humbug\PhpScoper\PhpParser\NamePrefix;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
-use Humbug\PhpScoper\PhpParser\UnexpectedParsingScenario;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
+use Humbug\PhpScoper\PhpParser\Throwable\UnexpectedParsingScenario;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use PhpParser\Node;
 use PhpParser\Node\Arg;
 use PhpParser\Node\ArrayItem;
@@ -127,7 +127,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
 
     public function __construct(
         private readonly string $prefix,
-        private readonly EnrichedReflector $enrichedReflector,
+        private readonly SymbolReflector $symbolReflector,
         private readonly ExcludedFunctionExistsStringNodeStack $excludedFunctionExistsStringNodeStack,
     ) {
     }
@@ -152,7 +152,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
 
         $normalizedValue = ltrim($string->value, '\\');
 
-        if ($this->enrichedReflector->belongsToExcludedNamespace($string->value)) {
+        if ($this->symbolReflector->belongsToExcludedNamespace($string->value)) {
             return $string;
         }
 
@@ -239,7 +239,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
         }
 
         if ('function_exists' === $functionName) {
-            if ($this->enrichedReflector->isFunctionExcluded($normalizedValue)) {
+            if ($this->symbolReflector->isFunctionExcluded($normalizedValue)) {
                 $this->excludedFunctionExistsStringNodeStack->push($string);
 
                 return $string;
@@ -251,7 +251,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
         $isConstantNode = self::isConstantNode($string);
 
         if ($isConstantNode) {
-            return $this->enrichedReflector->isExposedConstant($normalizedValue) || $this->isExcludedSymbol($normalizedValue)
+            return $this->symbolReflector->isExposedConstant($normalizedValue) || $this->isExcludedSymbol($normalizedValue)
                 ? $string
                 : $this->createPrefixedString($string);
         }
@@ -268,7 +268,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
                 && $firstArgument->value === $string;
 
             if ($isFirstArgument) {
-                return $this->enrichedReflector->isClassExcluded($normalizedValue)
+                return $this->symbolReflector->isClassExcluded($normalizedValue)
                     ? $string
                     : $this->createPrefixedString($string);
             }
@@ -348,7 +348,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
         return (in_array($functionName, self::SPECIAL_ARRAY_FUNCTION_NAMES, true)
                 && array_key_exists(0, $arrayNode->items)
                 && $arrayItemNode === $arrayNode->items[0]
-                && !$this->enrichedReflector->isClassExcluded($normalizedValue)
+                && !$this->symbolReflector->isClassExcluded($normalizedValue)
         )
             ? $this->createPrefixedString($string)
             : $string;
@@ -400,17 +400,17 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
         if (str_contains($normalizedValue, '::')) {
             [$className] = explode('::', $normalizedValue, 2);
 
-            return $this->enrichedReflector->isClassExcluded($className);
+            return $this->symbolReflector->isClassExcluded($className);
         }
 
-        return $this->enrichedReflector->isClassExcluded($normalizedValue)
-            || $this->enrichedReflector->isFunctionExcluded($normalizedValue)
-            || $this->enrichedReflector->isConstantInternal($normalizedValue);
+        return $this->symbolReflector->isClassExcluded($normalizedValue)
+            || $this->symbolReflector->isFunctionExcluded($normalizedValue)
+            || $this->symbolReflector->isConstantInternal($normalizedValue);
     }
 
     private function belongsToTheGlobalNamespace(String_ $string): bool
     {
-        return $this->enrichedReflector->belongsToGlobalNamespace($string->value);
+        return $this->symbolReflector->belongsToGlobalNamespace($string->value);
     }
 
     private function createPrefixedString(String_ $previous): String_

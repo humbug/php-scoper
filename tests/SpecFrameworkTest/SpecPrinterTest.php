@@ -21,27 +21,29 @@ use Humbug\PhpScoper\SpecFramework\SpecPrinter;
 use Humbug\PhpScoper\SpecFramework\SpecScenario;
 use Humbug\PhpScoper\Symbol\FunctionAliasParameter;
 use Humbug\PhpScoper\Symbol\FunctionAliasSignature;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
  */
 #[CoversClass(SpecPrinter::class)]
+#[Group('specs')]
 final class SpecPrinterTest extends TestCase
 {
     #[DataProvider('scenarioProvider')]
     public function test_it_can_print_a_scenario(
         SpecScenario $scenario,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
         ?string $actualCode,
         string $expected,
     ): void {
         $actual = SpecPrinter::createSpecMessage(
             $scenario,
-            $symbolsRegistry,
+            $symbolRecorder,
             $actualCode,
         );
 
@@ -71,20 +73,20 @@ final class SpecPrinterTest extends TestCase
 
         yield 'simple scenario' => [
             new SpecScenario(
-                null,
-                null,
-                null,
-                'Fixtures/complete-spec-file.php',
-                '[Example of simple spec file] Spec with the more verbose form',
-                $specCode,
-                'Humbug',
-                self::createSymbolsConfiguration([]),
-                $expectedCode,
-                [],
-                [],
-                [],
+                minPhpVersion: null,
+                maxPhpVersion: null,
+                phpVersionUsed: null,
+                file: 'Fixtures/complete-spec-file.php',
+                title: '[Example of simple spec file] Spec with the more verbose form',
+                inputCode: $specCode,
+                prefix: 'Humbug',
+                symbolsConfiguration: self::createSymbolsConfiguration(config: []),
+                expectedCode: $expectedCode,
+                expectedRegisteredClasses: [],
+                expectedRegisteredFunctions: [],
+                expectedRecordedFunctionSignatures: [],
             ),
-            new SymbolsRegistry(),
+            new SymbolRecorder(),
             $actualCode,
             <<<'TEXT'
                 =============================================================
@@ -143,14 +145,14 @@ final class SpecPrinterTest extends TestCase
 
         yield 'complete scenario without symbols' => [
             new SpecScenario(
-                70_200,
-                80_300,
-                70_400,
-                'Fixtures/complete-spec-file.php',
-                '[Example of simple spec file] Spec with the more verbose form',
-                $specCode,
-                'Humbug',
-                self::createSymbolsConfiguration([
+                minPhpVersion: 70_200,
+                maxPhpVersion: 80_300,
+                phpVersionUsed: 70_400,
+                file: 'Fixtures/complete-spec-file.php',
+                title: '[Example of simple spec file] Spec with the more verbose form',
+                inputCode: $specCode,
+                prefix: 'Humbug',
+                symbolsConfiguration: self::createSymbolsConfiguration([
                     'expose-global-constants' => true,
                     'expose-global-classes' => true,
                     'expose-global-functions' => true,
@@ -163,12 +165,12 @@ final class SpecPrinterTest extends TestCase
                     'exclude-classes' => ['ExcludedClass'],
                     'exclude-functions' => ['excluded_function'],
                 ]),
-                $expectedCode,
-                [['Acme\RecordedClass', 'Humbug\Acme\RecordedClass']],
-                [['Acme\recorded_function', 'Humbug\Acme\recorded_function']],
-                [],
+                expectedCode: $expectedCode,
+                expectedRegisteredClasses: [['Acme\RecordedClass', 'Humbug\Acme\RecordedClass']],
+                expectedRegisteredFunctions: [['Acme\recorded_function', 'Humbug\Acme\recorded_function']],
+                expectedRecordedFunctionSignatures: [],
             ),
-            new SymbolsRegistry(),
+            new SymbolRecorder(),
             $actualCode,
             <<<'TEXT'
                 =============================================================
@@ -261,7 +263,7 @@ final class SpecPrinterTest extends TestCase
                     'function &Acme\another_recorded_function()',
                 ],
             ),
-            new SymbolsRegistry(),
+            new SymbolRecorder(),
             $actualCode,
             <<<'TEXT'
                 =============================================================
@@ -353,20 +355,20 @@ final class SpecPrinterTest extends TestCase
 
         yield 'simple scenario with recorded symbols' => [
             new SpecScenario(
-                null,
-                null,
-                null,
-                'Fixtures/complete-spec-file.php',
-                '[Example of simple spec file] Spec with the more verbose form',
-                $specCode,
-                'Humbug',
-                self::createSymbolsConfiguration([]),
-                $expectedCode,
-                [],
-                [],
-                [],
+                minPhpVersion: null,
+                maxPhpVersion: null,
+                phpVersionUsed: null,
+                file: 'Fixtures/complete-spec-file.php',
+                title: '[Example of simple spec file] Spec with the more verbose form',
+                inputCode: $specCode,
+                prefix: 'Humbug',
+                symbolsConfiguration: self::createSymbolsConfiguration(config: []),
+                expectedCode: $expectedCode,
+                expectedRegisteredClasses: [],
+                expectedRegisteredFunctions: [],
+                expectedRecordedFunctionSignatures: [],
             ),
-            SymbolsRegistry::create(
+            SymbolRecorder::create(
                 [
                     ['recorded_function', 'Humbug\recorded_function'],
                     ['another_recorded_function', 'Humbug\another_recorded_function'],

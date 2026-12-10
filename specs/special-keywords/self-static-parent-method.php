@@ -19,7 +19,7 @@ return [
         title: 'Self, static and parent keywords on methods',
     ),
 
-    'Usage for classes in the global scope' => <<<'PHP'
+    'Keywords in classes declared in the global scope' => <<<'PHP'
         <?php
 
         class A {
@@ -115,7 +115,7 @@ return [
 
         PHP,
 
-    'Usage for classes in a namespaced' => <<<'PHP'
+    'Keywords in classes declared in a namespace and imported with a use statement in the global scope' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -219,6 +219,39 @@ return [
 
             B::test();
             echo (new B('yo'))->getName().\PHP_EOL;
+        }
+
+        PHP,
+
+    'Usage of the keywords written in another case' => <<<'PHP'
+        <?php
+
+        namespace Acme;
+
+        class A extends B {
+            public function f(SELF $a, ?Self $b, PARENT $c): STATIC {
+                new SELF();
+                new Parent();
+                Static::foo();
+                $a instanceof STATIC;
+
+                return Parent::class;
+            }
+        }
+        ----
+        <?php
+
+        namespace Humbug\Acme;
+
+        class A extends B {
+            public function f(SELF $a, ?Self $b, PARENT $c): STATIC {
+                new SELF();
+                new Parent();
+                Static::foo();
+                $a instanceof STATIC;
+
+                return Parent::class;
+            }
         }
 
         PHP,

@@ -20,7 +20,7 @@ return [
         title: 'String literal assigned to a variable',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Global, internal and namespaced classes and an invalid class name' => <<<'PHP'
         <?php
 
         $x = 'Yaml';
@@ -50,7 +50,7 @@ return [
 
         PHP,
 
-    'FQCN string argument referencing a namespaced internal class' => <<<'PHP'
+    'Namespaced internal classes' => <<<'PHP'
         <?php
 
         $x = 'Random\\Randomizer';
@@ -72,7 +72,7 @@ return [
 
         PHP,
 
-    'String referencing a namespaced internal function or constant' => <<<'PHP'
+    'Namespaced internal functions and constants' => <<<'PHP'
         <?php
 
         $x = 'Dom\\import_simplexml';
@@ -98,7 +98,7 @@ return [
 
         PHP,
 
-    'String referencing a member of a namespaced internal class' => <<<'PHP'
+    'Members of a namespaced internal class' => <<<'PHP'
         <?php
 
         $x = 'Random\\IntervalBoundary::ClosedOpen';
@@ -123,7 +123,7 @@ return [
 
         PHP,
 
-    'String referencing an unknown symbol in a namespace of internal symbols' => <<<'PHP'
+    'Unknown symbols of a namespace of internal symbols' => <<<'PHP'
         <?php
 
         $x = 'Random\\NotAnInternalClass';
@@ -143,7 +143,7 @@ return [
 
         PHP,
 
-    'String referencing an excluded class, function or constant' => SpecWithConfig::create(
+    'Excluded class, function and constant' => SpecWithConfig::create(
         excludeClasses: ['Acme\ExcludedClass', '/^Acme\\\Regex\\\.*$/'],
         excludeFunctions: ['Acme\excluded_function'],
         excludeConstants: ['Acme\EXCLUDED_CONSTANT'],
@@ -173,7 +173,7 @@ return [
             PHP,
     ),
 
-    'Invalid FQCN strings' => <<<'PHP'
+    'Strings that are not class-like' => <<<'PHP'
         <?php
 
         $regex = '%if \(defined\(\$name = \'PhpParser\\\\\\\\Parser\\\\\\\\Tokens%';
@@ -189,7 +189,7 @@ return [
 
         PHP,
 
-    'FQCN string argument on exposed class' => SpecWithConfig::create(
+    'Classes of the namespace of an exposed class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Yaml'],
         spec: <<<'PHP'
             <?php
@@ -214,7 +214,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on classes belonging to an excluded namespace' => SpecWithConfig::create(
+    'Classes of an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Symfony\Component'],
         spec: <<<'PHP'
             <?php
@@ -239,7 +239,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument formed by concatenated strings' => <<<'PHP'
+    'Class name formed by concatenated strings' => <<<'PHP'
         <?php
 
         $x = 'Symfony\\Component' . '\\Yaml\\Ya_1';
@@ -255,7 +255,7 @@ return [
 
         PHP,
 
-    'FQC constant call' => <<<'PHP'
+    'Class name resolved with ::class' => <<<'PHP'
         <?php
 
         namespace Symfony\Component\Yaml {
@@ -284,7 +284,7 @@ return [
 
         PHP,
 
-    'FQC constant call on exposed class' => SpecWithConfig::create(
+    'Exposed class name resolved with ::class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Ya_1'],
         expectedRecordedClasses: [
             ['Symfony\Component\Yaml\Ya_1', 'Humbug\Symfony\Component\Yaml\Ya_1'],
@@ -319,4 +319,30 @@ return [
 
             PHP,
     ),
+
+    'Class-like strings in a namespace' => <<<'PHP'
+        <?php
+
+        namespace App;
+
+        $x = 'Foo';
+        $x = '\\Foo';
+        $x = 'Acme\\Foo';
+        $x = '\\Acme\\Foo';
+        $x = 'Humbug\\Acme\\Foo';
+        $x = 'App\\Foo';
+
+        ----
+        <?php
+
+        namespace Humbug\App;
+
+        $x = 'Foo';
+        $x = '\\Foo';
+        $x = 'Humbug\Acme\Foo';
+        $x = 'Humbug\Acme\Foo';
+        $x = 'Humbug\\Acme\\Foo';
+        $x = 'Humbug\App\Foo';
+
+        PHP,
 ];

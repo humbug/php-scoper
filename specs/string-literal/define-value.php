@@ -19,7 +19,7 @@ return [
         title: 'String literal assigned as a constant declared with `define()`',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Namespaced classes, FQ and already prefixed, as define() value' => <<<'PHP'
         <?php
 
         define('X', 'Symfony\\Component\\Yaml\\Ya_1');

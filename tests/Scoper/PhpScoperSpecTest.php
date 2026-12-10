@@ -20,15 +20,15 @@ use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\PhpParser\Printer\FormatPreservingPrinter;
 use Humbug\PhpScoper\PhpParser\Printer\Printer;
 use Humbug\PhpScoper\PhpParser\Printer\StandardPrinter;
-use Humbug\PhpScoper\PhpParser\TraverserFactory;
+use Humbug\PhpScoper\PhpParser\Traverser\TraverserFactory;
 use Humbug\PhpScoper\SpecFramework\SpecFinder;
 use Humbug\PhpScoper\SpecFramework\SpecNormalizer;
 use Humbug\PhpScoper\SpecFramework\SpecParser;
 use Humbug\PhpScoper\SpecFramework\SpecScenario;
 use Humbug\PhpScoper\SpecFramework\Throwable\UnparsableSpec;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\Reflector;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Error as PhpParserError;
 use PhpParser\PhpVersion;
 use PhpParser\PrettyPrinter\Standard;
@@ -51,6 +51,7 @@ use function str_starts_with;
  * @internal
  */
 #[Group('integration')]
+#[Group('specs')]
 class PhpScoperSpecTest extends TestCase
 {
     /**
@@ -68,14 +69,15 @@ class PhpScoperSpecTest extends TestCase
     public function test_can_scope_valid_files(SpecScenario $scenario): void
     {
         $scenario->checkPHPVersionRequirements($scenario->phpVersionUsed);
+        $scenario->checkInputIsPhpCode();
 
         $filePath = 'file.php';
-        $symbolsRegistry = new SymbolsRegistry();
+        $symbolRecorder = new SymbolRecorder();
 
         $scoper = self::createScoper(
             $scenario->prefix,
             $scenario->symbolsConfiguration,
-            $symbolsRegistry,
+            $symbolRecorder,
             $scenario->getPhpParserVersion(),
             $scenario->preserveFormatting,
         );
@@ -98,7 +100,7 @@ class PhpScoperSpecTest extends TestCase
 
         $scenario->assertExpectedResult(
             $this,
-            $symbolsRegistry,
+            $symbolRecorder,
             $actual,
         );
     }
@@ -137,20 +139,20 @@ class PhpScoperSpecTest extends TestCase
     private static function createScoper(
         string $prefix,
         SymbolsConfiguration $symbolsConfiguration,
-        SymbolsRegistry $symbolsRegistry,
+        SymbolRecorder $symbolRecorder,
         ?PhpVersion $phpVersionUsed,
         bool $preserveFormatting,
     ): Scoper {
         $container = new Container();
 
-        $reflector = Reflector::createWithPhpStormStubs()
+        $reflector = InternalSymbolReflector::createWithPhpStormStubs()
             ->withAdditionalSymbols(
                 $symbolsConfiguration->getExcludedClasses(),
                 $symbolsConfiguration->getExcludedFunctions(),
                 $symbolsConfiguration->getExcludedConstants(),
             );
 
-        $enrichedReflector = new EnrichedReflector(
+        $symbolReflector = new ConfigurationSymbolReflector(
             $reflector,
             $symbolsConfiguration,
         );
@@ -159,12 +161,12 @@ class PhpScoperSpecTest extends TestCase
             $container->getParser($phpVersionUsed),
             new FakeScoper(),
             new TraverserFactory(
-                $enrichedReflector,
+                $symbolReflector,
                 $prefix,
-                $symbolsRegistry,
+                $symbolRecorder,
+                cloneStatements: $preserveFormatting,
             ),
             self::createPrinter($phpVersionUsed, $preserveFormatting),
-            $preserveFormatting,
         );
     }
 

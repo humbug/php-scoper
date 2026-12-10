@@ -16,7 +16,7 @@ namespace Humbug\PhpScoper\Console;
 
 use Fidry\Console\Application\Application as FidryApplication;
 use Fidry\Console\IO;
-use Humbug\PhpScoper\Throwable\Exception\ParsingException;
+use Humbug\PhpScoper\Throwable\ParsingException;
 use Psr\Log\AbstractLogger;
 use Psr\Log\LogLevel;
 use Stringable;
@@ -167,12 +167,12 @@ class ScoperLogger extends AbstractLogger
 
     public function outputScopingEnd(): void
     {
-        $this->finish(false);
+        $this->finish(failed: false);
     }
 
     public function outputScopingEndWithFailure(): void
     {
-        $this->finish(true);
+        $this->finish(failed: true);
     }
 
     private function finish(bool $failed): void

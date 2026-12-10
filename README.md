@@ -100,12 +100,16 @@ resulting issues can be very difficult to debug.
 ## Usage
 
 ```bash
-php-scoper add-prefix
+php-scoper scope
 ```
 
 This prefixes all the relevant namespaces of the code found in the current
 working directory. The prefixed files are written to a `build` directory, and
 can then be used to build your PHAR.
+
+The `scope` command was named `add-prefix` in earlier versions. `add-prefix` is
+deprecated: it still works and takes the same arguments and options, but prints
+a deprecation warning. Use `scope` instead.
 
 **Warning**: if you rely on Composer for autoloading, you must dump the
 autoloader again after prefixing the files, and load the scoped code with
@@ -152,7 +156,7 @@ The basic command, with the default options, run from your project's root
 directory is:
 
 ```bash
-bin/php-scoper add-prefix
+bin/php-scoper scope
 ```
 
 As no path argument is given, the entire current working directory is scoped

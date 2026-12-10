@@ -27,7 +27,6 @@ use Humbug\PhpScoper\Symbol\SymbolRegistry;
 use PhpParser\PhpVersion;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Filesystem\Path;
 use function array_keys;
 use function Safe\touch;
@@ -39,7 +38,6 @@ use const DIRECTORY_SEPARATOR;
  * @internal
  */
 #[CoversClass(ConfigurationFactory::class)]
-#[Group('integration')]
 class ConfigurationFactoryTest extends FileSystemTestCase
 {
     private ConfigurationFactory $configFactory;
@@ -151,18 +149,18 @@ class ConfigurationFactoryTest extends FileSystemTestCase
                 new SymfonyPatcher(),
             ]),
             expectedSymbolsConfiguration: SymbolsConfiguration::create(
-                false,
-                false,
-                false,
-                NamespaceRegistry::create(
+                exposeGlobalConstants: false,
+                exposeGlobalClasses: false,
+                exposeGlobalFunctions: false,
+                excludedNamespaces: NamespaceRegistry::create(
                     ['PHPUnit\Runner'],
                 ),
-                NamespaceRegistry::create(
+                exposedNamespaces: NamespaceRegistry::create(
                     ['PHPUnit\Runner'],
                 ),
-                SymbolRegistry::create(),
-                SymbolRegistry::create(),
-                SymbolRegistry::createForConstants(),
+                exposedClasses: SymbolRegistry::create(),
+                exposedFunctions: SymbolRegistry::create(),
+                exposedConstants: SymbolRegistry::createForConstants(),
             ),
             expectedPreserveFormatting: false,
         );

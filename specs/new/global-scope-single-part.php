@@ -13,13 +13,14 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'New statement call in the global scope',
+        title: 'New expression of a single-part class name in the global scope',
     ),
 
-    'New statement call of a class belonging to the global namespace' => <<<'PHP'
+    'New expression of a global class' => <<<'PHP'
         <?php
 
         new Foo();
@@ -32,7 +33,7 @@ return [
 
         PHP,
 
-    'New statement call of an internal class belonging to the global namespace' => <<<'PHP'
+    'New expression of an internal class' => <<<'PHP'
         <?php
 
         new ArrayIterator([]);
@@ -45,7 +46,7 @@ return [
 
         PHP,
 
-    'FQ new statement call of a class belonging to the global namespace' => <<<'PHP'
+    'FQ new expression of a global class' => <<<'PHP'
         <?php
 
         new \Foo();
@@ -58,7 +59,7 @@ return [
 
         PHP,
 
-    'New statement call of an unknown class belonging to the global namespace' => <<<'PHP'
+    'New expression of an unknown global class' => <<<'PHP'
         <?php
 
         new Unknown();
@@ -70,4 +71,109 @@ return [
         new Unknown();
 
         PHP,
+
+    'FQ new expression of an internal class' => <<<'PHP'
+        <?php
+
+        new \ArrayIterator();
+        ----
+        <?php
+
+        namespace Humbug;
+
+        new \ArrayIterator();
+
+        PHP,
+
+    'New expression of an exposed class' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            class Foo {}
+
+            new Foo();
+            ----
+            <?php
+
+            namespace Humbug;
+
+            class Foo {}
+            \class_alias('Humbug\Foo', 'Foo', \false);
+            new \Humbug\Foo();
+
+            PHP,
+    ),
+
+    'FQ new expression of an exposed class' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            class Foo {}
+
+            new \Foo();
+            ----
+            <?php
+
+            namespace Humbug;
+
+            class Foo {}
+            \class_alias('Humbug\Foo', 'Foo', \false);
+            new \Humbug\Foo();
+
+            PHP,
+    ),
+
+    'New expression of a global class with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            class Foo {}
+
+            new Foo();
+            ----
+            <?php
+
+            namespace Humbug;
+
+            class Foo {}
+            \class_alias('Humbug\Foo', 'Foo', \false);
+            new Foo();
+
+            PHP,
+    ),
+
+    'FQ new expression of a global class with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            class Foo {}
+
+            new \Foo();
+            ----
+            <?php
+
+            namespace Humbug;
+
+            class Foo {}
+            \class_alias('Humbug\Foo', 'Foo', \false);
+            new \Humbug\Foo();
+
+            PHP,
+    ),
 ];

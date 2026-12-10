@@ -13,13 +13,14 @@ declare(strict_types=1);
  */
 
 use Humbug\PhpScoper\SpecFramework\Config\Meta;
+use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Static method call statement in a namespace',
+        title: 'Static method call of a single-part class name in a namespace',
     ),
 
-    'Static method call statement of a class' => <<<'PHP'
+    'Static method call of a class of the current namespace' => <<<'PHP'
         <?php
 
         namespace A;
@@ -38,7 +39,7 @@ return [
 
         PHP,
 
-    'FQ static method call statement of a class belonging to the global namespace' => <<<'PHP'
+    'FQ static method call of a global class' => <<<'PHP'
         <?php
 
         namespace {
@@ -61,7 +62,7 @@ return [
 
         PHP,
 
-    'FQ static method call statement of a class belonging to the global namespace which has been exposed' => <<<'PHP'
+    'FQ static method call of an internal class' => <<<'PHP'
         <?php
 
         namespace A;
@@ -75,4 +76,127 @@ return [
         \Closure::bind();
 
         PHP,
+
+    'Static method call of a class of the current namespace with the same name as an internal class' => <<<'PHP'
+        <?php
+
+        namespace A;
+
+        ArrayIterator::main();
+        ----
+        <?php
+
+        namespace Humbug\A;
+
+        ArrayIterator::main();
+
+        PHP,
+
+    'Static method call of an exposed class of the current namespace' => SpecWithConfig::create(
+        exposeClasses: ['A\Foo'],
+        expectedRecordedClasses: [
+            ['A\Foo', 'Humbug\A\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A;
+
+            class Foo {}
+
+            Foo::main();
+            ----
+            <?php
+
+            namespace Humbug\A;
+
+            class Foo {}
+            \class_alias('Humbug\A\Foo', 'A\Foo', \false);
+
+            Foo::main();
+
+            PHP,
+    ),
+
+    'FQ static method call of an exposed global class' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace A {
+                \Foo::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug\A {
+                \Humbug\Foo::main();
+            }
+
+            PHP,
+    ),
+
+    'FQ static method call of a global class with the global classes exposed' => SpecWithConfig::create(
+        exposeGlobalClasses: true,
+        expectedRecordedClasses: [
+            ['Foo', 'Humbug\Foo'],
+        ],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace A {
+                \Foo::main();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+                \class_alias('Humbug\Foo', 'Foo', \false);
+            }
+
+            namespace Humbug\A {
+                \Humbug\Foo::main();
+            }
+
+            PHP,
+    ),
+
+    'Static method call of a class of an excluded current namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['A'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A;
+
+            class Foo {}
+
+            Foo::main();
+            ----
+            <?php
+
+            namespace A;
+
+            class Foo {}
+
+            \A\Foo::main();
+
+            PHP,
+    ),
 ];

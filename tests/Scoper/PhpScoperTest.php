@@ -15,16 +15,16 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Scoper;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
-use Humbug\PhpScoper\PhpParser\FakeParser;
-use Humbug\PhpScoper\PhpParser\FakePrinter;
+use Humbug\PhpScoper\PhpParser\Parser\FakeParser;
+use Humbug\PhpScoper\PhpParser\Printer\FakePrinter;
 use Humbug\PhpScoper\PhpParser\Printer\FormatPreservingPrinter;
 use Humbug\PhpScoper\PhpParser\Printer\Printer;
 use Humbug\PhpScoper\PhpParser\Printer\StandardPrinter;
-use Humbug\PhpScoper\PhpParser\TraverserFactory;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
-use Humbug\PhpScoper\Symbol\Reflector;
-use Humbug\PhpScoper\Symbol\SymbolsRegistry;
-use Humbug\PhpScoper\Throwable\Exception\ParsingException;
+use Humbug\PhpScoper\PhpParser\Traverser\TraverserFactory;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
+use Humbug\PhpScoper\Throwable\ParsingException;
 use LogicException;
 use PhpParser\Error as PhpParserError;
 use PhpParser\Node;
@@ -72,7 +72,7 @@ class PhpScoperTest extends TestCase
 
     private Parser $parser;
 
-    private SymbolsRegistry $symbolsRegistry;
+    private SymbolRecorder $symbolRecorder;
 
     private Printer $printer;
 
@@ -88,10 +88,10 @@ class PhpScoperTest extends TestCase
         $this->parserProphecy->getTokens()->willReturn([]);
         $this->parser = $this->parserProphecy->reveal();
 
-        $this->symbolsRegistry = new SymbolsRegistry();
+        $this->symbolRecorder = new SymbolRecorder();
         $this->printer = new FormatPreservingPrinter(new Standard());
 
-        $this->scoper = $this->createScoper(true);
+        $this->scoper = $this->createScoper(preserveFormatting: true);
     }
 
     #[DataProvider('providePhpFiles')]
@@ -260,11 +260,10 @@ class PhpScoperTest extends TestCase
             ->willThrow(new LogicException('Unexpected call.'));
 
         $scoper = new PhpScoper(
-            new FakeParser(),
-            $this->decoratedScoper,
-            $this->traverserFactory,
-            new FakePrinter(),
-            false,
+            parser: new FakeParser(),
+            decoratedScoper: $this->decoratedScoper,
+            traverserFactory: $this->traverserFactory,
+            printer: new FakePrinter(),
         );
 
         $actual = $scoper->scope($filePath, $contents);
@@ -383,7 +382,6 @@ class PhpScoperTest extends TestCase
             new FakeScoper(),
             $this->traverserFactory,
             new StandardPrinter(new Standard()),
-            preserveFormatting: false,
         );
 
         foreach ($files as $file => $contents) {
@@ -410,17 +408,17 @@ class PhpScoperTest extends TestCase
             create_parser(),
             new FakeScoper(),
             new TraverserFactory(
-                new EnrichedReflector(
-                    Reflector::createEmpty(),
+                new ConfigurationSymbolReflector(
+                    InternalSymbolReflector::createEmpty(),
                     SymbolsConfiguration::create(),
                 ),
                 self::PREFIX,
-                $this->symbolsRegistry,
+                $this->symbolRecorder,
+                cloneStatements: $preserveFormatting,
             ),
             $preserveFormatting
                 ? $this->printer
                 : new StandardPrinter(new Standard()),
-            $preserveFormatting,
         );
     }
 

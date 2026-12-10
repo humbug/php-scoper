@@ -17,9 +17,10 @@ namespace Humbug\PhpScoper\Scoper\Composer;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Scoper\Scoper;
 use Humbug\PhpScoper\Scoper\ScoperStub;
-use Humbug\PhpScoper\Symbol\EnrichedReflector;
 use Humbug\PhpScoper\Symbol\NamespaceRegistry;
-use Humbug\PhpScoper\Symbol\Reflector;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -44,8 +45,8 @@ class InstalledPackagesScoperTest extends TestCase
     {
         $this->autoloadPrefixer = new AutoloadPrefixer(
             self::PREFIX,
-            new EnrichedReflector(
-                Reflector::createEmpty(),
+            new ConfigurationSymbolReflector(
+                InternalSymbolReflector::createEmpty(),
                 SymbolsConfiguration::create(),
             ),
         );
@@ -76,7 +77,7 @@ class InstalledPackagesScoperTest extends TestCase
 
     #[DataProvider('provideInstalledPackagesFiles')]
     public function test_it_prefixes_the_composer_autoloaders(
-        EnrichedReflector $enrichedReflector,
+        SymbolReflector $symbolReflector,
         string $fileContents,
         string $expected,
     ): void {
@@ -84,7 +85,7 @@ class InstalledPackagesScoperTest extends TestCase
             $this->decoratedScoper,
             new AutoloadPrefixer(
                 self::PREFIX,
-                $enrichedReflector,
+                $symbolReflector,
             ),
         );
 
@@ -98,13 +99,13 @@ class InstalledPackagesScoperTest extends TestCase
 
     public static function provideInstalledPackagesFiles(): iterable
     {
-        $emptyEnrichedReflector = new EnrichedReflector(
-            Reflector::createEmpty(),
+        $emptySymbolReflector = new ConfigurationSymbolReflector(
+            InternalSymbolReflector::createEmpty(),
             SymbolsConfiguration::create(),
         );
 
         yield 'fideloper/proxy excerpt' => [
-            $emptyEnrichedReflector,
+            $emptySymbolReflector,
             <<<'JSON'
                 {
                     "packages": [
@@ -232,7 +233,7 @@ class InstalledPackagesScoperTest extends TestCase
         ];
 
         yield 'beberlei/assert excerpt' => [
-            $emptyEnrichedReflector,
+            $emptySymbolReflector,
             <<<'JSON'
                 {
                     "dev": true,
@@ -359,8 +360,8 @@ class InstalledPackagesScoperTest extends TestCase
         ];
 
         yield 'fideloper/proxy excerpt with excluded provider' => [
-            new EnrichedReflector(
-                Reflector::createEmpty(),
+            new ConfigurationSymbolReflector(
+                InternalSymbolReflector::createEmpty(),
                 SymbolsConfiguration::create(
                     excludedNamespaces: NamespaceRegistry::create(['Fideloper']),
                 ),
