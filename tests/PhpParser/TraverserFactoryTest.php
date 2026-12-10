@@ -48,6 +48,7 @@ class TraverserFactoryTest extends TestCase
             ),
             $prefix,
             $symbolRecorder,
+            cloneStatements: false,
         );
 
         $firstTraverser = $traverserFactory->create($phpScoper, 'file.php');

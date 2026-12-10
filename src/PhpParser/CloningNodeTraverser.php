@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser;
 
+use PhpParser\Node;
 use PhpParser\NodeTraverser as PhpParserNodeTraverser;
 use PhpParser\NodeTraverserInterface;
 use PhpParser\NodeVisitor;
@@ -48,6 +49,11 @@ final readonly class CloningNodeTraverser implements NodeTraverserInterface
         );
     }
 
+    /**
+     * @param Node[] $nodes
+     *
+     * @return Node[]
+     */
     private static function cloneStatements(array $nodes): array
     {
         return (new PhpParserNodeTraverser(new CloningVisitor()))->traverse($nodes);

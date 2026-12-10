@@ -71,6 +71,7 @@ class ScoperFactory
                     $symbolReflector,
                     $prefix,
                     $symbolRecorder,
+                    cloneStatements: false,
                 ),
                 $this->printer,
             ),

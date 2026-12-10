@@ -38,8 +38,8 @@ class TraverserFactory
         private readonly SymbolReflector $reflector,
         private readonly string $prefix,
         private readonly SymbolRecorder $symbolRecorder,
+        private readonly bool $cloneStatements,
         private readonly LoggerInterface $logger = new NullLogger(),
-        private readonly bool $cloneStatements = false,
     ) {
     }
 
