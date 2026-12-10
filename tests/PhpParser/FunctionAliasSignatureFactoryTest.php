@@ -28,7 +28,7 @@ use function sprintf;
 
 /**
  * The signatures themselves are covered by the specs, see
- * specs/func-declaration/by-reference.php.
+ * specs/function-declaration/by-reference.php.
  *
  * @internal
  */
