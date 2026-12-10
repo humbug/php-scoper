@@ -51,7 +51,7 @@ return [
 
         PHP,
 
-    'Exposed namespaced function call' => SpecWithConfig::create(
+    'Function call of a namespaced function with another namespaced function exposed' => SpecWithConfig::create(
         exposeFunctions: ['PHPUnit\X\main'],
         // No function registered to the recorded symbols here since no FQ could be resolved
         spec: <<<'PHP'

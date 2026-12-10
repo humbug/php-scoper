@@ -55,7 +55,7 @@ return [
 
         PHP,
 
-    'FQ constant call on an imported single-level namespace' => <<<'PHP'
+    'FQ constant fetch of a namespaced constant whose first part is the same as an alias' => <<<'PHP'
         <?php
 
         namespace {

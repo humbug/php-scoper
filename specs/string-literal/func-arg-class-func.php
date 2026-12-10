@@ -241,7 +241,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on class from an excluded namespace' => SpecWithConfig::create(
+    'Global, already prefixed and internal classes with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [
             'Symfony\Component\Yaml',
             '/^$/',
@@ -339,7 +339,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument with global functions not exposed' => SpecWithConfig::create(
+    'Global, already prefixed and internal classes with the global functions not exposed' => SpecWithConfig::create(
         exposeGlobalFunctions: false,
         spec: <<<'PHP'
             <?php

@@ -22,7 +22,7 @@ return [
         exposeGlobalFunctions: true,
     ),
 
-    'Internal class & function with the same name' => SpecWithConfig::create(
+    'Namespaced class with the same name as an internal function imported with a use statement' => SpecWithConfig::create(
         expectedRecordedFunctions: [],
         spec: <<<'PHP'
             <?php
@@ -53,7 +53,7 @@ return [
             PHP,
     ),
 
-    'Internal class & const with the same name' => SpecWithConfig::create(
+    'Namespaced class with the same name as an internal constant imported with a use statement' => SpecWithConfig::create(
         expectedRecordedFunctions: [],
         spec: <<<'PHP'
             <?php

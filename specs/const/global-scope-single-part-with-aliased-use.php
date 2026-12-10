@@ -55,7 +55,7 @@ return [
             PHP,
     ),
 
-    'Constant FQ call imported with an aliased use statement' => <<<'PHP'
+    'FQ constant fetch of a global constant with the same name as an alias' => <<<'PHP'
         <?php
 
         use const DUMMY_CONST as FOO;

@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Global constant declaration & usage in the global scope with the global constants exposed',
+        title: 'Constant declaration with the global constants exposed',
         exposeGlobalConstants: true,
     ),
 

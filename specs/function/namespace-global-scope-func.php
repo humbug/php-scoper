@@ -53,7 +53,7 @@ return [
 
         PHP,
 
-    'Exposed constant call in a namespace' => SpecWithConfig::create(
+    'Function call of an exposed global function' => SpecWithConfig::create(
         exposeFunctions: ['foo'],
         spec: <<<'PHP'
             <?php

@@ -82,7 +82,7 @@ return [
 
         PHP,
 
-    'Pipe into an exposed function' => SpecWithConfig::create(
+    'Pipe into a FQ exposed function' => SpecWithConfig::create(
         exposeFunctions: ['Acme\slugify'],
         expectedRecordedFunctions: [
             ['Acme\slugify', 'Humbug\Acme\slugify'],

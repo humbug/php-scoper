@@ -55,7 +55,7 @@ return [
 
         PHP,
 
-    'Constant call on a namespaced class imported with a use statement' => <<<'PHP'
+    'Class constant fetch of a namespaced class partially imported with a two-part use statement' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -90,7 +90,7 @@ return [
 
         PHP,
 
-    'FQ constant call on a namespaced class imported with a use statement' => <<<'PHP'
+    'FQ class constant fetch of a namespaced class whose first part is imported with a use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -125,7 +125,7 @@ return [
 
         PHP,
 
-    'FQ Constant call on an exposed namespaced class partially imported with a use statement' => SpecWithConfig::create(
+    'Class constant fetch of an exposed namespaced class partially imported with a use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],
@@ -167,7 +167,7 @@ return [
             PHP,
     ),
 
-    'FQ constant call on an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
+    'FQ class constant fetch of an exposed namespaced class whose first part is imported with a use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

@@ -39,7 +39,7 @@ return [
 
         PHP,
 
-    'FQ namespaced constant call with namespace partially imported' => <<<'PHP'
+    'FQ constant fetch of a namespaced constant whose first part is the same as an alias' => <<<'PHP'
         <?php
 
         class Foo {}

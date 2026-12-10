@@ -82,7 +82,7 @@ return [
     'FQ constant call in the global namespace' => <<<'PHP'
         <?php
 
-        DUMMY_CONST;
+        \DUMMY_CONST;
         ----
         <?php
 

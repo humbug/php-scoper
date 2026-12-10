@@ -20,7 +20,7 @@ return [
         title: 'Class constant call in a namespace',
     ),
 
-    'Constant call on a class belonging to the global namespace or the current namespace' => <<<'PHP'
+    'Class constant fetch of a class of the current namespace' => <<<'PHP'
         <?php
 
         namespace X;
@@ -39,7 +39,7 @@ return [
 
         PHP,
 
-    'FQ constant call on a class belonging to the global namespace or the current namespace' => <<<'PHP'
+    'FQ class constant fetch of a global class' => <<<'PHP'
         <?php
 
         namespace {
@@ -62,12 +62,10 @@ return [
 
         PHP,
 
-    'Constant call on an internal class belonging to the global namespace' => <<<'PHP'
+    'Class constant fetch of a class of the current namespace with the same short name as an internal class' => <<<'PHP'
         <?php
 
         namespace X;
-
-        use Reflector;
 
         Reflector::MAIN_CONST;
         ----
@@ -75,20 +73,31 @@ return [
 
         namespace Humbug\X;
 
-        use Reflector;
-
         Reflector::MAIN_CONST;
 
         PHP,
 
-    'Constant call on an exposed class belonging to the global namespace' => SpecWithConfig::create(
+    'FQ constant call on an internal class belonging to the global namespace' => <<<'PHP'
+        <?php
+
+        namespace X;
+
+        \Reflector::MAIN_CONST;
+        ----
+        <?php
+
+        namespace Humbug\X;
+
+        \Reflector::MAIN_CONST;
+
+        PHP,
+
+    'Class constant fetch of a class of the current namespace with the same short name as an exposed class' => SpecWithConfig::create(
         exposeClasses: ['Foo'],
         spec: <<<'PHP'
             <?php
 
             namespace X;
-
-            use Foo;
 
             Foo::MAIN_CONST;
             ----
@@ -96,9 +105,25 @@ return [
 
             namespace Humbug\X;
 
-            use Humbug\Foo;
-
             Foo::MAIN_CONST;
+
+            PHP,
+    ),
+
+    'FQ constant call on an exposed class belonging to the global namespace' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace X;
+
+            \Foo::MAIN_CONST;
+            ----
+            <?php
+
+            namespace Humbug\X;
+
+            \Humbug\Foo::MAIN_CONST;
 
             PHP,
     ),

@@ -16,7 +16,7 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Self, static and parent keywords on static variables',
+        title: 'Self, static and parent keywords on static properties',
     ),
 
     'Usage for classes in the global scope' => <<<'PHP'

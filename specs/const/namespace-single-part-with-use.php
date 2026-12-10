@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Global constant imported with a use statement used in a namespace',
+        title: 'Constant fetch of a constant imported with a use statement in a namespace',
     ),
 
     'Constant call imported with a use statement' => <<<'PHP'

@@ -58,7 +58,7 @@ return [
 
         PHP,
 
-    'Static method call statement of a class belonging to the global namespace which has been exposed' => SpecWithConfig::create(
+    'Static method call of an internal class imported with a use statement with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         spec: <<<'PHP'
             <?php
@@ -77,7 +77,7 @@ return [
             PHP,
     ),
 
-    'FQ static method call statement of a class belonging to the global namespace which has been exposed' => SpecWithConfig::create(
+    'FQ static method call of an internal class imported with a use statement with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         spec: <<<'PHP'
             <?php
@@ -123,7 +123,7 @@ return [
 
         PHP,
 
-    'Static method call statement of an exposed namespaced class partially imported with a use statement static method call statement of an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
+    'Static method call of an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],
@@ -157,7 +157,7 @@ return [
             PHP,
     ),
 
-    'FQ static method call statement of a namespaced class imported with a use statement' => <<<'PHP'
+    'FQ static method call of a global class with the same name as a namespaced class imported with a use statement' => <<<'PHP'
         <?php
 
         namespace Foo {
@@ -188,7 +188,7 @@ return [
 
         PHP,
 
-    'FQ static method call statement of an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
+    'FQ static method call of a global class with the same name as an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

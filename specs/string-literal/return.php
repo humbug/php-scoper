@@ -19,7 +19,7 @@ return [
         title: 'Scalar literal returned',
     ),
 
-    'String argument' => <<<'PHP'
+    'Class-like and global strings returned by closures' => <<<'PHP'
         <?php
 
         function () {

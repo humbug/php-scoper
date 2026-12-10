@@ -16,7 +16,7 @@ use Humbug\PhpScoper\SpecFramework\Config\Meta;
 
 return [
     'meta' => new Meta(
-        title: 'Union types',
+        title: 'Intersection types',
     ),
 
     'Method casts' => <<<'PHP'

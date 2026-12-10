@@ -39,7 +39,7 @@ return [
 
         PHP,
 
-    'FQ constant call on a aliased class which is imported via an aliased use statement and which belongs to the global namespace' => <<<'PHP'
+    'FQ static property fetch of a global class whose name is the same as the alias of a global class imported with an aliased use statement' => <<<'PHP'
         <?php
 
         class Foo {}
@@ -76,7 +76,7 @@ return [
 
         PHP,
 
-    'FQ constant call on an internal class which is imported via an aliased use statement and which belongs to the global namespace' => <<<'PHP'
+    'FQ static property fetch of a global class whose name is the same as the alias of an internal class imported with an aliased use statement' => <<<'PHP'
         <?php
 
         class X {}
@@ -114,7 +114,7 @@ return [
             PHP,
     ),
 
-    'FQ constant call on an exposed class which is imported via an aliased use statement and which belongs to the global namespace' => SpecWithConfig::create(
+    'FQ static property fetch of a global class whose name is the same as the alias of an exposed class imported with an aliased use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo'],
         spec: <<<'PHP'
             <?php

@@ -21,7 +21,7 @@ return [
         title: 'Arrow function in the global namespace',
     ),
 
-    'Global function call in the global scope' => <<<'PHP'
+    'Declaration of arrow functions with typed parameters and return types in the global scope' => <<<'PHP'
         <?php
 
         fn ($x) => $x;
@@ -42,7 +42,7 @@ return [
 
         PHP,
 
-    'Global function call in the global scope with global symbols exposed' => SpecWithConfig::create(
+    'Declaration of arrow functions with typed parameters and return types in the global scope with the global classes and functions exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         exposeGlobalFunctions: true,
         spec: <<<'PHP'
@@ -67,7 +67,7 @@ return [
             PHP,
     ),
 
-    'Global function call in the global scope with exposed symbols' => SpecWithConfig::create(
+    'Declaration of arrow functions with parameters and return types typed with exposed global classes in the global scope' => SpecWithConfig::create(
         exposeClasses: [
             'Foo',
             'Bar',

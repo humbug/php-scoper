@@ -167,7 +167,7 @@ return [
             PHP,
     ),
 
-    'FQ new statement call of a namespaced class imported with a use statement' => <<<'PHP'
+    'FQ new expression of a global class with the same name as a namespaced class imported with a use statement' => <<<'PHP'
         <?php
 
         namespace {
@@ -204,7 +204,7 @@ return [
 
         PHP,
 
-    'FQ new statement call of a, exposed namespaced class imported with a use statement' => SpecWithConfig::create(
+    'FQ new expression of a global class with the same name as an exposed namespaced class imported with a use statement' => SpecWithConfig::create(
         exposeClasses: ['Foo\Bar'],
         expectedRecordedClasses: [
             ['Foo\Bar', 'Humbug\Foo\Bar'],

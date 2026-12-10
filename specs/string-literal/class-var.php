@@ -19,7 +19,7 @@ return [
         title: 'String value assigned as a class property',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Namespaced classes, FQ and already prefixed, as default values of properties declared with var' => <<<'PHP'
         <?php
 
         class Foo {

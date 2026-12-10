@@ -20,7 +20,7 @@ return [
         title: 'Class static property call in a namespace',
     ),
 
-    'Constant call on a class belonging to the global namespace or the current namespace' => <<<'PHP'
+    'Static property fetch of a class of the current namespace' => <<<'PHP'
         <?php
 
         namespace X;
@@ -62,12 +62,10 @@ return [
 
         PHP,
 
-    'Constant call on an internal class belonging to the global namespace' => <<<'PHP'
+    'Static property fetch of a class of the current namespace with the same short name as an internal class' => <<<'PHP'
         <?php
 
         namespace X;
-
-        use Reflector;
 
         Reflector::$mainStaticProp;
         ----
@@ -75,20 +73,31 @@ return [
 
         namespace Humbug\X;
 
-        use Reflector;
-
         Reflector::$mainStaticProp;
 
         PHP,
 
-    'Constant call on an exposed class belonging to the global namespace' => SpecWithConfig::create(
+    'FQ constant call on an internal class belonging to the global namespace' => <<<'PHP'
+        <?php
+
+        namespace X;
+
+        \Reflector::$mainStaticProp;
+        ----
+        <?php
+
+        namespace Humbug\X;
+
+        \Reflector::$mainStaticProp;
+
+        PHP,
+
+    'Static property fetch of a class of the current namespace with the same short name as an exposed global class' => SpecWithConfig::create(
         exposeClasses: ['Foo'],
         spec: <<<'PHP'
             <?php
 
             namespace X;
-
-            use Foo;
 
             Foo::$mainStaticProp;
             ----
@@ -96,9 +105,25 @@ return [
 
             namespace Humbug\X;
 
-            use Humbug\Foo;
-
             Foo::$mainStaticProp;
+
+            PHP,
+    ),
+
+    'FQ constant call on an exposed class belonging to the global namespace' => SpecWithConfig::create(
+        exposeClasses: ['Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace X;
+
+            \Foo::$mainStaticProp;
+            ----
+            <?php
+
+            namespace Humbug\X;
+
+            \Humbug\Foo::$mainStaticProp;
 
             PHP,
     ),

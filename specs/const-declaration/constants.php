@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Global constant declaration in the global scope',
+        title: 'Constant declaration and usages of the declared constants',
     ),
 
     'Constants declaration in the global namespace' => <<<'PHP'
@@ -471,7 +471,7 @@ return [
             PHP,
     ),
 
-    'Internal and global constants used unqualified in an exposed namespace' => SpecWithConfig::create(
+    'Internal, global and excluded constants used unqualified in an exposed namespace' => SpecWithConfig::create(
         exposeNamespaces: ['Acme'],
         excludeConstants: ['EXCLUDED_CONST'],
         spec: <<<'PHP'

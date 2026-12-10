@@ -277,7 +277,7 @@ return [
             PHP,
     ),
 
-    'Use statement of exposed two-level class belonging to a excluded namespace' => SpecWithConfig::create(
+    'Use statement of a class of an excluded namespace with a global class of the same name as the namespace exposed' => SpecWithConfig::create(
         excludeNamespaces: ['Foo'],
         exposeClasses: ['Foo'],
         spec: <<<'PHP'

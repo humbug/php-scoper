@@ -55,7 +55,7 @@ return [
 
         PHP,
 
-    'FQ namespaced function call imported with a partial use statement in the global scope' => <<<'PHP'
+    'FQ function call of a namespaced function whose first part is the same as an alias' => <<<'PHP'
         <?php
 
         namespace {

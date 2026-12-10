@@ -482,7 +482,7 @@ return [
         PHP,
 
     // https://github.com/humbug/php-scoper/issues/618
-    'NULL anti-regression test' => <<<'PHP'
+    'TRUE anti-regression test' => <<<'PHP'
         <?php
 
         namespace SebastianBergmann\Template;
@@ -499,6 +499,28 @@ return [
         class Template {
             public function setVar(array $values, bool $merge = true): void {}
             public function setVarAlias(array $values, bool $merge = TRUE): void {}
+        }
+
+        PHP,
+
+    // https://github.com/humbug/php-scoper/issues/618
+    'NULL anti-regression test' => <<<'PHP'
+        <?php
+
+        namespace SebastianBergmann\Template;
+
+        class Template {
+            public function setVar(array $values, ?bool $merge = null): void {}
+            public function setVarAlias(array $values, ?bool $merge = NULL): void {}
+        }
+        ----
+        <?php
+
+        namespace Humbug\SebastianBergmann\Template;
+
+        class Template {
+            public function setVar(array $values, ?bool $merge = null): void {}
+            public function setVarAlias(array $values, ?bool $merge = NULL): void {}
         }
 
         PHP,

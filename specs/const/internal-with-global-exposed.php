@@ -21,7 +21,7 @@ return [
         exposeGlobalFunctions: true,
     ),
 
-    'Internal function in a namespace' => <<<'PHP'
+    'Constant fetch of an internal constant in a namespace' => <<<'PHP'
         <?php
 
         namespace Acme;
@@ -37,7 +37,7 @@ return [
 
         PHP,
 
-    'Namespaced function having the same name as an internal function' => <<<'PHP'
+    'Constant fetch of a namespaced constant named like an internal constant imported with a use statement' => <<<'PHP'
         <?php
 
         namespace Acme;

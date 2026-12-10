@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Nowdoc',
+        title: 'Strings, nowdocs and heredocs containing PHP code',
     ),
 
     'string' => <<<'PHP'
@@ -174,7 +174,7 @@ return [
         PHP,
 
     // As per the RFC: https://wiki.php.net/rfc/flexible_heredoc_nowdoc_syntaxes
-    'Nowdoc and Heredoc indentation' => SpecWithConfig::create(
+    'Heredoc closing marker indentation' => SpecWithConfig::create(
         phpVersionUsed: 70_200,
         spec: <<<'PHP'
             <?php

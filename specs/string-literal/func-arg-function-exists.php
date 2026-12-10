@@ -191,7 +191,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument formed by concatenated strings' => <<<'PHP'
+    'Namespaced, global and internal functions formed by concatenated strings' => <<<'PHP'
         <?php
 
         function_exists('Acme\foo'.'');

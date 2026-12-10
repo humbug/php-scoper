@@ -20,7 +20,7 @@ return [
         title: 'String literal used as a function argument of an spl_auto_register call',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Global and namespaced functions and array callables of global, already prefixed and internal classes' => <<<'PHP'
         <?php
 
         spl_autoload_register('sodiumCompatAutoloader');
@@ -73,7 +73,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on exposed function' => SpecWithConfig::create(
+    'Exposed global function' => SpecWithConfig::create(
         exposeFunctions: ['sodiumCompatAutoloader'],
         spec: <<<'PHP'
             <?php
@@ -90,7 +90,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on class from an excluded namespace' => SpecWithConfig::create(
+    'Array callables of global, already prefixed and internal classes with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [
             'Symfony\Component\Yaml',
             '/^$/',
@@ -136,7 +136,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument with global functions not exposed' => SpecWithConfig::create(
+    'Array callables of global, already prefixed and internal classes with the global functions not exposed' => SpecWithConfig::create(
         exposeGlobalFunctions: false,
         spec: <<<'PHP'
             <?php

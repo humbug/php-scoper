@@ -20,7 +20,7 @@ return [
         title: 'String literal assigned to a variable',
     ),
 
-    'FQCN string argument' => <<<'PHP'
+    'Global, internal and namespaced classes and an invalid class name' => <<<'PHP'
         <?php
 
         $x = 'Yaml';
@@ -50,7 +50,7 @@ return [
 
         PHP,
 
-    'FQCN string argument referencing a namespaced internal class' => <<<'PHP'
+    'Namespaced internal classes' => <<<'PHP'
         <?php
 
         $x = 'Random\\Randomizer';
@@ -189,7 +189,7 @@ return [
 
         PHP,
 
-    'FQCN string argument on exposed class' => SpecWithConfig::create(
+    'Classes of the namespace of an exposed class' => SpecWithConfig::create(
         exposeClasses: ['Symfony\Component\Yaml\Yaml'],
         spec: <<<'PHP'
             <?php
@@ -214,7 +214,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument on classes belonging to an excluded namespace' => SpecWithConfig::create(
+    'Classes of an excluded namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Symfony\Component'],
         spec: <<<'PHP'
             <?php
@@ -239,7 +239,7 @@ return [
             PHP,
     ),
 
-    'FQCN string argument formed by concatenated strings' => <<<'PHP'
+    'Class name formed by concatenated strings' => <<<'PHP'
         <?php
 
         $x = 'Symfony\\Component' . '\\Yaml\\Ya_1';

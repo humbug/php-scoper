@@ -17,7 +17,7 @@ use Humbug\PhpScoper\SpecFramework\Config\SpecWithConfig;
 
 return [
     'meta' => new Meta(
-        title: 'Static method call statement of a class belonging to the global namespace which has been imported with a use statement in a namespace',
+        title: 'Static method call of a single-part class name imported with a use statement in a namespace',
     ),
 
     'Static method call statement of a class' => <<<'PHP'
@@ -74,7 +74,7 @@ return [
 
         PHP,
 
-    'Static method call statement of a class which has been exposed and belongs to the global namespace' => <<<'PHP'
+    'Static method call of an internal class imported with a use statement' => <<<'PHP'
         <?php
 
         namespace A;
@@ -93,7 +93,7 @@ return [
 
         PHP,
 
-    'FQ static method call statement of a class which has been exposed and belongs to the global namespace' => <<<'PHP'
+    'FQ static method call of an internal class imported with a use statement' => <<<'PHP'
         <?php
 
         namespace A;
@@ -112,7 +112,7 @@ return [
 
         PHP,
 
-    'Static method call statement of a class belonging to the global namespace which has been exposed' => SpecWithConfig::create(
+    'Static method call of an internal class imported with a use statement with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         spec: <<<'PHP'
             <?php
@@ -134,7 +134,7 @@ return [
             PHP,
     ),
 
-    'FQ static method call statement of a class belonging to the global namespace which has been exposed' => SpecWithConfig::create(
+    'FQ static method call of an internal class imported with a use statement with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         spec: <<<'PHP'
             <?php
