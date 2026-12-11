@@ -17,6 +17,7 @@ namespace Humbug\PhpScoper\Bridge\Laravel;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelClassAliasPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelConsoleComponentPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelDatabaseNamespacePatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelRealTimeFacadePatcher;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Scoper\FakeScoper;
 use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
@@ -40,6 +41,7 @@ final class LaravelBridgeTest extends TestCase
             new LaravelConsoleComponentPatcher(),
             new LaravelDatabaseNamespacePatcher(),
             new LaravelClassAliasPatcher(),
+            new LaravelRealTimeFacadePatcher(),
         ];
 
         $actual = (new LaravelBridge())->createPatchers();
