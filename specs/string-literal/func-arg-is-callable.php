@@ -310,4 +310,19 @@ return [
         \is_callable('Humbug\Acme\Foo::bar');
 
         PHP,
+
+    'Array callable passed to a function called with a different case' => <<<'PHP'
+        <?php
+
+        is_callable(['Swift', 'autoload']);
+        Is_Callable(['Swift', 'autoload']);
+        ----
+        <?php
+
+        namespace Humbug;
+
+        \is_callable(['Humbug\Swift', 'autoload']);
+        \Is_Callable(['Humbug\Swift', 'autoload']);
+
+        PHP,
 ];
