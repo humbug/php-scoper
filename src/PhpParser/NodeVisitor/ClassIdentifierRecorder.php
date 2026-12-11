@@ -64,6 +64,10 @@ final class ClassIdentifierRecorder extends NodeVisitorAbstract implements Enter
             throw UnexpectedParsingScenario::create();
         }
 
+        if ($parent->name !== $node) {
+            return null;
+        }
+
         $resolvedName = $this->identifierResolver->resolveIdentifier($node);
 
         if (!($resolvedName instanceof FullyQualified)) {

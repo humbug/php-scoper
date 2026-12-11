@@ -505,12 +505,10 @@ return [
             PHP,
     ),
 
-    // TODO: `string` is the backing type of the enum, not a class: only `Status` should be recorded.
     'Declaration of a backed enum in the global scope with the global classes exposed' => SpecWithConfig::create(
         exposeGlobalClasses: true,
         expectedRecordedClasses: [
             ['Status', 'Humbug\Status'],
-            ['string', 'Humbug\string'],
         ],
         spec: <<<'PHP'
             <?php
