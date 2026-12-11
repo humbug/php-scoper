@@ -31,7 +31,7 @@ use function array_slice;
 use function array_splice;
 use function array_values;
 use function count;
-use function current;
+use function str_starts_with;
 
 /**
  * Normalises the statements of a file before traversing them: wraps them in a
@@ -106,37 +106,53 @@ final readonly class NormalizingNodeTraverser implements NodeTraverserInterface
 
         $nodes = array_values($nodes);
 
-        $firstRealStatementIndex = 0;
-        $realStatements = [];
-
-        foreach ($nodes as $i => $node) {
+        foreach ($nodes as $node) {
             if ($node instanceof Declare_ || $node instanceof InlineHTML) {
                 continue;
             }
 
-            $firstRealStatementIndex = $i;
-            /** @var Stmt[] $realStatements */
-            $realStatements = array_slice($nodes, $i);
+            if ($node instanceof Namespace_) {
+                break;
+            }
+
+            $namespaceStartIndex = self::findNamespaceStartIndex($nodes);
+            /** @var Stmt[] $wrappedStatements */
+            $wrappedStatements = array_slice($nodes, $namespaceStartIndex);
+
+            array_splice(
+                $nodes,
+                $namespaceStartIndex,
+                count($wrappedStatements),
+                [new Namespace_(stmts: $wrappedStatements)],
+            );
 
             break;
         }
 
-        $firstRealStatement = current($realStatements);
+        return $nodes;
+    }
 
-        if (false !== $firstRealStatement
-            && !($firstRealStatement instanceof Namespace_)
-        ) {
-            $wrappedStatements = new Namespace_(stmts: $realStatements);
+    /**
+     * @param list<Node> $nodes
+     */
+    private static function findNamespaceStartIndex(array $nodes): int
+    {
+        foreach ($nodes as $index => $node) {
+            if ($node instanceof Declare_ || self::isShebang($index, $node)) {
+                continue;
+            }
 
-            array_splice(
-                $nodes,
-                $firstRealStatementIndex,
-                count($realStatements),
-                [$wrappedStatements],
-            );
+            return $index;
         }
 
-        return $nodes;
+        return count($nodes);
+    }
+
+    private static function isShebang(int $index, Node $node): bool
+    {
+        return 0 === $index
+            && $node instanceof InlineHTML
+            && str_starts_with($node->value, '#!');
     }
 
     /**

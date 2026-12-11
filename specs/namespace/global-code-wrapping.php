@@ -324,4 +324,39 @@ return [
         }
 
         PHP,
+
+    'Inline HTML after a declare statement' => <<<'PHP'
+        <?php declare(strict_types=1); ?>
+        <p>Hello</p>
+        <?php echo 'Hi';
+        ----
+        <?php
+
+        declare (strict_types=1);
+        namespace Humbug;
+
+        ?>
+        <p>Hello</p>
+        <?php
+        echo 'Hi';
+
+        PHP,
+
+    'Inline HTML before a declare statement' => <<<'PHP'
+        <p>Hello</p>
+        <?php declare(ticks=1);
+
+        echo 'Hi';
+        ----
+        <?php
+
+        namespace Humbug;
+
+        ?>
+        <p>Hello</p>
+        <?php
+        declare(ticks=1);
+        echo 'Hi';
+
+        PHP,
 ];
