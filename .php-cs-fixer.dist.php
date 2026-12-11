@@ -17,6 +17,7 @@ use PhpCsFixer\Finder;
 
 $finder = Finder::create()
     ->in([
+        'benchmark',
         'composer-root-version-checker/bin',
         'composer-root-version-checker/src',
         'composer-root-version-checker/tests',

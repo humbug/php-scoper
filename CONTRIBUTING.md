@@ -5,6 +5,7 @@
     1. [Specs](#specs)
     1. [End-to-end tests](#end-to-end-tests)
     1. [Mutation testing](#mutation-testing)
+1. [Benchmark](#benchmark)
 
 For an overview of how PHP-Scoper works, refer to the
 [Architecture][architecture] documentation.
@@ -408,6 +409,27 @@ To run Infection on the whole source code, use `make infection_all`. This takes
 much longer.
 
 
+### Benchmark
+
+`make benchmark` parses and traverses the PHP files of `vendor/` in memory with
+the default configuration, without searching, printing or dumping files. The
+files are collected in `build/benchmark/corpus.serialized`, which is rebuilt
+when `vendor/` or `benchmark/create-corpus.php` changes.
+
+To compare two checkouts with [hyperfine]:
+
+```bash
+hyperfine --warmup=1 --runs=5 \
+    --command-name=branch 'make benchmark' \
+    # You could also have main checked out in a different directory and be able
+    # to benchmark it at the same time.
+    --command-name=main 'make --directory=../php-scoper-main benchmark' \
+```
+
+Both checkouts must have the same `composer.lock`. Indeed, the corpus uses those
+files so different vendor content would result in different results.
+
+
 ### Releasing
 
 Immutable releases are enabled: once a release is published, its tag and assets
@@ -437,6 +459,7 @@ workflow again: nothing is final until the draft is published.
 [box]: https://github.com/humbug/box
 [composer-bin-plugin]: https://github.com/bamarni/composer-bin-plugin
 [direnv]: https://direnv.net/
+[hyperfine]: https://github.com/sharkdp/hyperfine
 [infection]: https://infection.github.io/
 [xdebug]: https://xdebug.org/
 [node-visitors]: https://github.com/humbug/php-scoper/tree/main/src/PhpParser/NodeVisitor
