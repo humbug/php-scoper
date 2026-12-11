@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Bridge\Laravel;
 
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelConsoleComponentPatcher;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Scoper\FakeScoper;
 use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
@@ -31,11 +32,15 @@ final class LaravelBridgeTest extends TestCase
 {
     private const PREFIX = 'Foo';
 
-    public function test_it_creates_no_patcher(): void
+    public function test_it_creates_the_laravel_patchers(): void
     {
+        $expected = [
+            new LaravelConsoleComponentPatcher(),
+        ];
+
         $actual = (new LaravelBridge())->createPatchers();
 
-        self::assertSame([], $actual);
+        self::assertEquals($expected, $actual);
     }
 
     public function test_it_does_not_decorate_the_scoper(): void

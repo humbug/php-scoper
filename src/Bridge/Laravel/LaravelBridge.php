@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Bridge\Laravel;
 
 use Humbug\PhpScoper\Bridge\Bridge;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelConsoleComponentPatcher;
 use Humbug\PhpScoper\Scoper\Scoper;
 use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
@@ -28,7 +29,9 @@ final readonly class LaravelBridge implements Bridge
 {
     public function createPatchers(): array
     {
-        return [];
+        return [
+            new LaravelConsoleComponentPatcher(),
+        ];
     }
 
     public function createScoper(
