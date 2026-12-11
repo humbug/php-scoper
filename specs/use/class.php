@@ -297,6 +297,28 @@ return [
             PHP,
     ),
 
+    'Use statement of an excluded namespace used as a prefix in a namespace' => SpecWithConfig::create(
+        excludeNamespaces: ['Acme'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace X;
+
+            use Acme;
+
+            new Acme\Foo();
+            ----
+            <?php
+
+            namespace Humbug\X;
+
+            use Acme;
+
+            new Acme\Foo();
+
+            PHP,
+    ),
+
     'Use statement of an internal class with a different case' => <<<'PHP'
         <?php
 

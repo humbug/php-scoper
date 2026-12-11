@@ -74,7 +74,10 @@ final class UseStmtPrefixer extends NodeVisitorAbstract implements EnterNodeVisi
         }
 
         return Use_::TYPE_NORMAL !== $useType
-            || !$this->symbolReflector->isClassInternal($nameString);
+            || (
+                !$this->symbolReflector->isClassInternal($nameString)
+                && !$this->symbolReflector->isExcludedNamespace($nameString)
+            );
     }
 
     private static function prefixStmt(UseUse $use, string $prefix): void
