@@ -23,6 +23,8 @@ use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
 
 /**
+ * @see https://symfony.com
+ *
  * @internal
  */
 final readonly class SymfonyBridge implements Bridge

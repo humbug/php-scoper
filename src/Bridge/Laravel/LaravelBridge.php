@@ -20,6 +20,8 @@ use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
 
 /**
+ * @see https://laravel.com
+ *
  * @internal
  */
 final readonly class LaravelBridge implements Bridge
