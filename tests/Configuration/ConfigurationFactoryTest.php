@@ -19,6 +19,7 @@ use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelClassAliasPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelConsoleComponentPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelDatabaseNamespacePatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelProviderPartitionPatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelQueuedJobHandlerPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelRealTimeFacadePatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelSerializedClosurePatcher;
 use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyParentTraitPatcher;
@@ -77,6 +78,7 @@ class ConfigurationFactoryTest extends FileSystemTestCase
                 new LaravelRealTimeFacadePatcher(),
                 new LaravelSerializedClosurePatcher(),
                 new LaravelProviderPartitionPatcher(),
+                new LaravelQueuedJobHandlerPatcher(),
             ]),
             $configuration->getPatcher(),
         );
@@ -165,6 +167,7 @@ class ConfigurationFactoryTest extends FileSystemTestCase
                 new LaravelRealTimeFacadePatcher(),
                 new LaravelSerializedClosurePatcher(),
                 new LaravelProviderPartitionPatcher(),
+                new LaravelQueuedJobHandlerPatcher(),
             ]),
             expectedSymbolsConfiguration: SymbolsConfiguration::create(
                 exposeGlobalConstants: false,

@@ -18,6 +18,7 @@ use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelClassAliasPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelConsoleComponentPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelDatabaseNamespacePatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelProviderPartitionPatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelQueuedJobHandlerPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelRealTimeFacadePatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelSerializedClosurePatcher;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
@@ -46,6 +47,7 @@ final class LaravelBridgeTest extends TestCase
             new LaravelRealTimeFacadePatcher(),
             new LaravelSerializedClosurePatcher(),
             new LaravelProviderPartitionPatcher(),
+            new LaravelQueuedJobHandlerPatcher(),
         ];
 
         $actual = (new LaravelBridge())->createPatchers();
