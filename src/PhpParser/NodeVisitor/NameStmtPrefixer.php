@@ -346,6 +346,10 @@ final class NameStmtPrefixer extends NodeVisitorAbstract implements EnterNodeVis
                 || !$isExposedConstant;
         }
 
+        if ($useStmt->isPrefixed() && $this->isExcludedSymbol($resolvedName, $parentNode)) {
+            return false;
+        }
+
         if (null === $useStmtAlias) {
             return true;
         }
@@ -360,6 +364,15 @@ final class NameStmtPrefixer extends NodeVisitorAbstract implements EnterNodeVis
         return $caseSensitiveUseStmt
             ? $originalName->getFirst() === $useStmtAlias
             : strtolower($originalName->getFirst()) === strtolower($useStmtAlias);
+    }
+
+    private function isExcludedSymbol(Name $resolvedName, Node $parentNode): bool
+    {
+        $resolvedNameString = $resolvedName->toString();
+
+        return $parentNode instanceof FuncCall
+            ? $this->symbolReflector->isFunctionExcluded($resolvedNameString)
+            : $this->symbolReflector->isClassExcluded($resolvedNameString);
     }
 
     private function isPrefixableClassName(
