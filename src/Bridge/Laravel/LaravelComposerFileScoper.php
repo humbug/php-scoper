@@ -14,20 +14,29 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Bridge\Laravel;
 
+use Humbug\PhpScoper\PhpParser\NamePrefix;
 use Humbug\PhpScoper\Scoper\Composer\ComposerFile;
 use Humbug\PhpScoper\Scoper\Composer\ComposerFileScoper;
 use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
+use PhpParser\Node\Name\FullyQualified;
+use stdClass;
 use function array_map;
-use function sprintf;
+use function get_object_vars;
+use function is_array;
+use function is_string;
+use function ltrim;
 
 /**
- * Prefixes the service providers the packages declare for the Laravel package
- * discovery.
+ * Prefixes the classes the packages declare for the Laravel package discovery:
+ * the service providers and the facades of the aliases. The alias names are
+ * left unchanged.
  *
  * @internal
  */
 final readonly class LaravelComposerFileScoper implements ComposerFileScoper
 {
+    private const CLASS_KEYS = ['providers', 'aliases'];
+
     public function __construct(
         private string $prefix,
         private SymbolReflector $symbolReflector,
@@ -37,16 +46,57 @@ final readonly class LaravelComposerFileScoper implements ComposerFileScoper
     public function scopeComposerFile(ComposerFile $file): void
     {
         foreach ($file->getPackages() as $package) {
-            if (!isset($package->extra->laravel->providers)) {
+            $laravel = $package->extra->laravel ?? null;
+
+            if (!($laravel instanceof stdClass)) {
                 continue;
             }
 
-            $package->extra->laravel->providers = array_map(
-                fn (string $provider) => $this->symbolReflector->isExcludedNamespace($provider)
-                    ? $provider
-                    : sprintf('%s\%s', $this->prefix, $provider),
-                $package->extra->laravel->providers,
-            );
+            foreach (self::CLASS_KEYS as $key) {
+                if (isset($laravel->{$key})) {
+                    $laravel->{$key} = $this->prefixClassNames($laravel->{$key});
+                }
+            }
         }
+    }
+
+    private function prefixClassNames(mixed $classNames): mixed
+    {
+        if (is_string($classNames)) {
+            return $this->prefixClassName($classNames);
+        }
+
+        if (is_array($classNames)) {
+            return array_map($this->prefixClassNameEntry(...), $classNames);
+        }
+
+        if ($classNames instanceof stdClass) {
+            foreach (get_object_vars($classNames) as $key => $className) {
+                $classNames->{$key} = $this->prefixClassNameEntry($className);
+            }
+        }
+
+        return $classNames;
+    }
+
+    private function prefixClassNameEntry(mixed $className): mixed
+    {
+        return is_string($className)
+            ? $this->prefixClassName($className)
+            : $className;
+    }
+
+    private function prefixClassName(string $className): string
+    {
+        $normalizedClassName = ltrim($className, '\\');
+
+        if ('' === $normalizedClassName
+            || NamePrefix::isPrefixed($normalizedClassName, $this->prefix)
+            || $this->symbolReflector->isClassExcluded($normalizedClassName)
+        ) {
+            return $className;
+        }
+
+        return (string) FullyQualified::concat($this->prefix, $normalizedClassName);
     }
 }
