@@ -37,8 +37,8 @@ use function sprintf;
 /**
  * @internal
  */
-#[CoversClass(NodeTraverser::class)]
-final class NodeTraverserTest extends TestCase
+#[CoversClass(SimpleNodeTraverser::class)]
+final class SimpleNodeTraverserTest extends TestCase
 {
     /**
      * @param Node[]        $statements
@@ -54,7 +54,7 @@ final class NodeTraverserTest extends TestCase
         array $expectedStatements,
         array $expectedCalls,
     ): void {
-        $traversedStatements = NodeTraverser::create($visitors)->traverse($statements);
+        $traversedStatements = SimpleNodeTraverser::create($visitors)->traverse($statements);
 
         self::assertEquals($expectedStatements, $traversedStatements);
         self::assertSame($expectedCalls, $log->getCalls());
@@ -391,7 +391,7 @@ final class NodeTraverserTest extends TestCase
 
     public function test_visitors_cannot_be_added(): void
     {
-        $traverser = NodeTraverser::create([]);
+        $traverser = SimpleNodeTraverser::create([]);
 
         $this->expectException(LogicException::class);
 
@@ -401,7 +401,7 @@ final class NodeTraverserTest extends TestCase
     public function test_visitors_cannot_be_removed(): void
     {
         $visitor = self::createRecordingVisitor('first', new CallLog());
-        $traverser = NodeTraverser::create([$visitor]);
+        $traverser = SimpleNodeTraverser::create([$visitor]);
 
         $this->expectException(LogicException::class);
 
@@ -424,7 +424,7 @@ final class NodeTraverserTest extends TestCase
             ),
         );
 
-        NodeTraverser::create([$visitor]);
+        SimpleNodeTraverser::create([$visitor]);
     }
 
     /**

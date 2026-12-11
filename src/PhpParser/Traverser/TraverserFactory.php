@@ -82,7 +82,7 @@ class TraverserFactory
         array $nodeVisitors,
     ): NodeTraverserInterface {
         $traverser = new NormalizingNodeTraverser(
-            NodeTraverser::create($nodeVisitors),
+            SimpleNodeTraverser::create($nodeVisitors),
         );
 
         return $cloneStatements

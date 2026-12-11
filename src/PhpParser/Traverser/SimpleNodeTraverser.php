@@ -33,7 +33,7 @@ use function sprintf;
 /**
  * @private
  */
-final class NodeTraverser implements NodeTraverserInterface
+final class SimpleNodeTraverser implements NodeTraverserInterface
 {
     /**
      * @var array<string, array<class-string<Node>, list<int>>>
