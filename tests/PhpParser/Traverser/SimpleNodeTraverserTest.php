@@ -27,7 +27,9 @@ use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\List_;
 use PhpParser\Node\Expr\Variable;
 use PhpParser\Node\Scalar\String_;
+use PhpParser\Node\Stmt\Else_;
 use PhpParser\Node\Stmt\Expression;
+use PhpParser\Node\Stmt\If_;
 use PhpParser\NodeVisitor;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -347,6 +349,37 @@ final class SimpleNodeTraverserTest extends TestCase
                 'first::beforeTraverse',
                 'first::enterNode(Stmt_Expression)',
                 'first::enterNode(Expr_Variable:b)',
+                'first::afterTraverse',
+            ],
+        ];
+
+        $log = new CallLog();
+
+        yield 'traverses the sub-nodes following an array' => [
+            'statements' => [
+                new If_(
+                    new Variable('a'),
+                    ['else' => new Else_()],
+                ),
+            ],
+            'visitors' => [
+                self::createRecordingVisitor('first', $log),
+            ],
+            'log' => $log,
+            'expectedStatements' => [
+                new If_(
+                    new Variable('a'),
+                    ['else' => new Else_()],
+                ),
+            ],
+            'expectedCalls' => [
+                'first::beforeTraverse',
+                'first::enterNode(Stmt_If)',
+                'first::enterNode(Expr_Variable:a)',
+                'first::leaveNode(Expr_Variable:a)',
+                'first::enterNode(Stmt_Else)',
+                'first::leaveNode(Stmt_Else)',
+                'first::leaveNode(Stmt_If)',
                 'first::afterTraverse',
             ],
         ];
