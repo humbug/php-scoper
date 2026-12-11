@@ -12,25 +12,28 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
+namespace Humbug\PhpScoper\PhpParser\Traverser;
 
 use Humbug\PhpScoper\PhpParser\Framework\AfterTraverseVisitor;
 use Humbug\PhpScoper\PhpParser\Framework\BeforeTraverseVisitor;
 use Humbug\PhpScoper\PhpParser\Framework\EnterNodeVisitor;
 use Humbug\PhpScoper\PhpParser\Framework\LeaveNodeVisitor;
 use InvalidArgumentException;
+use LogicException;
 use PhpParser\Node;
+use PhpParser\NodeTraverserInterface;
 use PhpParser\NodeVisitor;
 use function array_map;
 use function array_reverse;
 use function implode;
 use function is_a;
+use function is_array;
 use function sprintf;
 
 /**
  * @private
  */
-final class NodeVisitorChain implements NodeVisitor
+final class SimpleNodeTraverser implements NodeTraverserInterface
 {
     /**
      * @var array<string, array<class-string<Node>, list<int>>>
@@ -102,16 +105,94 @@ final class NodeVisitorChain implements NodeVisitor
         );
     }
 
-    public function beforeTraverse(array $nodes): array
+    public function addVisitor(NodeVisitor $visitor): never
+    {
+        throw new LogicException('The visitors are set at the creation of the traverser.');
+    }
+
+    public function removeVisitor(NodeVisitor $visitor): never
+    {
+        throw new LogicException('The visitors are set at the creation of the traverser.');
+    }
+
+    public function traverse(array $nodes): array
     {
         foreach ($this->beforeTraverseVisitors as $visitor) {
             $nodes = $visitor->beforeTraverse($nodes) ?? $nodes;
         }
 
+        /** @var Node[] $nodes */
+        $nodes = $this->traverseArray($nodes);
+
+        foreach ($this->reversedAfterTraverseVisitors as $visitor) {
+            $nodes = $visitor->afterTraverse($nodes) ?? $nodes;
+        }
+
         return $nodes;
     }
 
-    public function enterNode(Node $node): ?Node
+    /**
+     * @param array<mixed> $nodes
+     *
+     * @return array<mixed>
+     */
+    private function traverseArray(array $nodes): array
+    {
+        foreach ($nodes as $index => $node) {
+            if (!($node instanceof Node)) {
+                continue;
+            }
+
+            $replacement = $this->enterNode($node);
+
+            if (null !== $replacement) {
+                $nodes[$index] = $node = $replacement;
+            }
+
+            $this->traverseChildren($node);
+
+            $replacement = $this->leaveNode($node);
+
+            if (null !== $replacement) {
+                $nodes[$index] = $replacement;
+            }
+        }
+
+        return $nodes;
+    }
+
+    private function traverseChildren(Node $node): void
+    {
+        foreach ($node->getSubNodeNames() as $name) {
+            $subNode = $node->{$name};
+
+            if (is_array($subNode)) {
+                $node->{$name} = $this->traverseArray($subNode);
+
+                continue;
+            }
+
+            if (!($subNode instanceof Node)) {
+                continue;
+            }
+
+            $replacement = $this->enterNode($subNode);
+
+            if (null !== $replacement) {
+                $subNode = $node->{$name} = $replacement;
+            }
+
+            $this->traverseChildren($subNode);
+
+            $replacement = $this->leaveNode($subNode);
+
+            if (null !== $replacement) {
+                $node->{$name} = $replacement;
+            }
+        }
+    }
+
+    private function enterNode(Node $node): ?Node
     {
         // A cache: not caching gives the same result.
         // @infection-ignore AssignCoalesce
@@ -130,7 +211,7 @@ final class NodeVisitorChain implements NodeVisitor
         return null;
     }
 
-    public function leaveNode(Node $node): ?Node
+    private function leaveNode(Node $node): ?Node
     {
         $replacement = null;
 
@@ -145,15 +226,6 @@ final class NodeVisitorChain implements NodeVisitor
         }
 
         return $replacement;
-    }
-
-    public function afterTraverse(array $nodes): array
-    {
-        foreach ($this->reversedAfterTraverseVisitors as $visitor) {
-            $nodes = $visitor->afterTraverse($nodes) ?? $nodes;
-        }
-
-        return $nodes;
     }
 
     private function enterReplacedNode(Node $node, int $replacedAt): Node

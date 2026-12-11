@@ -12,7 +12,7 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
+namespace Humbug\PhpScoper\PhpParser\Traverser;
 
 use Closure;
 use Humbug\PhpScoper\PhpParser\Framework\AfterTraverseVisitor;
@@ -20,12 +20,16 @@ use Humbug\PhpScoper\PhpParser\Framework\BeforeTraverseVisitor;
 use Humbug\PhpScoper\PhpParser\Framework\EnterNodeVisitor;
 use Humbug\PhpScoper\PhpParser\Framework\LeaveNodeVisitor;
 use InvalidArgumentException;
+use LogicException;
 use PhpParser\Node;
+use PhpParser\Node\ArrayItem;
 use PhpParser\Node\Expr;
+use PhpParser\Node\Expr\List_;
 use PhpParser\Node\Expr\Variable;
 use PhpParser\Node\Scalar\String_;
+use PhpParser\Node\Stmt\Else_;
 use PhpParser\Node\Stmt\Expression;
-use PhpParser\NodeTraverser;
+use PhpParser\Node\Stmt\If_;
 use PhpParser\NodeVisitor;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -35,8 +39,8 @@ use function sprintf;
 /**
  * @internal
  */
-#[CoversClass(NodeVisitorChain::class)]
-final class NodeVisitorChainTest extends TestCase
+#[CoversClass(SimpleNodeTraverser::class)]
+final class SimpleNodeTraverserTest extends TestCase
 {
     /**
      * @param Node[]        $statements
@@ -52,7 +56,7 @@ final class NodeVisitorChainTest extends TestCase
         array $expectedStatements,
         array $expectedCalls,
     ): void {
-        $traversedStatements = (new NodeTraverser(NodeVisitorChain::create($visitors)))->traverse($statements);
+        $traversedStatements = SimpleNodeTraverser::create($visitors)->traverse($statements);
 
         self::assertEquals($expectedStatements, $traversedStatements);
         self::assertSame($expectedCalls, $log->getCalls());
@@ -248,6 +252,193 @@ final class NodeVisitorChainTest extends TestCase
                 'stringAfter::enterNode(Scalar_String)',
             ],
         ];
+
+        $log = new CallLog();
+
+        yield 'keeps the replacement of an entered node' => [
+            'statements' => [new Expression(new Variable('a'))],
+            'visitors' => [
+                self::createRecordingVisitor(
+                    'first',
+                    $log,
+                    enterNode: self::renameVariable('a', 'b'),
+                ),
+            ],
+            'log' => $log,
+            'expectedStatements' => [new Expression(new Variable('b'))],
+            'expectedCalls' => [
+                'first::beforeTraverse',
+                'first::enterNode(Stmt_Expression)',
+                'first::enterNode(Expr_Variable:a)',
+                'first::leaveNode(Expr_Variable:b)',
+                'first::leaveNode(Stmt_Expression)',
+                'first::afterTraverse',
+            ],
+        ];
+
+        $log = new CallLog();
+
+        yield 'keeps the replacement of an entered node of an array' => [
+            'statements' => [new Expression(new Variable('a'))],
+            'visitors' => [
+                self::createRecordingVisitor(
+                    'first',
+                    $log,
+                    enterNode: self::replaceStatement('a', 'b'),
+                ),
+            ],
+            'log' => $log,
+            'expectedStatements' => [new Expression(new Variable('b'))],
+            'expectedCalls' => [
+                'first::beforeTraverse',
+                'first::enterNode(Stmt_Expression)',
+                'first::enterNode(Expr_Variable:b)',
+                'first::leaveNode(Expr_Variable:b)',
+                'first::leaveNode(Stmt_Expression)',
+                'first::afterTraverse',
+            ],
+        ];
+
+        $log = new CallLog();
+
+        yield 'keeps the replacement of a left node of an array' => [
+            'statements' => [new Expression(new Variable('a'))],
+            'visitors' => [
+                self::createRecordingVisitor(
+                    'first',
+                    $log,
+                    leaveNode: self::replaceStatement('a', 'b'),
+                ),
+            ],
+            'log' => $log,
+            'expectedStatements' => [new Expression(new Variable('b'))],
+            'expectedCalls' => [
+                'first::beforeTraverse',
+                'first::enterNode(Stmt_Expression)',
+                'first::enterNode(Expr_Variable:a)',
+                'first::leaveNode(Expr_Variable:a)',
+                'first::leaveNode(Stmt_Expression)',
+                'first::afterTraverse',
+            ],
+        ];
+
+        $log = new CallLog();
+
+        yield 'keeps the nodes returned by the traverse hooks' => [
+            'statements' => [new Expression(new Variable('a'))],
+            'visitors' => [
+                new class('first', $log) extends RecordingVisitor implements BeforeTraverseVisitor, EnterNodeVisitor, AfterTraverseVisitor {
+                    public function beforeTraverse(array $nodes): array
+                    {
+                        parent::beforeTraverse($nodes);
+
+                        return [new Expression(new Variable('b'))];
+                    }
+
+                    public function afterTraverse(array $nodes): array
+                    {
+                        parent::afterTraverse($nodes);
+
+                        return [new Expression(new Variable('c'))];
+                    }
+                },
+            ],
+            'log' => $log,
+            'expectedStatements' => [new Expression(new Variable('c'))],
+            'expectedCalls' => [
+                'first::beforeTraverse',
+                'first::enterNode(Stmt_Expression)',
+                'first::enterNode(Expr_Variable:b)',
+                'first::afterTraverse',
+            ],
+        ];
+
+        $log = new CallLog();
+
+        yield 'traverses the sub-nodes following an array' => [
+            'statements' => [
+                new If_(
+                    new Variable('a'),
+                    ['else' => new Else_()],
+                ),
+            ],
+            'visitors' => [
+                self::createRecordingVisitor('first', $log),
+            ],
+            'log' => $log,
+            'expectedStatements' => [
+                new If_(
+                    new Variable('a'),
+                    ['else' => new Else_()],
+                ),
+            ],
+            'expectedCalls' => [
+                'first::beforeTraverse',
+                'first::enterNode(Stmt_If)',
+                'first::enterNode(Expr_Variable:a)',
+                'first::leaveNode(Expr_Variable:a)',
+                'first::enterNode(Stmt_Else)',
+                'first::leaveNode(Stmt_Else)',
+                'first::leaveNode(Stmt_If)',
+                'first::afterTraverse',
+            ],
+        ];
+
+        $log = new CallLog();
+
+        yield 'skips the array items that are not nodes' => [
+            'statements' => [
+                new Expression(
+                    new List_([
+                        null,
+                        new ArrayItem(new Variable('a')),
+                    ]),
+                ),
+            ],
+            'visitors' => [
+                self::createRecordingVisitor('first', $log),
+            ],
+            'log' => $log,
+            'expectedStatements' => [
+                new Expression(
+                    new List_([
+                        null,
+                        new ArrayItem(new Variable('a')),
+                    ]),
+                ),
+            ],
+            'expectedCalls' => [
+                'first::beforeTraverse',
+                'first::enterNode(Stmt_Expression)',
+                'first::enterNode(Expr_List)',
+                'first::enterNode(ArrayItem)',
+                'first::enterNode(Expr_Variable:a)',
+                'first::leaveNode(Expr_Variable:a)',
+                'first::leaveNode(ArrayItem)',
+                'first::leaveNode(Expr_List)',
+                'first::leaveNode(Stmt_Expression)',
+                'first::afterTraverse',
+            ],
+        ];
+    }
+
+    public function test_visitors_cannot_be_added(): void
+    {
+        $traverser = SimpleNodeTraverser::create([]);
+
+        $this->expectException(LogicException::class);
+
+        $traverser->addVisitor(self::createRecordingVisitor('first', new CallLog()));
+    }
+
+    public function test_visitors_cannot_be_removed(): void
+    {
+        $visitor = self::createRecordingVisitor('first', new CallLog());
+        $traverser = SimpleNodeTraverser::create([$visitor]);
+
+        $this->expectException(LogicException::class);
+
+        $traverser->removeVisitor($visitor);
     }
 
     public function test_it_rejects_a_visitor_implementing_none_of_the_visitor_interfaces(): void
@@ -266,7 +457,7 @@ final class NodeVisitorChainTest extends TestCase
             ),
         );
 
-        NodeVisitorChain::create([$visitor]);
+        SimpleNodeTraverser::create([$visitor]);
     }
 
     /**
@@ -280,6 +471,18 @@ final class NodeVisitorChainTest extends TestCase
         ?Closure $leaveNode = null,
     ): RecordingVisitor {
         return new class($name, $log, $enterNode, $leaveNode) extends RecordingVisitor implements BeforeTraverseVisitor, EnterNodeVisitor, LeaveNodeVisitor, AfterTraverseVisitor {};
+    }
+
+    /**
+     * @return Closure(Node): ?Node
+     */
+    private static function replaceStatement(string $from, string $to): Closure
+    {
+        return static fn (Node $node): ?Node => $node instanceof Expression
+            && $node->expr instanceof Variable
+            && $from === $node->expr->name
+                ? new Expression(new Variable($to))
+                : null;
     }
 
     /**
