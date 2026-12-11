@@ -14,6 +14,8 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper;
 
+use Humbug\PhpScoper\Bridge\Bridge;
+use Humbug\PhpScoper\Bridge\BridgeChain;
 use Humbug\PhpScoper\Configuration\ConfigurationFactory;
 use Humbug\PhpScoper\Configuration\RegexChecker;
 use Humbug\PhpScoper\Configuration\SymbolsConfigurationFactory;
@@ -48,6 +50,7 @@ final class Container
     private ?PhpVersion $parserPhpVersion = null;
     private ?PhpVersion $printerPhpVersion = null;
     private InternalSymbolReflector $reflector;
+    private Bridge $bridge;
     private ScoperFactory $scoperFactory;
     private ConfigurationSymbolReflectorFactory $symbolReflectorFactory;
     private PrinterFactory $printerFactory;
@@ -75,11 +78,23 @@ final class Container
                 new SymbolsConfigurationFactory(
                     new RegexChecker(),
                 ),
-                new StandardPatcherFactory(),
+                new StandardPatcherFactory($this->getBridge()),
             );
         }
 
         return $this->configFactory;
+    }
+
+    /**
+     * @internal
+     */
+    public function getBridge(): Bridge
+    {
+        if (!isset($this->bridge)) {
+            $this->bridge = BridgeChain::createWithBuiltInBridges();
+        }
+
+        return $this->bridge;
     }
 
     public function getScoperFactory(): ScoperFactory
@@ -89,6 +104,7 @@ final class Container
                 $this->getConfigurationSymbolReflectorFactory(),
                 $this->getParserFactory(),
                 $this->getPrinterFactory(),
+                $this->getBridge(),
                 $this->getLogger(),
                 $this->getPatcherLogger(),
             );

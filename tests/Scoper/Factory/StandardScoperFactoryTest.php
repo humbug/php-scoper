@@ -14,6 +14,10 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Scoper\Factory;
 
+use Humbug\PhpScoper\Bridge\Bridge;
+use Humbug\PhpScoper\Bridge\BridgeChain;
+use Humbug\PhpScoper\Bridge\Laravel\LaravelBridge;
+use Humbug\PhpScoper\Bridge\Symfony\SymfonyBridge;
 use Humbug\PhpScoper\Configuration\Configuration;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Container;
@@ -44,6 +48,7 @@ final class StandardScoperFactoryTest extends TestCase
             ),
             new DummyParserFactory(new FakeParser()),
             new DummyPrinterFactory(new FakePrinter()),
+            BridgeChain::createWithBuiltInBridges(),
         );
 
         $factory->createScoper(
@@ -63,6 +68,131 @@ final class StandardScoperFactoryTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
+    #[DataProvider('bridgeProvider')]
+    public function test_it_creates_a_scoper_using_the_bridge(
+        Bridge $bridge,
+        string $filePath,
+        string $contents,
+        string $expected,
+    ): void {
+        $container = new Container();
+
+        $factory = new StandardScoperFactory(
+            new ConfigurationSymbolReflectorFactory(
+                InternalSymbolReflector::createEmpty(),
+            ),
+            $container->getParserFactory(),
+            $container->getPrinterFactory(),
+            $bridge,
+        );
+
+        $scoper = $factory->createScoper(
+            new Configuration(
+                path: null,
+                outputDir: null,
+                prefix: '_Humbug',
+                phpVersion: null,
+                filesWithContents: [],
+                excludedFilesWithContents: [],
+                patcher: new PatcherChain(),
+                symbolsConfiguration: SymbolsConfiguration::create(),
+            ),
+            new SymbolRecorder(),
+        );
+
+        $actual = $scoper->scope($filePath, $contents);
+
+        self::assertSame($expected, $actual);
+    }
+
+    public static function bridgeProvider(): iterable
+    {
+        $composerJson = <<<'JSON'
+            {
+                "autoload": {
+                    "psr-4": {
+                        "Acme\\": "src\/"
+                    }
+                },
+                "extra": {
+                    "laravel": {
+                        "providers": [
+                            "Acme\\FooServiceProvider"
+                        ]
+                    }
+                }
+            }
+            JSON;
+
+        $servicesYaml = <<<'YAML'
+            services:
+                Acme\Foo: ~
+
+            YAML;
+
+        yield 'Composer file without bridge' => [
+            'bridge' => new BridgeChain([]),
+            'filePath' => 'composer.json',
+            'contents' => $composerJson,
+            'expected' => <<<'JSON'
+                {
+                    "autoload": {
+                        "psr-4": {
+                            "_Humbug\\Acme\\": "src\/"
+                        }
+                    },
+                    "extra": {
+                        "laravel": {
+                            "providers": [
+                                "Acme\\FooServiceProvider"
+                            ]
+                        }
+                    }
+                }
+                JSON,
+        ];
+
+        yield 'Composer file with the Laravel bridge' => [
+            'bridge' => new LaravelBridge(),
+            'filePath' => 'composer.json',
+            'contents' => $composerJson,
+            'expected' => <<<'JSON'
+                {
+                    "autoload": {
+                        "psr-4": {
+                            "_Humbug\\Acme\\": "src\/"
+                        }
+                    },
+                    "extra": {
+                        "laravel": {
+                            "providers": [
+                                "_Humbug\\Acme\\FooServiceProvider"
+                            ]
+                        }
+                    }
+                }
+                JSON,
+        ];
+
+        yield 'Symfony service file without bridge' => [
+            'bridge' => new BridgeChain([]),
+            'filePath' => 'config/services.yaml',
+            'contents' => $servicesYaml,
+            'expected' => $servicesYaml,
+        ];
+
+        yield 'Symfony service file with the Symfony bridge' => [
+            'bridge' => new SymfonyBridge(),
+            'filePath' => 'config/services.yaml',
+            'contents' => $servicesYaml,
+            'expected' => <<<'YAML'
+                services:
+                    _Humbug\Acme\Foo: ~
+
+                YAML,
+        ];
+    }
+
     #[DataProvider('formattingProvider')]
     public function test_it_creates_a_scoper_preserving_the_formatting_as_configured(
         bool $preserveFormatting,
@@ -76,6 +206,7 @@ final class StandardScoperFactoryTest extends TestCase
             ),
             $container->getParserFactory(),
             $container->getPrinterFactory(),
+            $container->getBridge(),
         );
 
         $scoper = $factory->createScoper(

@@ -7,7 +7,7 @@ parameters:
     ignoreErrors:
         - identifier: missingType.iterableValue
         - message: '#Cannot cast array\<string\>\|string to string\.#'
-          path: 'src/Patcher/SymfonyPatcher.php'
+          path: 'src/Bridge/Symfony/Patcher/SymfonyPatcher.php'
         - message: '#UseStmtManipulator::getOriginalName\(\) should return#'
           path: 'src/PhpParser/NodeVisitor/UseStmt/UseStmtManipulator.php'
         - message: '#IdentifierResolver::resolveIdentifier\(\) should return#'
@@ -33,11 +33,11 @@ parameters:
         - message: '#Scoper::scope\(\) expects string\, mixed given\.#'
           path: 'src/Scoper/PhpScoper.php'
         - message: '#Scoper::scope\(\) expects string\, mixed given\.#'
-          path: 'src/Scoper/Symfony/XmlScoper.php'
+          path: 'src/Bridge/Symfony/Scoper/XmlScoper.php'
         - message: '#Scoper::scope\(\) expects string\, mixed given\.#'
-          path: 'src/Scoper/Symfony/YamlScoper.php'
+          path: 'src/Bridge/Symfony/Scoper/YamlScoper.php'
         - message: '#Scoper::scope\(\) expects string\, mixed given\.#'
-          path: 'src/Scoper/Symfony/SymfonyScoper.php'
+          path: 'src/Bridge/Symfony/Scoper/SymfonyScoper.php'
         - message: '#Class Isolated\\Symfony\\Component\\Finder\\Finder not found\.#'
           path: 'tests/Configuration/DefaultConfigurationTest.php'
         - message: '#Cannot access offset#'

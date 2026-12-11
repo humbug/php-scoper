@@ -14,6 +14,8 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Patcher;
 
+use Humbug\PhpScoper\Bridge\Bridge;
+
 /**
  * Creates the patcher of the configuration: the built-in patchers followed by
  * the configured ones.
@@ -24,14 +26,17 @@ namespace Humbug\PhpScoper\Patcher;
  */
 final readonly class StandardPatcherFactory implements PatcherFactory
 {
+    public function __construct(private Bridge $bridge)
+    {
+    }
+
     /**
      * @param array<PatcherCallable|Patcher> $configuredPatchers
      */
     public function createPatcher(array $configuredPatchers): Patcher
     {
         return new PatcherChain([
-            new SymfonyParentTraitPatcher(),
-            new SymfonyPatcher(),
+            ...$this->bridge->createPatchers(),
             ...$configuredPatchers,
         ]);
     }

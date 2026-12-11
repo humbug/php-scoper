@@ -17,7 +17,6 @@ namespace Humbug\PhpScoper\Scoper\Composer;
 use Humbug\PhpScoper\Scoper\Scoper;
 use InvalidArgumentException;
 use stdClass;
-use function array_map;
 use function gettype;
 use function is_array;
 use function preg_match as native_preg_match;
@@ -34,9 +33,12 @@ final readonly class InstalledPackagesScoper implements Scoper
 {
     private const COMPOSER_INSTALLED_FILE_PATTERN = '/composer(\/|\\\)installed\.json$/';
 
+    /**
+     * @param list<ComposerFileScoper> $composerFileScopers
+     */
     public function __construct(
         private Scoper $decoratedScoper,
-        private AutoloadPrefixer $autoloadPrefixer,
+        private array $composerFileScopers,
     ) {
     }
 
@@ -55,8 +57,11 @@ final readonly class InstalledPackagesScoper implements Scoper
             throw new InvalidArgumentException('Expected the decoded JSON to contain the list of installed packages');
         }
 
-        /** @phpstan-ignore argument.type */
-        $decodedJson->packages = $this->prefixLockPackages($decodedJson->packages);
+        $file = new ComposerFile(ComposerFileType::InstalledJson, $filePath, $decodedJson);
+
+        foreach ($this->composerFileScopers as $composerFileScoper) {
+            $composerFileScoper->scopeComposerFile($file);
+        }
 
         return json_encode(
             $decodedJson,
@@ -77,19 +82,6 @@ final readonly class InstalledPackagesScoper implements Scoper
                 'Expected the decoded JSON to be an stdClass instance, got "%s" instead',
                 gettype($decodedJson),
             ),
-        );
-    }
-
-    /**
-     * @param array<string, stdClass> $packages
-     *
-     * @return array<string, stdClass>
-     */
-    private function prefixLockPackages(array $packages): array
-    {
-        return array_map(
-            $this->autoloadPrefixer->prefixPackageAutoloadStatements(...),
-            $packages,
         );
     }
 }

@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Scoper\Factory;
 
+use Humbug\PhpScoper\Bridge\Bridge;
 use Humbug\PhpScoper\Configuration\Configuration;
 use Humbug\PhpScoper\Patcher\ScopingContext;
 use Humbug\PhpScoper\PhpParser\Parser\ParserFactory;
@@ -26,7 +27,6 @@ use Humbug\PhpScoper\Scoper\NullScoper;
 use Humbug\PhpScoper\Scoper\PatchScoper;
 use Humbug\PhpScoper\Scoper\PhpScoper;
 use Humbug\PhpScoper\Scoper\Scoper;
-use Humbug\PhpScoper\Scoper\Symfony\SymfonyScoper;
 use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflectorFactory;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\PhpVersion;
@@ -42,6 +42,7 @@ final readonly class StandardScoperFactory implements ScoperFactory
         private ConfigurationSymbolReflectorFactory $symbolReflectorFactory,
         private ParserFactory $parserFactory,
         private PrinterFactory $printerFactory,
+        private Bridge $bridge,
         private LoggerInterface $logger = new NullLogger(),
         private LoggerInterface $patcherLogger = new NullLogger(),
     ) {
@@ -61,25 +62,25 @@ final readonly class StandardScoperFactory implements ScoperFactory
         $parser = $this->parserFactory->createParser($phpVersion);
         $printer = $this->printerFactory->createPrinter($phpVersion, $preserveFormatting);
 
-        $autoloadPrefixer = new AutoloadPrefixer(
-            $prefix,
-            $symbolReflector,
-        );
+        $composerFileScopers = [
+            new AutoloadPrefixer($prefix, $symbolReflector),
+            ...$this->bridge->createComposerFileScopers($prefix, $symbolReflector),
+        ];
 
         return new PatchScoper(
             new PhpScoper(
                 $parser,
                 new JsonFileScoper(
                     new InstalledPackagesScoper(
-                        new SymfonyScoper(
+                        $this->bridge->createScoper(
                             new NullScoper(),
                             $prefix,
                             $symbolReflector,
                             $symbolRecorder,
                         ),
-                        $autoloadPrefixer,
+                        $composerFileScopers,
                     ),
-                    $autoloadPrefixer,
+                    $composerFileScopers,
                 ),
                 new TraverserFactory(
                     $symbolReflector,

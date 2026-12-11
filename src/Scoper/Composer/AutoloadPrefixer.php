@@ -16,7 +16,6 @@ namespace Humbug\PhpScoper\Scoper\Composer;
 
 use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use stdClass;
-use function array_map;
 use function array_merge;
 use function is_array;
 use function is_string;
@@ -32,7 +31,7 @@ use function str_replace;
  *
  * @private
  */
-final readonly class AutoloadPrefixer
+final readonly class AutoloadPrefixer implements ComposerFileScoper
 {
     public function __construct(
         private string $prefix,
@@ -40,38 +39,30 @@ final readonly class AutoloadPrefixer
     ) {
     }
 
-    /**
-     * @param stdClass $contents Decoded JSON
-     *
-     * @return stdClass Prefixed decoded JSON
-     */
-    public function prefixPackageAutoloadStatements(stdClass $contents): stdClass
+    public function scopeComposerFile(ComposerFile $file): void
     {
-        if (isset($contents->autoload)) {
-            $contents->autoload = self::prefixAutoloadStatements(
-                $contents->autoload,
+        foreach ($file->getPackages() as $package) {
+            $this->prefixPackageAutoloadStatements($package);
+        }
+    }
+
+    private function prefixPackageAutoloadStatements(stdClass $package): void
+    {
+        if (isset($package->autoload)) {
+            $package->autoload = self::prefixAutoloadStatements(
+                $package->autoload,
                 $this->prefix,
                 $this->symbolReflector,
             );
         }
 
-        if (isset($contents->{'autoload-dev'})) {
-            $contents->{'autoload-dev'} = self::prefixAutoloadStatements(
-                $contents->{'autoload-dev'},
+        if (isset($package->{'autoload-dev'})) {
+            $package->{'autoload-dev'} = self::prefixAutoloadStatements(
+                $package->{'autoload-dev'},
                 $this->prefix,
                 $this->symbolReflector,
             );
         }
-
-        if (isset($contents->extra->laravel->providers)) {
-            $contents->extra->laravel->providers = self::prefixLaravelProviders(
-                $contents->extra->laravel->providers,
-                $this->prefix,
-                $this->symbolReflector,
-            );
-        }
-
-        return $contents;
     }
 
     private static function prefixAutoloadStatements(
@@ -238,18 +229,5 @@ final readonly class AutoloadPrefixer
         }
 
         return $psr0Path;
-    }
-
-    private static function prefixLaravelProviders(
-        array $providers,
-        string $prefix,
-        SymbolReflector $symbolReflector,
-    ): array {
-        return array_map(
-            static fn (string $provider) => $symbolReflector->isExcludedNamespace($provider)
-                ? $provider
-                : sprintf('%s\%s', $prefix, $provider),
-            $providers,
-        );
     }
 }

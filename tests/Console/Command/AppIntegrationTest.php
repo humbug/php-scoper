@@ -18,6 +18,7 @@ use Composer\InstalledVersions;
 use Fidry\Console\Bridge\Application\SymfonyApplication;
 use Fidry\Console\Bridge\Command\BasicSymfonyCommandFactory;
 use Fidry\Console\Bridge\CommandLoader\SymfonyFactoryCommandLoaderFactory;
+use Humbug\PhpScoper\Bridge\BridgeChain;
 use Humbug\PhpScoper\Configuration\ConfigurationFactory;
 use Humbug\PhpScoper\Configuration\RegexChecker;
 use Humbug\PhpScoper\Configuration\SymbolsConfigurationFactory;
@@ -202,7 +203,7 @@ class AppIntegrationTest extends FileSystemTestCase implements AppTesterTestCase
                 new SymbolsConfigurationFactory(
                     new RegexChecker(),
                 ),
-                new StandardPatcherFactory(),
+                new StandardPatcherFactory(BridgeChain::createWithBuiltInBridges()),
             ),
             new SwitchableLogger(),
             new SwitchableLogger(),

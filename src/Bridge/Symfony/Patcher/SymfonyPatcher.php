@@ -12,8 +12,10 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\Patcher;
+namespace Humbug\PhpScoper\Bridge\Symfony\Patcher;
 
+use Humbug\PhpScoper\Patcher\Patcher;
+use Humbug\PhpScoper\Patcher\ScopingContext;
 use function Safe\preg_replace;
 use function sprintf;
 use function str_contains;
