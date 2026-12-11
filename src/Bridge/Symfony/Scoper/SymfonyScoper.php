@@ -12,11 +12,11 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\Scoper\Symfony;
+namespace Humbug\PhpScoper\Bridge\Symfony\Scoper;
 
+use Humbug\PhpScoper\Bridge\Symfony\Scoper\XmlScoper as SymfonyXmlScoper;
+use Humbug\PhpScoper\Bridge\Symfony\Scoper\YamlScoper as SymfonyYamlScoper;
 use Humbug\PhpScoper\Scoper\Scoper;
-use Humbug\PhpScoper\Scoper\Symfony\XmlScoper as SymfonyXmlScoper;
-use Humbug\PhpScoper\Scoper\Symfony\YamlScoper as SymfonyYamlScoper;
 use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use function func_get_args;

@@ -14,11 +14,13 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Scoper\Composer;
 
+use Humbug\PhpScoper\Bridge\Laravel\LaravelComposerFileScoper;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Scoper\Scoper;
 use Humbug\PhpScoper\Scoper\ScoperStub;
 use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
 use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -28,6 +30,8 @@ use PHPUnit\Framework\TestCase;
  * @internal
  */
 #[CoversClass(AutoloadPrefixer::class)]
+#[CoversClass(LaravelComposerFileScoper::class)]
+#[CoversClass(ComposerFile::class)]
 #[CoversClass(JsonFileScoper::class)]
 class JsonFileScoperTest extends TestCase
 {
@@ -39,19 +43,16 @@ class JsonFileScoperTest extends TestCase
 
     protected function setUp(): void
     {
-        $autoloadPrefixer = new AutoloadPrefixer(
-            self::PREFIX,
-            new ConfigurationSymbolReflector(
-                InternalSymbolReflector::createEmpty(),
-                SymbolsConfiguration::create(),
-            ),
+        $symbolReflector = new ConfigurationSymbolReflector(
+            InternalSymbolReflector::createEmpty(),
+            SymbolsConfiguration::create(),
         );
 
         $this->decoratedScoper = new ScoperStub();
 
         $this->scoper = new JsonFileScoper(
             $this->decoratedScoper,
-            $autoloadPrefixer,
+            self::createComposerFileScopers($symbolReflector),
         );
     }
 
@@ -416,6 +417,17 @@ class JsonFileScoperTest extends TestCase
                     }
                 }
                 JSON,
+        ];
+    }
+
+    /**
+     * @return list<ComposerFileScoper>
+     */
+    private static function createComposerFileScopers(SymbolReflector $symbolReflector): array
+    {
+        return [
+            new AutoloadPrefixer(self::PREFIX, $symbolReflector),
+            new LaravelComposerFileScoper(self::PREFIX, $symbolReflector),
         ];
     }
 }

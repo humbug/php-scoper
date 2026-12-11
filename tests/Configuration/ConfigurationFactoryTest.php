@@ -15,13 +15,13 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Configuration;
 
 use Fidry\FileSystem\FS;
+use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyParentTraitPatcher;
+use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyPatcher;
 use Humbug\PhpScoper\Configuration\Throwable\InvalidConfigurationValue;
 use Humbug\PhpScoper\Configuration\Throwable\UnknownConfigurationKey;
 use Humbug\PhpScoper\Container;
 use Humbug\PhpScoper\FileSystemTestCase;
 use Humbug\PhpScoper\Patcher\PatcherChain;
-use Humbug\PhpScoper\Patcher\SymfonyParentTraitPatcher;
-use Humbug\PhpScoper\Patcher\SymfonyPatcher;
 use Humbug\PhpScoper\Symbol\NamespaceRegistry;
 use Humbug\PhpScoper\Symbol\SymbolRegistry;
 use PhpParser\PhpVersion;

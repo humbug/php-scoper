@@ -5,6 +5,7 @@
     1. [A run of `scope`, step by step](#a-run-of-scope-step-by-step)
 1. [Code transformation process](#code-transformation-process)
     1. [Scopers](#scopers)
+    1. [Bridges](#bridges)
     1. [Scoping PHP files](#scoping-php-files)
 1. [Configuration decision flow](#configuration-decision-flow)
 1. [Symbol prefixing decision flow](#symbol-prefixing-decision-flow)
@@ -54,7 +55,7 @@ flowchart TB
 
     subgraph scopingLayer ["Scoping"]
         scoperFactory["StandardScoperFactory"]
-        scoperChain["Scoper chain<br/>PHP, Composer, Symfony, patchers"]
+        scoperChain["Scoper chain<br/>PHP, Composer, bridges, patchers"]
         symbolReflector["ConfigurationSymbolReflector<br/>should this symbol be prefixed?"]
         symbolRecorder["SymbolRecorder<br/>exposed symbols seen so far"]
         scoperFactory --> scoperChain
@@ -143,9 +144,9 @@ flowchart TD
     fileToScope(["File path + contents"]) --> isPhpFile{"Is it a PHP file?<br/>.php extension, an opening PHP tag<br/>or a PHP shebang"}
     isPhpFile -->|yes| phpScoper["PhpScoper<br/>parse, rewrite, print"]
     isPhpFile -->|no| isComposerJson{"Is it a composer.json?"}
-    isComposerJson -->|yes| jsonFileScoper["JsonFileScoper<br/>prefixes the autoload configuration"]
+    isComposerJson -->|yes| jsonFileScoper["JsonFileScoper<br/>runs the Composer file scopers"]
     isComposerJson -->|no| isInstalledJson{"Is it vendor/composer/<br/>installed.json?"}
-    isInstalledJson -->|yes| installedPackagesScoper["InstalledPackagesScoper<br/>prefixes each package's autoload"]
+    isInstalledJson -->|yes| installedPackagesScoper["InstalledPackagesScoper<br/>runs the Composer file scopers"]
     isInstalledJson -->|no| isSymfonyConfig{"Is it a Symfony YAML or<br/>XML service configuration?"}
     isSymfonyConfig -->|yes| symfonyScoper["SymfonyScoper<br/>prefixes the class names"]
     isSymfonyConfig -->|no| nullScoper["NullScoper<br/>unchanged"]
@@ -160,11 +161,33 @@ flowchart TD
 ```
 
 `PatchScoper` wraps the whole chain, so the patchers run on every file, after
-the other scopers. The patchers are the built-in ones
-(`SymfonyParentTraitPatcher` and `SymfonyPatcher`), followed by the
-[patchers][patchers] from the configuration. They fix the cases that
+the other scopers. The patchers are the ones of the [bridges](#bridges),
+followed by the [patchers][patchers] from the configuration. They fix the cases that
 PHP-Scoper cannot detect on its own, such as a class name built from a string
 at runtime.
+
+#### Bridges
+
+The code specific to a framework lives in `src/Bridge/<Framework>/`. Each
+framework has a `Bridge` which declares what it adds:
+
+| Hook                          | Added to                                    |
+|-------------------------------|---------------------------------------------|
+| `createPatchers()`            | The patchers, before the configured ones    |
+| `createScoper()`              | The scoper chain, before the `NullScoper`   |
+| `createComposerFileScopers()` | `JsonFileScoper`, `InstalledPackagesScoper` |
+
+A `ComposerFileScoper` receives a `ComposerFile`: its type, its path and its
+decoded contents, which it scopes in place. `AutoloadPrefixer` is the built-in
+one, it runs before the ones of the bridges.
+
+`BridgeChain::createWithBuiltInBridges()` lists the bridges. They are internal:
+users extend PHP-Scoper with [patchers][patchers].
+
+| Bridge          | Patchers                                      | Scoper                         | Composer files            |
+|-----------------|-----------------------------------------------|--------------------------------|---------------------------|
+| `SymfonyBridge` | `SymfonyParentTraitPatcher`, `SymfonyPatcher` | `SymfonyScoper` (YAML and XML) |                           |
+| `LaravelBridge` |                                               |                                | `extra.laravel.providers` |
 
 #### Scoping PHP files
 

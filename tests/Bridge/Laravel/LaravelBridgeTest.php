@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of the humbug/php-scoper package.
+ *
+ * Copyright (c) 2017 Théo FIDRY <theo.fidry@gmail.com>,
+ *                    Pádraic Brady <padraic.brady@gmail.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace Humbug\PhpScoper\Bridge\Laravel;
+
+use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
+use Humbug\PhpScoper\Scoper\FakeScoper;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
+use Humbug\PhpScoper\Symbol\SymbolRecorder;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * @internal
+ */
+#[CoversClass(LaravelBridge::class)]
+final class LaravelBridgeTest extends TestCase
+{
+    private const PREFIX = 'Foo';
+
+    public function test_it_creates_no_patcher(): void
+    {
+        $actual = (new LaravelBridge())->createPatchers();
+
+        self::assertSame([], $actual);
+    }
+
+    public function test_it_does_not_decorate_the_scoper(): void
+    {
+        $decoratedScoper = new FakeScoper();
+
+        $actual = (new LaravelBridge())->createScoper(
+            $decoratedScoper,
+            self::PREFIX,
+            self::createSymbolReflector(),
+            new SymbolRecorder(),
+        );
+
+        self::assertSame($decoratedScoper, $actual);
+    }
+
+    public function test_it_creates_the_laravel_composer_file_scoper(): void
+    {
+        $symbolReflector = self::createSymbolReflector();
+
+        $expected = [
+            new LaravelComposerFileScoper(self::PREFIX, $symbolReflector),
+        ];
+
+        $actual = (new LaravelBridge())->createComposerFileScopers(
+            self::PREFIX,
+            $symbolReflector,
+        );
+
+        self::assertEquals($expected, $actual);
+    }
+
+    private static function createSymbolReflector(): SymbolReflector
+    {
+        return new ConfigurationSymbolReflector(
+            InternalSymbolReflector::createEmpty(),
+            SymbolsConfiguration::create(),
+        );
+    }
+}

@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Scoper\Composer;
 
+use Humbug\PhpScoper\Bridge\Laravel\LaravelComposerFileScoper;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Scoper\Scoper;
 use Humbug\PhpScoper\Scoper\ScoperStub;
@@ -30,12 +31,12 @@ use PHPUnit\Framework\TestCase;
  * @internal
  */
 #[CoversClass(AutoloadPrefixer::class)]
+#[CoversClass(LaravelComposerFileScoper::class)]
+#[CoversClass(ComposerFile::class)]
 #[CoversClass(InstalledPackagesScoper::class)]
 class InstalledPackagesScoperTest extends TestCase
 {
     private const PREFIX = 'Foo';
-
-    private AutoloadPrefixer $autoloadPrefixer;
 
     private ScoperStub $decoratedScoper;
 
@@ -43,19 +44,16 @@ class InstalledPackagesScoperTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->autoloadPrefixer = new AutoloadPrefixer(
-            self::PREFIX,
-            new ConfigurationSymbolReflector(
-                InternalSymbolReflector::createEmpty(),
-                SymbolsConfiguration::create(),
-            ),
-        );
-
         $this->decoratedScoper = new ScoperStub();
 
         $this->scoper = new InstalledPackagesScoper(
             $this->decoratedScoper,
-            $this->autoloadPrefixer,
+            self::createComposerFileScopers(
+                new ConfigurationSymbolReflector(
+                    InternalSymbolReflector::createEmpty(),
+                    SymbolsConfiguration::create(),
+                ),
+            ),
         );
     }
 
@@ -83,10 +81,7 @@ class InstalledPackagesScoperTest extends TestCase
     ): void {
         $scoper = new InstalledPackagesScoper(
             $this->decoratedScoper,
-            new AutoloadPrefixer(
-                self::PREFIX,
-                $symbolReflector,
-            ),
+            self::createComposerFileScopers($symbolReflector),
         );
 
         $actual = $scoper->scope(
@@ -527,6 +522,17 @@ class InstalledPackagesScoperTest extends TestCase
                 []
                 JSON,
             'Expected the decoded JSON to be an stdClass instance, got "array" instead',
+        ];
+    }
+
+    /**
+     * @return list<ComposerFileScoper>
+     */
+    private static function createComposerFileScopers(SymbolReflector $symbolReflector): array
+    {
+        return [
+            new AutoloadPrefixer(self::PREFIX, $symbolReflector),
+            new LaravelComposerFileScoper(self::PREFIX, $symbolReflector),
         ];
     }
 }
