@@ -10,6 +10,7 @@
 /.php-cs-fixer.dist.php          export-ignore
 /.scrutinizer.yml                export-ignore
 /_specs/                         export-ignore
+/benchmark/                      export-ignore
 /bin/infection.sh                export-ignore
 /box.json.dist                   export-ignore
 /build/                          export-ignore

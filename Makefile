@@ -33,6 +33,8 @@ PHP_CS_FIXER = $(PHP_CS_FIXER_BIN) fix --verbose
 
 BLACKFIRE = blackfire
 
+BENCHMARK_CORPUS = build/benchmark/corpus.serialized
+
 
 .DEFAULT_GOAL := help
 
@@ -209,6 +211,11 @@ blackfire: vendor
 	@echo "This might take a while (~2min)"
 	$(BLACKFIRE) run php bin/php-scoper scope --output-dir=build/php-scoper --force --quiet
 
+.PHONY: benchmark
+benchmark: ## Parses and traverses the PHP files of vendor/ in memory, e.g. for hyperfine
+benchmark: $(BENCHMARK_CORPUS)
+	php benchmark/traverse.php $(BENCHMARK_CORPUS)
+
 .PHONY: clean
 clean: ## Cleans all created artifacts
 clean:
@@ -314,6 +321,9 @@ vendor-bin/infection/vendor: vendor-bin/infection/composer.lock $(COMPOSER_BIN_P
 vendor-bin/infection/composer.lock: vendor-bin/infection/composer.json
 	@echo "$(@) is not up to date. You may want to run the following command:"
 	@echo "$$ composer bin infection update --lock && touch -c $(@)"
+
+$(BENCHMARK_CORPUS): vendor benchmark/create-corpus.php
+	php benchmark/create-corpus.php vendor $(BENCHMARK_CORPUS)
 
 $(PHP_SCOPER_PHAR_BIN): $(BOX) bin/php-scoper $(SRC_FILES) vendor scoper.inc.php box.json.dist
 	$(BOX) compile --no-parallel

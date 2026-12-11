@@ -64,6 +64,7 @@ class MakefileE2ETest extends BaseMakefileTestCase
             [33minfection_all:[0m  Runs Infection on the whole source code
             [33me2e:[0m  Runs end-to-end tests
             [33mblackfire:[0m  Runs Blackfire profiling
+            [33mbenchmark:[0m  Parses and traverses the PHP files of vendor/ in memory, e.g. for hyperfine
             [33mclean:[0m  Cleans all created artifacts
 
             EOF;
