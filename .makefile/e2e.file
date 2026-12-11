@@ -179,17 +179,35 @@ e2e_025: $(PHP_SCOPER_PHAR_BIN) fixtures/set025/vendor
 	diff fixtures/set025/expected-output build/set025/output
 
 .PHONY: e2e_027
-e2e_027: # Runs end-to-end tests for the fixture set 027 — Scoping of a Laravel
+e2e_027: # Runs end-to-end tests for the fixture set 027 — Scoping of a Laravel 12 project
 e2e_027: $(PHP_SCOPER_PHAR_BIN) fixtures/set027-laravel/vendor
+	$(PHPUNIT) tests/Bridge/Laravel \
+		--filter='set027-laravel|Laravel 12' \
+		--fail-on-skipped \
+		--fail-on-empty-test-suite
+
+	rm -rf build/set027-laravel
+	mkdir -p build/set027-laravel
+	cp -R fixtures/laravel-app build/set027-laravel/original
+	cp -R fixtures/set027-laravel/composer.json \
+		fixtures/set027-laravel/composer.lock \
+		fixtures/set027-laravel/vendor \
+		build/set027-laravel/original
 	$(PHP_SCOPER_PHAR) scope \
-		--working-dir=fixtures/set027-laravel \
-		--output-dir=../../build/set027-laravel \
+		--working-dir=build/set027-laravel/original \
+		--output-dir=../scoped \
+		--prefix='Scoped\Fixture027' \
 		--force \
 		--no-interaction
-	composer --working-dir=build/set027-laravel dump-autoload --no-dev
 
-	NO_COLOR=1 php -d display_errors=stderr build/set027-laravel/artisan -V > build/set027-laravel/output
+	composer --working-dir=build/set027-laravel/original dump-autoload --no-dev
+	.makefile/laravel-app-e2e.sh build/set027-laravel/original > build/set027-laravel/output-original
+	diff fixtures/set027-laravel/expected-output build/set027-laravel/output-original
+
+	composer --working-dir=build/set027-laravel/scoped dump-autoload --no-dev
+	.makefile/laravel-app-e2e.sh build/set027-laravel/scoped 'Scoped\Fixture027' > build/set027-laravel/output
 	diff fixtures/set027-laravel/expected-output build/set027-laravel/output
+	grep -qF 'namespace Scoped\Fixture027\App\Providers;' build/set027-laravel/scoped/app/Providers/AppServiceProvider.php
 
 .PHONY: e2e_041
 e2e_041: # Runs end-to-end tests for the fixture set 041 — Scoping of a Symfony project
@@ -507,16 +525,33 @@ e2e_045: $(PHP_SCOPER_PHAR_BIN)
 .PHONY: e2e_046
 e2e_046: # Runs end-to-end tests for the fixture set 046 — Scoping of a Laravel 13 project
 e2e_046: $(PHP_SCOPER_PHAR_BIN) fixtures/set046-laravel13/vendor
+	$(PHPUNIT) tests/Bridge/Laravel \
+		--filter='set046-laravel13|Laravel 13' \
+		--fail-on-skipped \
+		--fail-on-empty-test-suite
+
+	rm -rf build/set046-laravel13
+	mkdir -p build/set046-laravel13
+	cp -R fixtures/laravel-app build/set046-laravel13/original
+	cp -R fixtures/set046-laravel13/composer.json \
+		fixtures/set046-laravel13/composer.lock \
+		fixtures/set046-laravel13/vendor \
+		build/set046-laravel13/original
 	$(PHP_SCOPER_PHAR) scope \
-		--working-dir=fixtures/set046-laravel13 \
-		--output-dir=../../build/set046-laravel13 \
+		--working-dir=build/set046-laravel13/original \
+		--output-dir=../scoped \
+		--prefix='Scoped\Fixture046' \
 		--force \
 		--no-interaction
-	composer --working-dir=build/set046-laravel13 dump-autoload --no-dev
 
-	NO_COLOR=1 php build/set046-laravel13/artisan -V > build/set046-laravel13/output
+	composer --working-dir=build/set046-laravel13/original dump-autoload --no-dev
+	.makefile/laravel-app-e2e.sh build/set046-laravel13/original > build/set046-laravel13/output-original
+	diff fixtures/set046-laravel13/expected-output build/set046-laravel13/output-original
+
+	composer --working-dir=build/set046-laravel13/scoped dump-autoload --no-dev
+	.makefile/laravel-app-e2e.sh build/set046-laravel13/scoped 'Scoped\Fixture046' > build/set046-laravel13/output
 	diff fixtures/set046-laravel13/expected-output build/set046-laravel13/output
-
+	grep -qF 'namespace Scoped\Fixture046\App\Providers;' build/set046-laravel13/scoped/app/Providers/AppServiceProvider.php
 
 .PHONY: e2e_047
 e2e_047: # Runs end-to-end tests for the fixture set 047 — Reporting of a file that cannot be scoped

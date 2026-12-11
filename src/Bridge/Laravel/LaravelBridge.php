@@ -15,6 +15,17 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Bridge\Laravel;
 
 use Humbug\PhpScoper\Bridge\Bridge;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelClassAliasPatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelConsoleComponentPatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelDatabaseNamespacePatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelDynamicComponentPatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelGeneratedCodePatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelOncePatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelProviderPartitionPatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelQueuedJobHandlerPatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelRealTimeFacadePatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelSerializedClosurePatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Scoper\BladeScoper;
 use Humbug\PhpScoper\Scoper\Scoper;
 use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
@@ -28,7 +39,18 @@ final readonly class LaravelBridge implements Bridge
 {
     public function createPatchers(): array
     {
-        return [];
+        return [
+            new LaravelConsoleComponentPatcher(),
+            new LaravelDatabaseNamespacePatcher(),
+            new LaravelClassAliasPatcher(),
+            new LaravelRealTimeFacadePatcher(),
+            new LaravelSerializedClosurePatcher(),
+            new LaravelProviderPartitionPatcher(),
+            new LaravelQueuedJobHandlerPatcher(),
+            new LaravelOncePatcher(),
+            new LaravelGeneratedCodePatcher(),
+            new LaravelDynamicComponentPatcher(),
+        ];
     }
 
     public function createScoper(
@@ -37,7 +59,7 @@ final readonly class LaravelBridge implements Bridge
         SymbolReflector $symbolReflector,
         SymbolRecorder $symbolRecorder,
     ): Scoper {
-        return $decoratedScoper;
+        return new BladeScoper($decoratedScoper, $prefix, $symbolReflector);
     }
 
     public function createComposerFileScopers(
