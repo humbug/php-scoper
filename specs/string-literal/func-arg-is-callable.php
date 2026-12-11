@@ -258,7 +258,6 @@ return [
 
         PHP,
 
-    // TODO: only the array values form the callable: the key `'x'` should not be prefixed.
     'Array callable with string keys' => <<<'PHP'
         <?php
 
@@ -268,7 +267,7 @@ return [
 
         namespace Humbug;
 
-        \is_callable(['Humbug\x' => 'Humbug\Swift', 'y' => 'autoload']);
+        \is_callable(['x' => 'Humbug\Swift', 'y' => 'autoload']);
 
         PHP,
 

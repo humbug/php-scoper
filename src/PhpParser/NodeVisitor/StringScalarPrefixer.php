@@ -359,6 +359,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract implements EnterNod
         return (in_array($functionName, self::SPECIAL_ARRAY_FUNCTION_NAMES, true)
                 && array_key_exists(0, $arrayNode->items)
                 && $arrayItemNode === $arrayNode->items[0]
+                && $arrayItemNode->value === $string
                 && !$this->symbolReflector->isClassExcluded($normalizedValue)
         )
             ? $this->createPrefixedString($string)
