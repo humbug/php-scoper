@@ -56,6 +56,11 @@ final class ConstStmtReplacer extends NodeVisitorAbstract implements EnterNodeVi
     ) {
     }
 
+    public static function getEnterNodeTypes(): array
+    {
+        return [Const_::class];
+    }
+
     public function enterNode(Node $node): ?Node
     {
         if (!$node instanceof Const_) {

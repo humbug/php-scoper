@@ -38,6 +38,11 @@ final class UseStmtPrefixer extends NodeVisitorAbstract implements EnterNodeVisi
     ) {
     }
 
+    public static function getEnterNodeTypes(): array
+    {
+        return [UseUse::class];
+    }
+
     public function enterNode(Node $node): null
     {
         if ($node instanceof UseUse && $this->shouldPrefixUseStmt($node)) {

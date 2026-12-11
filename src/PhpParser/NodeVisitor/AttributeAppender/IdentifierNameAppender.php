@@ -36,6 +36,11 @@ final class IdentifierNameAppender extends NodeVisitorAbstract implements EnterN
     {
     }
 
+    public static function getEnterNodeTypes(): array
+    {
+        return [Class_::class, Interface_::class];
+    }
+
     public function enterNode(Node $node): ?Node
     {
         if (!($node instanceof Class_ || $node instanceof Interface_)) {

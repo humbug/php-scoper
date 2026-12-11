@@ -35,6 +35,14 @@ abstract class RecordingVisitor implements NodeVisitor
     ) {
     }
 
+    /**
+     * @return non-empty-list<class-string<Node>>
+     */
+    public static function getEnterNodeTypes(): array
+    {
+        return [Node::class];
+    }
+
     public function beforeTraverse(array $nodes): null
     {
         $this->log->add(

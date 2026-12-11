@@ -71,6 +71,11 @@ final class ParentNodeAppender extends NodeVisitorAbstract implements BeforeTrav
         return $nodes;
     }
 
+    public static function getEnterNodeTypes(): array
+    {
+        return [Node::class];
+    }
+
     public function enterNode(Node $node): null
     {
         if ([] !== $this->stack) {

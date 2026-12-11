@@ -46,6 +46,11 @@ final class NamespaceStmtPrefixer extends NodeVisitorAbstract implements EnterNo
     ) {
     }
 
+    public static function getEnterNodeTypes(): array
+    {
+        return [Namespace_::class];
+    }
+
     public function enterNode(Node $node): ?Node
     {
         return ($node instanceof Namespace_)

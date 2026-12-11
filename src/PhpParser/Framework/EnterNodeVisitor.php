@@ -22,6 +22,11 @@ use PhpParser\Node;
 interface EnterNodeVisitor
 {
     /**
+     * @return non-empty-list<class-string<Node>>
+     */
+    public static function getEnterNodeTypes(): array;
+
+    /**
      * @return null|Node
      */
     public function enterNode(Node $node);
