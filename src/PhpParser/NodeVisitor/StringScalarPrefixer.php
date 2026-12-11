@@ -351,7 +351,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract implements EnterNod
         }
 
         if (!($functionNode->name instanceof Name)) {
-            return $string;
+            return $this->createPrefixedStringIfDoesNotBelongToGlobalNamespace($string);
         }
 
         $functionName = strtolower((string) $functionNode->name);
