@@ -174,6 +174,39 @@ final class StandardScoperFactoryTest extends TestCase
                 JSON,
         ];
 
+        $bladeTemplate = <<<'BLADE'
+            <?php $posts = \Acme\Post::all(); ?>
+            <p>{{ \Acme\Post::count() }}</p>
+
+            BLADE;
+
+        yield 'Blade template without bridge' => [
+            'bridge' => new BridgeChain([]),
+            'filePath' => 'resources/views/posts.blade.php',
+            'contents' => $bladeTemplate,
+            'expected' => <<<'BLADE'
+                <?php
+
+                namespace _Humbug;
+
+                $posts = \_Humbug\Acme\Post::all();
+                ?>
+                <p>{{ \Acme\Post::count() }}</p>
+
+                BLADE.'<?php '."\n",
+        ];
+
+        yield 'Blade template with the Laravel bridge' => [
+            'bridge' => new LaravelBridge(),
+            'filePath' => 'resources/views/posts.blade.php',
+            'contents' => $bladeTemplate,
+            'expected' => <<<'BLADE'
+                <?php $posts = \_Humbug\Acme\Post::all(); ?>
+                <p>{{ \_Humbug\Acme\Post::count() }}</p>
+
+                BLADE,
+        ];
+
         yield 'Symfony service file without bridge' => [
             'bridge' => new BridgeChain([]),
             'filePath' => 'config/services.yaml',

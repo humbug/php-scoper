@@ -3,6 +3,7 @@ parameters:
 
     excludePaths:
         - tests/Autoload/AutoloadDumperTest.php
+        - tests/Bridge/Laravel/Scoper/compile-blade-templates.php
 
     ignoreErrors:
         - identifier: missingType.iterableValue

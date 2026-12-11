@@ -25,6 +25,7 @@ use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelProviderPartitionPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelQueuedJobHandlerPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelRealTimeFacadePatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelSerializedClosurePatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Scoper\BladeScoper;
 use Humbug\PhpScoper\Scoper\Scoper;
 use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
@@ -58,7 +59,7 @@ final readonly class LaravelBridge implements Bridge
         SymbolReflector $symbolReflector,
         SymbolRecorder $symbolRecorder,
     ): Scoper {
-        return $decoratedScoper;
+        return new BladeScoper($decoratedScoper, $prefix, $symbolReflector);
     }
 
     public function createComposerFileScopers(
