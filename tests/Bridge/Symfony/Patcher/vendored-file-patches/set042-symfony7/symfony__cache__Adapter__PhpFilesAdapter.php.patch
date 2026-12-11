@@ -1,0 +1,6 @@
+@@ 244
+-                $value = str_replace('\Symfony\Component\VarExporter\Internal\\', '', $value);
++                $value = str_replace('\Humbug\Scoped\Symfony\Component\VarExporter\Internal\\', '', $value);
+@@ 245
+-                $value = "namespace Symfony\Component\VarExporter\Internal;\n\nreturn \$getExpiry ? {$expiry} : {$value};";
++                $value = "namespace Humbug\\Scoped\Symfony\Component\VarExporter\Internal;\n\nreturn \$getExpiry ? {$expiry} : {$value};";

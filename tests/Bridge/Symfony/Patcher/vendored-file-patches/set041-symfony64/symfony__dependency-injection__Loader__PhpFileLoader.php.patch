@@ -1,0 +1,9 @@
+@@ 176
+-        if (!str_starts_with($namespace, 'Symfony\\Config\\')) {
++        if (!str_starts_with($namespace, 'Humbug\\Scoped\\Symfony\\Config\\')) {
+@@ 181
+-        $alias = Container::underscore(substr($namespace, 15, -6));
++        $alias = Container::underscore(substr($namespace, 29, -6));
+@@ 184
+-            throw new InvalidArgumentException('You can only use "root" ConfigBuilders from "Symfony\\Config\\" namespace. Nested classes like "Symfony\\Config\\Framework\\CacheConfig" cannot be used.');
++            throw new InvalidArgumentException('You can only use "root" ConfigBuilders from "Humbug\\Scoped\\Symfony\\Config\\" namespace. Nested classes like "Humbug\\Scoped\\Symfony\\Config\\Framework\\CacheConfig" cannot be used.');

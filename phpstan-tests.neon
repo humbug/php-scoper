@@ -6,8 +6,6 @@ parameters:
 
     ignoreErrors:
         - identifier: missingType.iterableValue
-        - message: '#Cannot cast array\<string\>\|string to string\.#'
-          path: 'src/Bridge/Symfony/Patcher/SymfonyPatcher.php'
         - message: '#UseStmtManipulator::getOriginalName\(\) should return#'
           path: 'src/PhpParser/NodeVisitor/UseStmt/UseStmtManipulator.php'
         - message: '#IdentifierResolver::resolveIdentifier\(\) should return#'

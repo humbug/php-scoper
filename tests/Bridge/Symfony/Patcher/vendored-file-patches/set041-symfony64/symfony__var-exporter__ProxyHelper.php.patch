@@ -1,0 +1,30 @@
+@@ 105
+-             extends \\{$class->name} implements \Symfony\Component\VarExporter\LazyObjectInterface
++             extends \\{$class->name} implements \Humbug\\Scoped\Symfony\Component\VarExporter\LazyObjectInterface
+@@ 107
+-                use \Symfony\Component\VarExporter\LazyGhostTrait;
++                use \Humbug\\Scoped\Symfony\Component\VarExporter\LazyGhostTrait;
+@@ 113
+-            class_exists(\Symfony\Component\VarExporter\Internal\Hydrator::class);
++            class_exists(\Humbug\\Scoped\Symfony\Component\VarExporter\Internal\Hydrator::class);
+@@ 114
+-            class_exists(\Symfony\Component\VarExporter\Internal\LazyObjectRegistry::class);
++            class_exists(\Humbug\\Scoped\Symfony\Component\VarExporter\Internal\LazyObjectRegistry::class);
+@@ 115
+-            class_exists(\Symfony\Component\VarExporter\Internal\LazyObjectState::class);
++            class_exists(\Humbug\\Scoped\Symfony\Component\VarExporter\Internal\LazyObjectState::class);
+@@ 338
+-                use \Symfony\Component\VarExporter\LazyProxyTrait {
++                use \Humbug\\Scoped\Symfony\Component\VarExporter\LazyProxyTrait {
+@@ 353
+-                use \Symfony\Component\VarExporter\LazyProxyTrait;
++                use \Humbug\\Scoped\Symfony\Component\VarExporter\LazyProxyTrait;
+@@ 366
+-            class_exists(\Symfony\Component\VarExporter\Internal\Hydrator::class);
++            class_exists(\Humbug\\Scoped\Symfony\Component\VarExporter\Internal\Hydrator::class);
+@@ 367
+-            class_exists(\Symfony\Component\VarExporter\Internal\LazyObjectRegistry::class);
++            class_exists(\Humbug\\Scoped\Symfony\Component\VarExporter\Internal\LazyObjectRegistry::class);
+@@ 368
+-            class_exists(\Symfony\Component\VarExporter\Internal\LazyObjectState::class);
++            class_exists(\Humbug\\Scoped\Symfony\Component\VarExporter\Internal\LazyObjectState::class);

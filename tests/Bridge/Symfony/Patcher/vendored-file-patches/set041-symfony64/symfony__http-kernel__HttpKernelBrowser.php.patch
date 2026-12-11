@@ -1,0 +1,3 @@
+@@ 141
+-            if ($kernel instanceof Symfony\Component\HttpKernel\TerminableInterface) {
++            if ($kernel instanceof Humbug\Scoped\Symfony\Component\HttpKernel\TerminableInterface) {
