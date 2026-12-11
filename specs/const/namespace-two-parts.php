@@ -87,7 +87,6 @@ return [
             PHP,
     ),
 
-    // TODO: the name should be made FQ as `\A\PHPUnit\DUMMY_CONST`: the exposed constant keeps its original name, but `PHPUnit\DUMMY_CONST` now resolves to `Humbug\A\PHPUnit\DUMMY_CONST`, which is undefined.
     'Constant fetch of an exposed namespaced constant with a qualified name relative to the current namespace' => SpecWithConfig::create(
         exposeConstants: ['A\PHPUnit\DUMMY_CONST'],
         spec: <<<'PHP'
@@ -101,7 +100,25 @@ return [
 
             namespace Humbug\A;
 
+            echo \A\PHPUnit\DUMMY_CONST;
+
+            PHP,
+    ),
+
+    'Constant fetch of an excluded namespaced constant with a qualified name relative to the current namespace' => SpecWithConfig::create(
+        excludeConstants: ['A\PHPUnit\DUMMY_CONST'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A;
+
             echo PHPUnit\DUMMY_CONST;
+            ----
+            <?php
+
+            namespace Humbug\A;
+
+            echo \A\PHPUnit\DUMMY_CONST;
 
             PHP,
     ),

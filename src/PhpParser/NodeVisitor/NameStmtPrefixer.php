@@ -179,10 +179,13 @@ final class NameStmtPrefixer extends NodeVisitorAbstract implements EnterNodeVis
         // Do not prefix if the Name is inside the current namespace
         $currentNamespace = $this->namespaceStatements->getCurrentNamespaceName();
 
-        if (self::doesNameBelongToNamespace(
-            $originalName,
-            $resolvedName,
-            $currentNamespace,
+        if ((
+            self::doesNameBelongToNamespace(
+                $originalName,
+                $resolvedName,
+                $currentNamespace,
+            )
+            && !$this->isExposedConstantFetch($resolvedName, $parentNode)
         )
             // At this point if the name belongs to the global namespace, since
             // we are NOT in an excluded namespace, the current namespace will
@@ -271,6 +274,12 @@ final class NameStmtPrefixer extends NodeVisitorAbstract implements EnterNodeVis
         ];
 
         return $originalNameFQParts === $resolvedName->getParts();
+    }
+
+    private function isExposedConstantFetch(Name $resolvedName, Node $parentNode): bool
+    {
+        return $parentNode instanceof ConstFetch
+            && $this->symbolReflector->isExposedConstant($resolvedName->toString());
     }
 
     private function doesNameBelongToGlobalNamespace(
