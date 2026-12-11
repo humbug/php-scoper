@@ -357,6 +357,8 @@ final class StringScalarPrefixer extends NodeVisitorAbstract implements EnterNod
         $functionName = strtolower((string) $functionNode->name);
 
         return (in_array($functionName, self::SPECIAL_ARRAY_FUNCTION_NAMES, true)
+                && array_key_exists(0, $functionNode->args)
+                && $parentNode === $functionNode->args[0]
                 && array_key_exists(0, $arrayNode->items)
                 && $arrayItemNode === $arrayNode->items[0]
                 && $arrayItemNode->value === $string
