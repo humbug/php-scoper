@@ -278,7 +278,6 @@ return [
         call_user_func_array(['DateTime', 'autoload'], []);
 
         PHP,
-    // TODO: the argument list holds values, not callables: `'Bar'` should not be prefixed.
     'Argument list of call_user_func_array()' => <<<'PHP'
         <?php
 
@@ -288,7 +287,7 @@ return [
 
         namespace Humbug;
 
-        \call_user_func_array('Humbug\foo', ['Humbug\Bar']);
+        \call_user_func_array('Humbug\foo', ['Bar']);
 
         PHP,
 
