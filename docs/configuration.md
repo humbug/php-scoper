@@ -349,6 +349,12 @@ settings in [Exposed symbols](#exposed-symbols)).
 If a symbol is both excluded and exposed, the exclusion takes precedence. The
 [summary](#symbols-summary) gives an overview of the possible cases.
 
+The names and regexes of these settings are matched case-insensitively, like
+PHP does for namespace, class and function names. The short name of a constant
+is the exception: `'Acme\FOO'` matches `acme\FOO` but not `Acme\foo`. A regex
+does not follow this exception: see
+[Constant names matched by a regex][constant-names-matched-by-a-regex].
+
 To check how your configuration treats a given symbol, use the
 `inspect-symbol` command:
 
@@ -981,3 +987,4 @@ aliased.
 [phpstorm-stubs]: https://github.com/JetBrains/phpstorm-stubs
 [symfony_finder]: https://symfony.com/doc/current/components/finder.html
 [unqualified-namespaced-constants]: limitations.md#unqualified-namespaced-constants
+[constant-names-matched-by-a-regex]: limitations.md#constant-names-matched-by-a-regex
