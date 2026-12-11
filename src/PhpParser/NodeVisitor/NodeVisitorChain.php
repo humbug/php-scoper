@@ -21,7 +21,6 @@ use Humbug\PhpScoper\PhpParser\Framework\LeaveNodeVisitor;
 use InvalidArgumentException;
 use PhpParser\Node;
 use PhpParser\NodeVisitor;
-use function array_intersect_key;
 use function array_map;
 use function array_reverse;
 use function implode;
@@ -34,7 +33,7 @@ use function sprintf;
 final class NodeVisitorChain implements NodeVisitor
 {
     /**
-     * @var array<string, array<class-string<Node>, array<int, true>>>
+     * @var array<string, array<class-string<Node>, list<int>>>
      */
     private static array $enterNodeVisitorPositionsByKey = [];
 
@@ -114,6 +113,8 @@ final class NodeVisitorChain implements NodeVisitor
 
     public function enterNode(Node $node): ?Node
     {
+        // A cache: not caching gives the same result.
+        // @infection-ignore AssignCoalesce
         $visitors = $this->enterNodeVisitorsByNodeClass[$node::class] ??= $this->findEnterNodeVisitors($node::class);
 
         foreach ($visitors as $position => $visitor) {
@@ -157,6 +158,8 @@ final class NodeVisitorChain implements NodeVisitor
 
     private function enterReplacedNode(Node $node, int $replacedAt): Node
     {
+        // A cache: not caching gives the same result.
+        // @infection-ignore AssignCoalesce
         $visitors = $this->enterNodeVisitorsByNodeClass[$node::class] ??= $this->findEnterNodeVisitors($node::class);
 
         foreach ($visitors as $position => $visitor) {
@@ -181,33 +184,51 @@ final class NodeVisitorChain implements NodeVisitor
      */
     private function findEnterNodeVisitors(string $nodeClass): array
     {
+        // A cache: not caching gives the same result.
+        // @infection-ignore AssignCoalesce
         $positions = self::$enterNodeVisitorPositionsByKey[$this->enterNodeVisitorsKey][$nodeClass]
             ??= self::findEnterNodeVisitorPositions($this->enterNodeVisitors, $nodeClass);
 
-        return array_intersect_key($this->enterNodeVisitors, $positions);
+        $visitors = [];
+
+        foreach ($positions as $position) {
+            $visitors[$position] = $this->enterNodeVisitors[$position];
+        }
+
+        return $visitors;
     }
 
     /**
      * @param list<EnterNodeVisitor> $visitors
      * @param class-string<Node>     $nodeClass
      *
-     * @return array<int, true>
+     * @return list<int>
      */
     private static function findEnterNodeVisitorPositions(array $visitors, string $nodeClass): array
     {
         $positions = [];
 
         foreach ($visitors as $position => $visitor) {
-            foreach ($visitor::getEnterNodeTypes() as $nodeType) {
-                if (is_a($nodeClass, $nodeType, true)) {
-                    $positions[$position] = true;
-
-                    break;
-                }
+            if (self::entersNodeClass($visitor, $nodeClass)) {
+                $positions[] = $position;
             }
         }
 
         return $positions;
+    }
+
+    /**
+     * @param class-string<Node> $nodeClass
+     */
+    private static function entersNodeClass(EnterNodeVisitor $visitor, string $nodeClass): bool
+    {
+        foreach ($visitor::getEnterNodeTypes() as $nodeType) {
+            if (is_a($nodeClass, $nodeType, true)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static function assertImplementsAVisitorInterface(object $visitor): void
