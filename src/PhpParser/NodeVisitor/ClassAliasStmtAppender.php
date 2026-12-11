@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
-use Humbug\PhpScoper\PhpParser\Framework\AfterTraverseVisitor;
+use Humbug\PhpScoper\PhpParser\Framework\LeaveNodeVisitor;
 use Humbug\PhpScoper\PhpParser\Node\ClassAliasFuncCall;
 use Humbug\PhpScoper\PhpParser\Node\NodeAttributes;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
@@ -22,13 +22,11 @@ use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\IdentifierResolver;
 use Humbug\PhpScoper\PhpParser\Throwable\UnexpectedParsingScenario;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Node;
+use PhpParser\Node\Expr\Closure;
 use PhpParser\Node\Name\FullyQualified;
 use PhpParser\Node\Stmt;
 use PhpParser\Node\Stmt\ClassLike;
 use PhpParser\Node\Stmt\Expression;
-use PhpParser\Node\Stmt\If_;
-use PhpParser\Node\Stmt\Switch_;
-use PhpParser\Node\Stmt\TryCatch;
 use PhpParser\NodeVisitorAbstract;
 use function array_reduce;
 use function in_array;
@@ -59,7 +57,7 @@ use function in_array;
  *
  * @internal
  */
-final class ClassAliasStmtAppender extends NodeVisitorAbstract implements AfterTraverseVisitor
+final class ClassAliasStmtAppender extends NodeVisitorAbstract implements LeaveNodeVisitor
 {
     public function __construct(
         private readonly IdentifierResolver $identifierResolver,
@@ -67,54 +65,27 @@ final class ClassAliasStmtAppender extends NodeVisitorAbstract implements AfterT
     ) {
     }
 
-    /**
-     * @param Node[] $nodes
-     *
-     * @return Node[]
-     */
-    public function afterTraverse(array $nodes): array
+    public function leaveNode(Node $node): null
     {
-        $this->traverseNodes($nodes);
-
-        return $nodes;
-    }
-
-    /**
-     * @param Node[] $nodes
-     */
-    private function traverseNodes(array $nodes): void
-    {
-        foreach ($nodes as $node) {
-            if (self::isNodeAStatementWithStatements($node)) {
-                $this->updateStatements($node);
-            }
+        if ($node instanceof Closure || self::isStatementWithStatements($node)) {
+            $node->stmts = array_reduce(
+                $node->stmts,
+                $this->appendClassAliasStmtIfApplicable(...),
+                initial: [],
+            );
         }
+
+        return null;
     }
 
     /**
      * @phpstan-assert-if-true Stmt $node
      */
-    private static function isNodeAStatementWithStatements(Node $node): bool
+    private static function isStatementWithStatements(Node $node): bool
     {
-        return $node instanceof Stmt && in_array('stmts', $node->getSubNodeNames(), true);
-    }
-
-    /**
-     * @template T of Stmt
-     *
-     * @param T|null $statement
-     */
-    private function updateStatements(?Stmt $statement): void
-    {
-        if (null === $statement || null === $statement->stmts) {
-            return;
-        }
-
-        $statement->stmts = array_reduce(
-            $statement->stmts,
-            $this->appendClassAliasStmtIfApplicable(...),
-            initial: [],
-        );
+        return $node instanceof Stmt
+            && in_array('stmts', $node->getSubNodeNames(), true)
+            && null !== $node->stmts;
     }
 
     /**
@@ -128,21 +99,6 @@ final class ClassAliasStmtAppender extends NodeVisitorAbstract implements AfterT
 
         if ($stmt instanceof ClassLike) {
             return $this->appendClassAliasStmtIfNecessary($stmts, $stmt);
-        }
-
-        /** @phpstan-ignore staticMethod.alreadyNarrowedType */
-        if (self::isNodeAStatementWithStatements($stmt)) {
-            $this->updateStatements($stmt);
-        }
-
-        if ($stmt instanceof If_) {
-            $this->updateStatements($stmt->else);
-            $this->traverseNodes($stmt->elseifs);
-        } elseif ($stmt instanceof Switch_) {
-            $this->traverseNodes($stmt->cases);
-        } elseif ($stmt instanceof TryCatch) {
-            $this->traverseNodes($stmt->catches);
-            $this->updateStatements($stmt->finally);
         }
 
         return $stmts;
