@@ -108,6 +108,22 @@ return [
             PHP,
     ),
 
+    'Declaration of an internal class in the global scope with the global namespace excluded' => SpecWithConfig::create(
+        excludeNamespaces: ['/^$/'],
+        spec: <<<'PHP'
+            <?php
+
+            class Normalizer {}
+            ----
+            <?php
+
+            namespace {
+                class Normalizer {}
+            }
+
+            PHP,
+    ),
+
     'Declaration of a class in a namespace' => <<<'PHP'
         <?php
 
