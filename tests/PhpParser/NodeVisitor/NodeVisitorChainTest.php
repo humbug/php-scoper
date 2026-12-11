@@ -86,6 +86,35 @@ final class NodeVisitorChainTest extends TestCase
 
         $log = new CallLog();
 
+        yield 'traverses all the statements' => [
+            'statements' => [
+                new Expression(new Variable('a')),
+                new Expression(new Variable('b')),
+            ],
+            'visitors' => [
+                self::createRecordingVisitor('first', $log),
+            ],
+            'log' => $log,
+            'expectedStatements' => [
+                new Expression(new Variable('a')),
+                new Expression(new Variable('b')),
+            ],
+            'expectedCalls' => [
+                'first::beforeTraverse',
+                'first::enterNode(Stmt_Expression)',
+                'first::enterNode(Expr_Variable:a)',
+                'first::leaveNode(Expr_Variable:a)',
+                'first::leaveNode(Stmt_Expression)',
+                'first::enterNode(Stmt_Expression)',
+                'first::enterNode(Expr_Variable:b)',
+                'first::leaveNode(Expr_Variable:b)',
+                'first::leaveNode(Stmt_Expression)',
+                'first::afterTraverse',
+            ],
+        ];
+
+        $log = new CallLog();
+
         yield 'calls only the hooks of the interfaces a visitor implements' => [
             'statements' => [new Expression(new Variable('a'))],
             'visitors' => [

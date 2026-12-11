@@ -23,6 +23,7 @@ use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
 use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
@@ -57,5 +58,42 @@ class TraverserFactoryTest extends TestCase
         $secondTraverser = $traverserFactory->create($phpScoper, 'file.php');
 
         self::assertNotSame($firstTraverser, $secondTraverser);
+    }
+
+    /**
+     * @param class-string $expectedTraverserClass
+     */
+    #[DataProvider('cloneStatementsProvider')]
+    public function test_it_clones_the_statements_only_if_configured_to(
+        bool $cloneStatements,
+        string $expectedTraverserClass,
+    ): void {
+        $phpScoper = new PhpScoper(
+            parser: new FakeParser(),
+            decoratedScoper: new FakeScoper(),
+            traverserFactory: (new ReflectionClass(TraverserFactory::class))->newInstanceWithoutConstructor(),
+            printer: new FakePrinter(),
+        );
+
+        $traverserFactory = new TraverserFactory(
+            new ConfigurationSymbolReflector(
+                InternalSymbolReflector::createEmpty(),
+                SymbolsConfiguration::create(),
+            ),
+            'Humbug',
+            new SymbolRecorder(),
+            $cloneStatements,
+        );
+
+        $traverser = $traverserFactory->create($phpScoper, 'file.php');
+
+        self::assertInstanceOf($expectedTraverserClass, $traverser);
+    }
+
+    public static function cloneStatementsProvider(): iterable
+    {
+        yield 'clones the statements' => [true, CloningNodeTraverser::class];
+
+        yield 'does not clone the statements' => [false, NormalizingNodeTraverser::class];
     }
 }
