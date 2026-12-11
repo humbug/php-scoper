@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
+use Humbug\PhpScoper\PhpParser\Framework\EnterNodeVisitor;
 use Humbug\PhpScoper\PhpParser\StringNodePrefixer;
 use PhpParser\Node;
 use PhpParser\Node\Scalar\String_;
@@ -25,7 +26,7 @@ use function substr;
 /**
  * @internal
  */
-final class NewdocPrefixer extends NodeVisitorAbstract
+final class NewdocPrefixer extends NodeVisitorAbstract implements EnterNodeVisitor
 {
     public function __construct(private readonly StringNodePrefixer $stringPrefixer)
     {

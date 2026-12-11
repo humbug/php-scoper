@@ -26,10 +26,12 @@ use Humbug\PhpScoper\PhpParser\NodeVisitor\ExcludedFunctionExistsStringNodeStack
 use Humbug\PhpScoper\PhpParser\NodeVisitor\FunctionIdentifierRecorder;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\MismatchingOriginalNodeRemover;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\MultiConstStmtReplacer;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\NameResolver;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\NamespaceStmt\NamespaceStmtCollection;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\NamespaceStmt\NamespaceStmtPrefixer;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\NameStmtPrefixer;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\NewdocPrefixer;
+use Humbug\PhpScoper\PhpParser\NodeVisitor\NodeVisitorChain;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\IdentifierResolver;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\StringScalarPrefixer;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\UseStmt\UseStmtCollection;
@@ -42,7 +44,6 @@ use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\NodeTraverser as PhpParserNodeTraverser;
 use PhpParser\NodeTraverserInterface;
 use PhpParser\NodeVisitor as PhpParserNodeVisitor;
-use PhpParser\NodeVisitor\NameResolver;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 
@@ -83,18 +84,14 @@ class TraverserFactory
         array $nodeVisitors,
     ): NodeTraverserInterface {
         $traverser = new NormalizingNodeTraverser(
-            new PhpParserNodeTraverser(),
+            new PhpParserNodeTraverser(
+                NodeVisitorChain::create($nodeVisitors),
+            ),
         );
 
-        if ($cloneStatements) {
-            $traverser = new CloningNodeTraverser($traverser);
-        }
-
-        foreach ($nodeVisitors as $nodeVisitor) {
-            $traverser->addVisitor($nodeVisitor);
-        }
-
-        return $traverser;
+        return $cloneStatements
+            ? new CloningNodeTraverser($traverser)
+            : $traverser;
     }
 
     /**

@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
+use Humbug\PhpScoper\PhpParser\Framework\AfterTraverseVisitor;
 use Humbug\PhpScoper\PhpParser\Node\NodeAttributes;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
 use Humbug\PhpScoper\PhpParser\Throwable\UnexpectedParsingScenario;
@@ -66,7 +67,7 @@ use function strtolower;
  *
  * @internal
  */
-final class ExcludedFunctionExistsEnricher extends NodeVisitorAbstract
+final class ExcludedFunctionExistsEnricher extends NodeVisitorAbstract implements AfterTraverseVisitor
 {
     public function __construct(
         private readonly string $prefix,

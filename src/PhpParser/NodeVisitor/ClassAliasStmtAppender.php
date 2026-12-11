@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
+use Humbug\PhpScoper\PhpParser\Framework\AfterTraverseVisitor;
 use Humbug\PhpScoper\PhpParser\Node\ClassAliasFuncCall;
 use Humbug\PhpScoper\PhpParser\Node\NodeAttributes;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
@@ -58,7 +59,7 @@ use function in_array;
  *
  * @internal
  */
-final class ClassAliasStmtAppender extends NodeVisitorAbstract
+final class ClassAliasStmtAppender extends NodeVisitorAbstract implements AfterTraverseVisitor
 {
     public function __construct(
         private readonly IdentifierResolver $identifierResolver,

@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
+use Humbug\PhpScoper\PhpParser\Framework\EnterNodeVisitor;
 use Humbug\PhpScoper\PhpParser\NamePrefix;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
 use Humbug\PhpScoper\PhpParser\Throwable\UnexpectedParsingScenario;
@@ -63,7 +64,7 @@ use function strtolower;
  *
  * @private
  */
-final class StringScalarPrefixer extends NodeVisitorAbstract
+final class StringScalarPrefixer extends NodeVisitorAbstract implements EnterNodeVisitor
 {
     private const IGNORED_FUNCTIONS = [
         'date',

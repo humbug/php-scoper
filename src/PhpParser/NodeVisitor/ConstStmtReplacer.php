@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
+use Humbug\PhpScoper\PhpParser\Framework\EnterNodeVisitor;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\IdentifierResolver;
 use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use LogicException;
@@ -45,7 +46,7 @@ use function sprintf;
  *
  * @private
  */
-final class ConstStmtReplacer extends NodeVisitorAbstract
+final class ConstStmtReplacer extends NodeVisitorAbstract implements EnterNodeVisitor
 {
     public function __construct(
         private readonly IdentifierResolver $identifierResolver,

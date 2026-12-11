@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
+use Humbug\PhpScoper\PhpParser\Framework\LeaveNodeVisitor;
 use PhpParser\Node;
 use PhpParser\NodeVisitorAbstract;
 
@@ -24,7 +25,7 @@ use PhpParser\NodeVisitorAbstract;
  *
  * @private
  */
-final class MismatchingOriginalNodeRemover extends NodeVisitorAbstract
+final class MismatchingOriginalNodeRemover extends NodeVisitorAbstract implements LeaveNodeVisitor
 {
     public function leaveNode(Node $node): null
     {
