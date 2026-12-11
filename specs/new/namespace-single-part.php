@@ -205,4 +205,37 @@ return [
         new \ArrayIterator();
 
         PHP,
+
+    'New expression of an internal class of the current namespace' => <<<'PHP'
+        <?php
+
+        namespace Random;
+
+        new Randomizer();
+        ----
+        <?php
+
+        namespace Humbug\Random;
+
+        new \Random\Randomizer();
+
+        PHP,
+
+    'New expression of an excluded class of the current namespace' => SpecWithConfig::create(
+        excludeClasses: ['A\Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace A;
+
+            new Foo();
+            ----
+            <?php
+
+            namespace Humbug\A;
+
+            new \A\Foo();
+
+            PHP,
+    ),
 ];
