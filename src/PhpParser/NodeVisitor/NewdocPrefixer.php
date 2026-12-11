@@ -31,13 +31,13 @@ final class NewdocPrefixer extends NodeVisitorAbstract
     {
     }
 
-    public function enterNode(Node $node): Node
+    public function enterNode(Node $node): null
     {
         if ($node instanceof String_ && $this->isPhpNowdoc($node)) {
             $this->stringPrefixer->prefixNowdoc($node);
         }
 
-        return $node;
+        return null;
     }
 
     private function isPhpNowdoc(String_ $node): bool

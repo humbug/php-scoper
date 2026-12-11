@@ -68,7 +68,7 @@ final class ParentNodeAppender extends NodeVisitorAbstract
         return $nodes;
     }
 
-    public function enterNode(Node $node): Node
+    public function enterNode(Node $node): null
     {
         if ([] !== $this->stack) {
             self::setParent($node, $this->stack[count($this->stack) - 1]);
@@ -95,13 +95,13 @@ final class ParentNodeAppender extends NodeVisitorAbstract
 
         $this->stack[] = $node;
 
-        return $node;
+        return null;
     }
 
-    public function leaveNode(Node $node): Node
+    public function leaveNode(Node $node): null
     {
         array_pop($this->stack);
 
-        return $node;
+        return null;
     }
 }

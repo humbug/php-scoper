@@ -55,10 +55,10 @@ final class ConstStmtReplacer extends NodeVisitorAbstract
     ) {
     }
 
-    public function enterNode(Node $node): Node
+    public function enterNode(Node $node): ?Node
     {
         if (!$node instanceof Const_) {
-            return $node;
+            return null;
         }
 
         self::assertDeclaresSingleConstant($node);
@@ -70,7 +70,7 @@ final class ConstStmtReplacer extends NodeVisitorAbstract
         );
 
         if (!$this->symbolReflector->isExposedConstant($resolvedConstantName)) {
-            return $node;
+            return null;
         }
 
         if ([] !== $node->attrGroups) {

@@ -45,11 +45,11 @@ final class NamespaceStmtPrefixer extends NodeVisitorAbstract
     ) {
     }
 
-    public function enterNode(Node $node): Node
+    public function enterNode(Node $node): ?Node
     {
         return ($node instanceof Namespace_)
             ? $this->prefixNamespaceStmt($node)
-            : $node;
+            : null;
     }
 
     private function prefixNamespaceStmt(Namespace_ $namespace): Node

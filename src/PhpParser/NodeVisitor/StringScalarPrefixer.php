@@ -132,11 +132,11 @@ final class StringScalarPrefixer extends NodeVisitorAbstract
     ) {
     }
 
-    public function enterNode(Node $node): Node
+    public function enterNode(Node $node): ?Node
     {
         return $node instanceof String_
             ? $this->prefixStringScalar($node)
-            : $node;
+            : null;
     }
 
     private function prefixStringScalar(String_ $string): String_

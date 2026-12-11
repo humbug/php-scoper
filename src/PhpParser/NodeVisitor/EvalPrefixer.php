@@ -30,7 +30,7 @@ final class EvalPrefixer extends NodeVisitorAbstract
     {
     }
 
-    public function enterNode(Node $node): Node
+    public function enterNode(Node $node): null
     {
         if ($node instanceof String_
             && ParentNodeAppender::findParent($node) instanceof Eval_
@@ -38,6 +38,6 @@ final class EvalPrefixer extends NodeVisitorAbstract
             $this->stringPrefixer->prefixEvalCode($node);
         }
 
-        return $node;
+        return null;
     }
 }
