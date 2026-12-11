@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Configuration;
 
 use Fidry\FileSystem\FS;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelClassAliasPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelConsoleComponentPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelDatabaseNamespacePatcher;
 use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyParentTraitPatcher;
@@ -69,6 +70,7 @@ class ConfigurationFactoryTest extends FileSystemTestCase
                 new SymfonyPatcher(),
                 new LaravelConsoleComponentPatcher(),
                 new LaravelDatabaseNamespacePatcher(),
+                new LaravelClassAliasPatcher(),
             ]),
             $configuration->getPatcher(),
         );
@@ -153,6 +155,7 @@ class ConfigurationFactoryTest extends FileSystemTestCase
                 new SymfonyPatcher(),
                 new LaravelConsoleComponentPatcher(),
                 new LaravelDatabaseNamespacePatcher(),
+                new LaravelClassAliasPatcher(),
             ]),
             expectedSymbolsConfiguration: SymbolsConfiguration::create(
                 exposeGlobalConstants: false,
