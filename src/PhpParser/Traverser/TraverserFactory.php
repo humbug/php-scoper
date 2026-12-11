@@ -31,7 +31,6 @@ use Humbug\PhpScoper\PhpParser\NodeVisitor\NamespaceStmt\NamespaceStmtCollection
 use Humbug\PhpScoper\PhpParser\NodeVisitor\NamespaceStmt\NamespaceStmtPrefixer;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\NameStmtPrefixer;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\NewdocPrefixer;
-use Humbug\PhpScoper\PhpParser\NodeVisitor\NodeVisitorChain;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\Resolver\IdentifierResolver;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\StringScalarPrefixer;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\UseStmt\UseStmtCollection;
@@ -41,7 +40,6 @@ use Humbug\PhpScoper\PhpParser\StringNodePrefixer;
 use Humbug\PhpScoper\Scoper\PhpScoper;
 use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
-use PhpParser\NodeTraverser as PhpParserNodeTraverser;
 use PhpParser\NodeTraverserInterface;
 use PhpParser\NodeVisitor as PhpParserNodeVisitor;
 use Psr\Log\LoggerInterface;
@@ -84,9 +82,7 @@ class TraverserFactory
         array $nodeVisitors,
     ): NodeTraverserInterface {
         $traverser = new NormalizingNodeTraverser(
-            new PhpParserNodeTraverser(
-                NodeVisitorChain::create($nodeVisitors),
-            ),
+            NodeTraverser::create($nodeVisitors),
         );
 
         return $cloneStatements

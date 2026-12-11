@@ -12,7 +12,7 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
+namespace Humbug\PhpScoper\PhpParser\Traverser;
 
 use Closure;
 use PhpParser\Node;
@@ -43,7 +43,7 @@ abstract class RecordingVisitor implements NodeVisitor
         return [Node::class];
     }
 
-    public function beforeTraverse(array $nodes): null
+    public function beforeTraverse(array $nodes): ?array
     {
         $this->log->add(
             sprintf(
@@ -81,7 +81,7 @@ abstract class RecordingVisitor implements NodeVisitor
         return null === $this->leaveNode ? null : ($this->leaveNode)($node);
     }
 
-    public function afterTraverse(array $nodes): null
+    public function afterTraverse(array $nodes): ?array
     {
         $this->log->add(
             sprintf(
