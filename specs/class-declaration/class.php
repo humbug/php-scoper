@@ -418,7 +418,6 @@ return [
 
         PHP,
 
-    // TODO: a `class_alias()` for `B` should be appended, as for an exposed class declared at the top level.
     'Declaration of an exposed class in a closure' => SpecWithConfig::create(
         exposeClasses: ['B'],
         expectedRecordedClasses: [
@@ -437,12 +436,12 @@ return [
 
             $x = function () {
                 class B {}
+                \class_alias('Humbug\B', 'B', \false);
             };
 
             PHP,
     ),
 
-    // TODO: a `class_alias()` for `B` should be appended, as for an exposed class declared at the top level.
     'Declaration of an exposed class in a method body' => SpecWithConfig::create(
         exposeClasses: ['B'],
         expectedRecordedClasses: [
@@ -464,6 +463,7 @@ return [
             class A {
                 public function create() {
                     class B {}
+                    \class_alias('Humbug\B', 'B', \false);
                 }
             }
 
