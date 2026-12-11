@@ -31,10 +31,15 @@ use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Expr\New_;
 use PhpParser\Node\Expr\StaticCall;
 use PhpParser\Node\Identifier;
+use PhpParser\Node\MatchArm;
 use PhpParser\Node\Name;
 use PhpParser\Node\Name\FullyQualified;
 use PhpParser\Node\Param;
 use PhpParser\Node\Scalar\String_;
+use PhpParser\Node\StaticVar;
+use PhpParser\Node\Stmt\Case_;
+use PhpParser\Node\Stmt\Echo_;
+use PhpParser\Node\Stmt\EnumCase;
 use PhpParser\Node\Stmt\PropertyProperty;
 use PhpParser\Node\Stmt\Return_;
 use PhpParser\NodeVisitorAbstract;
@@ -191,6 +196,11 @@ final class StringScalarPrefixer extends NodeVisitorAbstract implements EnterNod
                 || ($parentNode instanceof Expr && !($parentNode instanceof Concat))
                 || $parentNode instanceof PropertyProperty
                 || $parentNode instanceof Return_
+                || $parentNode instanceof Echo_
+                || $parentNode instanceof MatchArm
+                || $parentNode instanceof Case_
+                || $parentNode instanceof EnumCase
+                || $parentNode instanceof StaticVar
         )) {
             return $string;
         }
