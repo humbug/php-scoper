@@ -186,6 +186,7 @@ final class NameStmtPrefixer extends NodeVisitorAbstract implements EnterNodeVis
                 $currentNamespace,
             )
             && !$this->isExposedConstantFetch($resolvedName, $parentNode)
+            && $this->isPrefixableClassName($resolvedName, $parentNode)
         )
             // At this point if the name belongs to the global namespace, since
             // we are NOT in an excluded namespace, the current namespace will

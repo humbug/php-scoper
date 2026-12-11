@@ -555,7 +555,6 @@ return [
 
         PHP,
 
-    // TODO: `ChannelCredentials` is the internal class `Grpc\ChannelCredentials` referenced relative to its namespace: it should be made FQ as `\Grpc\ChannelCredentials`, since `Humbug\Grpc\ChannelCredentials` does not exist.
     'Class of the current namespace as a method_exists() argument in a namespace (regression)' => <<<'PHP'
         <?php
 
@@ -584,11 +583,11 @@ return [
             function __construct()
             {
                 if (!method_exists('Grpc\ChannelCredentials', 'isDefaultRootsPemSet') ||
-                    !ChannelCredentials::isDefaultRootsPemSet()) {
+                    !\Grpc\ChannelCredentials::isDefaultRootsPemSet()) {
                     $ssl_roots = file_get_contents(
                         dirname(__FILE__).'/../../etc/roots.pem'
                     );
-                    ChannelCredentials::setDefaultRootsPem($ssl_roots);
+                    \Grpc\ChannelCredentials::setDefaultRootsPem($ssl_roots);
                 }
             }
         }
