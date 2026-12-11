@@ -174,7 +174,7 @@ final class LaravelVendoredTemplatesScopingTest extends TestCase
 
         $templates = [];
 
-        foreach (Finder::create()->files()->in($vendorDir)->name('*.blade.php')->sortByName() as $file) {
+        foreach (Finder::create()->files()->in($vendorDir.'/laravel/framework')->name('*.blade.php')->sortByName() as $file) {
             $templates[$file->getPathname()] = $file->getContents();
         }
 
