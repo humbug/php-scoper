@@ -17,12 +17,14 @@ namespace Humbug\PhpScoper\Autoload;
 use Humbug\PhpScoper\Symbol\FunctionAliasParameter;
 use Humbug\PhpScoper\Symbol\FunctionAliasSignature;
 use Humbug\PhpScoper\Symbol\SymbolRecorder;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
  */
+#[CoversClass(ScoperAutoloadGenerator::class)]
 class ScoperAutoloadGeneratorTest extends TestCase
 {
     #[DataProvider('provideSymbolRecorder')]
