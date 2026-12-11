@@ -143,7 +143,6 @@ return [
             PHP,
     ),
 
-    // TODO: `use Acme as A;` should not be prefixed since `Acme` is excluded: `A\Foo` now resolves to `Humbug\Acme\Foo`, which does not exist.
     'Aliased use statement of an excluded namespace used as a prefix in a namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Acme'],
         spec: <<<'PHP'
@@ -159,7 +158,7 @@ return [
 
             namespace Humbug\X;
 
-            use Humbug\Acme as A;
+            use Acme as A;
 
             new A\Foo();
 
