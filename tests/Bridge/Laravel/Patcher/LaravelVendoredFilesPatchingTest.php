@@ -42,6 +42,7 @@ use function sprintf;
 #[CoversClass(LaravelConsoleComponentPatcher::class)]
 #[CoversClass(LaravelDatabaseNamespacePatcher::class)]
 #[CoversClass(LaravelDirectory::class)]
+#[CoversClass(LaravelDynamicComponentPatcher::class)]
 #[CoversClass(LaravelFile::class)]
 #[CoversClass(LaravelGeneratedCodePatcher::class)]
 #[CoversClass(LaravelOncePatcher::class)]
@@ -242,6 +243,23 @@ final class LaravelVendoredFilesPatchingTest extends TestCase
             'Mail/Markdown.php' => [
                 <<<'PHP'
                                 'new \Humbug\Illuminate\Support\EncodedHtmlString(%s)',
+                    PHP,
+            ],
+            'View/DynamicComponent.php' => [
+                <<<'PHP'
+                            $template = <<<'EOF'
+                    <?php
+                    
+                    \extract((new \Humbug\Illuminate\Support\Collection($attributes->getAttributes()))->mapWithKeys(function ($value, $key) {
+                        return [\Humbug\Illuminate\Support\Str::camel(\str_replace([':', '.'], ' ', $key)) => $value];
+                    })->all(), \EXTR_SKIP);
+                    ?>
+                    {{ props }}
+                    <x-{{ component }} {{ bindings }} {{ attributes }}>
+                    {{ slots }}
+                    {{ defaultSlot }}
+                    </x-{{ component }}>
+                    EOF;
                     PHP,
             ],
         ];
