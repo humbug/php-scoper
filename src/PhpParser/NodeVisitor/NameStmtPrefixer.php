@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
+use Humbug\PhpScoper\PhpParser\Framework\EnterNodeVisitor;
 use Humbug\PhpScoper\PhpParser\NamePrefix;
 use Humbug\PhpScoper\PhpParser\Node\FullyQualifiedFactory;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
@@ -69,7 +70,7 @@ use function strtolower;
  *
  * @private
  */
-final class NameStmtPrefixer extends NodeVisitorAbstract
+final class NameStmtPrefixer extends NodeVisitorAbstract implements EnterNodeVisitor
 {
     private const SUPPORTED_PARENT_NODE_CLASS_NAMES = [
         Alias::class,

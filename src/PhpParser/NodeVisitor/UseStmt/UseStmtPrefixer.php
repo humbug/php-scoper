@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor\UseStmt;
 
+use Humbug\PhpScoper\PhpParser\Framework\EnterNodeVisitor;
 use Humbug\PhpScoper\PhpParser\NamePrefix;
 use Humbug\PhpScoper\PhpParser\NodeVisitor\AttributeAppender\ParentNodeAppender;
 use Humbug\PhpScoper\PhpParser\Throwable\UnexpectedParsingScenario;
@@ -29,7 +30,7 @@ use PhpParser\NodeVisitorAbstract;
  *
  * @private
  */
-final class UseStmtPrefixer extends NodeVisitorAbstract
+final class UseStmtPrefixer extends NodeVisitorAbstract implements EnterNodeVisitor
 {
     public function __construct(
         private readonly string $prefix,

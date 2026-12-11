@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\PhpParser\NodeVisitor;
 
+use Humbug\PhpScoper\PhpParser\Framework\EnterNodeVisitor;
 use PhpParser\Node;
 use PhpParser\Node\Stmt;
 use PhpParser\Node\Stmt\Const_;
@@ -45,7 +46,7 @@ use function array_merge;
  *
  * @private
  */
-final class MultiConstStmtReplacer extends NodeVisitorAbstract
+final class MultiConstStmtReplacer extends NodeVisitorAbstract implements EnterNodeVisitor
 {
     public function enterNode(Node $node): null
     {
