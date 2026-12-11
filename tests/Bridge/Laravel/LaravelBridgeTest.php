@@ -17,6 +17,7 @@ namespace Humbug\PhpScoper\Bridge\Laravel;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelClassAliasPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelConsoleComponentPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelDatabaseNamespacePatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelGeneratedCodePatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelOncePatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelProviderPartitionPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelQueuedJobHandlerPatcher;
@@ -50,6 +51,7 @@ final class LaravelBridgeTest extends TestCase
             new LaravelProviderPartitionPatcher(),
             new LaravelQueuedJobHandlerPatcher(),
             new LaravelOncePatcher(),
+            new LaravelGeneratedCodePatcher(),
         ];
 
         $actual = (new LaravelBridge())->createPatchers();

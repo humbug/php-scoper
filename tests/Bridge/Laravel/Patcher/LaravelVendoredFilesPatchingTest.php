@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Bridge\Laravel\Patcher;
 
 use Humbug\PhpScoper\Bridge\Laravel\LaravelBridge;
+use Humbug\PhpScoper\Bridge\Laravel\QuotedName;
 use Humbug\PhpScoper\Configuration\Configuration;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Container;
@@ -40,13 +41,17 @@ use function sprintf;
 #[CoversClass(LaravelClassAliasPatcher::class)]
 #[CoversClass(LaravelConsoleComponentPatcher::class)]
 #[CoversClass(LaravelDatabaseNamespacePatcher::class)]
+#[CoversClass(LaravelDirectory::class)]
 #[CoversClass(LaravelFile::class)]
+#[CoversClass(LaravelGeneratedCodePatcher::class)]
 #[CoversClass(LaravelOncePatcher::class)]
 #[CoversClass(LaravelProviderPartitionPatcher::class)]
 #[CoversClass(LaravelQueuedJobHandlerPatcher::class)]
 #[CoversClass(LaravelRealTimeFacadePatcher::class)]
 #[CoversClass(LaravelSerializedClosurePatcher::class)]
 #[CoversClass(NameInString::class)]
+#[CoversClass(PhpStringLiterals::class)]
+#[CoversClass(QuotedName::class)]
 final class LaravelVendoredFilesPatchingTest extends TestCase
 {
     private const FIXTURES_DIR = __DIR__.'/../../../../fixtures';
@@ -146,6 +151,97 @@ final class LaravelVendoredFilesPatchingTest extends TestCase
                                 (static fn (array $trace): array => 'once' === ($trace[1]['function'] ?? null) && !isset($trace[1]['class']) ? \array_slice($trace, 1) : \array_slice($trace, 0, 2))(\debug_backtrace(\DEBUG_BACKTRACE_PROVIDE_OBJECT, 3)),
                                 $callback,
                             );
+                    PHP,
+            ],
+            'View/Compilers/BladeCompiler.php' => [
+                <<<'PHP'
+                                    ? "<?php if (\Humbug\Illuminate\Support\Facades\Blade::check('{$name}', {$expression})): ?>"
+                    PHP,
+                <<<'PHP'
+                                    : "<?php if (\Humbug\Illuminate\Support\Facades\Blade::check('{$name}')): ?>";
+                    PHP,
+                <<<'PHP'
+                                    ? "<?php if (! \Humbug\Illuminate\Support\Facades\Blade::check('{$name}', {$expression})): ?>"
+                    PHP,
+                <<<'PHP'
+                                    : "<?php if (! \Humbug\Illuminate\Support\Facades\Blade::check('{$name}')): ?>";
+                    PHP,
+                <<<'PHP'
+                                    ? "<?php elseif (\Humbug\Illuminate\Support\Facades\Blade::check('{$name}', {$expression})): ?>"
+                    PHP,
+                <<<'PHP'
+                                    : "<?php elseif (\Humbug\Illuminate\Support\Facades\Blade::check('{$name}')): ?>";
+                    PHP,
+            ],
+            'View/Compilers/ComponentTagCompiler.php' => [
+                <<<'PHP'
+                                    ? "\$__env->getContainer()->make(\\Humbug\\Illuminate\\View\\Factory::class)->make('{$component}')"
+                    PHP,
+                <<<'PHP'
+                    <?php if (isset($attributes) && $attributes instanceof \Humbug\Illuminate\View\ComponentAttributeBag): ?>
+                    PHP,
+                <<<'PHP'
+                                        return ":class=\"\Humbug\Illuminate\Support\Arr::toCssClasses{$match[2]}\"";
+                    PHP,
+                <<<'PHP'
+                                        return ":style=\"\Humbug\Illuminate\Support\Arr::toCssStyles{$match[2]}\"";
+                    PHP,
+                <<<'PHP'
+                                        ? "'{$attribute}' => \Humbug\Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute({$value})"
+                    PHP,
+            ],
+            'View/Compilers/Concerns/CompilesAuthorizations.php' => [
+                <<<'PHP'
+                            return "<?php if (app(\Humbug\\Illuminate\\Contracts\\Auth\\Access\\Gate::class)->check{$expression}): ?>";
+                    PHP,
+                <<<'PHP'
+                            return "<?php if (app(\Humbug\\Illuminate\\Contracts\\Auth\\Access\\Gate::class)->denies{$expression}): ?>";
+                    PHP,
+                <<<'PHP'
+                            return "<?php if (app(\Humbug\\Illuminate\\Contracts\\Auth\\Access\\Gate::class)->any{$expression}): ?>";
+                    PHP,
+                <<<'PHP'
+                            return "<?php elseif (app(\Humbug\\Illuminate\\Contracts\\Auth\\Access\\Gate::class)->check{$expression}): ?>";
+                    PHP,
+                <<<'PHP'
+                            return "<?php elseif (app(\Humbug\\Illuminate\\Contracts\\Auth\\Access\\Gate::class)->denies{$expression}): ?>";
+                    PHP,
+                <<<'PHP'
+                            return "<?php elseif (app(\Humbug\\Illuminate\\Contracts\\Auth\\Access\\Gate::class)->any{$expression}): ?>";
+                    PHP,
+            ],
+            'View/Compilers/Concerns/CompilesClasses.php' => [
+                <<<'PHP'
+                            return "class=\"<?php echo \Humbug\Illuminate\Support\Arr::toCssClasses{$expression}; ?>\"";
+                    PHP,
+            ],
+            'View/Compilers/Concerns/CompilesComponents.php' => [
+                <<<'PHP'
+                                '<?php $component = '.$component.'::resolve('.($data ?: '[]').' + (isset($attributes) && $attributes instanceof \Humbug\Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>',
+                    PHP,
+                <<<'PHP'
+                            return "<?php \$attributes ??= new \\Humbug\\Illuminate\\View\\ComponentAttributeBag;
+                    PHP,
+                <<<'PHP'
+                    \$__propNames = \Humbug\Illuminate\View\ComponentAttributeBag::extractPropNames({$expression});
+                    PHP,
+                <<<'PHP'
+                    \$attributes = new \Humbug\Illuminate\View\ComponentAttributeBag(\$__newAttributes);
+                    PHP,
+            ],
+            'View/Compilers/Concerns/CompilesLayouts.php' => [
+                <<<'PHP'
+                            return "<?php echo \Humbug\Illuminate\View\Factory::parentPlaceholder('{$escapedLastSection}'); ?>";
+                    PHP,
+            ],
+            'View/Compilers/Concerns/CompilesStyles.php' => [
+                <<<'PHP'
+                            return "style=\"<?php echo \Humbug\Illuminate\Support\Arr::toCssStyles{$expression} ?>\"";
+                    PHP,
+            ],
+            'Mail/Markdown.php' => [
+                <<<'PHP'
+                                'new \Humbug\Illuminate\Support\EncodedHtmlString(%s)',
                     PHP,
             ],
         ];
