@@ -18,6 +18,7 @@ use Humbug\PhpScoper\Bridge\Bridge;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelClassAliasPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelConsoleComponentPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelDatabaseNamespacePatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelOncePatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelProviderPartitionPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelQueuedJobHandlerPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelRealTimeFacadePatcher;
@@ -43,6 +44,7 @@ final readonly class LaravelBridge implements Bridge
             new LaravelSerializedClosurePatcher(),
             new LaravelProviderPartitionPatcher(),
             new LaravelQueuedJobHandlerPatcher(),
+            new LaravelOncePatcher(),
         ];
     }
 

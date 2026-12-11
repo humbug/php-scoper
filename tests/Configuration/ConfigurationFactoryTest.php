@@ -18,6 +18,7 @@ use Fidry\FileSystem\FS;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelClassAliasPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelConsoleComponentPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelDatabaseNamespacePatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelOncePatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelProviderPartitionPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelQueuedJobHandlerPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelRealTimeFacadePatcher;
@@ -79,6 +80,7 @@ class ConfigurationFactoryTest extends FileSystemTestCase
                 new LaravelSerializedClosurePatcher(),
                 new LaravelProviderPartitionPatcher(),
                 new LaravelQueuedJobHandlerPatcher(),
+                new LaravelOncePatcher(),
             ]),
             $configuration->getPatcher(),
         );
@@ -168,6 +170,7 @@ class ConfigurationFactoryTest extends FileSystemTestCase
                 new LaravelSerializedClosurePatcher(),
                 new LaravelProviderPartitionPatcher(),
                 new LaravelQueuedJobHandlerPatcher(),
+                new LaravelOncePatcher(),
             ]),
             expectedSymbolsConfiguration: SymbolsConfiguration::create(
                 exposeGlobalConstants: false,
