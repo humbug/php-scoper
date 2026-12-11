@@ -19,7 +19,6 @@ return [
         title: 'Date format strings',
     ),
 
-    // TODO: date format strings are not class names: the `date_format()` format should not be prefixed.
     'Date format strings in the global scope' => <<<'PHP'
         <?php
 
@@ -55,11 +54,10 @@ return [
         \DateTimeImmutable::createFromFormat('d\H\Z', '15\Feb\2009');
         \date_create_from_format('d\H\Z', '15\Feb\2009');
         (new \DateTime('now'))->format('Humbug\d\H\Z');
-        \date_format(new \DateTime('now'), 'Humbug\d\H\Z');
+        \date_format(new \DateTime('now'), 'd\H\Z');
 
         PHP,
 
-    // TODO: date format strings are not class names: the `date_format()` format should not be prefixed.
     'Date format strings in a namespace' => <<<'PHP'
         <?php
 
@@ -106,7 +104,7 @@ return [
         date_create_from_format('d\H\Z', '15\Feb\2009');
 
         (new DateTime('now'))->format('Humbug\d\H\Z');
-        date_format(new DateTime('now'), 'Humbug\d\H\Z');
+        date_format(new DateTime('now'), 'd\H\Z');
 
         PHP,
 ];

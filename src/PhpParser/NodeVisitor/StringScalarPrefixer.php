@@ -70,6 +70,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract implements EnterNod
         'date',
         'date_create',
         'date_create_from_format',
+        'date_format',
         'gmdate',
     ];
 
