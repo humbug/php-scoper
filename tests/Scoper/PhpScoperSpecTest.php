@@ -32,6 +32,7 @@ use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use PhpParser\Error as PhpParserError;
 use PhpParser\PhpVersion;
 use PhpParser\PrettyPrinter\Standard;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
@@ -52,6 +53,7 @@ use function str_starts_with;
  */
 #[Group('integration')]
 #[Group('specs')]
+#[CoversNothing]
 class PhpScoperSpecTest extends TestCase
 {
     /**

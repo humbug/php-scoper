@@ -15,12 +15,14 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Patcher;
 
 use Closure;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
  */
+#[CoversNothing]
 final class SymfonyPhpServicesPatcherTest extends TestCase
 {
     private const FILE_PATH = 'path/to/config.php';

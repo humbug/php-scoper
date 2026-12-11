@@ -32,6 +32,7 @@ use PhpParser\Node\Name;
 use PhpParser\NodeTraverserInterface;
 use PhpParser\Parser;
 use PhpParser\PrettyPrinter\Standard;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Argument;
@@ -43,6 +44,7 @@ use function str_replace;
 /**
  * @internal
  */
+#[CoversClass(PhpScoperTest::class)]
 class PhpScoperTest extends TestCase
 {
     use ProphecyTrait;
