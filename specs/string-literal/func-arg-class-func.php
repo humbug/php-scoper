@@ -678,7 +678,6 @@ return [
 
         PHP,
 
-    // TODO: the `enum_exists()` argument should be prefixed like the `class_exists()` one.
     'Class name as an argument of enum_exists()' => <<<'PHP'
         <?php
 
@@ -690,7 +689,7 @@ return [
         namespace Humbug;
 
         \class_exists('Humbug\Swift');
-        \enum_exists('Swift');
+        \enum_exists('Humbug\Swift');
 
         PHP,
 

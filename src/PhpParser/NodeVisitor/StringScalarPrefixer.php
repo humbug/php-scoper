@@ -80,6 +80,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract implements EnterNod
         'class_exists',
         'define',
         'defined',
+        'enum_exists',
         'function_exists',
         'interface_exists',
         'is_a',
