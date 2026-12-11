@@ -168,7 +168,8 @@ return [
             PHP,
     ),
 
-    // TODO: should not be made into FQ here
+    // A class of an excluded namespace is made fully qualified, also when it is relative to the current namespace.
+    // This is intended: `\Acme\FooException` is the same class as `FooException`, only more verbose.
     'Catch a class of an excluded namespace in a namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Acme'],
         spec: <<<'PHP'

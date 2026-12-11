@@ -237,7 +237,8 @@ return [
 
         PHP,
 
-    // TODO: should not be made into FQ here
+    // A class of an excluded namespace is made fully qualified, also when it is relative to the current namespace.
+    // This is intended: `\Acme\Foo` is the same class as `Foo`, only more verbose.
     'Instanceof a class of an excluded namespace in a namespace' => SpecWithConfig::create(
         excludeNamespaces: ['Acme'],
         spec: <<<'PHP'
