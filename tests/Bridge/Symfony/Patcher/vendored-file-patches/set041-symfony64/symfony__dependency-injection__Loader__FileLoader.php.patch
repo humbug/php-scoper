@@ -1,0 +1,12 @@
+@@ 137
+-        if (strpos($serialized, 'O:48:"Symfony\Component\DependencyInjection\Definition"', 55)
++        if (strpos($serialized, 'O:62:"Humbug\Scoped\Symfony\Component\DependencyInjection\Definition"', 55)
+@@ 138
+-            || strpos($serialized, 'O:53:"Symfony\Component\DependencyInjection\ChildDefinition"', 55)
++            || strpos($serialized, 'O:67:"Humbug\Scoped\Symfony\Component\DependencyInjection\ChildDefinition"', 55)
+@@ 144
+-                if (strpos($serialized, 'O:48:"Symfony\Component\DependencyInjection\Definition"')
++                if (strpos($serialized, 'O:62:"Humbug\Scoped\Symfony\Component\DependencyInjection\Definition"')
+@@ 145
+-                    || strpos($serialized, 'O:53:"Symfony\Component\DependencyInjection\ChildDefinition"')
++                    || strpos($serialized, 'O:67:"Humbug\Scoped\Symfony\Component\DependencyInjection\ChildDefinition"')

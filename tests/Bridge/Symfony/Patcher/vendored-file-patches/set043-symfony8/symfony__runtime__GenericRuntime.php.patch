@@ -1,0 +1,3 @@
+@@ 192
+-            $runtime = 'Symfony\Runtime\\'.$type.'Runtime';
++            $runtime = 'Humbug\\Scoped\\Symfony\\Runtime\\'.(\str_starts_with($type, 'Humbug\\Scoped\\') ? \substr($type, 14) : $type).'Runtime';

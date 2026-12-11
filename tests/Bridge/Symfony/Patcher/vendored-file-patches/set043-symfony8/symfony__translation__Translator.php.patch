@@ -1,0 +1,3 @@
+@@ 310
+-            use Symfony\Component\Translation\MessageCatalogue;
++            use Humbug\\Scoped\Symfony\Component\Translation\MessageCatalogue;

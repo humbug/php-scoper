@@ -1,0 +1,39 @@
+@@ 245
+-                use Symfony\Component\DependencyInjection\Argument\RewindableGenerator;
++                use Humbug\\Scoped\Symfony\Component\DependencyInjection\Argument\RewindableGenerator;
+@@ 246
+-                use Symfony\Component\DependencyInjection\ContainerInterface;
++                use Humbug\\Scoped\Symfony\Component\DependencyInjection\ContainerInterface;
+@@ 247
+-                use Symfony\Component\DependencyInjection\Exception\RuntimeException;
++                use Humbug\\Scoped\Symfony\Component\DependencyInjection\Exception\RuntimeException;
+@@ 327
+-                    use Symfony\Component\DependencyInjection\Dumper\Preloader;
++                    use Humbug\\Scoped\Symfony\Component\DependencyInjection\Dumper\Preloader;
+@@ 1277
+-            use Symfony\Component\DependencyInjection\Argument\RewindableGenerator;
++            use Humbug\\Scoped\Symfony\Component\DependencyInjection\Argument\RewindableGenerator;
+@@ 1278
+-            use Symfony\Component\DependencyInjection\ContainerInterface;
++            use Humbug\\Scoped\Symfony\Component\DependencyInjection\ContainerInterface;
+@@ 1279
+-            use Symfony\Component\DependencyInjection\Container;
++            use Humbug\\Scoped\Symfony\Component\DependencyInjection\Container;
+@@ 1280
+-            use Symfony\Component\DependencyInjection\Exception\LogicException;
++            use Humbug\\Scoped\Symfony\Component\DependencyInjection\Exception\LogicException;
+@@ 1281
+-            use Symfony\Component\DependencyInjection\Exception\ParameterNotFoundException;
++            use Humbug\\Scoped\Symfony\Component\DependencyInjection\Exception\ParameterNotFoundException;
+@@ 1282
+-            use Symfony\Component\DependencyInjection\Exception\RuntimeException;
++            use Humbug\\Scoped\Symfony\Component\DependencyInjection\Exception\RuntimeException;
+@@ 1283
+-            use Symfony\Component\DependencyInjection\ParameterBag\FrozenParameterBag;
++            use Humbug\\Scoped\Symfony\Component\DependencyInjection\ParameterBag\FrozenParameterBag;
+@@ 1284
+-            use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
++            use Humbug\\Scoped\Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
+@@ 1675
+-                        throw new \Symfony\Component\DependencyInjection\Exception\EmptyParameterValueException(self::NONEMPTY_PARAMETERS[$name]);
++                        throw new \Humbug\Scoped\Symfony\Component\DependencyInjection\Exception\EmptyParameterValueException(self::NONEMPTY_PARAMETERS[$name]);

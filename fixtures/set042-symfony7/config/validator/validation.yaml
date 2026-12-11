@@ -1,0 +1,5 @@
+App\Validation\YamlMappedGreeting:
+    properties:
+        name:
+            - Length:
+                min: 3

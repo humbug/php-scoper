@@ -1,0 +1,3 @@
+@@ 95
+-        ->load('Symfony\Component\Validator\Constraints\\', $validatorsDir.'/*Validator.php')
++        ->load('Humbug\Scoped\Symfony\Component\Validator\Constraints\\', $validatorsDir.'/*Validator.php')

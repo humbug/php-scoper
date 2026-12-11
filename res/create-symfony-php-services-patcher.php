@@ -13,9 +13,10 @@ declare(strict_types=1);
  */
 
 /**
- * Creates a patcher able to fix the paths of the Symfony PHP configuration files.
+ * Creates a patcher able to prefix the namespace given to `load()` in the
+ * Symfony PHP configuration files, e.g. `$services->load('App\\', '../src/')`.
  *
- * @param string|array<string> $filesPath
+ * @param string|array<string> $fileOrFilesPath
  */
 return static function (array|string $fileOrFilesPath): Closure {
     $filesPath = (array) $fileOrFilesPath;
@@ -25,9 +26,21 @@ return static function (array|string $fileOrFilesPath): Closure {
             return $contents;
         }
 
-        return preg_replace(
-            '/(.*->load\((?:\n\s+)?\')(.+?\\\)(\',.*)/',
-            '$1'.$prefix.'\\\$2$3',
+        return (string) preg_replace_callback(
+            '/(?<head>->load\(\s*(?:[^;]*?\bnamespace\s*:\s*)??)(?<quote>[\'"])(?<namespace>[^\'"]+?\\\\\\\)\k<quote>/',
+            static function (array $matches) use ($prefix): string {
+                $quote = $matches['quote'];
+                $namespace = $matches['namespace'];
+                $escapedPrefix = '"' === $quote
+                    ? str_replace('\\', '\\\\', $prefix).'\\\\'
+                    : $prefix.'\\';
+
+                if (str_starts_with($namespace, $escapedPrefix)) {
+                    return $matches[0];
+                }
+
+                return $matches['head'].$quote.$escapedPrefix.$namespace.$quote;
+            },
             $contents,
         );
     };

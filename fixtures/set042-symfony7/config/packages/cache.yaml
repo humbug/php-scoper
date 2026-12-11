@@ -1,0 +1,5 @@
+framework:
+    cache:
+        pools:
+            app.php_files_cache:
+                adapter: cache.adapter.system

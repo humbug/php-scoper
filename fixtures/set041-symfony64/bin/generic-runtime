@@ -1,0 +1,22 @@
+#!/usr/bin/env php
+<?php
+
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Runtime\GenericRuntime;
+
+$_SERVER['APP_RUNTIME'] = GenericRuntime::class;
+
+require_once dirname(__DIR__).'/vendor/autoload_runtime.php';
+
+return static function (InputInterface $input, OutputInterface $output): Closure {
+    $scoperAutoload = dirname(__DIR__).'/vendor/scoper-autoload.php';
+
+    $output->writeln(sprintf('Generic runtime input: %s', $input->getFirstArgument() ?? 'none'));
+    $output->writeln(sprintf(
+        'Scoper autoloader loaded if present: %s',
+        !is_file($scoperAutoload) || in_array(realpath($scoperAutoload), get_included_files(), true) ? 'yes' : 'no',
+    ));
+
+    return static fn (): int => 0;
+};
