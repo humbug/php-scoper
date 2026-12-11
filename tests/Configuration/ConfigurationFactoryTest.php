@@ -19,6 +19,7 @@ use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelClassAliasPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelConsoleComponentPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelDatabaseNamespacePatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelRealTimeFacadePatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelSerializedClosurePatcher;
 use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyParentTraitPatcher;
 use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyPatcher;
 use Humbug\PhpScoper\Configuration\Throwable\InvalidConfigurationValue;
@@ -73,6 +74,7 @@ class ConfigurationFactoryTest extends FileSystemTestCase
                 new LaravelDatabaseNamespacePatcher(),
                 new LaravelClassAliasPatcher(),
                 new LaravelRealTimeFacadePatcher(),
+                new LaravelSerializedClosurePatcher(),
             ]),
             $configuration->getPatcher(),
         );
@@ -159,6 +161,7 @@ class ConfigurationFactoryTest extends FileSystemTestCase
                 new LaravelDatabaseNamespacePatcher(),
                 new LaravelClassAliasPatcher(),
                 new LaravelRealTimeFacadePatcher(),
+                new LaravelSerializedClosurePatcher(),
             ]),
             expectedSymbolsConfiguration: SymbolsConfiguration::create(
                 exposeGlobalConstants: false,
