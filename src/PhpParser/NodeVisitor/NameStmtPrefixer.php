@@ -105,10 +105,10 @@ final class NameStmtPrefixer extends NodeVisitorAbstract
     ) {
     }
 
-    public function enterNode(Node $node): Node
+    public function enterNode(Node $node): ?Node
     {
         if (!($node instanceof Name)) {
-            return $node;
+            return null;
         }
 
         return $this->prefixName(

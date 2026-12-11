@@ -37,13 +37,13 @@ final class UseStmtPrefixer extends NodeVisitorAbstract
     ) {
     }
 
-    public function enterNode(Node $node): Node
+    public function enterNode(Node $node): null
     {
         if ($node instanceof UseUse && $this->shouldPrefixUseStmt($node)) {
             self::prefixStmt($node, $this->prefix);
         }
 
-        return $node;
+        return null;
     }
 
     private function shouldPrefixUseStmt(UseUse $use): bool

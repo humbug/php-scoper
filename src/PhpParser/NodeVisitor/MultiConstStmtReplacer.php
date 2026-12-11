@@ -47,7 +47,7 @@ use function array_merge;
  */
 final class MultiConstStmtReplacer extends NodeVisitorAbstract
 {
-    public function enterNode(Node $node): Node
+    public function enterNode(Node $node): null
     {
         if ($node instanceof Namespace_) {
             $node->stmts = array_merge(
@@ -58,7 +58,7 @@ final class MultiConstStmtReplacer extends NodeVisitorAbstract
             );
         }
 
-        return $node;
+        return null;
     }
 
     /**

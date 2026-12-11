@@ -47,12 +47,12 @@ final class FunctionIdentifierRecorder extends NodeVisitorAbstract
     ) {
     }
 
-    public function enterNode(Node $node): Node
+    public function enterNode(Node $node): null
     {
         if (!($node instanceof Identifier || $node instanceof Name || $node instanceof String_)
             || !ParentNodeAppender::hasParent($node)
         ) {
-            return $node;
+            return null;
         }
 
         $resolvedName = $this->retrieveResolvedName($node);
@@ -74,7 +74,7 @@ final class FunctionIdentifierRecorder extends NodeVisitorAbstract
             }
         }
 
-        return $node;
+        return null;
     }
 
     private function shouldBeAliased(
