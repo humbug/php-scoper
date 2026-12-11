@@ -20,7 +20,6 @@ return [
         title: 'Printing of the scoped code preserving the formatting',
     ),
 
-    // TODO: the result is invalid PHP: the namespace declaration must come before any inline HTML.
     'Inline HTML with short echo tags: the formatting is not preserved' => <<<'PHP'
         <div class="<?= $class ?>">
             <?php foreach ($items as $item) { ?>
@@ -28,9 +27,12 @@ return [
             <?php } ?>
         </div>
         ----
-        <div class="<?php
+        <?php
+
         namespace Humbug;
 
+        ?>
+        <div class="<?php
         echo $class;
         ?>">
             <?php

@@ -35,13 +35,14 @@ return [
 
         namespace Humbug;
 
-        eval('
-        <?php
+        eval('<?php
 
         namespace Humbug;
 
-        use Humbug\Acme\Foo;
+        ?>
 
+        <?php
+        use Humbug\Acme\Foo;
         ');
 
         PHP,
