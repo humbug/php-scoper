@@ -127,4 +127,49 @@ return [
 
             PHP,
     ),
+    'Constant fetch of an excluded namespaced constant partially imported with an aliased use statement' => SpecWithConfig::create(
+        excludeConstants: ['Foo\DUMMY_CONST'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace {
+                use Foo as A;
+
+                A\DUMMY_CONST;
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+            }
+
+            namespace Humbug {
+                use Humbug\Foo as A;
+
+                \Foo\DUMMY_CONST;
+            }
+
+            PHP,
+    ),
+
+    'Constant fetch of an internal namespaced constant partially imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        use Dom as D;
+
+        D\INDEX_SIZE_ERR;
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use Humbug\Dom as D;
+        \Dom\INDEX_SIZE_ERR;
+
+        PHP,
 ];

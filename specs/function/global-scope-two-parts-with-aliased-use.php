@@ -130,4 +130,49 @@ return [
 
             PHP,
     ),
+    'Function call of an excluded namespaced function partially imported with an aliased use statement' => SpecWithConfig::create(
+        excludeFunctions: ['Foo\main'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace {
+                class Foo {}
+            }
+
+            namespace {
+                use Foo as X;
+
+                X\main();
+            }
+            ----
+            <?php
+
+            namespace Humbug {
+                class Foo {}
+            }
+
+            namespace Humbug {
+                use Humbug\Foo as X;
+
+                \Foo\main();
+            }
+
+            PHP,
+    ),
+
+    'Function call of an internal namespaced function partially imported with an aliased use statement' => <<<'PHP'
+        <?php
+
+        use Dom as D;
+
+        D\import_simplexml($node);
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use Humbug\Dom as D;
+        \Dom\import_simplexml($node);
+
+        PHP,
 ];

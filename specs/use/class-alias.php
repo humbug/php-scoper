@@ -165,7 +165,6 @@ return [
             PHP,
     ),
 
-    // TODO: `use Random as R;` should not be prefixed since `Random` is an internal namespace: `R\Randomizer` now resolves to `Humbug\Random\Randomizer`, which does not exist.
     'Aliased use statement of an internal namespace used as a prefix in the global scope' => <<<'PHP'
         <?php
 
@@ -178,7 +177,47 @@ return [
         namespace Humbug;
 
         use Humbug\Random as R;
-        R\Randomizer::class;
+        \Random\Randomizer::class;
 
         PHP,
+
+    'Aliased use statement of an internal namespace used as a prefix of a user class in the global scope' => <<<'PHP'
+        <?php
+
+        use Random as R;
+
+        new R\MyStuff();
+        ----
+        <?php
+
+        namespace Humbug;
+
+        use Humbug\Random as R;
+        new R\MyStuff();
+
+        PHP,
+
+    'Aliased use statement of a namespace used as a prefix of an excluded class' => SpecWithConfig::create(
+        excludeClasses: ['Acme\Foo'],
+        spec: <<<'PHP'
+            <?php
+
+            namespace X;
+
+            use Acme as A;
+
+            new A\Foo();
+            new A\Bar();
+            ----
+            <?php
+
+            namespace Humbug\X;
+
+            use Humbug\Acme as A;
+
+            new \Acme\Foo();
+            new A\Bar();
+
+            PHP,
+    ),
 ];
