@@ -32,6 +32,11 @@ final class NewdocPrefixer extends NodeVisitorAbstract implements EnterNodeVisit
     {
     }
 
+    public static function getEnterNodeTypes(): array
+    {
+        return [String_::class];
+    }
+
     public function enterNode(Node $node): null
     {
         if ($node instanceof String_ && $this->isPhpNowdoc($node)) {

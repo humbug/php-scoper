@@ -48,6 +48,11 @@ use function array_merge;
  */
 final class MultiConstStmtReplacer extends NodeVisitorAbstract implements EnterNodeVisitor
 {
+    public static function getEnterNodeTypes(): array
+    {
+        return [Namespace_::class];
+    }
+
     public function enterNode(Node $node): null
     {
         if ($node instanceof Namespace_) {

@@ -48,6 +48,11 @@ final class FunctionIdentifierRecorder extends NodeVisitorAbstract implements En
     ) {
     }
 
+    public static function getEnterNodeTypes(): array
+    {
+        return [Identifier::class, Name::class, String_::class];
+    }
+
     public function enterNode(Node $node): null
     {
         if (!($node instanceof Identifier || $node instanceof Name || $node instanceof String_)

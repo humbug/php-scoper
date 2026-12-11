@@ -21,7 +21,9 @@ use Humbug\PhpScoper\PhpParser\Framework\EnterNodeVisitor;
 use Humbug\PhpScoper\PhpParser\Framework\LeaveNodeVisitor;
 use InvalidArgumentException;
 use PhpParser\Node;
+use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\Variable;
+use PhpParser\Node\Scalar\String_;
 use PhpParser\Node\Stmt\Expression;
 use PhpParser\NodeTraverser;
 use PhpParser\NodeVisitor;
@@ -177,6 +179,73 @@ final class NodeVisitorChainTest extends TestCase
                 'third::afterTraverse',
                 'second::afterTraverse',
                 'first::afterTraverse',
+            ],
+        ];
+
+        $log = new CallLog();
+
+        yield 'calls each visitor only for the nodes of its types' => [
+            'statements' => [new Expression(new Variable('a'))],
+            'visitors' => [
+                new class('node', $log) extends RecordingVisitor implements EnterNodeVisitor {},
+                new class('expr', $log) extends RecordingVisitor implements EnterNodeVisitor {
+                    public static function getEnterNodeTypes(): array
+                    {
+                        return [Expr::class];
+                    }
+                },
+                new class('variable', $log) extends RecordingVisitor implements EnterNodeVisitor {
+                    public static function getEnterNodeTypes(): array
+                    {
+                        return [Variable::class];
+                    }
+                },
+            ],
+            'log' => $log,
+            'expectedStatements' => [new Expression(new Variable('a'))],
+            'expectedCalls' => [
+                'node::enterNode(Stmt_Expression)',
+                'node::enterNode(Expr_Variable:a)',
+                'expr::enterNode(Expr_Variable:a)',
+                'variable::enterNode(Expr_Variable:a)',
+            ],
+        ];
+
+        $log = new CallLog();
+
+        yield 'only the next visitors of its type receive a replaced node of another type' => [
+            'statements' => [new Expression(new Variable('a'))],
+            'visitors' => [
+                new class('stringBefore', $log) extends RecordingVisitor implements EnterNodeVisitor {
+                    public static function getEnterNodeTypes(): array
+                    {
+                        return [String_::class];
+                    }
+                },
+                new class('replacer', $log, static fn (Node $node): ?Node => $node instanceof Variable ? new String_('a') : null) extends RecordingVisitor implements EnterNodeVisitor {
+                    public static function getEnterNodeTypes(): array
+                    {
+                        return [Variable::class];
+                    }
+                },
+                new class('variableAfter', $log) extends RecordingVisitor implements EnterNodeVisitor {
+                    public static function getEnterNodeTypes(): array
+                    {
+                        return [Variable::class];
+                    }
+                },
+                new class('stringAfter', $log) extends RecordingVisitor implements EnterNodeVisitor {
+                    public static function getEnterNodeTypes(): array
+                    {
+                        return [String_::class];
+                    }
+                },
+            ],
+            'log' => $log,
+            'expectedStatements' => [new Expression(new String_('a'))],
+            'expectedCalls' => [
+                'replacer::enterNode(Expr_Variable:a)',
+                'stringAfter::enterNode(Scalar_String)',
             ],
         ];
     }

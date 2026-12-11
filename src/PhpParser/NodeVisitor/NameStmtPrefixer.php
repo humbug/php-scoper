@@ -106,6 +106,11 @@ final class NameStmtPrefixer extends NodeVisitorAbstract implements EnterNodeVis
     ) {
     }
 
+    public static function getEnterNodeTypes(): array
+    {
+        return [Name::class];
+    }
+
     public function enterNode(Node $node): ?Node
     {
         if (!($node instanceof Name)) {

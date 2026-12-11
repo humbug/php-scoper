@@ -46,6 +46,9 @@ $overriddenRules = [
             EOF,
         'location' => 'after_declare_strict',
     ],
+    'comment_to_phpdoc' => [
+        'ignored_tags' => ['infection-ignore'],
+    ],
     'mb_str_functions' => false,
     'no_unneeded_control_parentheses' => false,
     'yoda_style' => false,

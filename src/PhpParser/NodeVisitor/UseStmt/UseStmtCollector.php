@@ -34,6 +34,11 @@ final class UseStmtCollector extends NodeVisitorAbstract implements EnterNodeVis
     ) {
     }
 
+    public static function getEnterNodeTypes(): array
+    {
+        return [Use_::class];
+    }
+
     public function enterNode(Node $node): null
     {
         if ($node instanceof Use_) {

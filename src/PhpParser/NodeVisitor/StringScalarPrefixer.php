@@ -133,6 +133,11 @@ final class StringScalarPrefixer extends NodeVisitorAbstract implements EnterNod
     ) {
     }
 
+    public static function getEnterNodeTypes(): array
+    {
+        return [String_::class];
+    }
+
     public function enterNode(Node $node): ?Node
     {
         return $node instanceof String_

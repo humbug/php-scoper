@@ -43,6 +43,11 @@ final class ClassIdentifierRecorder extends NodeVisitorAbstract implements Enter
     ) {
     }
 
+    public static function getEnterNodeTypes(): array
+    {
+        return [Identifier::class];
+    }
+
     public function enterNode(Node $node): null
     {
         if (!($node instanceof Identifier) || !ParentNodeAppender::hasParent($node)) {
