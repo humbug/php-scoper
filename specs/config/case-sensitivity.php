@@ -275,7 +275,8 @@ return [
             PHP,
     ),
 
-    // TODO: `\Acme\foo` should be prefixed: constant names are case-sensitive, and the plain name `'Acme\FOO'` does not match it either.
+    // Known and accepted limitation: a regex also matches the constant short name case-insensitively.
+    // See docs/limitations.md#constant-names-matched-by-a-regex.
     'Excluded constant matched case-insensitively by a regex' => SpecWithConfig::create(
         excludeConstants: ['/^Acme\\\FOO$/'],
         spec: <<<'PHP'

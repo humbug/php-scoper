@@ -14,6 +14,7 @@
 - [Declaring a custom namespaced function `function_exists()`](#declaring-a-custom-namespaced-function-function_exists)
 - [Constants declared with `define()`](#constants-declared-with-define)
 - [Unqualified namespaced constants](#unqualified-namespaced-constants)
+- [Constant names matched by a regex](#constant-names-matched-by-a-regex)
 - [Exposed functions with by-reference parameters](#exposed-functions-with-by-reference-parameters)
 - [Same symbol exposed by several scoped codebases](#same-symbol-exposed-by-several-scoped-codebases)
 
@@ -528,6 +529,44 @@ To avoid it, you can either:
   it with `use const Acme\VERSION;`.
 
 
+### Constant names matched by a regex
+
+The short name of a constant is case-sensitive in PHP: `Acme\FOO` and
+`Acme\foo` are two different constants. PHP-Scoper takes this into account for
+the constants listed by name in `expose-constants` or `exclude-constants`, but
+not for a regex. It always matches a regex case-insensitively, as it adds the
+`i` flag to every regex of the [symbol settings][symbols].
+
+So with `'exclude-constants' => ['/^Acme\\\\FOO$/']`, both `\Acme\FOO` and
+`\Acme\foo` are excluded:
+
+```php
+<?php
+
+\Acme\FOO;
+\Acme\foo;
+```
+
+becomes:
+
+```php
+<?php
+
+namespace Humbug;
+
+\Acme\FOO;
+\Acme\foo;   // Not prefixed either
+```
+
+The same applies to `expose-constants`.
+
+To avoid it, you can either:
+
+- List the constant by its exact name, e.g. `'exclude-constants' => ['Acme\FOO']`.
+- Make the short name case-sensitive in the regex with the `(?-i:…)` group,
+  e.g. `'/^Acme\\\\(?-i:FOO)$/'`.
+
+
 ### Exposed functions with by-reference parameters
 
 When a function is exposed, its [alias][function-aliases] declares the
@@ -610,6 +649,7 @@ To avoid it, expose a symbol in only one of the codebases loaded together.
 [autoload-files]: https://getcomposer.org/doc/04-schema.md#files
 [box]: https://github.com/humbug/box
 [exposed-symbols]: configuration.md#exposed-symbols
+[symbols]: configuration.md#symbols
 [exposing-constants]: configuration.md#exposing-constants
 [exposing-classes]: configuration.md#exposing-classes
 [excluding-namespaces]: configuration.md#excluding-namespaces
