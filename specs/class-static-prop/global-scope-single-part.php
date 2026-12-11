@@ -36,12 +36,8 @@ return [
 
         PHP,
 
-    // TODO: with the global namespace excluded, global classes are not prefixed, so no `class_alias()` should be appended and nothing should be recorded.
     'Static property fetch of a global class with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: ['/^$/'],
-        expectedRecordedClasses: [
-            ['Command', 'Humbug\Command'],
-        ],
         spec: <<<'PHP'
             <?php
 
@@ -53,7 +49,6 @@ return [
 
             namespace {
                 class Command {}
-                \class_alias('Humbug\Command', 'Command', \false);
                 \Command::$mainStaticProp;
             }
 

@@ -133,14 +133,8 @@ return [
             PHP,
     ),
 
-    // TODO: with the global namespace excluded, global classes are not prefixed, so no `class_alias()` should be appended and nothing should be recorded.
     'Declaration of anonymous classes in the global scope with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: ['/^$/'],
-        expectedRecordedClasses: [
-            ['A', 'Humbug\A'],
-            ['B', 'Humbug\B'],
-            ['C', 'Humbug\C'],
-        ],
         spec: <<<'PHP'
             <?php
 
@@ -170,9 +164,7 @@ return [
 
             namespace {
                 interface B {}
-                \class_alias('Humbug\B', 'B', \false);
                 interface C {}
-                \class_alias('Humbug\C', 'C', \false);
                 new class {
                     public function test() {}
                 };
@@ -190,7 +182,6 @@ return [
                         };
                     }
                 }
-                \class_alias('Humbug\A', 'A', \false);
             }
 
             PHP,

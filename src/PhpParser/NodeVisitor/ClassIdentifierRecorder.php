@@ -94,12 +94,9 @@ final class ClassIdentifierRecorder extends NodeVisitorAbstract implements Enter
         // class declared by a polyfill, need to be aliased since otherwise any
         // usage will not point to the prefixed version (since it's an alias)
         // but the declaration will now declare a prefixed version (due to the
-        // namespace). A namespaced class of an excluded namespace is the
-        // exception: its declaration is not prefixed.
+        // namespace). A class of an excluded namespace is the exception: its
+        // declaration is not prefixed.
         return $this->symbolReflector->isClassExcluded($resolvedName)
-            && (
-                $this->symbolReflector->belongsToGlobalNamespace($resolvedName)
-                || !$this->symbolReflector->belongsToExcludedNamespace($resolvedName)
-            );
+            && !$this->symbolReflector->belongsToExcludedNamespace($resolvedName);
     }
 }

@@ -124,9 +124,6 @@ return [
 
     'Use statement of a global class with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [''],
-        expectedRecordedClasses: [
-            ['Foo', 'Humbug\Foo'],
-        ],
         spec: <<<'PHP'
             <?php
 
@@ -139,7 +136,6 @@ return [
 
             namespace {
                 class Foo {}
-                \class_alias('Humbug\Foo', 'Foo', \false);
                 use Foo;
             }
 
@@ -149,9 +145,6 @@ return [
     'Use statement of an exposed global class with the global namespace excluded' => SpecWithConfig::create(
         excludeNamespaces: [''],
         exposeClasses: ['Foo'],
-        expectedRecordedClasses: [
-            ['Foo', 'Humbug\Foo'],
-        ],
         spec: <<<'PHP'
             <?php
 
@@ -164,7 +157,6 @@ return [
 
             namespace {
                 class Foo {}
-                \class_alias('Humbug\Foo', 'Foo', \false);
                 use Foo;
             }
 
