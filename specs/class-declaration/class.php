@@ -470,7 +470,6 @@ return [
             PHP,
     ),
 
-    // TODO: the constant type should be prefixed like any other class name: `\Humbug\Acme\Local`.
     'Declaration of a typed class constant in a namespace (PHP 8.3)' => SpecWithConfig::create(
         phpVersionUsed: 80_300,
         spec: <<<'PHP'
@@ -487,7 +486,35 @@ return [
             namespace Humbug\Acme;
 
             class Foo {
-                const \Acme\Local C = null;
+                const Local C = null;
+            }
+
+            PHP,
+    ),
+
+    'Declaration of class constants typed with a fully qualified and an imported class in a namespace (PHP 8.3)' => SpecWithConfig::create(
+        phpVersionUsed: 80_300,
+        spec: <<<'PHP'
+            <?php
+
+            namespace Acme;
+
+            use Foo\Bar;
+
+            class Foo {
+                const \Acme\Local A = null;
+                const Bar B = null;
+            }
+            ----
+            <?php
+
+            namespace Humbug\Acme;
+
+            use Humbug\Foo\Bar;
+
+            class Foo {
+                const \Humbug\Acme\Local A = null;
+                const Bar B = null;
             }
 
             PHP,

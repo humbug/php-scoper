@@ -41,6 +41,7 @@ use PhpParser\Node\NullableType;
 use PhpParser\Node\Param;
 use PhpParser\Node\Stmt\Catch_;
 use PhpParser\Node\Stmt\Class_;
+use PhpParser\Node\Stmt\ClassConst;
 use PhpParser\Node\Stmt\ClassMethod;
 use PhpParser\Node\Stmt\Enum_;
 use PhpParser\Node\Stmt\Function_;
@@ -79,6 +80,7 @@ final class NameStmtPrefixer extends NodeVisitorAbstract implements EnterNodeVis
         Catch_::class,
         ConstFetch::class,
         Class_::class,
+        ClassConst::class,
         ClassConstFetch::class,
         ClassMethod::class,
         Closure::class,
