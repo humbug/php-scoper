@@ -99,7 +99,6 @@ return [
 
         PHP,
 
-    // TODO: these strings should be prefixed like the ones in `print` and class constants.
     'Class-like strings in echo, match arms, case labels, enum case values and static variables' => <<<'PHP'
         <?php
 
@@ -132,22 +131,22 @@ return [
         namespace Humbug;
 
         print 'Humbug\Acme\Foo';
-        echo 'Acme\\Foo';
+        echo 'Humbug\Acme\Foo';
         class A {
             const X = 'Humbug\Acme\Foo';
         }
         $x = match ($y) {
-            'Acme\\Foo' => 'Acme\\Foo',
+            'Humbug\Acme\Foo' => 'Humbug\Acme\Foo',
         };
         switch ($y) {
-            case 'Acme\\Foo':
+            case 'Humbug\Acme\Foo':
                 break;
         }
         enum E: string {
-            case Foo = 'Acme\\Foo';
+            case Foo = 'Humbug\Acme\Foo';
         }
         function f() {
-            static $x = 'Acme\\Foo';
+            static $x = 'Humbug\Acme\Foo';
         }
 
         PHP,
