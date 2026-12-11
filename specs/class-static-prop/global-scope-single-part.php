@@ -97,7 +97,8 @@ return [
 
         PHP,
 
-    // TODO: this should not have been made into a FQC call
+    // In the global scope, an exposed class is made fully qualified unless it is exposed by expose-global-classes.
+    // This is intended: `\Humbug\Foo` is the same class as `Foo` in `namespace Humbug`, only more verbose.
     'Static property fetch of an exposed global class' => SpecWithConfig::create(
         exposeClasses: ['Foo'],
         spec: <<<'PHP'
