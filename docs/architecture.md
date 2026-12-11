@@ -184,10 +184,10 @@ one, it runs before the ones of the bridges.
 `BridgeChain::createWithBuiltInBridges()` lists the bridges. They are internal:
 users extend PHP-Scoper with [patchers][patchers].
 
-| Bridge          | Patchers                                      | Scoper                         | Composer files                                            |
-|-----------------|-----------------------------------------------|--------------------------------|-----------------------------------------------------------|
-| `SymfonyBridge` | `SymfonyParentTraitPatcher`, `SymfonyPatcher` | `SymfonyScoper` (YAML and XML) |                                                           |
-| `LaravelBridge` |                                               |                                | `extra.laravel.providers`, `extra.laravel.aliases` values |
+| Bridge          | Patchers                                                                                                                                                                                                                                                      | Scoper                         | Composer files                                            |
+|-----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|-----------------------------------------------------------|
+| `SymfonyBridge` | `SymfonyParentTraitPatcher`, `SymfonyPatcher`                                                                                                                                                                                                                 | `SymfonyScoper` (YAML and XML) |                                                           |
+| `LaravelBridge` | `LaravelConsoleComponentPatcher`, `LaravelDatabaseNamespacePatcher`, `LaravelClassAliasPatcher`, `LaravelRealTimeFacadePatcher`, `LaravelSerializedClosurePatcher`, `LaravelProviderPartitionPatcher`, `LaravelQueuedJobHandlerPatcher`, `LaravelOncePatcher` |                                | `extra.laravel.providers`, `extra.laravel.aliases` values |
 
 #### Scoping PHP files
 
