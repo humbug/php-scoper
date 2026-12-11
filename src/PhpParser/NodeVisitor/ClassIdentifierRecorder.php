@@ -65,7 +65,7 @@ final class ClassIdentifierRecorder extends NodeVisitorAbstract implements Enter
         }
 
         if ($parent->name !== $node) {
-            return $node;
+            return null;
         }
 
         $resolvedName = $this->identifierResolver->resolveIdentifier($node);
