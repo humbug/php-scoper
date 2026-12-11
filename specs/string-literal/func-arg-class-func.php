@@ -693,7 +693,6 @@ return [
 
         PHP,
 
-    // TODO: function names are case-insensitive: the `Class_Exists()` argument should be prefixed like the `class_exists()` one.
     'Class name as an argument of a function called with a different case' => <<<'PHP'
         <?php
 
@@ -705,7 +704,7 @@ return [
         namespace Humbug;
 
         \class_exists('Humbug\Swift');
-        \Class_Exists('Swift');
+        \Class_Exists('Humbug\Swift');
 
         PHP,
 

@@ -239,7 +239,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract implements EnterNod
     {
         // In the case of a function call, we allow prefixing strings which
         // could be classes belonging to the global namespace in some cases
-        $functionName = $functionNode->name instanceof Name ? (string) $functionNode->name : null;
+        $functionName = $functionNode->name instanceof Name ? strtolower((string) $functionNode->name) : null;
 
         if (in_array($functionName, self::IGNORED_FUNCTIONS, true)) {
             return $string;
@@ -354,7 +354,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract implements EnterNod
             return $string;
         }
 
-        $functionName = (string) $functionNode->name;
+        $functionName = strtolower((string) $functionNode->name);
 
         return (in_array($functionName, self::SPECIAL_ARRAY_FUNCTION_NAMES, true)
                 && array_key_exists(0, $arrayNode->items)
@@ -380,7 +380,7 @@ final class StringScalarPrefixer extends NodeVisitorAbstract implements EnterNod
         }
 
         if (!($argParent->name instanceof Name)
-            || !in_array((string) $argParent->name, ['define', 'defined'], true)
+            || !in_array(strtolower((string) $argParent->name), ['define', 'defined'], true)
         ) {
             return false;
         }
