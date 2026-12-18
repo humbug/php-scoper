@@ -1,0 +1,12 @@
+@@ 415
+-            'Symfony\Bridge\PhpUnit\Legacy\SymfonyTestsListenerForV7' === $class
++            'Humbug\Scoped\Symfony\Bridge\PhpUnit\Legacy\SymfonyTestsListenerForV7' === $class
+@@ 416
+-            || 'Symfony\Bridge\PhpUnit\Legacy\SymfonyTestsListenerForV6' === $class
++            || 'Humbug\Scoped\Symfony\Bridge\PhpUnit\Legacy\SymfonyTestsListenerForV6' === $class
+@@ 512
+-                        && str_starts_with($className, 'Symfony\\')
++                        && str_starts_with($className, 'Humbug\\Scoped\\Symfony\\')
+@@ 722
+-                if (isset($doc['final']) || ('finalProperties' === $type && str_starts_with($class, 'Symfony\\') && !$r->hasType())) {
++                if (isset($doc['final']) || ('finalProperties' === $type && str_starts_with($class, 'Humbug\\Scoped\\Symfony\\') && !$r->hasType())) {

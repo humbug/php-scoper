@@ -1,0 +1,6 @@
+@@ 112
+-                $definition = substr_replace($definition, '53', 2, 2);
++                $definition = substr_replace($definition, '67', 2, 2);
+@@ 113
+-                $definition = substr_replace($definition, 'Child', 44, 0);
++                $definition = substr_replace($definition, 'Child', 58, 0);

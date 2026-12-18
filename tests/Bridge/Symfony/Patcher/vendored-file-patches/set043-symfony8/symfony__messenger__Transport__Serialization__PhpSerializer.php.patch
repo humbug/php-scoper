@@ -1,0 +1,3 @@
+@@ 141
+-        if (!preg_match('/^O:36:"Symfony\\\\Component\\\\Messenger\\\\Envelope":(\d+):\{/', $body, $m)) {
++        if (!preg_match('/^O:50:"Humbug\\\\Scoped\\\\Symfony\\\\Component\\\\Messenger\\\\Envelope":(\d+):\{/', $body, $m)) {

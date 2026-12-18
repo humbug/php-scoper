@@ -106,5 +106,81 @@ final class SymfonyPhpServicesPatcherTest extends TestCase
                 }
                 PHP,
         ];
+
+        yield 'double-quoted namespace' => [
+            $prefix,
+            <<<'PHP'
+                $services->load("SomeNamespace\\ConsoleColorDiff\\", __DIR__ . '/../src');
+                PHP,
+            <<<'PHP'
+                $services->load("Prefix\\SomeNamespace\\ConsoleColorDiff\\", __DIR__ . '/../src');
+                PHP,
+        ];
+
+        yield 'double-quoted namespace with a prefix that contains an escape sequence' => [
+            'Acme\nested',
+            <<<'PHP'
+                $services->load("SomeNamespace\\", __DIR__ . '/../src');
+                PHP,
+            <<<'PHP'
+                $services->load("Acme\\nested\\SomeNamespace\\", __DIR__ . '/../src');
+                PHP,
+        ];
+
+        yield 'named namespace argument' => [
+            $prefix,
+            <<<'PHP'
+                $services->load(namespace: 'SomeNamespace\\', resource: __DIR__ . '/../src');
+                PHP,
+            <<<'PHP'
+                $services->load(namespace: 'Prefix\SomeNamespace\\', resource: __DIR__ . '/../src');
+                PHP,
+        ];
+
+        yield 'named namespace argument after the resource' => [
+            $prefix,
+            <<<'PHP'
+                $services->load(
+                    resource: __DIR__ . '/../src',
+                    namespace: "SomeNamespace\\",
+                );
+                PHP,
+            <<<'PHP'
+                $services->load(
+                    resource: __DIR__ . '/../src',
+                    namespace: "Prefix\\SomeNamespace\\",
+                );
+                PHP,
+        ];
+
+        yield 'load statement followed by another named namespace argument' => [
+            $prefix,
+            <<<'PHP'
+                $services->load('SomeNamespace\\', __DIR__ . '/../src')->tag('app.tag', ['namespace' => 'Other\\']);
+                PHP,
+            <<<'PHP'
+                $services->load('Prefix\SomeNamespace\\', __DIR__ . '/../src')->tag('app.tag', ['namespace' => 'Other\\']);
+                PHP,
+        ];
+
+        yield 'already prefixed namespace' => [
+            $prefix,
+            <<<'PHP'
+                $services->load('Prefix\SomeNamespace\\', __DIR__ . '/../src');
+                PHP,
+            <<<'PHP'
+                $services->load('Prefix\SomeNamespace\\', __DIR__ . '/../src');
+                PHP,
+        ];
+
+        yield 'load statement without a namespace' => [
+            $prefix,
+            <<<'PHP'
+                $loader->load(resource: __DIR__ . '/services.php');
+                PHP,
+            <<<'PHP'
+                $loader->load(resource: __DIR__ . '/services.php');
+                PHP,
+        ];
     }
 }

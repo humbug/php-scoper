@@ -15,8 +15,9 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Configuration;
 
 use Fidry\FileSystem\FS;
-use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyParentTraitPatcher;
-use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyPatcher;
+use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyClassNameLengthPatcher;
+use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyCodeTemplatePatcher;
+use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyRuntimePatcher;
 use Humbug\PhpScoper\Configuration\Throwable\InvalidConfigurationValue;
 use Humbug\PhpScoper\Configuration\Throwable\UnknownConfigurationKey;
 use Humbug\PhpScoper\Container;
@@ -63,8 +64,9 @@ class ConfigurationFactoryTest extends FileSystemTestCase
         self::assertSame([], $configuration->getFilesWithContents());
         self::assertEquals(
             new PatcherChain([
-                new SymfonyParentTraitPatcher(),
-                new SymfonyPatcher(),
+                new SymfonyClassNameLengthPatcher(),
+                new SymfonyCodeTemplatePatcher(),
+                new SymfonyRuntimePatcher(),
             ]),
             $configuration->getPatcher(),
         );
@@ -145,8 +147,9 @@ class ConfigurationFactoryTest extends FileSystemTestCase
                 ],
             ],
             expectedPatcher: new PatcherChain([
-                new SymfonyParentTraitPatcher(),
-                new SymfonyPatcher(),
+                new SymfonyClassNameLengthPatcher(),
+                new SymfonyCodeTemplatePatcher(),
+                new SymfonyRuntimePatcher(),
             ]),
             expectedSymbolsConfiguration: SymbolsConfiguration::create(
                 exposeGlobalConstants: false,

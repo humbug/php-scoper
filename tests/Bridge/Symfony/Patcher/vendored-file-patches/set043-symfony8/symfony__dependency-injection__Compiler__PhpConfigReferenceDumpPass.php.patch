@@ -1,0 +1,9 @@
+@@ 32
+-        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
++        namespace Humbug\Scoped\Symfony\Component\DependencyInjection\Loader\Configurator;
+@@ 34
+-        use Symfony\Component\Config\Loader\ParamConfigurator as Param;
++        use Humbug\Scoped\Symfony\Component\Config\Loader\ParamConfigurator as Param;
+@@ 53
+-        namespace Symfony\Component\Routing\Loader\Configurator;
++        namespace Humbug\Scoped\Symfony\Component\Routing\Loader\Configurator;

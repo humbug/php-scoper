@@ -160,6 +160,16 @@ return [
 
 ### Symfony Support
 
+Every `.yaml`, `.yml` and `.xml` file is scoped as a Symfony configuration
+file: a namespaced class name or a namespace (e.g. `App\` or `App\Foo`) found
+in a value, a key or an attribute is prefixed, unless it is excluded, internal
+or already prefixed, like a class name in a PHP string. An exposed constant
+listed by name is left as is. Global class names, comments, regexes, serialized
+objects (`!php/object`), Windows paths (e.g. `C:\Program Files\App`) and names
+followed by a file extension (e.g. `src\Foo.php`) are left as is. A string
+inside an expression (e.g. `'@=service("App\\Foo")'`) is read with its
+backslashes escaped. A file that is not valid UTF-8 is read byte by byte.
+
 When using [PHP configuration][symfony-php-config] files for your services, some
 elements may not be prefixed correctly because they are strings. For example
 (taken from the Symfony documentation):
@@ -194,7 +204,7 @@ provides a patcher intended to handle such cases:
 ```php
 <?php // scoper.inc.php
 
-$symfonyPatcher = (require __DIR__.'/vendor/humbug/php-scoper/res/create-symfony-php-services-patcher.php')('config/services.php');
+$symfonyPatcher = (require __DIR__.'/vendor/humbug/php-scoper/res/create-symfony-php-services-patcher.php')(__DIR__.'/config/services.php');
 
 return [
     'patchers' => [$symfonyPatcher],
@@ -202,8 +212,38 @@ return [
 ];
 ```
 
-The path argument accepts the same "regular path(s)" that can be passed to
-patchers.
+The path argument is the absolute path of the file (or a list of them), as
+patchers receive it. The namespace can be given in single or double quotes, and
+as a named argument.
+
+PHP-Scoper also patches the Symfony code that generates PHP code or that
+derives values from the Symfony class names, e.g. the dumped container, the
+lazy service proxies, the config builders and the parent services. The
+`autoload_runtime.php` file of the [Symfony Runtime][symfony-runtime] component
+loads `scoper-autoload.php` when it exists. The default runtime class
+`Symfony\Component\Runtime\SymfonyRuntime` is prefixed: if you set
+`APP_RUNTIME` yourself, use the prefixed class name.
+
+Known limitations:
+
+- Symfony checks the class of the Composer autoloader, `Composer\Autoload\ClassLoader`,
+  which Composer dumps unprefixed. Since the class name is prefixed in the Symfony
+  code, the preload file of the container (`*.preload.php`) is not generated,
+  and the cache warmer of the annotated classes and the enhancer of the "class
+  not found" errors skip the autoloader. To fix it, exclude the class:
+
+  ```php
+  return [
+      'exclude-classes' => [
+          'Composer\Autoload\ClassLoader',
+      ],
+      // ...
+  ];
+  ```
+
+- The `DebugClassLoader` of the ErrorHandler component reports deprecations
+  only across vendors, which it reads from the class names. All the scoped
+  classes share the prefix, so deprecations between them may not be reported.
 
 
 ### WordPress Support
@@ -261,5 +301,6 @@ return [
 [#706]: https://github.com/humbug/php-scoper/pull/706
 [Snicco]: https://github.com/snicco
 [symfony-php-config]: https://symfony.com/doc/current/service_container.html#explicitly-configuring-services-and-arguments
+[symfony-runtime]: https://symfony.com/doc/current/components/runtime.html
 [patchers]: ./configuration.md#patchers
 [php-scoper-excludes]: https://github.com/snicco/php-scoper-excludes

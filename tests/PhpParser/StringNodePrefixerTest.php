@@ -108,6 +108,46 @@ final class StringNodePrefixerTest extends TestCase
             'expectedRecords' => [],
         ];
 
+        yield 'nowdoc with PHP code that cannot be parsed and has no name to prefix' => [
+            'code' => <<<'PHP'
+                <?php
+
+                namespace Acme;
+
+                $code = <<<'CODE'
+                <?php
+
+                // This file has been generated.
+
+                return [[
+
+                CODE;
+                PHP,
+            'expectedRecords' => [],
+        ];
+
+        yield 'nowdoc with PHP code that cannot be parsed and has an unqualified name' => [
+            'code' => <<<'PHP'
+                <?php
+
+                namespace Acme;
+
+                $code = <<<'CODE'
+                <?php return [new Foo(
+                CODE;
+                PHP,
+            'expectedRecords' => [
+                [
+                    LogLevel::WARNING,
+                    'The PHP code of the nowdoc (src/Foo.php:5) could not be parsed and is left unscoped: Syntax error, unexpected EOF.',
+                    [
+                        'file' => 'src/Foo.php',
+                        'line' => 5,
+                    ],
+                ],
+            ],
+        ];
+
         yield 'nowdoc without an opening PHP tag' => [
             'code' => <<<'PHP'
                 <?php

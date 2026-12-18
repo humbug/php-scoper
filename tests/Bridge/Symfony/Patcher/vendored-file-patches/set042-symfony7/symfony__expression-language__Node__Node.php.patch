@@ -1,0 +1,3 @@
+@@ 43
+-        $repr = [str_replace('Symfony\Component\ExpressionLanguage\Node\\', '', static::class).'('.implode(', ', $attributes)];
++        $repr = [str_replace('Humbug\Scoped\Symfony\Component\ExpressionLanguage\Node\\', '', static::class).'('.implode(', ', $attributes)];

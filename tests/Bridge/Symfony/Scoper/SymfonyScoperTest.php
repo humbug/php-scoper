@@ -19,7 +19,6 @@ use Humbug\PhpScoper\Scoper\FakeScoper;
 use Humbug\PhpScoper\Scoper\Scoper;
 use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
 use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
-use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use LogicException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -42,7 +41,6 @@ final class SymfonyScoperTest extends TestCase
                 InternalSymbolReflector::createEmpty(),
                 SymbolsConfiguration::create(),
             ),
-            new SymbolRecorder(),
         );
     }
 

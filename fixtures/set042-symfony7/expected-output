@@ -1,1 +1,781 @@
-Symfony v7.4.25 (env: dev, debug: true)
+### APP_ENV=dev, cold cache
+> php bin/console app:greet
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[email] Hi World
+[sms] Hi World
+Env greeting: Hello
+Heavy service constructed before use: no
+heavy result
+Heavy service constructed after use: yes
+Clock constructed before use: no
+2020-01-01
+Clock constructed after use: yes
+formatted world
+FORMATTED WORLD
+Hello from the cache (computed: yes)
+Config format: App::config()
+Bonjour World
+Attribute constraint violations: 1
+YAML constraint violations: 2
+[exit 0]
+> php bin/console app:integrations
+BinaryNode(operator: '+'
+    ConstantNode(value: 1)
+    ConstantNode(value: 2)
+)
+Decoded message: World
+Message type of a Serializable message found: yes
+[exit 0]
+> php bin/console lint:container
+ [OK] The container was linted successfully: all services are injected with     
+      values that are compatible with their type declarations.                  
+[exit 0]
+> php bin/console debug:container --tag=app.greeter --format=json
+{
+    "definitions": {
+        "app.php_greeter": {
+            "class": "App\\Greeter\\PhpGreeter",
+            "public": false,
+            "synthetic": false,
+            "lazy": false,
+            "shared": true,
+            "abstract": false,
+            "autowire": false,
+            "autoconfigure": false,
+            "deprecated": false,
+            "arguments": [],
+            "file": null,
+            "calls": [
+                "setGreeting"
+            ],
+            "tags": [
+                {
+                    "name": "app.greeter",
+                    "parameters": []
+                }
+            ],
+            "usages": [
+                "App\\Greeter\\GreeterRegistry"
+            ]
+        },
+        "app.xml_greeter": {
+            "class": "App\\Greeter\\XmlGreeter",
+            "public": false,
+            "synthetic": false,
+            "lazy": false,
+            "shared": true,
+            "abstract": false,
+            "autowire": false,
+            "autoconfigure": false,
+            "deprecated": false,
+            "arguments": [],
+            "file": null,
+            "calls": [
+                "setGreeting"
+            ],
+            "tags": [
+                {
+                    "name": "app.greeter",
+                    "parameters": []
+                }
+            ],
+            "usages": [
+                "App\\Greeter\\GreeterRegistry"
+            ]
+        },
+        "app.yaml_greeter": {
+            "class": "App\\Greeter\\YamlGreeter",
+            "public": false,
+            "synthetic": false,
+            "lazy": false,
+            "shared": true,
+            "abstract": false,
+            "autowire": true,
+            "autoconfigure": true,
+            "deprecated": false,
+            "arguments": [],
+            "file": null,
+            "calls": [
+                "setGreeting"
+            ],
+            "tags": [
+                {
+                    "name": "app.greeter",
+                    "parameters": []
+                }
+            ],
+            "usages": [
+                "App\\Greeter\\GreeterRegistry"
+            ]
+        }
+    },
+    "aliases": [],
+    "services": []
+}
+[exit 0]
+> php bin/console debug:config security firewalls.main.required_badges
+Current configuration for "security.firewalls.main.required_badges"
+===================================================================
+- Symfony\Component\Security\Http\Authenticator\Passport\Badge\CsrfTokenBadge
+[exit 0]
+> php bin/console debug:router hello --format=json
+{
+    "path": "\/hello\/{name}",
+    "pathRegex": "{^\/hello\/(?P<name>[^\/]++)$}sDu",
+    "host": "ANY",
+    "hostRegex": "",
+    "scheme": "ANY",
+    "method": "GET",
+    "class": "Symfony\\Component\\Routing\\Route",
+    "defaults": {
+        "_controller": "App\\Controller\\HelloController"
+    },
+    "requirements": "NO CUSTOM",
+    "options": {
+        "compiler_class": "Symfony\\Component\\Routing\\RouteCompiler",
+        "utf8": true
+    }
+}
+[exit 0]
+> php bin/console debug:router bye --format=json
+{
+    "path": "\/bye\/{name}",
+    "pathRegex": "{^\/bye\/(?P<name>[^\/]++)$}sDu",
+    "host": "ANY",
+    "hostRegex": "",
+    "scheme": "ANY",
+    "method": "GET",
+    "class": "Symfony\\Component\\Routing\\Route",
+    "defaults": {
+        "_controller": "App\\Controller\\ByeController"
+    },
+    "requirements": "NO CUSTOM",
+    "options": {
+        "compiler_class": "Symfony\\Component\\Routing\\RouteCompiler",
+        "utf8": true
+    }
+}
+[exit 0]
+> php bin/console-runtime app:greet
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[email] Hi World
+[sms] Hi World
+Env greeting: Hello
+Heavy service constructed before use: no
+heavy result
+Heavy service constructed after use: yes
+Clock constructed before use: no
+2020-01-01
+Clock constructed after use: yes
+formatted world
+FORMATTED WORLD
+Hello from the cache (computed: no)
+Config format: App::config()
+Bonjour World
+Attribute constraint violations: 1
+YAML constraint violations: 2
+[exit 0]
+> php bin/generic-runtime World
+Generic runtime input: World
+Scoper autoloader loaded if present: yes
+[exit 0]
+> env REQUEST_METHOD=GET REQUEST_URI=/hello/World php public/index.php
+[info] Matched route "hello".
+[debug] Checking for authenticator support.
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[exit 0]
+> env REQUEST_METHOD=GET REQUEST_URI=/bye/World SCRIPT_FILENAME=public/index-runtime.php php public/index-runtime.php
+[info] Matched route "bye".
+[debug] Checking for authenticator support.
+Bye World
+[exit 0]
+### APP_ENV=dev, warm cache
+> php bin/console app:greet
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[email] Hi World
+[sms] Hi World
+Env greeting: Hello
+Heavy service constructed before use: no
+heavy result
+Heavy service constructed after use: yes
+Clock constructed before use: no
+2020-01-01
+Clock constructed after use: yes
+formatted world
+FORMATTED WORLD
+Hello from the cache (computed: no)
+Config format: App::config()
+Bonjour World
+Attribute constraint violations: 1
+YAML constraint violations: 2
+[exit 0]
+> php bin/console app:integrations
+BinaryNode(operator: '+'
+    ConstantNode(value: 1)
+    ConstantNode(value: 2)
+)
+Decoded message: World
+Message type of a Serializable message found: yes
+[exit 0]
+> php bin/console lint:container
+ [OK] The container was linted successfully: all services are injected with     
+      values that are compatible with their type declarations.                  
+[exit 0]
+> php bin/console debug:container --tag=app.greeter --format=json
+{
+    "definitions": {
+        "app.php_greeter": {
+            "class": "App\\Greeter\\PhpGreeter",
+            "public": false,
+            "synthetic": false,
+            "lazy": false,
+            "shared": true,
+            "abstract": false,
+            "autowire": false,
+            "autoconfigure": false,
+            "deprecated": false,
+            "arguments": [],
+            "file": null,
+            "calls": [
+                "setGreeting"
+            ],
+            "tags": [
+                {
+                    "name": "app.greeter",
+                    "parameters": []
+                }
+            ],
+            "usages": [
+                "App\\Greeter\\GreeterRegistry"
+            ]
+        },
+        "app.xml_greeter": {
+            "class": "App\\Greeter\\XmlGreeter",
+            "public": false,
+            "synthetic": false,
+            "lazy": false,
+            "shared": true,
+            "abstract": false,
+            "autowire": false,
+            "autoconfigure": false,
+            "deprecated": false,
+            "arguments": [],
+            "file": null,
+            "calls": [
+                "setGreeting"
+            ],
+            "tags": [
+                {
+                    "name": "app.greeter",
+                    "parameters": []
+                }
+            ],
+            "usages": [
+                "App\\Greeter\\GreeterRegistry"
+            ]
+        },
+        "app.yaml_greeter": {
+            "class": "App\\Greeter\\YamlGreeter",
+            "public": false,
+            "synthetic": false,
+            "lazy": false,
+            "shared": true,
+            "abstract": false,
+            "autowire": true,
+            "autoconfigure": true,
+            "deprecated": false,
+            "arguments": [],
+            "file": null,
+            "calls": [
+                "setGreeting"
+            ],
+            "tags": [
+                {
+                    "name": "app.greeter",
+                    "parameters": []
+                }
+            ],
+            "usages": [
+                "App\\Greeter\\GreeterRegistry"
+            ]
+        }
+    },
+    "aliases": [],
+    "services": []
+}
+[exit 0]
+> php bin/console debug:config security firewalls.main.required_badges
+Current configuration for "security.firewalls.main.required_badges"
+===================================================================
+- Symfony\Component\Security\Http\Authenticator\Passport\Badge\CsrfTokenBadge
+[exit 0]
+> php bin/console debug:router hello --format=json
+{
+    "path": "\/hello\/{name}",
+    "pathRegex": "{^\/hello\/(?P<name>[^\/]++)$}sDu",
+    "host": "ANY",
+    "hostRegex": "",
+    "scheme": "ANY",
+    "method": "GET",
+    "class": "Symfony\\Component\\Routing\\Route",
+    "defaults": {
+        "_controller": "App\\Controller\\HelloController"
+    },
+    "requirements": "NO CUSTOM",
+    "options": {
+        "compiler_class": "Symfony\\Component\\Routing\\RouteCompiler",
+        "utf8": true
+    }
+}
+[exit 0]
+> php bin/console debug:router bye --format=json
+{
+    "path": "\/bye\/{name}",
+    "pathRegex": "{^\/bye\/(?P<name>[^\/]++)$}sDu",
+    "host": "ANY",
+    "hostRegex": "",
+    "scheme": "ANY",
+    "method": "GET",
+    "class": "Symfony\\Component\\Routing\\Route",
+    "defaults": {
+        "_controller": "App\\Controller\\ByeController"
+    },
+    "requirements": "NO CUSTOM",
+    "options": {
+        "compiler_class": "Symfony\\Component\\Routing\\RouteCompiler",
+        "utf8": true
+    }
+}
+[exit 0]
+> php bin/console-runtime app:greet
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[email] Hi World
+[sms] Hi World
+Env greeting: Hello
+Heavy service constructed before use: no
+heavy result
+Heavy service constructed after use: yes
+Clock constructed before use: no
+2020-01-01
+Clock constructed after use: yes
+formatted world
+FORMATTED WORLD
+Hello from the cache (computed: no)
+Config format: App::config()
+Bonjour World
+Attribute constraint violations: 1
+YAML constraint violations: 2
+[exit 0]
+> php bin/generic-runtime World
+Generic runtime input: World
+Scoper autoloader loaded if present: yes
+[exit 0]
+> env REQUEST_METHOD=GET REQUEST_URI=/hello/World php public/index.php
+[info] Matched route "hello".
+[debug] Checking for authenticator support.
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[exit 0]
+> env REQUEST_METHOD=GET REQUEST_URI=/bye/World SCRIPT_FILENAME=public/index-runtime.php php public/index-runtime.php
+[info] Matched route "bye".
+[debug] Checking for authenticator support.
+Bye World
+[exit 0]
+### APP_ENV=prod, cold cache
+> php bin/console app:greet
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[email] Hi World
+[sms] Hi World
+Env greeting: Hello
+Heavy service constructed before use: no
+heavy result
+Heavy service constructed after use: yes
+Clock constructed before use: no
+2020-01-01
+Clock constructed after use: yes
+formatted world
+FORMATTED WORLD
+Hello from the cache (computed: yes)
+Config format: App::config()
+Bonjour World
+Attribute constraint violations: 1
+YAML constraint violations: 2
+[exit 0]
+> php bin/console app:integrations
+BinaryNode(operator: '+'
+    ConstantNode(value: 1)
+    ConstantNode(value: 2)
+)
+Decoded message: World
+Message type of a Serializable message found: yes
+[exit 0]
+> php bin/console lint:container
+ [OK] The container was linted successfully: all services are injected with     
+      values that are compatible with their type declarations.                  
+[exit 0]
+> php bin/console debug:container --tag=app.greeter --format=json
+{
+    "definitions": {
+        "app.php_greeter": {
+            "class": "App\\Greeter\\PhpGreeter",
+            "public": false,
+            "synthetic": false,
+            "lazy": false,
+            "shared": true,
+            "abstract": false,
+            "autowire": false,
+            "autoconfigure": false,
+            "deprecated": false,
+            "arguments": [],
+            "file": null,
+            "calls": [
+                "setGreeting"
+            ],
+            "tags": [
+                {
+                    "name": "app.greeter",
+                    "parameters": []
+                }
+            ],
+            "usages": [
+                "App\\Greeter\\GreeterRegistry"
+            ]
+        },
+        "app.xml_greeter": {
+            "class": "App\\Greeter\\XmlGreeter",
+            "public": false,
+            "synthetic": false,
+            "lazy": false,
+            "shared": true,
+            "abstract": false,
+            "autowire": false,
+            "autoconfigure": false,
+            "deprecated": false,
+            "arguments": [],
+            "file": null,
+            "calls": [
+                "setGreeting"
+            ],
+            "tags": [
+                {
+                    "name": "app.greeter",
+                    "parameters": []
+                }
+            ],
+            "usages": [
+                "App\\Greeter\\GreeterRegistry"
+            ]
+        },
+        "app.yaml_greeter": {
+            "class": "App\\Greeter\\YamlGreeter",
+            "public": false,
+            "synthetic": false,
+            "lazy": false,
+            "shared": true,
+            "abstract": false,
+            "autowire": true,
+            "autoconfigure": true,
+            "deprecated": false,
+            "arguments": [],
+            "file": null,
+            "calls": [
+                "setGreeting"
+            ],
+            "tags": [
+                {
+                    "name": "app.greeter",
+                    "parameters": []
+                }
+            ],
+            "usages": [
+                "App\\Greeter\\GreeterRegistry"
+            ]
+        }
+    },
+    "aliases": [],
+    "services": []
+}
+[exit 0]
+> php bin/console debug:config security firewalls.main.required_badges
+Current configuration for "security.firewalls.main.required_badges"
+===================================================================
+- Symfony\Component\Security\Http\Authenticator\Passport\Badge\CsrfTokenBadge
+[exit 0]
+> php bin/console debug:router hello --format=json
+{
+    "path": "\/hello\/{name}",
+    "pathRegex": "{^\/hello\/(?P<name>[^\/]++)$}sDu",
+    "host": "ANY",
+    "hostRegex": "",
+    "scheme": "ANY",
+    "method": "GET",
+    "class": "Symfony\\Component\\Routing\\Route",
+    "defaults": {
+        "_controller": "App\\Controller\\HelloController"
+    },
+    "requirements": "NO CUSTOM",
+    "options": {
+        "compiler_class": "Symfony\\Component\\Routing\\RouteCompiler",
+        "utf8": true
+    }
+}
+[exit 0]
+> php bin/console debug:router bye --format=json
+{
+    "path": "\/bye\/{name}",
+    "pathRegex": "{^\/bye\/(?P<name>[^\/]++)$}sDu",
+    "host": "ANY",
+    "hostRegex": "",
+    "scheme": "ANY",
+    "method": "GET",
+    "class": "Symfony\\Component\\Routing\\Route",
+    "defaults": {
+        "_controller": "App\\Controller\\ByeController"
+    },
+    "requirements": "NO CUSTOM",
+    "options": {
+        "compiler_class": "Symfony\\Component\\Routing\\RouteCompiler",
+        "utf8": true
+    }
+}
+[exit 0]
+> php bin/console-runtime app:greet
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[email] Hi World
+[sms] Hi World
+Env greeting: Hello
+Heavy service constructed before use: no
+heavy result
+Heavy service constructed after use: yes
+Clock constructed before use: no
+2020-01-01
+Clock constructed after use: yes
+formatted world
+FORMATTED WORLD
+Hello from the cache (computed: no)
+Config format: App::config()
+Bonjour World
+Attribute constraint violations: 1
+YAML constraint violations: 2
+[exit 0]
+> php bin/generic-runtime World
+Generic runtime input: World
+Scoper autoloader loaded if present: yes
+[exit 0]
+> env REQUEST_METHOD=GET REQUEST_URI=/hello/World php public/index.php
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[exit 0]
+> env REQUEST_METHOD=GET REQUEST_URI=/bye/World SCRIPT_FILENAME=public/index-runtime.php php public/index-runtime.php
+Bye World
+[exit 0]
+### APP_ENV=prod, warm cache
+> php bin/console app:greet
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[email] Hi World
+[sms] Hi World
+Env greeting: Hello
+Heavy service constructed before use: no
+heavy result
+Heavy service constructed after use: yes
+Clock constructed before use: no
+2020-01-01
+Clock constructed after use: yes
+formatted world
+FORMATTED WORLD
+Hello from the cache (computed: no)
+Config format: App::config()
+Bonjour World
+Attribute constraint violations: 1
+YAML constraint violations: 2
+[exit 0]
+> php bin/console app:integrations
+BinaryNode(operator: '+'
+    ConstantNode(value: 1)
+    ConstantNode(value: 2)
+)
+Decoded message: World
+Message type of a Serializable message found: yes
+[exit 0]
+> php bin/console lint:container
+ [OK] The container was linted successfully: all services are injected with     
+      values that are compatible with their type declarations.                  
+[exit 0]
+> php bin/console debug:container --tag=app.greeter --format=json
+{
+    "definitions": {
+        "app.php_greeter": {
+            "class": "App\\Greeter\\PhpGreeter",
+            "public": false,
+            "synthetic": false,
+            "lazy": false,
+            "shared": true,
+            "abstract": false,
+            "autowire": false,
+            "autoconfigure": false,
+            "deprecated": false,
+            "arguments": [],
+            "file": null,
+            "calls": [
+                "setGreeting"
+            ],
+            "tags": [
+                {
+                    "name": "app.greeter",
+                    "parameters": []
+                }
+            ],
+            "usages": [
+                "App\\Greeter\\GreeterRegistry"
+            ]
+        },
+        "app.xml_greeter": {
+            "class": "App\\Greeter\\XmlGreeter",
+            "public": false,
+            "synthetic": false,
+            "lazy": false,
+            "shared": true,
+            "abstract": false,
+            "autowire": false,
+            "autoconfigure": false,
+            "deprecated": false,
+            "arguments": [],
+            "file": null,
+            "calls": [
+                "setGreeting"
+            ],
+            "tags": [
+                {
+                    "name": "app.greeter",
+                    "parameters": []
+                }
+            ],
+            "usages": [
+                "App\\Greeter\\GreeterRegistry"
+            ]
+        },
+        "app.yaml_greeter": {
+            "class": "App\\Greeter\\YamlGreeter",
+            "public": false,
+            "synthetic": false,
+            "lazy": false,
+            "shared": true,
+            "abstract": false,
+            "autowire": true,
+            "autoconfigure": true,
+            "deprecated": false,
+            "arguments": [],
+            "file": null,
+            "calls": [
+                "setGreeting"
+            ],
+            "tags": [
+                {
+                    "name": "app.greeter",
+                    "parameters": []
+                }
+            ],
+            "usages": [
+                "App\\Greeter\\GreeterRegistry"
+            ]
+        }
+    },
+    "aliases": [],
+    "services": []
+}
+[exit 0]
+> php bin/console debug:config security firewalls.main.required_badges
+Current configuration for "security.firewalls.main.required_badges"
+===================================================================
+- Symfony\Component\Security\Http\Authenticator\Passport\Badge\CsrfTokenBadge
+[exit 0]
+> php bin/console debug:router hello --format=json
+{
+    "path": "\/hello\/{name}",
+    "pathRegex": "{^\/hello\/(?P<name>[^\/]++)$}sDu",
+    "host": "ANY",
+    "hostRegex": "",
+    "scheme": "ANY",
+    "method": "GET",
+    "class": "Symfony\\Component\\Routing\\Route",
+    "defaults": {
+        "_controller": "App\\Controller\\HelloController"
+    },
+    "requirements": "NO CUSTOM",
+    "options": {
+        "compiler_class": "Symfony\\Component\\Routing\\RouteCompiler",
+        "utf8": true
+    }
+}
+[exit 0]
+> php bin/console debug:router bye --format=json
+{
+    "path": "\/bye\/{name}",
+    "pathRegex": "{^\/bye\/(?P<name>[^\/]++)$}sDu",
+    "host": "ANY",
+    "hostRegex": "",
+    "scheme": "ANY",
+    "method": "GET",
+    "class": "Symfony\\Component\\Routing\\Route",
+    "defaults": {
+        "_controller": "App\\Controller\\ByeController"
+    },
+    "requirements": "NO CUSTOM",
+    "options": {
+        "compiler_class": "Symfony\\Component\\Routing\\RouteCompiler",
+        "utf8": true
+    }
+}
+[exit 0]
+> php bin/console-runtime app:greet
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[email] Hi World
+[sms] Hi World
+Env greeting: Hello
+Heavy service constructed before use: no
+heavy result
+Heavy service constructed after use: yes
+Clock constructed before use: no
+2020-01-01
+Clock constructed after use: yes
+formatted world
+FORMATTED WORLD
+Hello from the cache (computed: no)
+Config format: App::config()
+Bonjour World
+Attribute constraint violations: 1
+YAML constraint violations: 2
+[exit 0]
+> php bin/generic-runtime World
+Generic runtime input: World
+Scoper autoloader loaded if present: yes
+[exit 0]
+> env REQUEST_METHOD=GET REQUEST_URI=/hello/World php public/index.php
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[exit 0]
+> env REQUEST_METHOD=GET REQUEST_URI=/bye/World SCRIPT_FILENAME=public/index-runtime.php php public/index-runtime.php
+Bye World
+[exit 0]
+Preload file of the prod container: yes

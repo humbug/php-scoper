@@ -14,8 +14,9 @@ declare(strict_types=1);
 
 namespace Humbug\PhpScoper\Bridge\Symfony;
 
-use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyParentTraitPatcher;
-use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyPatcher;
+use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyClassNameLengthPatcher;
+use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyCodeTemplatePatcher;
+use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyRuntimePatcher;
 use Humbug\PhpScoper\Bridge\Symfony\Scoper\SymfonyScoper;
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
 use Humbug\PhpScoper\Scoper\FakeScoper;
@@ -37,8 +38,9 @@ final class SymfonyBridgeTest extends TestCase
     public function test_it_creates_the_symfony_patchers(): void
     {
         $expected = [
-            new SymfonyParentTraitPatcher(),
-            new SymfonyPatcher(),
+            new SymfonyClassNameLengthPatcher(),
+            new SymfonyCodeTemplatePatcher(),
+            new SymfonyRuntimePatcher(),
         ];
 
         $actual = (new SymfonyBridge())->createPatchers();
@@ -56,7 +58,6 @@ final class SymfonyBridgeTest extends TestCase
             $decoratedScoper,
             self::PREFIX,
             $symbolReflector,
-            $symbolRecorder,
         );
 
         $actual = (new SymfonyBridge())->createScoper(

@@ -147,7 +147,7 @@ flowchart TD
     isComposerJson -->|yes| jsonFileScoper["JsonFileScoper<br/>runs the Composer file scopers"]
     isComposerJson -->|no| isInstalledJson{"Is it vendor/composer/<br/>installed.json?"}
     isInstalledJson -->|yes| installedPackagesScoper["InstalledPackagesScoper<br/>runs the Composer file scopers"]
-    isInstalledJson -->|no| isSymfonyConfig{"Is it a Symfony YAML or<br/>XML service configuration?"}
+    isInstalledJson -->|no| isSymfonyConfig{"Is it a YAML or<br/>XML file?"}
     isSymfonyConfig -->|yes| symfonyScoper["SymfonyScoper<br/>prefixes the class names"]
     isSymfonyConfig -->|no| nullScoper["NullScoper<br/>unchanged"]
 
@@ -184,10 +184,10 @@ one, it runs before the ones of the bridges.
 `BridgeChain::createWithBuiltInBridges()` lists the bridges. They are internal:
 users extend PHP-Scoper with [patchers][patchers].
 
-| Bridge          | Patchers                                      | Scoper                         | Composer files            |
-|-----------------|-----------------------------------------------|--------------------------------|---------------------------|
-| `SymfonyBridge` | `SymfonyParentTraitPatcher`, `SymfonyPatcher` | `SymfonyScoper` (YAML and XML) |                           |
-| `LaravelBridge` |                                               |                                | `extra.laravel.providers` |
+| Bridge          | Patchers                                                                               | Scoper                         | Composer files            |
+|-----------------|----------------------------------------------------------------------------------------|--------------------------------|---------------------------|
+| `SymfonyBridge` | `SymfonyClassNameLengthPatcher`, `SymfonyCodeTemplatePatcher`, `SymfonyRuntimePatcher` | `SymfonyScoper` (YAML and XML) |                           |
+| `LaravelBridge` |                                                                                        |                                | `extra.laravel.providers` |
 
 #### Scoping PHP files
 

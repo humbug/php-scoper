@@ -194,53 +194,77 @@ e2e_027: $(PHP_SCOPER_PHAR_BIN) fixtures/set027-laravel/vendor
 .PHONY: e2e_041
 e2e_041: # Runs end-to-end tests for the fixture set 041 — Scoping of a Symfony project
 e2e_041: $(PHP_SCOPER_PHAR_BIN) fixtures/set041-symfony64/vendor
+	$(PHPUNIT) tests/Bridge/Symfony/Patcher/SymfonyVendoredFilesPatchingTest.php \
+		--filter='set041-symfony64' \
+		--fail-on-skipped \
+		--fail-on-empty-test-suite
+
+	rm -rf fixtures/set041-symfony64/var
 	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set041-symfony64 \
 		--output-dir=../../build/set041-symfony64 \
+		--prefix='Scoped\Fixture041' \
 		--force \
 		--no-interaction
 
-	APP_ENV=dev composer --working-dir=fixtures/set041-symfony64 dump-autoload --no-dev
-	APP_ENV=dev php fixtures/set041-symfony64/bin/console -V > fixtures/set041-symfony64/expected-output
+	composer --working-dir=fixtures/set041-symfony64 dump-autoload --no-dev
+	.makefile/symfony-app-e2e.sh fixtures/set041-symfony64 > build/set041-symfony64/output-original
+	diff fixtures/set041-symfony64/expected-output build/set041-symfony64/output-original
 
-	APP_ENV=dev composer --working-dir=build/set041-symfony64 dump-autoload --no-dev
-	APP_ENV=dev php build/set041-symfony64/bin/console -V > build/set041-symfony64/output
-
+	composer --working-dir=build/set041-symfony64 dump-autoload --no-dev
+	.makefile/symfony-app-e2e.sh build/set041-symfony64 'Scoped\Fixture041' > build/set041-symfony64/output
 	diff fixtures/set041-symfony64/expected-output build/set041-symfony64/output
+	grep -rqF 'Scoped\Fixture041\App\Command\GreetCommand' build/set041-symfony64/var/cache/prod/
 
 .PHONY: e2e_042
 e2e_042: # Runs end-to-end tests for the fixture set 042 — Scoping of a Symfony project
 e2e_042: $(PHP_SCOPER_PHAR_BIN) fixtures/set042-symfony7/vendor
+	$(PHPUNIT) tests/Bridge/Symfony/Patcher/SymfonyVendoredFilesPatchingTest.php \
+		--filter='set042-symfony7' \
+		--fail-on-skipped \
+		--fail-on-empty-test-suite
+
+	rm -rf fixtures/set042-symfony7/var
 	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set042-symfony7 \
 		--output-dir=../../build/set042-symfony7 \
+		--prefix='Scoped\Fixture042' \
 		--force \
 		--no-interaction
 
-	APP_ENV=dev composer --working-dir=fixtures/set042-symfony7 dump-autoload --no-dev
-	APP_ENV=dev php fixtures/set042-symfony7/bin/console -V > fixtures/set042-symfony7/expected-output
+	composer --working-dir=fixtures/set042-symfony7 dump-autoload --no-dev
+	.makefile/symfony-app-e2e.sh fixtures/set042-symfony7 > build/set042-symfony7/output-original
+	diff fixtures/set042-symfony7/expected-output build/set042-symfony7/output-original
 
-	APP_ENV=dev composer --working-dir=build/set042-symfony7 dump-autoload --no-dev
-	APP_ENV=dev php build/set042-symfony7/bin/console -V > build/set042-symfony7/output
-
+	composer --working-dir=build/set042-symfony7 dump-autoload --no-dev
+	.makefile/symfony-app-e2e.sh build/set042-symfony7 'Scoped\Fixture042' > build/set042-symfony7/output
 	diff fixtures/set042-symfony7/expected-output build/set042-symfony7/output
+	grep -rqF 'Scoped\Fixture042\App\Command\GreetCommand' build/set042-symfony7/var/cache/prod/
 
 .PHONY: e2e_043
 e2e_043: # Runs end-to-end tests for the fixture set 043 — Scoping of a Symfony project
 e2e_043: $(PHP_SCOPER_PHAR_BIN) fixtures/set043-symfony8/vendor
+	$(PHPUNIT) tests/Bridge/Symfony/Patcher/SymfonyVendoredFilesPatchingTest.php \
+		--filter='set043-symfony8' \
+		--fail-on-skipped \
+		--fail-on-empty-test-suite
+
+	rm -rf fixtures/set043-symfony8/var
 	$(PHP_SCOPER_PHAR) scope \
 		--working-dir=fixtures/set043-symfony8 \
 		--output-dir=../../build/set043-symfony8 \
+		--prefix='Scoped\Fixture043' \
 		--force \
 		--no-interaction
 
-	APP_ENV=dev composer --working-dir=fixtures/set043-symfony8 dump-autoload --no-dev
-	APP_ENV=dev php fixtures/set043-symfony8/bin/console -V > fixtures/set043-symfony8/expected-output
+	composer --working-dir=fixtures/set043-symfony8 dump-autoload --no-dev
+	.makefile/symfony-app-e2e.sh fixtures/set043-symfony8 > build/set043-symfony8/output-original
+	diff fixtures/set043-symfony8/expected-output build/set043-symfony8/output-original
 
-	APP_ENV=dev composer --working-dir=build/set043-symfony8 dump-autoload --no-dev
-	APP_ENV=dev php build/set043-symfony8/bin/console -V > build/set043-symfony8/output
-
+	composer --working-dir=build/set043-symfony8 dump-autoload --no-dev
+	.makefile/symfony-app-e2e.sh build/set043-symfony8 'Scoped\Fixture043' > build/set043-symfony8/output
 	diff fixtures/set043-symfony8/expected-output build/set043-symfony8/output
+	grep -rqF 'Scoped\Fixture043\App\Command\GreetCommand' build/set043-symfony8/var/cache/prod/
 
 .PHONY: e2e_029
 e2e_029: # Runs end-to-end tests for the fixture set 029 — Scoping of the EasyRdf project

@@ -1,0 +1,9 @@
+@@ 246
+-                use \Symfony\Component\VarExporter\Internal\LazyDecoratorTrait {
++                use \Humbug\\Scoped\Symfony\Component\VarExporter\Internal\LazyDecoratorTrait {
+@@ 252
+-                use \Symfony\Component\VarExporter\Internal\LazyDecoratorTrait;
++                use \Humbug\\Scoped\Symfony\Component\VarExporter\Internal\LazyDecoratorTrait;
+@@ 265
+-            class_exists(\Symfony\Component\VarExporter\Internal\LazyObjectRegistry::class);
++            class_exists(\Humbug\\Scoped\Symfony\Component\VarExporter\Internal\LazyObjectRegistry::class);

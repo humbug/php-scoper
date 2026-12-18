@@ -14,9 +14,15 @@ declare(strict_types=1);
 
 use Isolated\Symfony\Component\Finder\Finder;
 
+$symfonyPhpServicesPatcher = (require __DIR__.'/../../res/create-symfony-php-services-patcher.php')(__DIR__.'/config/services.php');
+
 return [
+    'exclude-classes' => [
+        'Composer\Autoload\ClassLoader',
+    ],
     'exclude-constants' => [
         // Symfony global constants
         '/^SYMFONY\_[\p{L}_]+$/',
     ],
+    'patchers' => [$symfonyPhpServicesPatcher],
 ];

@@ -17,13 +17,19 @@ namespace Humbug\PhpScoper\PhpParser;
 use Humbug\PhpScoper\Scoper\PhpScoper;
 use PhpParser\Error as PhpParserError;
 use PhpParser\Node\Scalar\String_;
+use PhpToken;
 use Psr\Log\LoggerInterface;
 use function sprintf;
 use function substr;
+use const T_NAME_FULLY_QUALIFIED;
+use const T_NAME_QUALIFIED;
+use const T_NAME_RELATIVE;
+use const T_STRING;
 
 /**
  * Scopes the PHP code held in a string, e.g. a nowdoc or the code given to
- * `eval()`. Code that cannot be parsed is left as is, with a warning.
+ * `eval()`. Code that cannot be parsed is left as is, with a warning when it
+ * contains a name that could have been prefixed.
  *
  * @private
  */
@@ -70,8 +76,21 @@ final readonly class StringNodePrefixer
 
             $node->value = $newValue;
         } catch (PhpParserError $error) {
-            $this->warnOfUnparsableCode($source, $line, $error);
+            if (self::containsNames($node->value)) {
+                $this->warnOfUnparsableCode($source, $line, $error);
+            }
         }
+    }
+
+    private static function containsNames(string $code): bool
+    {
+        foreach (PhpToken::tokenize($code) as $token) {
+            if ($token->is([T_STRING, T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED, T_NAME_RELATIVE])) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

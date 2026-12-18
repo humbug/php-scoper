@@ -6,8 +6,14 @@
         "ext-ctype": "*",
         "ext-iconv": "*",
         "symfony/console": "*",
+        "symfony/expression-language": "8.2.*",
         "symfony/flex": "^2.10",
         "symfony/framework-bundle": "*",
+        "symfony/messenger": "8.2.*",
+        "symfony/runtime": "8.2.*",
+        "symfony/security-bundle": "8.2.*",
+        "symfony/translation": "8.2.*",
+        "symfony/validator": "8.2.*",
         "symfony/yaml": "*"
     },
     "require-dev": {
@@ -22,7 +28,8 @@
         },
         "sort-packages": true,
         "allow-plugins": {
-            "symfony/flex": true
+            "symfony/flex": true,
+            "symfony/runtime": true
         }
     },
     "autoload": {

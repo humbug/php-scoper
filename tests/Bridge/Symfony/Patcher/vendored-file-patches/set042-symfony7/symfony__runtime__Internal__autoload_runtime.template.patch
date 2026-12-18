@@ -1,0 +1,3 @@
+@@ 5
+-if (true === (require_once __DIR__.'/autoload.php') || empty($_SERVER['SCRIPT_FILENAME'])) {
++if (true === (require_once (\is_file(__DIR__.'/scoper-autoload.php') ? __DIR__.'/scoper-autoload.php' : __DIR__.'/autoload.php')) || empty($_SERVER['SCRIPT_FILENAME'])) {

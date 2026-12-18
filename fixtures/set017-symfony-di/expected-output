@@ -1,1 +1,6 @@
 Hello world!
+Autoconfigured tags: Bar
+Hello world!
+Lazy service constructed before use: no
+Hello lazy world!
+Lazy service constructed after use: yes

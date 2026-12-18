@@ -1,0 +1,3 @@
+@@ 33
+-    public const DEFAULT_NAMESPACE = '\\Symfony\\Component\\Validator\\Constraints\\';
++    public const DEFAULT_NAMESPACE = '\\Humbug\\Scoped\\Symfony\\Component\\Validator\\Constraints\\';
