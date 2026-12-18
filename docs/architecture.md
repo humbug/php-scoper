@@ -141,20 +141,20 @@ the next scoper in the chain (they are decorators).
 
 ```mermaid
 flowchart TD
-    fileToScope(["File path + contents"]) --> isPhpFile{"Is it a PHP file?<br/>.php extension, an opening PHP tag<br/>or a PHP shebang"}
+    fileToScope(["File path + contents"]) --> isFrameworkFile{"Is it a file specific to a framework?<br/>Symfony YAML or XML service configuration,<br/>Blade template"}
+    isFrameworkFile -->|yes| bridgeScoper["Scoper of the bridge<br/>prefixes the names"]
+    isFrameworkFile -->|no| isPhpFile{"Is it a PHP file?<br/>.php extension, an opening PHP tag<br/>or a PHP shebang"}
     isPhpFile -->|yes| phpScoper["PhpScoper<br/>parse, rewrite, print"]
     isPhpFile -->|no| isComposerJson{"Is it a composer.json?"}
     isComposerJson -->|yes| jsonFileScoper["JsonFileScoper<br/>runs the Composer file scopers"]
     isComposerJson -->|no| isInstalledJson{"Is it vendor/composer/<br/>installed.json?"}
     isInstalledJson -->|yes| installedPackagesScoper["InstalledPackagesScoper<br/>runs the Composer file scopers"]
-    isInstalledJson -->|no| isSymfonyConfig{"Is it a Symfony YAML or<br/>XML service configuration?"}
-    isSymfonyConfig -->|yes| symfonyScoper["SymfonyScoper<br/>prefixes the class names"]
-    isSymfonyConfig -->|no| nullScoper["NullScoper<br/>unchanged"]
+    isInstalledJson -->|no| nullScoper["NullScoper<br/>unchanged"]
 
+    bridgeScoper --> patchScoper
     phpScoper --> patchScoper
     jsonFileScoper --> patchScoper
     installedPackagesScoper --> patchScoper
-    symfonyScoper --> patchScoper
     nullScoper --> patchScoper
 
     patchScoper["PatchScoper<br/>runs every patcher on the result"] --> scopedContents(["Scoped contents"])
@@ -174,7 +174,7 @@ framework has a `Bridge` which declares what it adds:
 | Hook                          | Added to                                    |
 |-------------------------------|---------------------------------------------|
 | `createPatchers()`            | The patchers, before the configured ones    |
-| `createScoper()`              | The scoper chain, before the `NullScoper`   |
+| `createScoper()`              | The scoper chain, before the `PhpScoper`    |
 | `createComposerFileScopers()` | `JsonFileScoper`, `InstalledPackagesScoper` |
 
 A `ComposerFileScoper` receives a `ComposerFile`: its type, its path and its
@@ -184,10 +184,10 @@ one, it runs before the ones of the bridges.
 `BridgeChain::createWithBuiltInBridges()` lists the bridges. They are internal:
 users extend PHP-Scoper with [patchers][patchers].
 
-| Bridge          | Patchers                                      | Scoper                         | Composer files            |
-|-----------------|-----------------------------------------------|--------------------------------|---------------------------|
-| `SymfonyBridge` | `SymfonyParentTraitPatcher`, `SymfonyPatcher` | `SymfonyScoper` (YAML and XML) |                           |
-| `LaravelBridge` |                                               |                                | `extra.laravel.providers` |
+| Bridge          | Patchers                                                                                                                                                                                                                                                                                                                       | Scoper                          | Composer files                                            |
+|-----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------|-----------------------------------------------------------|
+| `SymfonyBridge` | `SymfonyParentTraitPatcher`, `SymfonyPatcher`                                                                                                                                                                                                                                                                                  | `SymfonyScoper` (YAML and XML)  |                                                           |
+| `LaravelBridge` | `LaravelConsoleComponentPatcher`, `LaravelDatabaseNamespacePatcher`, `LaravelClassAliasPatcher`, `LaravelRealTimeFacadePatcher`, `LaravelSerializedClosurePatcher`, `LaravelProviderPartitionPatcher`, `LaravelQueuedJobHandlerPatcher`, `LaravelOncePatcher`, `LaravelGeneratedCodePatcher`, `LaravelDynamicComponentPatcher` | `BladeScoper` (Blade templates) | `extra.laravel.providers`, `extra.laravel.aliases` values |
 
 #### Scoping PHP files
 

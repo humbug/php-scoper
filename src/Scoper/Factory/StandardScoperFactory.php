@@ -68,28 +68,28 @@ final readonly class StandardScoperFactory implements ScoperFactory
         ];
 
         return new PatchScoper(
-            new PhpScoper(
-                $parser,
-                new JsonFileScoper(
-                    new InstalledPackagesScoper(
-                        $this->bridge->createScoper(
+            $this->bridge->createScoper(
+                new PhpScoper(
+                    $parser,
+                    new JsonFileScoper(
+                        new InstalledPackagesScoper(
                             new NullScoper(),
-                            $prefix,
-                            $symbolReflector,
-                            $symbolRecorder,
+                            $composerFileScopers,
                         ),
                         $composerFileScopers,
                     ),
-                    $composerFileScopers,
+                    new TraverserFactory(
+                        $symbolReflector,
+                        $prefix,
+                        $symbolRecorder,
+                        cloneStatements: $preserveFormatting,
+                        logger: $this->logger,
+                    ),
+                    $printer,
                 ),
-                new TraverserFactory(
-                    $symbolReflector,
-                    $prefix,
-                    $symbolRecorder,
-                    cloneStatements: $preserveFormatting,
-                    logger: $this->logger,
-                ),
-                $printer,
+                $prefix,
+                $symbolReflector,
+                $symbolRecorder,
             ),
             $prefix,
             $configuration->getPatcher(),

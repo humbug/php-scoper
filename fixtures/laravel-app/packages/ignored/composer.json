@@ -1,0 +1,20 @@
+{
+    "name": "acme/ignored",
+    "description": "Package listed in the dont-discover entry of the application",
+    "version": "1.0.0",
+    "autoload": {
+        "psr-4": {
+            "Acme\\Ignored\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Acme\\Ignored\\IgnoredServiceProvider"
+            ],
+            "aliases": {
+                "Ignored": "Acme\\Ignored\\IgnoredServiceProvider"
+            }
+        }
+    }
+}

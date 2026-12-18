@@ -4,8 +4,68 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9a87cb6f070b5279a3c50d04c87df117",
+    "content-hash": "13817b554e0df20a91916b1b951b15fe",
     "packages": [
+        {
+            "name": "acme/hello",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../laravel-app/packages/hello",
+                "reference": "90b2c27e239973c213f9fec731c1f3a2633d6083"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Acme\\Hello\\HelloServiceProvider"
+                    ],
+                    "aliases": {
+                        "Hello": "Acme\\Hello\\Facades\\Hello"
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Acme\\Hello\\": "src/"
+                }
+            },
+            "description": "Package discovered by Laravel",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
+            "name": "acme/ignored",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../laravel-app/packages/ignored",
+                "reference": "e931c88f0cb62d647e37fc9c3f6c97f98e01354f"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Acme\\Ignored\\IgnoredServiceProvider"
+                    ],
+                    "aliases": {
+                        "Ignored": "Acme\\Ignored\\IgnoredServiceProvider"
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Acme\\Ignored\\": "src/"
+                }
+            },
+            "description": "Package listed in the dont-discover entry of the application",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
         {
             "name": "brick/math",
             "version": "1.0.0",

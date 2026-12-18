@@ -1,1 +1,745 @@
+### Console
+> php artisan --version
 Laravel Framework 13.45.0
+[exit 0]
+> php artisan app:components World
+   INFO  Hello World.  
+  Left ... Right  
+  ⇂ First  
+  ⇂ Second  
+   WARN  Warning.  
+   ERROR  Error.  
+                                                         ALERT.                                                         
+[exit 0]
+> php artisan app:closure
+   INFO  Closure command.  
+[exit 0]
+> php artisan package:discover
+   INFO  Discovering packages.  
+  acme/hello ... DONE
+  laravel/tinker ... DONE
+  nesbot/carbon ... DONE
+  nunomaduro/termwind ... DONE
+[exit 0]
+> php probe.php packages
+{
+    "hello bound": true,
+    "ignored bound": false,
+    "providers": [
+        "Illuminate\\Events\\EventServiceProvider",
+        "Illuminate\\Log\\LogServiceProvider",
+        "Illuminate\\Log\\Context\\ContextServiceProvider",
+        "Illuminate\\Routing\\RoutingServiceProvider",
+        "Illuminate\\Auth\\AuthServiceProvider",
+        "Illuminate\\Cookie\\CookieServiceProvider",
+        "Illuminate\\Database\\DatabaseServiceProvider",
+        "Illuminate\\Encryption\\EncryptionServiceProvider",
+        "Illuminate\\Filesystem\\FilesystemServiceProvider",
+        "Illuminate\\Foundation\\Providers\\FormRequestServiceProvider",
+        "Illuminate\\Testing\\ParallelTestingServiceProvider",
+        "Illuminate\\Foundation\\Providers\\FoundationServiceProvider",
+        "Illuminate\\Notifications\\NotificationServiceProvider",
+        "Illuminate\\Pagination\\PaginationServiceProvider",
+        "Illuminate\\Session\\SessionServiceProvider",
+        "Illuminate\\View\\ViewServiceProvider",
+        "Acme\\Hello\\HelloServiceProvider",
+        "Carbon\\Laravel\\ServiceProvider",
+        "Termwind\\Laravel\\TermwindServiceProvider",
+        "App\\Providers\\AppServiceProvider",
+        "Illuminate\\Foundation\\Support\\Providers\\EventServiceProvider",
+        "Illuminate\\Foundation\\Support\\Providers\\RouteServiceProvider",
+        "Illuminate\\Broadcasting\\BroadcastServiceProvider",
+        "Illuminate\\Bus\\BusServiceProvider",
+        "Illuminate\\Cache\\CacheServiceProvider",
+        "Illuminate\\Foundation\\Providers\\ArtisanServiceProvider",
+        "Illuminate\\Database\\MigrationServiceProvider",
+        "Illuminate\\Foundation\\Providers\\ComposerServiceProvider",
+        "Illuminate\\Foundation\\Providers\\ConsoleSupportServiceProvider",
+        "Illuminate\\Concurrency\\ConcurrencyServiceProvider",
+        "Illuminate\\Image\\ImageServiceProvider",
+        "Illuminate\\Hashing\\HashServiceProvider",
+        "Illuminate\\Mail\\MailServiceProvider",
+        "Illuminate\\Auth\\Passwords\\PasswordResetServiceProvider",
+        "Illuminate\\Pipeline\\PipelineServiceProvider",
+        "Illuminate\\Queue\\QueueServiceProvider",
+        "Illuminate\\Redis\\RedisServiceProvider",
+        "Illuminate\\Translation\\TranslationServiceProvider",
+        "Illuminate\\Validation\\ValidationServiceProvider",
+        "Laravel\\Tinker\\TinkerServiceProvider"
+    ],
+    "package manifest": {
+        "acme/hello": {
+            "providers": [
+                "Acme\\Hello\\HelloServiceProvider"
+            ],
+            "aliases": {
+                "Hello": "Acme\\Hello\\Facades\\Hello"
+            }
+        },
+        "laravel/tinker": {
+            "providers": [
+                "Laravel\\Tinker\\TinkerServiceProvider"
+            ]
+        },
+        "nesbot/carbon": {
+            "providers": [
+                "Carbon\\Laravel\\ServiceProvider"
+            ]
+        },
+        "nunomaduro/termwind": {
+            "providers": [
+                "Termwind\\Laravel\\TermwindServiceProvider"
+            ]
+        }
+    }
+}
+[exit 0]
+> php artisan hello:greet
+   INFO  Hello from the package.  
+[exit 0]
+> php probe.php aliases
+{
+    "framework alias": "FRAMEWORK ALIAS",
+    "application alias": "Hello application alias",
+    "package alias": "Hello from the package",
+    "unprefixed alias": true,
+    "ignored package alias": false,
+    "registered aliases": {
+        "Str": "Illuminate\\Support\\Str",
+        "Greeter": "App\\Facades\\Greeter",
+        "Hello": "Acme\\Hello\\Facades\\Hello"
+    }
+}
+[exit 0]
+> php probe.php realtime-facade
+{
+    "greeting": "Hello real-time facade",
+    "facade root": "App\\Services\\Greeter"
+}
+[exit 0]
+> php probe.php once
+{
+    "first": [
+        "first",
+        "first"
+    ],
+    "second": [
+        "second",
+        "second"
+    ],
+    "other": "other second"
+}
+[exit 0]
+### Database
+> php artisan migrate:fresh --seed
+   INFO  Preparing database.  
+  Creating migration table ... <duration> DONE
+   INFO  Running migrations.  
+  2024_01_01_000000_create_tables ... <duration> DONE
+   INFO  Seeding database.  
+  Database\Seeders\UserSeeder ... RUNNING  
+  Database\Seeders\UserSeeder ... <duration> DONE  
+[exit 0]
+> php artisan db:seed
+   INFO  Seeding database.  
+  Database\Seeders\UserSeeder ... RUNNING  
+  Database\Seeders\UserSeeder ... <duration> DONE  
+[exit 0]
+> php artisan db:seed --class=UserSeeder
+   INFO  Seeding database.  
+  Database\Seeders\UserSeeder ... RUNNING  
+  Database\Seeders\UserSeeder ... <duration> DONE  
+[exit 0]
+> php probe.php factories
+{
+    "factory of the model": "Database\\Factories\\PostFactory",
+    "model of the factory": "App\\Models\\Post",
+    "user": "Factory user 1",
+    "posts": [
+        "Factory post 1",
+        "Factory post 2"
+    ]
+}
+[exit 0]
+### Queue
+> php probe.php sync-queue
+[
+    "job dispatched for the post 1",
+    "closure job for the post 1",
+    "job chained 1 for the post 1",
+    "job chained 2 for the post 1",
+    "listener for the post 1",
+    "queued listener for the post 1"
+]
+[exit 0]
+> env QUEUE_CONNECTION=database php probe.php database-queue-push
+{
+    "pending jobs": [
+        "Illuminate\\Queue\\CallQueuedHandler@call",
+        "Illuminate\\Queue\\CallQueuedHandler@call",
+        "Illuminate\\Queue\\CallQueuedHandler@call",
+        "Illuminate\\Queue\\CallQueuedHandler@call",
+        "Illuminate\\Queue\\CallQueuedHandler@call"
+    ]
+}
+[exit 0]
+> php artisan queue:work database --stop-when-empty --tries=1
+  <date> App\Jobs\RecordJob ... RUNNING
+  <date> App\Jobs\RecordJob ... <duration> DONE
+  <date> App\Jobs\RecordJob ... RUNNING
+  <date> App\Jobs\RecordJob ... <duration> DONE
+  <date> Closure (database-queue-push.php:<line>) ... RUNNING
+  <date> Closure (database-queue-push.php:<line>) ... <duration> DONE
+  <date> App\Listeners\RecordPublicationLater ... RUNNING
+  <date> App\Listeners\RecordPublicationLater ... <duration> DONE
+  <date> App\Mail\Welcome ... RUNNING
+  <date> App\Mail\Welcome ... <duration> DONE
+  <date> Worker STOPPED Queue empty
+[exit 0]
+> php probe.php database-queue-result
+{
+    "pending jobs": 0,
+    "failed jobs": [],
+    "journal": [
+        "listener for the post 1",
+        "job first for the post 1",
+        "job second for the post 2",
+        "closure job for the post 2",
+        "queued listener for the post 1",
+        "mail \"Welcome\" sent"
+    ]
+}
+[exit 0]
+### Mail
+> php probe.php mail
+{
+    "text of the HTML": [
+        "Welcome Seeded user 1",
+        "Open",
+        "Panel",
+        "Key",
+        "Value",
+        "A",
+        "B",
+        "Thanks,",
+        "Laravel",
+        "© <year> Laravel. All rights reserved."
+    ],
+    "inlined styles": true
+}
+[exit 0]
+> php probe.php notification
+{
+    "text of the HTML": [
+        "Hello!",
+        "Your post was liked.",
+        "View the post",
+        "Thanks!",
+        "Regards,",
+        "Laravel",
+        "If you're having trouble clicking the \"View the post\" button, copy and paste the URL below",
+        "into your web browser: http://localhost/posts/1",
+        "© <year> Laravel. All rights reserved."
+    ],
+    "journal": [
+        "mail \"Post liked\" sent"
+    ]
+}
+[exit 0]
+### HTTP, cache: none
+> php request.php /
+Status: 200
+Closure route
+[exit 0]
+> php request.php /posts/1
+Status: 200
+Post 1: Seeded post 1
+[exit 0]
+> php request.php /alias
+Status: 200
+ALIAS IN A ROUTE, route found
+[exit 0]
+> php request.php /views/layout
+Status: 200
+<html>
+<head>
+    <title>Title of the page</title>
+        <script src="page.js"></script>
+</head>
+<body>
+                <p>Sidebar of the layout</p>
+        <p>Sidebar of the page</p>
+    <main>    <p>Content of the page</p>
+    <li>Included</li>
+    <li>First</li>
+<li>Second</li>
+</main>
+</body>
+</html>
+[exit 0]
+> php request.php /views/component-anonymous
+Status: 200
+<div class="card wide" data-posts="1">
+    <h1>Anonymous</h1>
+    <p>Body</p>
+    <em>Note of the card "Anonymous"</em>
+            <footer>Footer</footer>
+    </div>
+<div class="card plain active">
+    <h1>Attributes</h1>
+    <p>Body</p>
+    </div>
+<div class="card">
+    <h1>Directive</h1>
+    <p>Body</p>
+    </div>
+[exit 0]
+> php request.php /views/component-class
+Status: 200
+<div class="alert alert-danger large">Class component</div>
+[exit 0]
+> php request.php /views/component-dynamic
+Status: 200
+<div class="card">
+    <h1>Dynamic</h1>
+    <p>Body</p>
+    </div>
+<div class="alert alert-warning">Dynamic class component</div>
+[exit 0]
+> php request.php /views/component-package
+Status: 200
+<p>Hello from the package (package view)</p>
+<span class="badge">Badge (package component)</span>
+[exit 0]
+> php request.php /views/class
+Status: 200
+<span class="plain active" style="color: red;"></span>
+[exit 0]
+> php request.php /views/can
+Status: 200
+<p>Authenticated as seeded1@example.com</p>
+    <p>Can update the post 1</p>
+    <p>Cannot update the post 2</p>
+    <p>Can update or delete the post 1</p>
+    <p>Can create a post</p>
+[exit 0]
+> php request.php /views/inject
+Status: 200
+<p>Hello injected service</p>
+<p>local</p>
+[exit 0]
+> php request.php /views/use
+Status: 200
+<p>5 posts</p>
+<p>IMPORTED CLASS</p>
+[exit 0]
+> php request.php /views/fully-qualified
+Status: 200
+<p>4 users</p>
+<p>Same class</p>
+<p>FRAMEWORK CLASS</p>
+<script>const values = JSON.parse('[\u0022a\u0022,\u0022b\u0022]');</script>
+[exit 0]
+> php request.php /views/php
+Status: 200
+<p>PHP DIRECTIVE</p>
+<p>Hello php directive</p>
+<p>PHP TAG</p>
+[exit 0]
+> php request.php /views/alias
+Status: 200
+<p>FRAMEWORK ALIAS</p>
+<p>Route found</p>
+<p>Hello application alias</p>
+<p>Hello from the package (package alias)</p>
+[exit 0]
+> php request.php /error
+Status: 500
+Title: Server Error
+RuntimeException: Error thrown by a route
+Message in the body: no
+[exit 0]
+### HTTP, cache: view
+> php artisan view:cache
+   INFO  Blade templates cached successfully.  
+[exit 0]
+> php request.php /
+Status: 200
+Closure route
+[exit 0]
+> php request.php /posts/1
+Status: 200
+Post 1: Seeded post 1
+[exit 0]
+> php request.php /alias
+Status: 200
+ALIAS IN A ROUTE, route found
+[exit 0]
+> php request.php /views/layout
+Status: 200
+<html>
+<head>
+    <title>Title of the page</title>
+        <script src="page.js"></script>
+</head>
+<body>
+                <p>Sidebar of the layout</p>
+        <p>Sidebar of the page</p>
+    <main>    <p>Content of the page</p>
+    <li>Included</li>
+    <li>First</li>
+<li>Second</li>
+</main>
+</body>
+</html>
+[exit 0]
+> php request.php /views/component-anonymous
+Status: 200
+<div class="card wide" data-posts="1">
+    <h1>Anonymous</h1>
+    <p>Body</p>
+    <em>Note of the card "Anonymous"</em>
+            <footer>Footer</footer>
+    </div>
+<div class="card plain active">
+    <h1>Attributes</h1>
+    <p>Body</p>
+    </div>
+<div class="card">
+    <h1>Directive</h1>
+    <p>Body</p>
+    </div>
+[exit 0]
+> php request.php /views/component-class
+Status: 200
+<div class="alert alert-danger large">Class component</div>
+[exit 0]
+> php request.php /views/component-dynamic
+Status: 200
+<div class="card">
+    <h1>Dynamic</h1>
+    <p>Body</p>
+    </div>
+<div class="alert alert-warning">Dynamic class component</div>
+[exit 0]
+> php request.php /views/component-package
+Status: 200
+<p>Hello from the package (package view)</p>
+<span class="badge">Badge (package component)</span>
+[exit 0]
+> php request.php /views/class
+Status: 200
+<span class="plain active" style="color: red;"></span>
+[exit 0]
+> php request.php /views/can
+Status: 200
+<p>Authenticated as seeded1@example.com</p>
+    <p>Can update the post 1</p>
+    <p>Cannot update the post 2</p>
+    <p>Can update or delete the post 1</p>
+    <p>Can create a post</p>
+[exit 0]
+> php request.php /views/inject
+Status: 200
+<p>Hello injected service</p>
+<p>local</p>
+[exit 0]
+> php request.php /views/use
+Status: 200
+<p>5 posts</p>
+<p>IMPORTED CLASS</p>
+[exit 0]
+> php request.php /views/fully-qualified
+Status: 200
+<p>4 users</p>
+<p>Same class</p>
+<p>FRAMEWORK CLASS</p>
+<script>const values = JSON.parse('[\u0022a\u0022,\u0022b\u0022]');</script>
+[exit 0]
+> php request.php /views/php
+Status: 200
+<p>PHP DIRECTIVE</p>
+<p>Hello php directive</p>
+<p>PHP TAG</p>
+[exit 0]
+> php request.php /views/alias
+Status: 200
+<p>FRAMEWORK ALIAS</p>
+<p>Route found</p>
+<p>Hello application alias</p>
+<p>Hello from the package (package alias)</p>
+[exit 0]
+> php request.php /error
+Status: 500
+Title: Server Error
+RuntimeException: Error thrown by a route
+Message in the body: no
+[exit 0]
+> php artisan view:clear
+   INFO  Compiled views cleared successfully.  
+[exit 0]
+### HTTP, cache: route
+> php artisan route:cache
+   INFO  Routes cached successfully.  
+[exit 0]
+> php request.php /
+Status: 200
+Closure route
+[exit 0]
+> php request.php /posts/1
+Status: 200
+Post 1: Seeded post 1
+[exit 0]
+> php request.php /alias
+Status: 200
+ALIAS IN A ROUTE, route found
+[exit 0]
+> php request.php /views/layout
+Status: 200
+<html>
+<head>
+    <title>Title of the page</title>
+        <script src="page.js"></script>
+</head>
+<body>
+                <p>Sidebar of the layout</p>
+        <p>Sidebar of the page</p>
+    <main>    <p>Content of the page</p>
+    <li>Included</li>
+    <li>First</li>
+<li>Second</li>
+</main>
+</body>
+</html>
+[exit 0]
+> php request.php /views/component-anonymous
+Status: 200
+<div class="card wide" data-posts="1">
+    <h1>Anonymous</h1>
+    <p>Body</p>
+    <em>Note of the card "Anonymous"</em>
+            <footer>Footer</footer>
+    </div>
+<div class="card plain active">
+    <h1>Attributes</h1>
+    <p>Body</p>
+    </div>
+<div class="card">
+    <h1>Directive</h1>
+    <p>Body</p>
+    </div>
+[exit 0]
+> php request.php /views/component-class
+Status: 200
+<div class="alert alert-danger large">Class component</div>
+[exit 0]
+> php request.php /views/component-dynamic
+Status: 200
+<div class="card">
+    <h1>Dynamic</h1>
+    <p>Body</p>
+    </div>
+<div class="alert alert-warning">Dynamic class component</div>
+[exit 0]
+> php request.php /views/component-package
+Status: 200
+<p>Hello from the package (package view)</p>
+<span class="badge">Badge (package component)</span>
+[exit 0]
+> php request.php /views/class
+Status: 200
+<span class="plain active" style="color: red;"></span>
+[exit 0]
+> php request.php /views/can
+Status: 200
+<p>Authenticated as seeded1@example.com</p>
+    <p>Can update the post 1</p>
+    <p>Cannot update the post 2</p>
+    <p>Can update or delete the post 1</p>
+    <p>Can create a post</p>
+[exit 0]
+> php request.php /views/inject
+Status: 200
+<p>Hello injected service</p>
+<p>local</p>
+[exit 0]
+> php request.php /views/use
+Status: 200
+<p>5 posts</p>
+<p>IMPORTED CLASS</p>
+[exit 0]
+> php request.php /views/fully-qualified
+Status: 200
+<p>4 users</p>
+<p>Same class</p>
+<p>FRAMEWORK CLASS</p>
+<script>const values = JSON.parse('[\u0022a\u0022,\u0022b\u0022]');</script>
+[exit 0]
+> php request.php /views/php
+Status: 200
+<p>PHP DIRECTIVE</p>
+<p>Hello php directive</p>
+<p>PHP TAG</p>
+[exit 0]
+> php request.php /views/alias
+Status: 200
+<p>FRAMEWORK ALIAS</p>
+<p>Route found</p>
+<p>Hello application alias</p>
+<p>Hello from the package (package alias)</p>
+[exit 0]
+> php request.php /error
+Status: 500
+Title: Server Error
+RuntimeException: Error thrown by a route
+Message in the body: no
+[exit 0]
+> php artisan route:clear
+   INFO  Route cache cleared successfully.  
+[exit 0]
+### HTTP, cache: optimize
+> php artisan optimize
+   INFO  Caching framework bootstrap, configuration, and metadata.  
+  config ... <duration> DONE
+  events ... <duration> DONE
+  routes ... <duration> DONE
+  views ... <duration> DONE
+[exit 0]
+> php request.php /
+Status: 200
+Closure route
+[exit 0]
+> php request.php /posts/1
+Status: 200
+Post 1: Seeded post 1
+[exit 0]
+> php request.php /alias
+Status: 200
+ALIAS IN A ROUTE, route found
+[exit 0]
+> php request.php /views/layout
+Status: 200
+<html>
+<head>
+    <title>Title of the page</title>
+        <script src="page.js"></script>
+</head>
+<body>
+                <p>Sidebar of the layout</p>
+        <p>Sidebar of the page</p>
+    <main>    <p>Content of the page</p>
+    <li>Included</li>
+    <li>First</li>
+<li>Second</li>
+</main>
+</body>
+</html>
+[exit 0]
+> php request.php /views/component-anonymous
+Status: 200
+<div class="card wide" data-posts="1">
+    <h1>Anonymous</h1>
+    <p>Body</p>
+    <em>Note of the card "Anonymous"</em>
+            <footer>Footer</footer>
+    </div>
+<div class="card plain active">
+    <h1>Attributes</h1>
+    <p>Body</p>
+    </div>
+<div class="card">
+    <h1>Directive</h1>
+    <p>Body</p>
+    </div>
+[exit 0]
+> php request.php /views/component-class
+Status: 200
+<div class="alert alert-danger large">Class component</div>
+[exit 0]
+> php request.php /views/component-dynamic
+Status: 200
+<div class="card">
+    <h1>Dynamic</h1>
+    <p>Body</p>
+    </div>
+<div class="alert alert-warning">Dynamic class component</div>
+[exit 0]
+> php request.php /views/component-package
+Status: 200
+<p>Hello from the package (package view)</p>
+<span class="badge">Badge (package component)</span>
+[exit 0]
+> php request.php /views/class
+Status: 200
+<span class="plain active" style="color: red;"></span>
+[exit 0]
+> php request.php /views/can
+Status: 200
+<p>Authenticated as seeded1@example.com</p>
+    <p>Can update the post 1</p>
+    <p>Cannot update the post 2</p>
+    <p>Can update or delete the post 1</p>
+    <p>Can create a post</p>
+[exit 0]
+> php request.php /views/inject
+Status: 200
+<p>Hello injected service</p>
+<p>local</p>
+[exit 0]
+> php request.php /views/use
+Status: 200
+<p>5 posts</p>
+<p>IMPORTED CLASS</p>
+[exit 0]
+> php request.php /views/fully-qualified
+Status: 200
+<p>4 users</p>
+<p>Same class</p>
+<p>FRAMEWORK CLASS</p>
+<script>const values = JSON.parse('[\u0022a\u0022,\u0022b\u0022]');</script>
+[exit 0]
+> php request.php /views/php
+Status: 200
+<p>PHP DIRECTIVE</p>
+<p>Hello php directive</p>
+<p>PHP TAG</p>
+[exit 0]
+> php request.php /views/alias
+Status: 200
+<p>FRAMEWORK ALIAS</p>
+<p>Route found</p>
+<p>Hello application alias</p>
+<p>Hello from the package (package alias)</p>
+[exit 0]
+> php request.php /error
+Status: 500
+Title: Server Error
+RuntimeException: Error thrown by a route
+Message in the body: no
+[exit 0]
+> php probe.php sync-queue
+[
+    "job dispatched for the post 1",
+    "closure job for the post 1",
+    "job chained 1 for the post 1",
+    "job chained 2 for the post 1",
+    "listener for the post 1",
+    "queued listener for the post 1"
+]
+[exit 0]
+> php artisan optimize:clear
+   INFO  Clearing cached bootstrap files.  
+  config ... <duration> DONE
+  cache ... <duration> DONE
+  compiled ... <duration> DONE
+  events ... <duration> DONE
+  routes ... <duration> DONE
+  views ... <duration> DONE
+[exit 0]
+### HTTP, debug
+> env APP_DEBUG=true php request.php /error
+Status: 500
+Title: Laravel
+RuntimeException: Error thrown by a route
+Message in the body: yes
+[exit 0]

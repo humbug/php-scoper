@@ -15,6 +15,16 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Configuration;
 
 use Fidry\FileSystem\FS;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelClassAliasPatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelConsoleComponentPatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelDatabaseNamespacePatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelDynamicComponentPatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelGeneratedCodePatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelOncePatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelProviderPartitionPatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelQueuedJobHandlerPatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelRealTimeFacadePatcher;
+use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelSerializedClosurePatcher;
 use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyParentTraitPatcher;
 use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyPatcher;
 use Humbug\PhpScoper\Configuration\Throwable\InvalidConfigurationValue;
@@ -65,6 +75,16 @@ class ConfigurationFactoryTest extends FileSystemTestCase
             new PatcherChain([
                 new SymfonyParentTraitPatcher(),
                 new SymfonyPatcher(),
+                new LaravelConsoleComponentPatcher(),
+                new LaravelDatabaseNamespacePatcher(),
+                new LaravelClassAliasPatcher(),
+                new LaravelRealTimeFacadePatcher(),
+                new LaravelSerializedClosurePatcher(),
+                new LaravelProviderPartitionPatcher(),
+                new LaravelQueuedJobHandlerPatcher(),
+                new LaravelOncePatcher(),
+                new LaravelGeneratedCodePatcher(),
+                new LaravelDynamicComponentPatcher(),
             ]),
             $configuration->getPatcher(),
         );
@@ -147,6 +167,16 @@ class ConfigurationFactoryTest extends FileSystemTestCase
             expectedPatcher: new PatcherChain([
                 new SymfonyParentTraitPatcher(),
                 new SymfonyPatcher(),
+                new LaravelConsoleComponentPatcher(),
+                new LaravelDatabaseNamespacePatcher(),
+                new LaravelClassAliasPatcher(),
+                new LaravelRealTimeFacadePatcher(),
+                new LaravelSerializedClosurePatcher(),
+                new LaravelProviderPartitionPatcher(),
+                new LaravelQueuedJobHandlerPatcher(),
+                new LaravelOncePatcher(),
+                new LaravelGeneratedCodePatcher(),
+                new LaravelDynamicComponentPatcher(),
             ]),
             expectedSymbolsConfiguration: SymbolsConfiguration::create(
                 exposeGlobalConstants: false,
