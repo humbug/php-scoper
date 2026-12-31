@@ -118,12 +118,12 @@ when:
 
 PHP-Scoper handles the following out of the box:
 
-- package discovery: the `extra.laravel.providers` and the targets of
-  `extra.laravel.aliases` in `vendor/composer/installed.json`;
-- console components;
-- model factories and seeders;
-- the framework providers registered before the package providers;
-- queued jobs, the `sync` driver included;
+- Package discovery: the `extra.laravel.providers` and the targets of
+  `extra.laravel.aliases` in `vendor/composer/installed.json`.
+- Console components.
+- Model factories and seeders.
+- The framework providers registered before the package providers.
+- Queued jobs, the `sync` driver included.
 - `once()`.
 
 This was verified by running a scoped application on Laravel 12 and 13. For
@@ -132,13 +132,17 @@ Laravel 11, the patched framework code was only compared by source.
 You need to:
 
 - Keep `expose-global-functions` enabled (the default). Laravel calls its
-  global helpers (`app()`, `value()`, `once()`…) unqualified from namespaced
+  global helpers (`app()`, `value()`, `once()`, etc.) unqualified from namespaced
   code, so they only resolve through the [function aliases] of
   `vendor/scoper-autoload.php`. A Laravel loaded after the scoped one then gets
   the scoped helpers.
 - Run `composer dump-autoload` on the output (see [Composer Autoloader]).
 
 #### Laravel limitations
+
+The support is known to be limited. A number of issues can be fixed via custom patchers
+and are the user's responsibility to address them. Fixing them within PHP-Scoper is
+in theory doable but was rejected as too big of a maintenance burden.
 
 **Blade is not supported.** Templates are scoped as PHP files: a template with
 a raw PHP block gets a namespace statement. The PHP emitted by the Blade
