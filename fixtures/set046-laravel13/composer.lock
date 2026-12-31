@@ -4,8 +4,38 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9a87cb6f070b5279a3c50d04c87df117",
+    "content-hash": "5c2e533f00911dce1f59145b3b515a1a",
     "packages": [
+        {
+            "name": "acme/hello",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../laravel-app/packages/hello",
+                "reference": "90b2c27e239973c213f9fec731c1f3a2633d6083"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Acme\\Hello\\HelloServiceProvider"
+                    ],
+                    "aliases": {
+                        "Hello": "Acme\\Hello\\Facades\\Hello"
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Acme\\Hello\\": "src/"
+                }
+            },
+            "description": "Package discovered by Laravel",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
         {
             "name": "brick/math",
             "version": "1.0.0",

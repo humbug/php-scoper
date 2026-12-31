@@ -5,6 +5,7 @@
   - [Class aliases](#class-aliases)
   - [Function aliases](#function-aliases)
 - [Laravel support](#laravel-support)
+  - [Laravel limitations](#laravel-limitations)
 - [Symfony support](#symfony-support)
 - [WordPress support](#wordpress-support)
 
@@ -115,45 +116,104 @@ when:
 
 ### Laravel support
 
-PHP-Scoper supports Laravel largely out of the box. The one exception is views,
-which are not supported. However, this can be addressed manually with little
-effort:
+PHP-Scoper handles the following out of the box:
+
+- package discovery: the `extra.laravel.providers` and the targets of
+  `extra.laravel.aliases` in `vendor/composer/installed.json`;
+- console components;
+- model factories and seeders;
+- the framework providers registered before the package providers;
+- queued jobs, the `sync` driver included;
+- `once()`.
+
+This was verified by running a scoped application on Laravel 12 and 13. For
+Laravel 11, the patched framework code was only compared by source.
+
+You need to:
+
+- Keep `expose-global-functions` enabled (the default). Laravel calls its
+  global helpers (`app()`, `value()`, `once()`…) unqualified from namespaced
+  code, so they only resolve through the [function aliases] of
+  `vendor/scoper-autoload.php`. A Laravel loaded after the scoped one then gets
+  the scoped helpers.
+- Run `composer dump-autoload` on the output (see [Composer Autoloader]).
+
+#### Laravel limitations
+
+**Blade is not supported.** Templates are scoped as PHP files: a template with
+a raw PHP block gets a namespace statement. The PHP emitted by the Blade
+compilers and the class references written in templates are not prefixed. As
+a result, the following fail: layouts (`@extends`), `@class`, `@style`,
+`@props`, `@aware`, `@can`, `@component`, bound component attributes,
+`<x-dynamic-component>`, markdown mails and mail notifications. Plain echoes,
+control structures, `@include`, class components and helper calls work.
+
+**Global class aliases are not available from scoped PHP code:** the default
+ones (`\Str`, `\Route`…), the ones of `config/app.php` and the package ones of
+`extra.laravel.aliases`. The reference is prefixed whereas `AliasLoader` knows
+the plain name: `Class "Prefix\Str" not found`. Import the real class, e.g.
+`use Illuminate\Support\Str;`. The echoes of a template without a raw PHP
+block still resolve them, e.g. `{{ Str::upper($name) }}` or
+`{{ Hello::greet() }}`.
+
+**Real-time facades are not supported:** `use Facades\App\Services\Greeter;`
+fails with `Class "Prefix\Facades\App\Services\Greeter" not found`.
+`AliasLoader` matches the unprefixed `Facades\` namespace and its stub imports
+the unprefixed `Facade` class. The framework itself does not use real-time
+facades, so only application code is affected. Inject the class or write a
+regular facade class.
+
+**Closures cannot be used in cached routes.** With `route:cache` (also run by
+`optimize`), closure routes and `->missing()` closures fail: the framework
+recognises a serialized closure by a hardcoded header holding the unprefixed
+class name and its length, e.g.
+`O:55:"Laravel\SerializableClosure\UnsignedSerializableClosure`. A closure route
+fails with
+`Invalid route action: [O:62:"Prefix\Laravel\SerializableClosure\UnsignedSerializableClosure":1:{…}]`
+and a `->missing()` closure with `Call to undefined function O:62:"Prefix\…`.
+Use controller or invokable classes.
+
+**Class names in strings that are not plain class names** are not prefixed
+(see [Dynamic symbols] and [Callables]):
+
+- `'Class@method'`, e.g. `Route::get('/', 'App\Http\Controllers\HomeController@index')`
+  or `$app->call('App\Services\Greeter@greet')`: use
+  `[HomeController::class, 'index']`;
+- validation rules such as `'exists:App\Models\User,id'`: use
+  `Rule::exists(User::class)`;
+- concatenations, e.g. `'App\\Services\\'.$name`.
+
+**Pre-built `bootstrap/cache` files:** `packages.php`, `services.php` and
+`config.php` are prefixed like any PHP file. `events.php` and `routes-v7.php`
+hold `'Class@method'` strings, which are not prefixed: generate both from the
+scoped build with `event:cache` and `route:cache`. The routes must not use
+closures (see above).
+
+**Stored class names are prefixed:** morph types, queue payloads, stored
+notifications. Data written by the scoped application cannot be shared with an
+unscoped copy of it. For morph types, use `Relation::enforceMorphMap()`.
+
+**Development commands are not supported on a scoped build:** `make:*`
+generates classes with a prefixed namespace but unprefixed imports, `tinker`
+evaluates unscoped code, `vendor:publish` copies scoped files.
+
+**The root `composer.json` scripts are not prefixed:** `composer dump-autoload`
+prints `Class Illuminate\Foundation\ComposerScripts is not autoloadable` and
+skips that script.
+
+**`Composer\Autoload\ClassLoader` is prefixed in the code but dumped
+unprefixed** (see [Composer runtime classes]). The debug error page and
+`Application::inferBasePath()` (`Application::configure()` without a base
+path) fail with `Class "Prefix\Composer\Autoload\ClassLoader" not found`.
+Exclude it:
 
 ```php
 <?php declare(strict_types=1);
 
 // scoper.inc.php
 
-/** @var Symfony\Component\Finder\Finder $finder */
-$finder = Isolated\Symfony\Component\Finder\Finder::class;
-
-$consoleViewFiles = array_map(
-    static fn (SplFileInfo $fileInfo) => $fileInfo->getPathname(),
-    iterator_to_array(
-        $finder::create()
-            ->in('vendor/laravel/framework/src/Illuminate/Console/resources/views')
-            ->files(),
-        false,
-    ),
-);
-
 return [
-    'exclude-files' => [
-        ...$consoleViewFiles,
-    ],
-    'patchers' => [
-        static function (string $filePath, string $prefix, string $contents): string {
-            if (!str_ends_with($filePath, 'vendor/laravel/framework/src/Illuminate/Console/View/Components/Factory.php')) {
-                return $contents;
-            }
-
-            return str_replace(
-                '$component = \'\\\\Illuminate\\\\Console\\\\View\\\\Components\\\\\' . ucfirst($method);',
-                '$component = \'\\\\'.$prefix.'\\\\Illuminate\\\\Console\\\\View\\\\Components\\\\\' . ucfirst($method);',
-                $contents,
-            );
-        },
-    ],
+    'exclude-classes' => ['Composer\Autoload\ClassLoader'],
 ];
 ```
 
@@ -263,3 +323,8 @@ return [
 [symfony-php-config]: https://symfony.com/doc/current/service_container.html#explicitly-configuring-services-and-arguments
 [patchers]: ./configuration.md#patchers
 [php-scoper-excludes]: https://github.com/snicco/php-scoper-excludes
+[function aliases]: #function-aliases
+[Composer Autoloader]: limitations.md#composer-autoloader
+[Composer runtime classes]: limitations.md#composer-runtime-classes
+[Dynamic symbols]: limitations.md#dynamic-symbols
+[Callables]: limitations.md#callables
