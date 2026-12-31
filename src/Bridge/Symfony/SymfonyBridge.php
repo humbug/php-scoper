@@ -15,8 +15,8 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Bridge\Symfony;
 
 use Humbug\PhpScoper\Bridge\Bridge;
-use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyParentTraitPatcher;
-use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyPatcher;
+use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyCodeTemplatePatcher;
+use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonySerializedDefinitionPatcher;
 use Humbug\PhpScoper\Bridge\Symfony\Scoper\SymfonyScoper;
 use Humbug\PhpScoper\Scoper\Scoper;
 use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
@@ -32,8 +32,8 @@ final readonly class SymfonyBridge implements Bridge
     public function createPatchers(): array
     {
         return [
-            new SymfonyParentTraitPatcher(),
-            new SymfonyPatcher(),
+            new SymfonySerializedDefinitionPatcher(),
+            new SymfonyCodeTemplatePatcher(),
         ];
     }
 
@@ -47,7 +47,6 @@ final readonly class SymfonyBridge implements Bridge
             $decoratedScoper,
             $prefix,
             $symbolReflector,
-            $symbolRecorder,
         );
     }
 

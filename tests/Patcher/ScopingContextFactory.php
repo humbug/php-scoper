@@ -15,26 +15,27 @@ declare(strict_types=1);
 namespace Humbug\PhpScoper\Patcher;
 
 use Humbug\PhpScoper\Configuration\SymbolsConfiguration;
-use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflector;
+use Humbug\PhpScoper\Symbol\Reflector\ConfigurationSymbolReflectorFactory;
 use Humbug\PhpScoper\Symbol\Reflector\InternalSymbolReflector;
 use PhpParser\PhpVersion;
+use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 
 final class ScopingContextFactory
 {
-    public static function create(): ScopingContext
-    {
-        $symbolsConfiguration = SymbolsConfiguration::create();
+    public static function create(
+        ?SymbolsConfiguration $symbolsConfiguration = null,
+        LoggerInterface $logger = new NullLogger(),
+    ): ScopingContext {
+        $symbolsConfiguration ??= SymbolsConfiguration::create();
 
         return new ScopingContext(
             phpVersion: PhpVersion::getHostVersion(),
             preserveFormatting: false,
             symbolsConfiguration: $symbolsConfiguration,
-            symbolReflector: new ConfigurationSymbolReflector(
-                InternalSymbolReflector::createEmpty(),
-                $symbolsConfiguration,
-            ),
-            logger: new NullLogger(),
+            symbolReflector: (new ConfigurationSymbolReflectorFactory(InternalSymbolReflector::createEmpty()))
+                ->create($symbolsConfiguration),
+            logger: $logger,
         );
     }
 }

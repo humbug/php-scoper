@@ -20,8 +20,8 @@ use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelDatabaseNamespacePatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelOncePatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelProviderPartitionPatcher;
 use Humbug\PhpScoper\Bridge\Laravel\Patcher\LaravelQueuedJobHandlerPatcher;
-use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyParentTraitPatcher;
-use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyPatcher;
+use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonyCodeTemplatePatcher;
+use Humbug\PhpScoper\Bridge\Symfony\Patcher\SymfonySerializedDefinitionPatcher;
 use Humbug\PhpScoper\Configuration\Throwable\InvalidConfigurationValue;
 use Humbug\PhpScoper\Configuration\Throwable\UnknownConfigurationKey;
 use Humbug\PhpScoper\Container;
@@ -68,8 +68,8 @@ class ConfigurationFactoryTest extends FileSystemTestCase
         self::assertSame([], $configuration->getFilesWithContents());
         self::assertEquals(
             new PatcherChain([
-                new SymfonyParentTraitPatcher(),
-                new SymfonyPatcher(),
+                new SymfonySerializedDefinitionPatcher(),
+                new SymfonyCodeTemplatePatcher(),
                 new LaravelConsoleComponentPatcher(),
                 new LaravelDatabaseNamespacePatcher(),
                 new LaravelProviderPartitionPatcher(),
@@ -155,8 +155,8 @@ class ConfigurationFactoryTest extends FileSystemTestCase
                 ],
             ],
             expectedPatcher: new PatcherChain([
-                new SymfonyParentTraitPatcher(),
-                new SymfonyPatcher(),
+                new SymfonySerializedDefinitionPatcher(),
+                new SymfonyCodeTemplatePatcher(),
                 new LaravelConsoleComponentPatcher(),
                 new LaravelDatabaseNamespacePatcher(),
                 new LaravelProviderPartitionPatcher(),

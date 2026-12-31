@@ -116,6 +116,10 @@ when:
 
 ### Laravel support
 
+The support is best effort: it covers what can be handled at a reasonable
+maintenance cost and will never be complete. More may be added over time; for
+the rest, use [patchers][patchers].
+
 PHP-Scoper handles the following out of the box:
 
 - Package discovery: the `extra.laravel.providers` and the targets of
@@ -224,6 +228,25 @@ return [
 
 ### Symfony Support
 
+The support is best effort: it covers what can be handled at a reasonable
+maintenance cost and will never be complete. More may be added over time; for
+the rest, use [patchers][patchers].
+
+PHP-Scoper supports the [DependencyInjection][symfony-di] component: the service
+configuration files, the dumped container, the services with a parent or an
+`_instanceof` condition, and the lazy services.
+
+Every `.yaml`, `.yml` and `.xml` file is scoped as a Symfony configuration
+file: the namespaced names (e.g. `App\Foo`) and the namespaces (e.g. `App\`) in
+its values, keys and attributes are prefixed, unless they are excluded, internal
+or already prefixed. Global class names, comments, serialized objects
+(`!php/object`) and files that are not valid UTF-8 are left as is.
+
+The detection is textual: a regex (e.g. `'\d\d'`), a date format (e.g.
+`'H\h i\m'`) or a relative Windows path (e.g. `src\Foo.php`) may read like a
+namespaced name and be prefixed too, and a name next to an unexpected character
+(e.g. `~App\Foo~`) may be missed.
+
 When using [PHP configuration][symfony-php-config] files for your services, some
 elements may not be prefixed correctly because they are strings. For example
 (taken from the Symfony documentation):
@@ -258,7 +281,7 @@ provides a patcher intended to handle such cases:
 ```php
 <?php // scoper.inc.php
 
-$symfonyPatcher = (require __DIR__.'/vendor/humbug/php-scoper/res/create-symfony-php-services-patcher.php')('config/services.php');
+$symfonyPatcher = (require __DIR__.'/vendor/humbug/php-scoper/res/create-symfony-php-services-patcher.php')(__DIR__.'/config/services.php');
 
 return [
     'patchers' => [$symfonyPatcher],
@@ -266,8 +289,19 @@ return [
 ];
 ```
 
-The path argument accepts the same "regular path(s)" that can be passed to
-patchers.
+The path argument is the absolute path of the file (or a list of them), as
+patchers receive it.
+
+The following is not handled, use [patchers][patchers] if you need it:
+
+- The Runtime component: `autoload_runtime.php` loads `autoload.php` instead of
+  `scoper-autoload.php`.
+- The PHP config builders (`Symfony\Config\*Config`) and the generated
+  `config/reference.php`.
+- The Validator and Translation components.
+- The `DebugClassLoader` of the ErrorHandler component.
+- The checks on the Composer autoloader class, e.g. to generate the preload file
+  of the container: add `Composer\Autoload\ClassLoader` to `exclude-classes`.
 
 
 ### WordPress Support
@@ -324,6 +358,7 @@ return [
 [exposing a function]: configuration.md#exposing-functions
 [#706]: https://github.com/humbug/php-scoper/pull/706
 [Snicco]: https://github.com/snicco
+[symfony-di]: https://symfony.com/doc/current/components/dependency_injection.html
 [symfony-php-config]: https://symfony.com/doc/current/service_container.html#explicitly-configuring-services-and-arguments
 [patchers]: ./configuration.md#patchers
 [php-scoper-excludes]: https://github.com/snicco/php-scoper-excludes

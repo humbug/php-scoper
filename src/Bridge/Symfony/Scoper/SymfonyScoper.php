@@ -18,7 +18,6 @@ use Humbug\PhpScoper\Bridge\Symfony\Scoper\XmlScoper as SymfonyXmlScoper;
 use Humbug\PhpScoper\Bridge\Symfony\Scoper\YamlScoper as SymfonyYamlScoper;
 use Humbug\PhpScoper\Scoper\Scoper;
 use Humbug\PhpScoper\Symbol\Reflector\SymbolReflector;
-use Humbug\PhpScoper\Symbol\SymbolRecorder;
 use function func_get_args;
 
 /**
@@ -34,18 +33,15 @@ final readonly class SymfonyScoper implements Scoper
         Scoper $decoratedScoper,
         string $prefix,
         SymbolReflector $symbolReflector,
-        SymbolRecorder $symbolRecorder,
     ) {
         $this->decoratedScoper = new SymfonyXmlScoper(
             new SymfonyYamlScoper(
                 $decoratedScoper,
                 $prefix,
                 $symbolReflector,
-                $symbolRecorder,
             ),
             $prefix,
             $symbolReflector,
-            $symbolRecorder,
         );
     }
 
