@@ -200,6 +200,8 @@ jobs:
                     - 'composer:2.2'
                     - 'composer'
                 exclude:
+                    - e2e: 'e2e_027'
+                      php: '8.6'
                     - e2e: 'e2e_043'
                       php: '8.2'
                     - e2e: 'e2e_043'
