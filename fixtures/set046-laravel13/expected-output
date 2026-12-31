@@ -1,1 +1,157 @@
-Laravel Framework 13.45.0
+### Console components
+> php artisan app:components World
+   INFO  Hello World.  
+  Left ... Right  
+  ⇂ First  
+  ⇂ Second  
+   WARN  Warning.  
+   ERROR  Error.  
+                                                         ALERT.                                                         
+[exit 0]
+### Package discovery
+> php artisan package:discover
+   INFO  Discovering packages.  
+  acme/hello ... DONE
+  laravel/tinker ... DONE
+  nesbot/carbon ... DONE
+  nunomaduro/termwind ... DONE
+[exit 0]
+> php probe.php packages
+{
+    "package manifest": {
+        "acme/hello": {
+            "providers": [
+                "Acme\\Hello\\HelloServiceProvider"
+            ],
+            "aliases": {
+                "Hello": "Acme\\Hello\\Facades\\Hello"
+            }
+        },
+        "laravel/tinker": {
+            "providers": [
+                "Laravel\\Tinker\\TinkerServiceProvider"
+            ]
+        },
+        "nesbot/carbon": {
+            "providers": [
+                "Carbon\\Laravel\\ServiceProvider"
+            ]
+        },
+        "nunomaduro/termwind": {
+            "providers": [
+                "Termwind\\Laravel\\TermwindServiceProvider"
+            ]
+        }
+    },
+    "registered providers": [
+        "Illuminate\\Auth\\AuthServiceProvider",
+        "Illuminate\\Broadcasting\\BroadcastServiceProvider",
+        "Illuminate\\Bus\\BusServiceProvider",
+        "Illuminate\\Cache\\CacheServiceProvider",
+        "Illuminate\\Foundation\\Providers\\ConsoleSupportServiceProvider",
+        "Illuminate\\Concurrency\\ConcurrencyServiceProvider",
+        "Illuminate\\Cookie\\CookieServiceProvider",
+        "Illuminate\\Database\\DatabaseServiceProvider",
+        "Illuminate\\Encryption\\EncryptionServiceProvider",
+        "Illuminate\\Filesystem\\FilesystemServiceProvider",
+        "Illuminate\\Image\\ImageServiceProvider",
+        "Illuminate\\Foundation\\Providers\\FoundationServiceProvider",
+        "Illuminate\\Hashing\\HashServiceProvider",
+        "Illuminate\\Mail\\MailServiceProvider",
+        "Illuminate\\Notifications\\NotificationServiceProvider",
+        "Illuminate\\Pagination\\PaginationServiceProvider",
+        "Illuminate\\Auth\\Passwords\\PasswordResetServiceProvider",
+        "Illuminate\\Pipeline\\PipelineServiceProvider",
+        "Illuminate\\Queue\\QueueServiceProvider",
+        "Illuminate\\Redis\\RedisServiceProvider",
+        "Illuminate\\Session\\SessionServiceProvider",
+        "Illuminate\\Translation\\TranslationServiceProvider",
+        "Illuminate\\Validation\\ValidationServiceProvider",
+        "Illuminate\\View\\ViewServiceProvider",
+        "Acme\\Hello\\HelloServiceProvider",
+        "Laravel\\Tinker\\TinkerServiceProvider",
+        "Carbon\\Laravel\\ServiceProvider",
+        "Termwind\\Laravel\\TermwindServiceProvider"
+    ],
+    "greetings of the package aliases": {
+        "Hello": "Hello from the package"
+    }
+}
+[exit 0]
+### Database
+> php artisan migrate:fresh
+   INFO  Preparing database.  
+  Creating migration table ... <duration> DONE
+   INFO  Running migrations.  
+  2024_01_01_000000_create_tables ... <duration> DONE
+[exit 0]
+> php artisan db:seed
+   INFO  Seeding database.  
+  Database\Seeders\PostSeeder ... RUNNING  
+  Database\Seeders\PostSeeder ... <duration> DONE  
+[exit 0]
+> php artisan db:seed --class=PostSeeder
+   INFO  Seeding database.  
+  Database\Seeders\PostSeeder ... RUNNING  
+  Database\Seeders\PostSeeder ... <duration> DONE  
+[exit 0]
+> php probe.php factories
+{
+    "factory of the model": "Database\\Factories\\PostFactory",
+    "model of the factory": "App\\Models\\Post",
+    "posts": [
+        "Seeded post 1",
+        "Seeded post 2",
+        "Factory post"
+    ]
+}
+[exit 0]
+### Queue
+> php probe.php sync-queue
+[
+    "job dispatched on the sync queue"
+]
+[exit 0]
+> env QUEUE_CONNECTION=database php probe.php database-queue-push
+{
+    "pending jobs": [
+        "Illuminate\\Queue\\CallQueuedHandler@call",
+        "Illuminate\\Queue\\CallQueuedHandler@call",
+        "Illuminate\\Queue\\CallQueuedHandler@call"
+    ]
+}
+[exit 0]
+> php artisan queue:work database --stop-when-empty --tries=1
+  <date> App\Jobs\RecordJob ... RUNNING
+  <date> App\Jobs\RecordJob ... <duration> DONE
+  <date> App\Jobs\RecordJob ... RUNNING
+  <date> App\Jobs\RecordJob ... <duration> DONE
+  <date> App\Jobs\RecordJob ... RUNNING
+  <date> App\Jobs\RecordJob ... <duration> DONE
+  <date> Worker STOPPED Queue empty
+[exit 0]
+> php probe.php database-queue-result
+{
+    "pending jobs": 0,
+    "failed jobs": [],
+    "journal": [
+        "job first",
+        "job second",
+        "job third"
+    ]
+}
+[exit 0]
+### once()
+> php probe.php once
+{
+    "first": [
+        "first",
+        "first"
+    ],
+    "second": [
+        "second",
+        "second"
+    ],
+    "other": "other second"
+}
+[exit 0]

@@ -32,6 +32,7 @@ final class E2ECollector
     private const E2E_DIR = __DIR__.'/../../fixtures';
 
     private const NON_E2E_TESTS = [
+        'laravel-app',
         'set000',
         'set001',
         'set002',
