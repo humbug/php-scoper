@@ -1,1 +1,79 @@
-Symfony 6.4.52 (env: dev, debug: true)
+### APP_ENV=dev, cold cache
+> php bin/console app:greet
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[email] Hi World
+[sms] Hi World
+Env greeting: Hello
+Heavy service constructed before use: no
+heavy result
+Heavy service constructed after use: yes
+Clock constructed before use: no
+2020-01-01
+Clock constructed after use: yes
+formatted world
+FORMATTED WORLD
+[exit 0]
+> php bin/console lint:container
+ [OK] The container was linted successfully: all services are injected with     
+      values that are compatible with their type declarations.                  
+[exit 0]
+> env REQUEST_METHOD=GET REQUEST_URI=/hello/World php public/index.php
+[info] Matched route "hello".
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[exit 0]
+### APP_ENV=prod, cold cache
+> php bin/console app:greet
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[email] Hi World
+[sms] Hi World
+Env greeting: Hello
+Heavy service constructed before use: no
+heavy result
+Heavy service constructed after use: yes
+Clock constructed before use: no
+2020-01-01
+Clock constructed after use: yes
+formatted world
+FORMATTED WORLD
+[exit 0]
+> php bin/console lint:container
+ [OK] The container was linted successfully: all services are injected with     
+      values that are compatible with their type declarations.                  
+[exit 0]
+> env REQUEST_METHOD=GET REQUEST_URI=/hello/World php public/index.php
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[exit 0]
+### APP_ENV=prod, warm cache
+> php bin/console app:greet
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[email] Hi World
+[sms] Hi World
+Env greeting: Hello
+Heavy service constructed before use: no
+heavy result
+Heavy service constructed after use: yes
+Clock constructed before use: no
+2020-01-01
+Clock constructed after use: yes
+formatted world
+FORMATTED WORLD
+[exit 0]
+> php bin/console lint:container
+ [OK] The container was linted successfully: all services are injected with     
+      values that are compatible with their type declarations.                  
+[exit 0]
+> env REQUEST_METHOD=GET REQUEST_URI=/hello/World php public/index.php
+Hello World (php)
+Hello World (xml)
+Hello World (yaml)
+[exit 0]
