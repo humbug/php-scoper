@@ -220,14 +220,14 @@ jobs:
         steps: *e2e-steps
 
 
-    # Most of the job definitions come from https://github.com/sebastianbergmann/phpunit/blob/main/.github/workflows/ci.yml#L228
-    # (job name "test-phar").
+    # Most of the job definitions come from https://github.com/sebastianbergmann/phpunit/blob/main/.github/workflows/ci.yaml
+    # (job names "build-phar" and "test-phar").
     test-phpunit-scoping:
         runs-on: ubuntu-latest
         needs: build-test-phar
 
         env:
-            PHP_EXTENSIONS: none, curl, ctype, dom, json, fileinfo, iconv, libxml, mbstring, phar, soap, tokenizer, xml, xmlwriter
+            PHP_EXTENSIONS: none, curl, ctype, dom, json, fileinfo, iconv, libxml, mbstring, pcntl, phar, soap, sqlite3, tokenizer, xml, xmlwriter
             PHP_INI_VALUES: assert.exception=1, phar.readonly=0, zend.assertions=1
 
         strategy:
